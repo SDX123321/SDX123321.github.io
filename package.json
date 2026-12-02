@@ -45,7 +45,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "gsap": "^3.15.0",
-    "katex": "^0.17.0",
+    "katex": "^0.19.1",
     "langchain": "^1.5.3",
     "lucide-vue-next": "^1.0.0",
     "mammoth": "^1.12.0",
