@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import {
   BookOpen,
   Boxes,
@@ -12,16 +12,36 @@ import {
 } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
+import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
 import '../styles/workspace.css'
 
 const route = useRoute()
 const auth = useAuth()
+const shellRoot = ref<HTMLElement | null>(null)
 const menuOpen = ref(false)
 const domains = ref<any[]>([])
+let revealedElements: HTMLElement[] = []
 const domainKey = computed(() => String(route.params.domain || 'high-school'))
 const domain = computed(() => domains.value.find((item) => item.key === domainKey.value))
 
+function revealModules() {
+  if (!shellRoot.value) return
+  unobserveReveals(revealedElements)
+  const targets = new Set(
+    shellRoot.value.querySelectorAll<HTMLElement>(
+      'main > section, main > header, .graph-workspace > section',
+    ),
+  )
+  Array.from(targets).forEach((element, index) => {
+    element.dataset.reveal = ''
+    element.dataset.revealDelay = String(Math.min(index * 50, 200))
+  })
+  revealedElements = observeReveals(shellRoot.value)
+}
+
 onMounted(async () => {
+  await nextTick()
+  revealModules()
   void auth.refresh()
   try {
     const response = await fetch('/api/domains')
@@ -30,10 +50,12 @@ onMounted(async () => {
     domains.value = []
   }
 })
+
+onBeforeUnmount(() => unobserveReveals(revealedElements))
 </script>
 
 <template>
-  <div class="workspace-shell">
+  <div ref="shellRoot" class="workspace-shell">
     <header class="workspace-header">
       <RouterLink class="workspace-brand" :to="`/workspace/${domainKey}`">
         <span><Boxes :size="20" /></span>
@@ -80,14 +102,17 @@ onMounted(async () => {
           ><Settings :size="18"
         /></RouterLink>
         <button v-if="auth.user" class="workspace-account" type="button" @click="auth.logout">
-          <span>{{ auth.user.username }}</span
-          ><LogOut :size="17" />
+          <span>{{ auth.user.username }}</span><LogOut :size="17" />
         </button>
         <RouterLink v-else class="workspace-account" to="/high-school"
           ><LogIn :size="17" /><span>登录</span></RouterLink
         >
       </div>
     </header>
-    <RouterView :domain="domain" />
+    <RouterView v-slot="{ Component, route: childRoute }">
+      <Transition name="route-shift" mode="out-in" @after-enter="revealModules">
+        <component :is="Component" :key="childRoute.path" :domain="domain" />
+      </Transition>
+    </RouterView>
   </div>
 </template>

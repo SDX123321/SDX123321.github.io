@@ -21,7 +21,7 @@ function applyTheme(next: Theme) {
   document.documentElement.classList.toggle('light', next === 'light')
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', next === 'light' ? '#fcfcfb' : '#151515')
+    ?.setAttribute('content', next === 'light' ? '#f4f1e9' : '#171715')
   try {
     localStorage.setItem(STORAGE_KEY, next)
   } catch {

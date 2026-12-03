@@ -75,7 +75,7 @@ onMounted(async () => {
           >
         </div>
       </div>
-      <aside class="hs-focus-card" aria-label="资料库状态">
+      <aside v-edge-glow class="hs-focus-card" aria-label="资料库状态">
         <div class="hs-focus-heading">
           <span><Database :size="20" /></span>
           <div>
@@ -86,8 +86,7 @@ onMounted(async () => {
           </div>
         </div>
         <div class="hs-focus-metric">
-          <strong>{{ formatNumber(overview?.materials) }}</strong
-          ><span>份去重资料</span>
+          <strong>{{ formatNumber(overview?.materials) }}</strong><span>份去重资料</span>
         </div>
         <div class="hs-focus-progress">
           <span
@@ -107,29 +106,31 @@ onMounted(async () => {
       <article>
         <FileText :size="20" />
         <div>
-          <strong>{{ loading ? '—' : formatNumber(overview?.materials) }}</strong
-          ><span>资料目录</span>
+          <strong>{{ loading ? '—' : formatNumber(overview?.materials) }}</strong><span
+            >资料目录</span
+          >
         </div>
       </article>
       <article>
         <CheckCircle2 :size="20" />
         <div>
-          <strong>{{ loading ? '—' : formatNumber(overview?.indexed) }}</strong
-          ><span>可检索资料</span>
+          <strong>{{ loading ? '—' : formatNumber(overview?.indexed) }}</strong><span
+            >可检索资料</span
+          >
         </div>
       </article>
       <article>
         <BookOpen :size="20" />
         <div>
-          <strong>{{ loading ? '—' : formatNumber(overview?.chunks) }}</strong
-          ><span>知识片段</span>
+          <strong>{{ loading ? '—' : formatNumber(overview?.chunks) }}</strong><span>知识片段</span>
         </div>
       </article>
       <article>
         <Target :size="20" />
         <div>
-          <strong>{{ overview?.vectorEnabled ? '语义 + 关键词' : '关键词模式' }}</strong
-          ><span>当前检索能力</span>
+          <strong>{{ overview?.vectorEnabled ? '语义 + 关键词' : '关键词模式' }}</strong><span
+            >当前检索能力</span
+          >
         </div>
       </article>
     </section>
@@ -154,13 +155,15 @@ onMounted(async () => {
         <RouterLink
           v-for="item in visibleSubjects"
           :key="item.key"
+          v-edge-glow
           class="hs-subject-card"
           :to="{ path: '/high-school/resources', query: { subject: item.key } }"
         >
           <span>{{ subjectNames[item.key]?.slice(0, 1) || '学' }}</span>
           <div>
-            <strong>{{ subjectNames[item.key] || item.key }}</strong
-            ><small>{{ formatNumber(item.count) }} 份资料</small>
+            <strong>{{ subjectNames[item.key] || item.key }}</strong><small
+              >{{ formatNumber(item.count) }} 份资料</small
+            >
           </div>
           <ArrowRight :size="17" />
         </RouterLink>
@@ -175,17 +178,17 @@ onMounted(async () => {
         </div>
       </div>
       <div class="hs-path-grid">
-        <article>
+        <article v-edge-glow>
           <span>01</span><Search :size="22" />
           <h3>筛选资料</h3>
           <p>按年级、学科、地区与年份缩小范围。</p>
         </article>
-        <article>
+        <article v-edge-glow>
           <span>02</span><Bot :size="22" />
           <h3>带出处问答</h3>
           <p>AI 只根据召回片段作答，并展示原始来源。</p>
         </article>
-        <article>
+        <article v-edge-glow>
           <span>03</span><Target :size="22" />
           <h3>回到真题</h3>
           <p>用练习与错题反馈确认是否真正掌握。</p>

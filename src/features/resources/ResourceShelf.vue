@@ -79,6 +79,7 @@ function resetVisible() {
       <a
         v-for="file in filtered.slice(0, visible)"
         :key="file.p"
+        v-edge-glow
         class="resource-card"
         :href="file.p"
         target="_blank"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import {
   ArrowDown,
   ArrowRight,
@@ -13,9 +13,13 @@ import {
   TrendingUp,
 } from 'lucide-vue-next'
 import CourseIcon from '../components/CourseIcon.vue'
+import { prefersReducedMotion, waitForIntroReady } from '../composables/useBootIntro'
+import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
 import { courses } from '../data/courses'
 import '../styles/home.css'
 
+const root = ref<HTMLElement | null>(null)
+const heroTitle = ref<HTMLElement | null>(null)
 const universityCourses = courses.filter((course) => course.id !== 'gaokao')
 const searchableCourses = universityCourses.map((course) => ({
   course,
@@ -32,6 +36,9 @@ const resources = shallowRef<typeof import('../features/resources/ResourceShelf.
 const resourcesLoading = ref(false)
 const resourcesFailed = ref(false)
 let resourceObserver: IntersectionObserver | undefined
+let introCleanup: (() => void) | undefined
+let heroCleanup: (() => void) | undefined
+let revealedElements: HTMLElement[] = []
 
 const filteredCourses = computed(() => {
   const keyword = query.value.trim().toLocaleLowerCase('zh-CN')
@@ -47,10 +54,50 @@ async function loadResources() {
   resourcesFailed.value = false
   try {
     resources.value = (await import('../features/resources/ResourceShelf.vue')).default
+    await nextTick()
+    observePageReveals()
   } catch {
     resourcesFailed.value = true
   } finally {
     resourcesLoading.value = false
+  }
+}
+
+function observePageReveals() {
+  if (!root.value) return
+  unobserveReveals(revealedElements)
+  revealedElements = observeReveals(root.value)
+}
+
+async function animateHero() {
+  if (prefersReducedMotion() || !heroTitle.value) return
+  try {
+    const [{ gsap }, { SplitText }] = await Promise.all([import('gsap'), import('gsap/SplitText')])
+    const title = heroTitle.value
+    if (!title) return
+    const lines = [...title.querySelectorAll<HTMLElement>('[data-hero-line]')]
+    if (!lines.length) return
+
+    const split = new SplitText(lines, {
+      type: 'chars',
+      charsClass: 'hero-char',
+    })
+    gsap.set(split.chars, { yPercent: 118, opacity: 0 })
+    const timeline = gsap.timeline({ delay: 0.04 })
+    timeline.to(split.chars, {
+      yPercent: 0,
+      opacity: 1,
+      duration: 0.86,
+      ease: 'power4.out',
+      stagger: { each: 0.014, from: 'start' },
+    })
+
+    heroCleanup = () => {
+      timeline.kill()
+      split.revert()
+    }
+  } catch {
+    heroTitle.value?.classList.add('is-motion-fallback')
   }
 }
 
@@ -63,6 +110,10 @@ onMounted(() => {
   }
   window.addEventListener('keydown', handleShortcut)
   if (!resourcesSection.value) return
+  observePageReveals()
+  introCleanup = waitForIntroReady(() => {
+    void animateHero()
+  })
   if ('IntersectionObserver' in window) {
     resourceObserver = new IntersectionObserver(
       (entries) => {
@@ -79,6 +130,14 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleShortcut)
   resourceObserver?.disconnect()
+  introCleanup?.()
+  heroCleanup?.()
+  unobserveReveals(revealedElements)
+})
+
+watch(filteredCourses, async () => {
+  await nextTick()
+  observePageReveals()
 })
 
 function handleShortcut(event: KeyboardEvent) {
@@ -108,7 +167,7 @@ function selectHighSchool() {
 </script>
 
 <template>
-  <div class="home-shell">
+  <div ref="root" class="home-shell ember-home">
     <header class="home-header">
       <div class="page-container home-header-inner">
         <RouterLink class="home-brand" to="/" aria-label="期末复习笔记首页">
@@ -124,11 +183,27 @@ function selectHighSchool() {
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section class="page-container home-intro" aria-labelledby="home-title">
+      <section class="page-container home-intro ember-hero" aria-labelledby="home-title">
         <div class="home-intro-copy">
-          <h1 id="home-title">把知识复习得更清楚。</h1>
-          <p>大学课程笔记、江苏高考真题和复习资料，按科目整理。</p>
-          <form class="home-search" role="search" @submit.prevent="showResults">
+          <div class="home-hero-meta" data-reveal>
+            <span class="home-kicker">随想与复习 / STUDY JOURNAL</span>
+            <span class="home-issue">NO. 01</span>
+          </div>
+          <h1 id="home-title" ref="heroTitle" class="home-title">
+            <span class="home-title-line" data-hero-line>把知识复习</span>
+            <span class="home-title-line home-title-accent" data-hero-line>得更清楚。</span>
+          </h1>
+          <p class="home-hero-lead" data-reveal data-reveal-delay="90">
+            大学课程笔记、江苏高考真题和复习资料，按科目整理。<br />
+            先读懂，再练习，最后把错题变成下一次复习的起点。
+          </p>
+          <form
+            class="home-search ember-command"
+            role="search"
+            data-reveal
+            data-reveal-delay="150"
+            @submit.prevent="showResults"
+          >
             <Search :size="20" aria-hidden="true" />
             <label class="sr-only" for="course-search">搜索大学课程</label>
             <input
@@ -140,20 +215,36 @@ function selectHighSchool() {
               placeholder="搜索大学课程，如高数、DSP"
               autocomplete="off"
             />
+            <kbd class="home-search-kbd">Ctrl K</kbd>
             <button type="submit">搜索</button>
           </form>
-          <RouterLink v-if="recentCourse" class="home-continue" :to="`/courses/${recentCourse.id}`">
+          <RouterLink
+            v-if="recentCourse"
+            class="home-continue"
+            data-reveal
+            data-reveal-delay="190"
+            :to="`/courses/${recentCourse.id}`"
+          >
             <Clock3 :size="17" aria-hidden="true" />
             继续复习 {{ recentCourse.shortName }}
             <ArrowRight :size="16" aria-hidden="true" />
           </RouterLink>
-          <a v-else class="home-continue" href="#courses">
+          <a v-else class="home-continue" href="#courses" data-reveal data-reveal-delay="190">
             浏览大学课程 <ArrowDown :size="16" aria-hidden="true" />
           </a>
         </div>
 
-        <nav class="study-index" aria-label="复习入口">
-          <p class="study-index-title"><LibraryBig :size="17" aria-hidden="true" />复习索引</p>
+        <nav
+          v-edge-glow
+          class="study-index ember-index-panel"
+          aria-label="复习入口"
+          data-reveal
+          data-reveal-delay="120"
+        >
+          <div class="ember-index-head">
+            <p class="study-index-title"><LibraryBig :size="17" aria-hidden="true" />复习索引</p>
+            <span>INDEX / 01</span>
+          </div>
           <a class="study-index-entry study-index-university" href="#courses">
             <span class="study-index-icon"><BookOpenCheck :size="23" aria-hidden="true" /></span>
             <span>
@@ -174,31 +265,48 @@ function selectHighSchool() {
             </span>
             <ArrowUpRight :size="19" aria-hidden="true" />
           </RouterLink>
+          <p class="ember-index-foot">READ / PRACTISE / RETURN</p>
         </nav>
       </section>
 
-      <section id="courses" class="home-section page-container" aria-labelledby="courses-title">
-        <div class="section-heading">
-          <h2 id="courses-title" ref="resultsHeading" tabindex="-1">大学课程</h2>
+      <section
+        id="courses"
+        class="home-section page-container home-courses-section"
+        aria-labelledby="courses-title"
+      >
+        <div class="section-heading ember-section-heading" data-reveal>
+          <span class="home-section-no">01</span>
+          <div>
+            <p class="home-section-kicker">CURRICULUM / 大学期末</p>
+            <h2 id="courses-title" ref="resultsHeading" tabindex="-1">大学课程</h2>
+          </div>
           <p role="status">{{ query.trim() ? '找到 ' : '' }}{{ filteredCourses.length }} 门课程</p>
         </div>
-        <div v-if="filteredCourses.length" class="home-course-grid">
+        <div v-if="filteredCourses.length" class="home-course-grid ember-course-list">
           <RouterLink
-            v-for="course in filteredCourses"
+            v-for="(course, index) in filteredCourses"
             :key="course.id"
-            class="home-course-card"
+            v-edge-glow
+            class="home-course-card ember-course-row"
             :style="{ '--course-accent': course.accent, '--course-soft': course.softAccent }"
             :to="`/courses/${course.id}`"
+            data-reveal
+            :data-reveal-delay="index * 55"
           >
+            <span class="home-course-no" aria-hidden="true">
+              {{ String(index + 1).padStart(2, '0') }}
+            </span>
             <div class="home-course-card-top">
               <span class="home-course-icon"><CourseIcon :name="course.icon" :size="22" /></span>
-              <ArrowUpRight :size="18" aria-hidden="true" />
             </div>
-            <h3>{{ course.name }}</h3>
-            <p>{{ course.description }}</p>
-            <ul class="home-course-tags" aria-label="课程内容">
-              <li v-for="tag in course.tags" :key="tag">{{ tag }}</li>
-            </ul>
+            <div class="home-course-copy">
+              <h3>{{ course.name }}</h3>
+              <p>{{ course.description }}</p>
+              <ul class="home-course-tags" aria-label="课程内容">
+                <li v-for="tag in course.tags" :key="tag">{{ tag }}</li>
+              </ul>
+            </div>
+            <span class="home-course-arrow"><ArrowUpRight :size="20" aria-hidden="true" /></span>
           </RouterLink>
         </div>
         <div v-else class="no-results">
@@ -214,8 +322,12 @@ function selectHighSchool() {
         class="home-section page-container"
         aria-labelledby="resources-title"
       >
-        <div class="section-heading">
-          <h2 id="resources-title">复习资料</h2>
+        <div class="section-heading ember-section-heading" data-reveal>
+          <span class="home-section-no">02</span>
+          <div>
+            <p class="home-section-kicker">ARCHIVE / 讲义与真题</p>
+            <h2 id="resources-title">复习资料</h2>
+          </div>
         </div>
         <component :is="resources" v-if="resources" />
         <div v-else class="home-resource-placeholder" :aria-busy="resourcesLoading">
@@ -236,24 +348,37 @@ function selectHighSchool() {
         </div>
       </section>
 
-      <section id="method" class="home-section page-container" aria-labelledby="method-title">
-        <div class="section-heading"><h2 id="method-title">复习方法</h2></div>
+      <section
+        id="method"
+        class="home-section page-container home-method-section"
+        aria-labelledby="method-title"
+      >
+        <div class="section-heading ember-section-heading" data-reveal>
+          <span class="home-section-no">03</span>
+          <div>
+            <p class="home-section-kicker">METHOD / 复习节奏</p>
+            <h2 id="method-title">复习方法</h2>
+          </div>
+        </div>
         <ol class="home-method-grid">
-          <li>
+          <li data-reveal>
+            <span class="home-method-no">01</span>
             <BookOpenCheck :size="20" aria-hidden="true" />
             <div>
               <h3>读笔记</h3>
               <p>先过一遍课程目录，再读不熟悉的章节。</p>
             </div>
           </li>
-          <li>
+          <li data-reveal data-reveal-delay="70">
+            <span class="home-method-no">02</span>
             <Target :size="20" aria-hidden="true" />
             <div>
               <h3>做练习</h3>
               <p>读完一章就做几道题，检查能否独立解答。</p>
             </div>
           </li>
-          <li>
+          <li data-reveal data-reveal-delay="140">
+            <span class="home-method-no">03</span>
             <TrendingUp :size="20" aria-hidden="true" />
             <div>
               <h3>回看错题</h3>

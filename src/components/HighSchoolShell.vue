@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import {
   BookOpenCheck,
@@ -16,17 +16,35 @@ import {
   X,
 } from 'lucide-vue-next'
 import { useAuth } from '../composables/useAuth'
+import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
 import HighSchoolOnboarding from './HighSchoolOnboarding.vue'
 // 高中版样式只在进入 /high-school 路由时加载，不再随首页首屏打包
 import '../styles/high-school.css'
 
 const auth = useAuth()
+const shellRoot = ref<HTMLElement | null>(null)
 const menuOpen = ref(false)
 const authOpen = ref(false)
 const authMode = ref<'login' | 'register'>('login')
 const username = ref('')
 const password = ref('')
 const error = ref('')
+let revealedElements: HTMLElement[] = []
+
+function revealModules() {
+  if (!shellRoot.value) return
+  unobserveReveals(revealedElements)
+  const targets = new Set(
+    shellRoot.value.querySelectorAll<HTMLElement>(
+      'main > section, main > header, .hs-kg-stage, .hs-kg-toolbar',
+    ),
+  )
+  Array.from(targets).forEach((element, index) => {
+    element.dataset.reveal = ''
+    element.dataset.revealDelay = String(Math.min(index * 45, 180))
+  })
+  revealedElements = observeReveals(shellRoot.value)
+}
 
 function rememberEdition(edition: 'high-school' | 'university') {
   localStorage.setItem('review_edition', edition)
@@ -47,10 +65,17 @@ function toggleAuthMode() {
   authMode.value = authMode.value === 'login' ? 'register' : 'login'
   error.value = ''
 }
+
+onMounted(async () => {
+  await nextTick()
+  revealModules()
+})
+
+onBeforeUnmount(() => unobserveReveals(revealedElements))
 </script>
 
 <template>
-  <div class="hs-app">
+  <div ref="shellRoot" class="hs-app">
     <header class="hs-header">
       <RouterLink
         class="hs-brand"
@@ -109,8 +134,7 @@ function toggleAuthMode() {
           :aria-label="`退出登录：${auth.user.username}`"
           @click="auth.logout"
         >
-          <span>{{ auth.user.username }}</span
-          ><LogOut :size="16" />
+          <span>{{ auth.user.username }}</span><LogOut :size="16" />
         </button>
         <button v-else class="hs-login" type="button" @click="authOpen = true">
           <LogIn :size="16" />登录
@@ -122,7 +146,11 @@ function toggleAuthMode() {
       <RouterLink to="/high-school/settings">个人设置</RouterLink> 修改密码，之后才能使用管理后台。
     </div>
 
-    <RouterView @require-auth="authOpen = true" />
+    <RouterView v-slot="{ Component, route }">
+      <Transition name="route-shift" mode="out-in" @after-enter="revealModules">
+        <component :is="Component" :key="route.path" @require-auth="authOpen = true" />
+      </Transition>
+    </RouterView>
     <HighSchoolOnboarding />
 
     <div

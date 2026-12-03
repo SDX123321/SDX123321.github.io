@@ -58,6 +58,7 @@ onMounted(load)
         <RouterLink
           v-for="course in universityCourses"
           :key="course.id"
+          v-edge-glow
           :to="`/courses/${course.id}`"
           :style="{ '--course-accent': course.accent }"
           ><span></span>
@@ -87,7 +88,7 @@ onMounted(load)
         /><button type="button" @click="load">搜索</button></label
       >
       <div class="workspace-material-list">
-        <article v-for="item in items" :key="item.id">
+        <article v-for="item in items" :key="item.id" v-edge-glow>
           <FileText :size="20" />
           <div>
             <h3>{{ item.fileName }}</h3>

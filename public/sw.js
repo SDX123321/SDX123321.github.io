@@ -1,6 +1,6 @@
 'use strict';
 
-var VERSION = 'v7';
+var VERSION = 'v8';
 var HTML_CACHE = 'exam-review-html-' + VERSION;
 var ASSET_CACHE = 'exam-review-asset-' + VERSION;
 
@@ -104,15 +104,17 @@ function generateOfflinePage() {
     '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1.0">'
     + '<title>离线 - 期末复习</title>'
-    + '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;'
+    + '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;'
     + 'display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;'
-    + 'background:#0c0e1a;color:#e8eaf0;text-align:center;padding:20px}'
-    + '.box{max-width:420px}h1{font-size:3rem;margin-bottom:16px}'
-    + 'p{color:#9ba1b8;font-size:1rem;line-height:1.7}'
-    + 'a{display:inline-block;margin-top:22px;padding:11px 30px;background:#6c8aff;color:#fff;'
-    + 'border-radius:10px;text-decoration:none;font-weight:600}</style></head>'
-    + '<body><div class="box"><h1>&#128268;</h1>'
-    + '<h2 style="margin:0 0 14px">暂无网络连接</h2>'
+    + 'background:#f4f1e9;color:#171715;text-align:left;padding:20px}'
+    + '.box{max-width:480px;padding:32px;border:1px solid #d8d2c6;background:#fbfaf6}'
+    + '.eyebrow{margin:0 0 18px;color:#197b6b;font:600 12px ui-monospace,monospace;'
+    + 'letter-spacing:.08em}h1{font-size:2.6rem;line-height:1;margin:0 0 18px}'
+    + 'p{color:#716e65;font-size:1rem;line-height:1.75}'
+    + 'a{display:inline-block;margin-top:20px;padding:11px 22px;background:#171715;color:#f4f1e9;'
+    + 'border-radius:2px;text-decoration:none;font-weight:600}</style></head>'
+    + '<body><div class="box"><p class="eyebrow">OFFLINE / 离线</p>'
+    + '<h1>暂无网络连接</h1>'
     + '<p>当前处于离线状态，该页面尚未缓存。<br>已访问过的页面仍可正常浏览。</p>'
     + '<a href="./">返回首页</a></div></body></html>',
     { status: 200, headers: new Headers({ 'Content-Type': 'text/html; charset=utf-8' }) }

@@ -2,8 +2,9 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
+import { edgeGlowDirective } from './directives/edgeGlow'
 import './styles/app.css'
-import './styles/hallmark.css'
+import './styles/ember.css'
 
 let handshakePromise: Promise<string> | null = null
 const apiBase = import.meta.env.VITE_API_BASE_URL || ''
@@ -65,6 +66,7 @@ async function bootstrap() {
   const app = createApp(App)
   app.use(createPinia())
   app.use(router)
+  app.directive('edge-glow', edgeGlowDirective)
 
   if (import.meta.env.VITE_SENTRY_DSN) {
     try {

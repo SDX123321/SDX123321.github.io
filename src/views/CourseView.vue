@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-vue-next'
 import CourseIcon from '../components/CourseIcon.vue'
+import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
 import type { CourseContent } from '../data/course-content'
 import type { NavLink } from '../types/course'
 
@@ -60,6 +61,7 @@ const cleanLabel = (label: string) =>
 let chapterHeadings: HTMLElement[] = []
 let scrollSpy: IntersectionObserver | undefined
 let progressFrame = 0
+let revealedElements: HTMLElement[] = []
 
 watch(
   course,
@@ -75,6 +77,8 @@ watch(
       current = false
       style.remove()
       chapterHeadings = []
+      unobserveReveals(revealedElements)
+      revealedElements = []
       scrollSpy?.disconnect()
       scrollSpy = undefined
       activeSection.value = ''
@@ -263,9 +267,28 @@ function enhanceContent() {
   chapterHeadings = [...contentElement.value.querySelectorAll<HTMLElement>('[id]')].filter(
     (element) => sectionIds.has(element.id),
   )
+  prepareContentReveals(contentElement.value)
   observeSections()
   loadCourseInteractions()
   void renderMath().then(updateProgress, () => undefined)
+}
+
+function prepareContentReveals(content: HTMLElement) {
+  unobserveReveals(revealedElements)
+  const targets = [
+    ...content.querySelectorAll<HTMLElement>(
+      ':scope > .chapter, :scope > section, :scope > .section, :scope > .se-hero, .se-book-card, .se-template',
+    ),
+  ].filter(
+    (element) =>
+      !element.parentElement?.closest('.se-book-card, .se-template') &&
+      element.getClientRects().length > 0,
+  )
+  targets.forEach((element, index) => {
+    element.dataset.reveal = ''
+    element.dataset.revealDelay = String(Math.min(index * 34, 204))
+  })
+  revealedElements = observeReveals(content)
 }
 
 function loadCourseInteractions() {
@@ -380,6 +403,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', observeSections)
   window.removeEventListener('keydown', handleKeydown)
   cancelAnimationFrame(progressFrame)
+  unobserveReveals(revealedElements)
   document.getElementById('course-interactions')?.remove()
   for (const id of ['subGuide', 'progressFill', 'sidebarOverlay'])
     document.getElementById(id)?.remove()
