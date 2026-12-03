@@ -1,0 +1,1977 @@
+<section class="se-hero">
+  <p class="se-eyebrow">Sommerville 10e · bilingual exam studio</p>
+  <h1>软件工程（双语）<br>开卷冲刺标注版</h1>
+  <p class="se-hero-lead">
+    逐页梳理 10 套课堂 PPT，再把高频概念、课堂练习和 5 次实验映射回英文教材原文；
+    每张卡只保留可直接誊写到书页边栏的标注，并把教材书页放在最醒目的位置。
+  </p>
+  <div class="se-hero-meta">
+    <span>教材原文重排</span>
+    <span>蓝色墨水标注</span>
+    <span>实验题模板</span>
+    <span>中英文混答</span>
+  </div>
+</section>
+
+<div class="se-stats">
+  <div class="se-stat"><strong>15</strong><span>填空：5 组 × 3 空</span></div>
+  <div class="se-stat"><strong>15</strong><span>简答：3 题 × 5 分</span></div>
+  <div class="se-stat"><strong>60</strong><span>实验迁移型实践大题</span></div>
+  <div class="se-stat"><strong>10</strong><span>项目管理讨论题</span></div>
+</div>
+
+<h2 id="exam-intel">考前情报：这堂课怎么考</h2>
+
+<div class="se-callout is-warning">
+  <strong>录音口径：半开卷，只有英文教材能带进考场。</strong>
+  教材上可以自由批注；实验材料、打印笔记等其他材料不要依赖。试卷允许中文、英文或混合作答。
+  最终规则以老师考前通知为准。
+</div>
+
+<div class="se-score-strip">
+  <div><strong>15 分</strong><span>Fill in the blanks<br>5 个语段 × 3 个相关空</span></div>
+  <div><strong>15 分</strong><span>Short answer<br>3 题 × 5 分</span></div>
+  <div><strong>60 分</strong><span>Software engineering practices<br>第三大题是主战场</span></div>
+  <div><strong>10 分</strong><span>Discussion<br>录音反复指向项目管理</span></div>
+</div>
+
+<div class="se-rule-grid">
+  <article class="se-rule-card">
+    <h3>60 分实践题的题面拆解</h3>
+    <ul>
+      <li><strong>Use cases + structured specification</strong>：用例图与结构化需求说明。</li>
+      <li><strong>Architectural design</strong>：组件、连接、模式与 trade-off。</li>
+      <li><strong>Class diagrams</strong>：课堂照片明确标出教材 P137–139、P189。</li>
+      <li><strong>Sequence / state diagram</strong>：与架构设计三选一，按卷面要求作答。</li>
+      <li><strong>Test cases</strong>：等价类、边界值、预期结果与压力场景。</li>
+    </ul>
+  </article>
+  <article class="se-rule-card">
+    <h3>40 分概念题的来源</h3>
+    <ul>
+      <li>录音把“剩下的 40 分”指向实验章节之外的概念盘：Ch1–Ch3、Ch9、Ch22。</li>
+      <li>填空不是 15 个孤立词，而是 5 个语段中每组 3 个相互关联的空。</li>
+      <li>简答先写英文术语，再用中文补一句解释，阅卷最稳。</li>
+      <li>讨论题优先准备项目管理：五类活动、风险过程、人员激励、团队凝聚力与 XP。</li>
+      <li>Ch1 的职业道德、Ch2 的过程选型、Ch6–Ch7 的课堂练习都可能改写成简答题。</li>
+    </ul>
+  </article>
+</div>
+
+<div class="se-two-col">
+  <article class="se-mini-card">
+    <h4>老师反复强调的三个细节</h4>
+    <ul>
+      <li>用例图不要漏 <code>system boundary</code>，actor 在框外，use case 在框内。</li>
+      <li>类图是静态结构；属性、操作和 <code>+ / −</code> 可见性别省略。</li>
+      <li>时序图和状态图属于动态模型；画之前先判断题目问的是“交互顺序”还是“状态迁移”。</li>
+    </ul>
+  </article>
+  <article class="se-mini-card">
+    <h4>不要做的三件事</h4>
+    <ul>
+      <li>不要把往年卷当成押题库：录音说题型可参考，但题目不会原样重复。</li>
+      <li>不要只背概念后直接冲大题：所有实践题先写结构，再填内容。</li>
+      <li>不要画无信息的方框：每个组件、箭头都要能说明数据流或控制流。</li>
+    </ul>
+  </article>
+</div>
+
+<h2 id="textbook-map">教材页码地图：只认纸质书页</h2>
+
+<div class="se-callout">
+  <strong>本页所有页码都是 Sommerville《Software Engineering》第 10 版的教材印刷页码。</strong>
+  进考场后直接按蓝色大页码翻书；书边批注也统一写“P + 书页”，不再做任何页码换算。
+</div>
+
+<div class="se-table-wrap">
+  <table class="se-map-table">
+    <thead>
+      <tr>
+        <th>章节</th>
+        <th>教材书页</th>
+        <th>本页用途</th>
+        <th>优先标注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Ch1 Introduction</td><td><span class="se-page-callout">P3–28</span></td><td>概念填空、简答</td><td>定义、产品质量属性、伦理</td></tr>
+      <tr><td>Ch2 Software processes</td><td><span class="se-page-callout">P29–57</span></td><td>概念、比较题</td><td>三大过程模型、变更成本、习题</td></tr>
+      <tr><td>Ch3 Agile development</td><td><span class="se-page-callout">P58–86</span></td><td>概念、讨论</td><td>Agile 原则、XP、Scrum</td></tr>
+      <tr><td>Ch4 Requirements</td><td><span class="se-page-callout">P87–123</span></td><td>60 分实践</td><td>需求类型、结构化规格、用例</td></tr>
+      <tr><td>Ch5 System modeling</td><td><span class="se-page-callout">P124–152</span></td><td>60 分实践</td><td>用例表、类图、时序／状态图</td></tr>
+      <tr><td>Ch6 Architectural design</td><td><span class="se-page-callout">P153–183</span></td><td>60 分实践</td><td>架构模式、应用架构、P179–180 习题</td></tr>
+      <tr><td>Ch7 Design &amp; implementation</td><td><span class="se-page-callout">P184–211</span></td><td>60 分实践</td><td>OOD 流程、设计模型、接口、Section Quiz</td></tr>
+      <tr><td>Ch8 Software testing</td><td><span class="se-page-callout">P212–240</span></td><td>60 分实践</td><td>V&amp;V、审查、等价类、TDD、压力测试</td></tr>
+      <tr><td>Ch9 Software evolution</td><td><span class="se-page-callout">P241–268</span></td><td>概念、简答</td><td>演化、遗留系统、维护、再工程与重构</td></tr>
+      <tr><td>Ch22 Project management</td><td><span class="se-page-callout">P627–652</span></td><td>讨论题主盘</td><td>风险、人员、团队、XP、P652 习题</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="ppt-map">PPT 全览：课堂课件真正强调的考点</h2>
+
+<p class="se-chapter-intro">
+  下面不是 PPT 目录复述，而是去掉封面、重复页和纯案例插图后，留下的可考概念、课堂练习与教材坐标。
+  第三列的书页就是进考场后应先翻到、再誊写蓝色批注的位置。
+</p>
+
+<div class="se-callout is-warning">
+  <strong>资料核查：</strong>本地 10 个课件文件中，Ch4 的课件内容与 Ch1 完全相同，不能据此冒充 Ch4 的课堂强调。
+  其余课件已逐页核对；Ch4 卡片只依据教材原文与录音整理。下表中 Ch4 带 * 号。
+</div>
+
+<div class="se-table-wrap">
+  <table class="se-map-table se-ppt-table">
+    <thead>
+      <tr>
+        <th>PPT</th>
+        <th>课堂强调</th>
+        <th>教材书页与高频落点</th>
+        <th>答题用途</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ch1</td>
+        <td>专业软件、四质量属性、软件应用类型、异质性与安全可信、ACM/IEEE 职业道德、数据追踪讨论。</td>
+        <td><span class="se-page-callout">P4–6</span><span class="se-page-callout">P8</span><span class="se-page-callout">P10–11</span><span class="se-page-callout">P15–17</span><span class="se-page-callout">P28</span></td>
+        <td>三空填空、简答、伦理讨论</td>
+      </tr>
+      <tr>
+        <td>Ch2</td>
+        <td>过程四活动、plan-driven vs agile、waterfall / incremental / integration and configuration、change anticipation / tolerance、process improvement。</td>
+        <td><span class="se-page-callout">P29–39</span><span class="se-page-callout">P47–50</span><span class="se-page-callout">P56</span></td>
+        <td>比较题、过程选型练习</td>
+      </tr>
+      <tr>
+        <td>Ch3</td>
+        <td>Agile 宣言四组价值、XP 的 user stories / test-first / pair programming / refactoring / CI、Scrum 的 backlog / sprint / ScrumMaster、agile 的维护与大型团队限制。</td>
+        <td><span class="se-page-callout">P61–62</span><span class="se-page-callout">P63–70</span><span class="se-page-callout">P70–74</span><span class="se-page-callout">P82–86</span></td>
+        <td>概念辨析与讨论</td>
+      </tr>
+      <tr>
+        <td>Ch4*</td>
+        <td>functional / non-functional requirements、elicitation / specification / validation / management、自然语言需求准则、structured specification、requirements document。</td>
+        <td><span class="se-page-callout">P91–97</span><span class="se-page-callout">P97–108</span><span class="se-page-callout">P108–110</span><span class="se-page-callout">P110–112</span></td>
+        <td>60 分需求规格题</td>
+      </tr>
+      <tr>
+        <td>Ch5</td>
+        <td>context / process / interaction models、use case 表格、sequence diagram、class diagram 与 multiplicity、generalization、aggregation、state machine。</td>
+        <td><span class="se-page-callout">P126–131</span><span class="se-page-callout">P132–134</span><span class="se-page-callout">P135–139</span><span class="se-page-callout">P141–143</span></td>
+        <td>建模大题、三选一</td>
+      </tr>
+      <tr>
+        <td>Ch6</td>
+        <td>架构决策与视图、MVC / layered / repository / client–server / pipe-and-filter、application architectures、架构复用与 trade-off。</td>
+        <td><span class="se-page-callout">P153–160</span><span class="se-page-callout">P161–170</span><span class="se-page-callout">P170–182</span><span class="se-page-callout">P179–180</span></td>
+        <td>架构选型、实践题</td>
+      </tr>
+      <tr>
+        <td>Ch7</td>
+        <td>OOD 五活动、context / interaction、三种对象类识别法、subsystem / sequence / state models、interface specification、Observer pattern、实现与配置管理。</td>
+        <td><span class="se-page-callout">P184</span><span class="se-page-callout">P185</span><span class="se-page-callout">P188</span><span class="se-page-callout">P191–194</span><span class="se-page-callout">P195–199</span></td>
+        <td>Section Quiz、类图接口题</td>
+      </tr>
+      <tr>
+        <td>Ch8</td>
+        <td>validation vs defect testing、verification vs validation、inspection vs testing、unit / component / system testing、等价类与边界值、TDD 与回归、release / scenario / performance / stress、alpha / beta / acceptance。</td>
+        <td><span class="se-page-callout">P213–216</span><span class="se-page-callout">P217–226</span><span class="se-page-callout">P220–222</span><span class="se-page-callout">P228–234</span><span class="se-page-callout">P234–237</span></td>
+        <td>测试用例、V&amp;V 简答</td>
+      </tr>
+      <tr>
+        <td>Ch9</td>
+        <td>evolution / servicing / retirement、legacy 的四类处置、business value vs system quality、维护预测、reengineering vs refactoring、code bad smells。</td>
+        <td><span class="se-page-callout">P244–247</span><span class="se-page-callout">P247–256</span><span class="se-page-callout">P256–260</span><span class="se-page-callout">P261–264</span></td>
+        <td>简答、遗留系统判断</td>
+      </tr>
+      <tr>
+        <td>Ch22</td>
+        <td>PM 特殊性、五项基本活动、project / product / business risks、风险四步、人员四因素、Maslow 五层及局限、团队凝聚力、XP 决策下放。</td>
+        <td><span class="se-page-callout">P629–630</span><span class="se-page-callout">P630–638</span><span class="se-page-callout">P638–642</span><span class="se-page-callout">P642–649</span><span class="se-page-callout">P652</span></td>
+        <td>10 分讨论题</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="se-drill-index">
+  <article><strong>Ch1 · 公民追踪伦理</strong><span class="se-page-callout">P28</span><p>讨论题原文；伦理原则在 P15–17。</p></article>
+  <article><strong>Ch2 · 过程模型选型</strong><span class="se-page-callout">P56</span><p>四类系统匹配三种通用过程模型。</p></article>
+  <article><strong>Ch6 · 架构选型</strong><span class="se-page-callout">P179–180</span><p>iTunes、资产系统、自然语言转 SQL、票务与无人机。</p></article>
+  <article><strong>Ch7 · Section Quiz</strong><span class="se-page-callout">P184–194</span><p>五个活动、context / interaction、对象类识别、接口。</p></article>
+  <article><strong>Ch22 · 风险与五活动</strong><span class="se-page-callout">P629–638</span><p>管理差异、五活动、三类风险、监控与 what-if。</p></article>
+  <article><strong>Ch22 · 人员与 XP</strong><span class="se-page-callout">P638–652</span><p>人员四因素、Maslow、团队凝聚力与决策下放。</p></article>
+</div>
+
+<div class="se-legend">
+  <div><strong>蓝色大页码</strong>教材印刷页，进考场直接翻这一页</div>
+  <div><strong>蓝色习题卡</strong>PPT 课堂练习与教材原题位置</div>
+  <div><strong>青绿补漏卡</strong>PPT 高频知识与教材原文对照</div>
+  <div><strong>蓝色高亮</strong>术语、定义和填空眼</div>
+  <div><strong>手绘圈</strong>必须完整写出或补全的词</div>
+  <div><strong>波浪线</strong>条件、列表和对比关系</div>
+  <div><strong>边栏便签</strong>中文解释与“抄到书边”短句</div>
+</div>
+
+<h2 id="ppt-exercises">PPT 课堂练习：教材原文与批注</h2>
+<p class="se-chapter-intro">
+  下列六张卡按课件出现顺序整理。每张都把课堂问题落回教材书页：先看蓝色大页码翻书，再读原文摘录，
+  最后把边栏答案压缩成可以直接抄进书边的短语。课件自编题与教材习题号不一致的地方已经单独标明。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-e1" type="checkbox" aria-label="显示或隐藏 Ch1 伦理练习题标注">
+<article class="se-book-card se-exam-card" data-chapter="1" data-kind="exercise" data-book-start="28" data-book-end="28">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P28</span>
+      <span class="se-source-chip">PPT Ch1 · Discussion</span>
+      <span class="se-card-title">公民追踪与隐私：伦理讨论</span>
+    </div>
+    <label class="se-toggle" for="se-ann-e1"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-exam-question">
+        <span class="se-page-inline">P28</span>
+        <strong>Discussion:</strong> To help counter terrorism, many countries are planning or have developed computer systems that track large numbers of their citizens and their actions. Clearly, this has privacy implications. Discuss the ethics of working on the development of this type of system.
+      </div>
+      <p>The exercise asks you to reason from <span class="se-ink-circle">professional ethics</span>, not from technical feasibility alone. The relevant clauses are <span class="se-ink-underline">PUBLIC</span>, <span class="se-ink-underline">CLIENT AND EMPLOYER</span>, confidentiality, competence, and professional judgment.</p>
+      <p><mark class="se-ink-mark">Public interest comes before a narrow employer or customer interest.</mark> Tracking may be legitimate only when its purpose, scope, access, retention, and oversight are justified and limited.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>四步答题：</strong>
+      <ul>
+        <li>列出 stakeholders：citizens、government、operator、developers。</li>
+        <li>套 PUBLIC / CLIENT AND EMPLOYER / confidentiality。</li>
+        <li>检查 necessity、proportionality、transparency、oversight。</li>
+        <li>给出条件：lawful purpose、data minimisation、audit、redress。</li>
+      </ul>
+      不能只写“为了安全就可以追踪”；也不能把“客户要求”当成最高原则。
+    </aside>
+  </div>
+  <div class="se-exam-answer">
+    <p><strong>参考答案骨架：</strong>Software engineers should act consistently with the public interest. A tracking system can be ethically defensible only if it has a lawful and necessary purpose, collects the minimum data required, limits access and retention, is transparent to the public, and has independent oversight and redress. Engineers should refuse to conceal material risks or help build a system whose foreseeable harms clearly outweigh its benefits.</p>
+    <p><strong>高频扣分点：</strong>只写 privacy，不写 professional responsibility；只写“合法”，不写 proportionality 与 oversight；没有说明开发者面对不当要求时应如何行动。</p>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>PUBLIC first · necessity + proportionality · minimise data · transparency + oversight · refuse concealed harm</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-e2" type="checkbox" aria-label="显示或隐藏 Ch2 过程模型选型练习题标注">
+<article class="se-book-card se-exam-card" data-chapter="2" data-kind="exercise" data-book-start="56" data-book-end="56">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P56</span>
+      <span class="se-source-chip">PPT Ch2 · Think problem</span>
+      <span class="se-card-title">四类系统的过程模型选型</span>
+    </div>
+    <label class="se-toggle" for="se-ann-e2"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-exam-question">
+        <span class="se-page-inline">P56</span>
+        <strong>Exercise 2.1:</strong> Suggest the most appropriate generic software process model for: an anti-lock braking system; a VR system supporting software maintenance; a university accounting system replacing an existing system; an interactive travel-planning system.
+      </div>
+      <p>The choice is driven by <span class="se-ink-underline">requirement stability</span>, <span class="se-ink-underline">safety criticality</span>, <span class="se-ink-underline">availability of reusable systems</span>, and the need for <span class="se-ink-underline">early feedback</span>.</p>
+      <p><mark class="se-ink-mark">Do not choose a model by fashion.</mark> Explain the system characteristics first, then name the process model and its main limitation.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>先判断，再命名：</strong>
+      <ul>
+        <li>安全关键 + 需求稳定 → plan-driven。</li>
+        <li>需求不清 + 需要试验 → incremental / agile。</li>
+        <li>已有成熟系统 + 主要工作是配置 → reuse-oriented。</li>
+        <li>用户反馈频繁 → incremental，原型辅助需求。</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-exam-answer">
+    <div class="se-table-wrap">
+      <table class="se-test-table">
+        <thead><tr><th>系统</th><th>首选模型</th><th>理由与代价</th></tr></thead>
+        <tbody>
+          <tr><td>Anti-lock braking</td><td>Waterfall / plan-driven</td><td>Safety-critical; stable requirements; complete specification and rigorous verification are essential. Late change is expensive.</td></tr>
+          <tr><td>VR maintenance support</td><td>Incremental + prototyping</td><td>Requirements are uncertain and need repeated experimentation with users. Architecture and configuration management become harder.</td></tr>
+          <tr><td>University accounting replacement</td><td>Integration and configuration</td><td>The domain is mature and existing systems may be reused. Plan data migration and acceptance separately; requirements are constrained by the chosen product.</td></tr>
+          <tr><td>Interactive travel planning</td><td>Incremental / agile</td><td>Requirements change quickly and early user feedback matters. Use a prototype to clarify interaction and environmental-impact rules.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>一句话收尾：</strong>Each choice is a trade-off between predictability, feedback speed, reuse, and the cost of change.</p>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>stable + safety → plan-driven · uncertain → incremental · mature system → configure/reuse · feedback → prototype + incremental</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-e3" type="checkbox" aria-label="显示或隐藏 Ch6 架构选型练习题标注">
+<article class="se-book-card se-exam-card" data-chapter="6" data-kind="exercise" data-book-start="179" data-book-end="180">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P179–180</span>
+      <span class="se-source-chip">PPT Ch6 · Architecture selection</span>
+      <span class="se-card-title">五个场景的架构模式选择</span>
+    </div>
+    <label class="se-toggle" for="se-ann-e3"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-exam-question">
+        <span class="se-page-inline">P179–180</span>
+        <strong>Exercise 6.6–6.8:</strong> Choose and justify an architecture for (a) an Internet music sales and distribution system such as iTunes, (b) a utility asset-management system updated by field staff and integrated with existing databases, and (c) a natural-language-to-SQL system.
+      </div>
+      <p><mark class="se-ink-mark">Architecture selection starts from the dominant characteristic</mark>: remote distribution, layered information management, or a sequence of language transformations. Large systems normally combine patterns rather than use one pure pattern.</p>
+      <p><span class="se-ink-underline">Patterns are the basis of the proposed architecture</span>; the diagram must show components and connectors that match the stated system, not generic boxes.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>题号陷阱：</strong>教材 P179–180 的 6.5 是“为什么大型系统通常用多个模式”，6.9 是机场航班 App。
+      课件把 6.5 改成无人机、把 6.9 改成票务系统，答题时应写“课件自编”，不要把它们冒充教材原题。
+    </aside>
+  </div>
+  <div class="se-exam-answer">
+    <p><strong>教材 6.6 iTunes：</strong>Client–server is the primary pattern: the music store is the server and users are remote clients; layered services can separate catalogue, purchase, download, and account management.</p>
+    <p><strong>教材 6.7 Utility assets：</strong>Layered architecture based on the generic information-system structure in Figure 6.18. Mobile field clients update asset data through an application/service layer, which integrates several existing databases in the data-management layer.</p>
+    <p><strong>教材 6.8 Natural language → SQL：</strong>Pipe-and-filter is the clearest fit: lexical analysis → syntax analysis → semantic analysis → query generation → execution. A repository can hold the symbol table or intermediate analysis results.</p>
+    <p><strong>课件自编 6.9 票务：</strong>Client–server for browsing and purchasing over the web, combined with layered presentation, application logic, and data management.</p>
+    <p><strong>课件自编 6.5 无人机牧牛：</strong>Layered control hierarchy + client–server for remote operator control + pipe-and-filter for continuous sensor streams; MVC can structure the ground-station interface.</p>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>iTunes → client–server (+layered) · assets → layered · NL→SQL → pipe-and-filter · ticket → client–server + layered · drone → layered + client–server + pipe-and-filter + MVC</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-e4" type="checkbox" aria-label="显示或隐藏 Ch7 Section Quiz 标注">
+<article class="se-book-card se-exam-card" data-chapter="7" data-kind="exercise" data-book-start="184" data-book-end="194">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P184–194</span>
+      <span class="se-source-chip">PPT Ch7 · Section Quiz</span>
+      <span class="se-card-title">OOD 五活动、上下文与接口</span>
+    </div>
+    <label class="se-toggle" for="se-ann-e4"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-exam-question">
+        <span class="se-page-inline">P184–194</span>
+        <strong>Section Quiz:</strong> (1) What are the five key activities of object-oriented design? (2) Explain system context versus interaction models. (3) Describe three ways to identify object classes. (4) Why specify component interfaces?
+      </div>
+      <p>To develop a system design from concept to detailed object-oriented design, you need to <span class="se-ink-underline">understand and define the context and external interactions</span>, <span class="se-ink-underline">design the architecture</span>, <span class="se-ink-underline">identify the principal objects</span>, <span class="se-ink-underline">develop design models</span>, and <span class="se-ink-underline">specify interfaces</span>.</p>
+      <p>A <span class="se-ink-circle">system context model</span> is structural: it shows the other systems in the environment. An <span class="se-ink-circle">interaction model</span> is dynamic: it shows how the system interacts with its environment as it is used.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>对象类识别三法：</strong>
+      <ul>
+        <li>Grammatical approach：从自然语言描述中的名词/名词短语找候选类。</li>
+        <li>Domain entities：用应用领域中的真实实体、角色、事件、地点。</li>
+        <li>Scenario / use-case analysis：沿一个场景逐步找参与对象与职责。</li>
+      </ul>
+      Interface 先定，才能让不同小组并行设计和测试。
+    </aside>
+  </div>
+  <div class="se-exam-answer">
+    <p><strong>1. 五个活动：</strong>context and external interactions → architecture → principal objects → design models → interface specification.</p>
+    <p><strong>2. Context vs interaction：</strong>context is a structural view of surrounding systems and boundaries; interaction is a dynamic view of messages, use cases, or user-system behaviour.</p>
+    <p><strong>3. 三种识别法：</strong>grammatical analysis; application-domain entities; scenario or use-case analysis.</p>
+    <p><strong>4. 为什么先定接口：</strong>objects and subsystems can be designed in parallel; other developers can rely on a stable contract; the internal data representation can change without breaking callers; this improves maintainability and testability.</p>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>context → architecture → objects → models → interfaces · context = structural · interaction = dynamic · grammar / domain / scenario</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-e5" type="checkbox" aria-label="显示或隐藏 Ch22 项目管理与风险讨论题标注">
+<article class="se-book-card se-exam-card" data-chapter="22" data-kind="exercise" data-book-start="629" data-book-end="638">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P629–638</span>
+      <span class="se-source-chip">PPT Ch22 · PM &amp; risk</span>
+      <span class="se-card-title">项目管理差异、五活动与风险题</span>
+    </div>
+    <label class="se-toggle" for="se-ann-e5"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-exam-question">
+        <span class="se-page-inline">P629–638</span>
+        <strong>Discussion:</strong> How is software project management different? List five fundamental activities. Name three risk categories, two technology risks, and what risk monitoring involves.
+      </div>
+      <p>Software products are <span class="se-ink-circle">intangible</span>, many projects are <span class="se-ink-circle">one-off</span>, and software processes are <span class="se-ink-circle">variable and organisation-specific</span>. These properties make progress harder to see and prior experience less transferable than in mature engineering projects.</p>
+      <p>The fundamental activities are <span class="se-ink-underline">project planning</span>, <span class="se-ink-underline">risk management</span>, <span class="se-ink-underline">people management</span>, <span class="se-ink-underline">reporting</span>, and <span class="se-ink-underline">proposal writing</span>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>风险题固定骨架：</strong>
+      <ul>
+        <li>分类：project / product / business。</li>
+        <li>过程：identification → analysis → planning → monitoring。</li>
+        <li>监控：定期看概率、影响、指标和管理会议。</li>
+        <li>措施：avoidance / minimisation / contingency。</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-exam-answer">
+    <p><strong>五活动：</strong>project planning; risk management; people management; reporting; proposal writing.</p>
+    <p><strong>三风险：</strong>project risks affect schedule or resources; product risks affect quality or performance; business risks affect the organization developing or procuring the system.</p>
+    <p><strong>两个技术风险示例：</strong>a database cannot process the expected transaction rate; reusable components contain defects or behave differently from the assumption.</p>
+    <p><strong>Risk monitoring：</strong>regularly reassess each identified risk’s probability and consequences, watch indicators such as schedule slippage, defects, staff turnover, and technology problems, and discuss key risks at management reviews.</p>
+    <p><strong>What-if：</strong>工程师同时生病 → work overlap and cross-training; 预算削减 20% → scope/priority replanning and business case; 开源软件唯一专家离开 → document, fork, qualify a second maintainer and fallback; 供应商倒闭 → second source and contingency stock; 需求延迟 → traceability, prioritised increments, and a decision deadline.</p>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>intangible / one-off / variable process · plan risk people report propose · project/product/business · identify–analyse–plan–monitor</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-e6" type="checkbox" aria-label="显示或隐藏 Ch22 人员团队与 XP 讨论题标注">
+<article class="se-book-card se-exam-card" data-chapter="22" data-kind="exercise" data-book-start="638" data-book-end="652">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P638–652</span>
+      <span class="se-source-chip">PPT Ch22 · People &amp; XP</span>
+      <span class="se-card-title">人员四因素、Maslow、团队与 XP</span>
+    </div>
+    <label class="se-toggle" for="se-ann-e6"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-exam-question">
+        <span class="se-page-inline">P638–652</span>
+        <strong>Teamwork discussion:</strong> Name four people-management factors, the levels and limitations of Maslow’s model, the qualities and benefits of a cohesive group, and the problems of devolving decisions in XP teams.
+      </div>
+      <p>Four critical factors are <span class="se-ink-circle">consistency</span>, <span class="se-ink-circle">respect</span>, <span class="se-ink-circle">inclusion</span>, and <span class="se-ink-circle">honesty</span>. A software engineering group should ideally have <mark class="se-ink-mark">4 to 6 members</mark> and should never have more than 12.</p>
+      <p>A cohesive group thinks of itself as a single unit, establishes its own quality standards, shares knowledge, maintains continuity when someone leaves, and encourages refactoring and continual improvement.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>XP 讨论题不要只写“自主”：</strong>
+      <ul>
+        <li>Technical rather than business decisions.</li>
+        <li>Short-term focus; long-term issues neglected.</li>
+        <li>Team may struggle to censure individual performance.</li>
+        <li>Still needs an external strategic view and management support.</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-exam-answer">
+    <p><strong>人员四因素：</strong>consistency（可比较、无偏袒）、respect（尊重不同技能）、inclusion（让所有人参与并听取意见）、honesty（如实说明好与坏）。</p>
+    <p><strong>Maslow 五层：</strong>physiological → safety → social → esteem → self-realization. 对软件团队最重要的是 social、esteem、self-realization。局限是过度从个人视角解释动机，忽视组织、职业群体、文化和团队归属的激励作用。</p>
+    <p><strong>凝聚力收益：</strong>own quality standards; mutual learning; shared knowledge; continuity after departure; collective quality and refactoring.</p>
+    <p><strong>XP 下放决策的风险：</strong>decisions may be driven by technical rather than business considerations; rapid iteration encourages short-term choices; the close-knit team finds it difficult to censure an individual; a detached long-term strategic perspective is still needed.</p>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>consistency / respect / inclusion / honesty · social + esteem + self-realisation · 4–6, never &gt;12 · XP needs external strategic view</div>
+</article>
+
+<h2 id="ch1">Ch1 Introduction：概念题的底座</h2>
+<p class="se-chapter-intro">
+  这一章通常不会单独出 60 分实践题，但最容易进入三空填空和简答。把“专业软件、工程质量属性、软件工程定义”写成一条线。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-01" type="checkbox" aria-label="显示或隐藏第 1 张原文卡的标注">
+<article class="se-book-card" data-chapter="1" data-kind="chapter" data-book-start="5" data-book-end="7">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P5–7</span>
+      <span class="se-source-chip">PPT Ch1 · 专业软件</span>
+      <span class="se-card-title">Professional software ≠ personal program</span>
+    </div>
+    <label class="se-toggle" for="se-ann-01"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>Lots of people write programs. People in business write spreadsheet programs to simplify their jobs; scientists and engineers write programs to process their experimental data; hobbyists write programs for their own interest and enjoyment. However, most software development is a professional activity in which software is developed for business purposes, for inclusion in other devices, or as software products.</p>
+      <p>The key distinctions are that <mark class="se-ink-mark">professional software is intended for use by someone apart from its developer</mark> and that <mark class="se-ink-mark">teams rather than individuals usually develop the software</mark>. <span class="se-ink-circle">It is maintained and changed throughout its life.</span><span class="se-ink-check">✓</span></p>
+      <p>Software engineering is intended to support professional software development rather than individual programming. It includes techniques that support <span class="se-ink-underline">program specification, design, and evolution</span>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>先分清对象：</strong>“自己写脚本”不是 professional software。答题要写 delivery to someone else、team development、maintenance。
+      <ul>
+        <li>professional ≠ amateur</li>
+        <li>software ≠ program only</li>
+        <li>三词链：specification → design → evolution</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>for use by others · developed by teams · maintained &amp; changed · spec / design / evolution</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-02" type="checkbox" aria-label="显示或隐藏第 2 张原文卡的标注">
+<article class="se-book-card" data-chapter="1" data-kind="chapter" data-book-start="7" data-book-end="8">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P7–8</span>
+      <span class="se-source-chip">PPT Ch1 · 四质量属性</span>
+      <span class="se-card-title">Definition + four quality attributes</span>
+    </div>
+    <label class="se-toggle" for="se-ann-02"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p><span class="se-ink-circle">Software engineering</span> is an <span class="se-ink-underline">engineering discipline</span> that is concerned with <mark class="se-ink-mark">all aspects of software production</mark> from the early stages of system specification through to maintaining the system after it has gone into use.</p>
+      <ul>
+        <li><strong>Acceptability:</strong> Software must be acceptable to the type of users for which it is designed.</li>
+        <li><strong>Dependability and security:</strong> Software dependability includes a range of characteristics including reliability, security, and safety.</li>
+        <li><strong>Efficiency:</strong> Software should not make wasteful use of system resources such as memory and processor cycles.</li>
+        <li><strong>Maintainability:</strong> Software should be written in such a way that it can evolve to meet the changing needs of customers.</li>
+      </ul>
+      <p class="se-inline-note">Figure 1.2: the four essential attributes of good software.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>四属性：</strong>maintainability、dependability &amp; security、efficiency、acceptability。
+      简答题写成 “definition + two key phrases + attributes” 就能覆盖 5 分。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>engineering discipline · all aspects · spec → maintenance · 4 quality attributes</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k1" type="checkbox" aria-label="显示或隐藏 Ch1 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="1" data-kind="ppt" data-book-start="9" data-book-end="11">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P9–11</span>
+      <span class="se-source-chip">PPT Ch1 · 过程与应用类型</span>
+      <span class="se-card-title">Four process activities + software diversity</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k1"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>软件工程不是只写代码；所有过程都围绕 specification、development、validation、evolution，且不同应用类型没有一套万能技术。</div>
+      <p>A <span class="se-ink-circle">software process</span> is a sequence of activities that leads to the production of a software product. Four fundamental activities are common to all software processes: <span class="se-ink-underline">software specification</span>, <span class="se-ink-underline">software development</span>, <span class="se-ink-underline">software validation</span>, and <span class="se-ink-underline">software evolution</span>.</p>
+      <p>There is no universal set of software techniques. The four related issues that affect many systems are <mark class="se-ink-mark">heterogeneity</mark>, <mark class="se-ink-mark">business and social change</mark>, <mark class="se-ink-mark">security and trust</mark>, and <mark class="se-ink-mark">scale</mark>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>应用类型速记：</strong>
+      <ul>
+        <li>stand-alone / mobile app</li>
+        <li>interactive transaction-based</li>
+        <li>embedded control</li>
+        <li>batch processing</li>
+        <li>entertainment / simulation</li>
+        <li>data collection / systems of systems</li>
+      </ul>
+      题型若问“为什么没有 universal method”，先答应用类型和环境差异，再答 four issues。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>process = specify · develop · validate · evolve · issues = heterogeneity / change / trust / scale · no universal method</div>
+</article>
+
+<h2 id="ch2">Ch2 Software Processes：比较题的高频区</h2>
+<p class="se-chapter-intro">
+  重点是三种通用过程模型各自解决什么问题、又留下什么问题。看到“requirements change”就马上联想到 rework、prototype、incremental development。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-03" type="checkbox" aria-label="显示或隐藏第 3 张原文卡的标注">
+<article class="se-book-card" data-chapter="2" data-kind="chapter" data-book-start="31" data-book-end="35">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P31–35</span>
+      <span class="se-source-chip">PPT Ch2 · 过程模型</span>
+      <span class="se-card-title">Waterfall / incremental / reuse</span>
+    </div>
+    <label class="se-toggle" for="se-ann-03"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>A software process model is a <mark class="se-ink-mark">simplified representation of a software process</mark>. Each process model represents a process from a particular perspective and thus only provides partial information about that process.</p>
+      <p>The general process models that I cover here are:</p>
+      <ol>
+        <li><span class="se-ink-underline">The waterfall model</span>: This takes the fundamental process activities of specification, development, validation, and evolution and represents them as separate process phases…</li>
+        <li><span class="se-ink-underline">Incremental development</span>: … Specification, development, and validation activities are interleaved rather than separate, with rapid feedback across activities.</li>
+        <li><span class="se-ink-underline">Integration and configuration</span>: This approach relies on the availability of reusable components or systems. The system development process focuses on configuring these components for use in a new setting and integrating them into a system.</li>
+      </ol>
+    </div>
+    <aside class="se-margin-note">
+      <strong>比较抓手：</strong>waterfall 按计划、难响应变更；incremental 响应更快、但管理复杂；reuse-oriented 降成本、但受现成组件约束。
+      <ul>
+        <li>安全关键系统 → plan-driven</li>
+        <li>需求快速变化 → agile / incremental</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>waterfall = plan / incremental = interleave / reuse = assemble</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-04" type="checkbox" aria-label="显示或隐藏第 4 张原文卡的标注">
+<article class="se-book-card" data-chapter="2" data-kind="chapter" data-book-start="47" data-book-end="50">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P47–50</span>
+      <span class="se-source-chip">PPT Ch2 · 变更成本</span>
+      <span class="se-card-title">Coping with change</span>
+    </div>
+    <label class="se-toggle" for="se-ann-04"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p><span class="se-ink-circle">Change is inevitable</span> in all large software projects. The system requirements change as businesses respond to external pressures, competition, and changed management priorities.</p>
+      <p>Change adds to the costs of software development because it usually means that work that has been completed has to be redone. This is called <mark class="se-ink-mark">rework</mark>.</p>
+      <p>Two related approaches may be used to reduce the costs of rework: <span class="se-ink-underline">change anticipation</span> and <span class="se-ink-underline">change tolerance</span>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>填空配置：</strong>change → rework → anticipation / tolerance。
+      如果问“怎样降低变更成本”，先答 prototype（anticipation）与 incremental（tolerance），再补 automated testing / refactoring。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>change inevitable → rework → anticipate + tolerate</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k2" type="checkbox" aria-label="显示或隐藏 Ch2 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="2" data-kind="ppt" data-book-start="39" data-book-end="46">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P39–46</span>
+      <span class="se-source-chip">PPT Ch2 · 过程活动与 V-model</span>
+      <span class="se-card-title">Interleaved activities + V-model</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k2"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>四类过程活动在真实项目中会交叠；设计活动彼此依赖；plan-driven 的测试阶段与开发阶段一一对应，形成 V-model。</div>
+      <p>Real software processes are <span class="se-ink-circle">interleaved sequences</span> of technical, collaborative, and managerial activities. The four basic activities are organized differently: in the waterfall model they are sequential, whereas in incremental development they are interleaved.</p>
+      <p>The design process includes <span class="se-ink-underline">architectural design</span>, <span class="se-ink-underline">database design</span>, <span class="se-ink-underline">interface design</span>, and <span class="se-ink-underline">component selection and design</span>. These activities are interdependent, so <mark class="se-ink-mark">design rework is inevitable</mark>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>V-model 对应关系：</strong>
+      <ul>
+        <li>requirements ↔ acceptance testing</li>
+        <li>system design ↔ system testing</li>
+        <li>detailed design ↔ component testing</li>
+        <li>coding ↔ unit testing</li>
+      </ul>
+      不要把 V-model 写成“测试只在最后做”；它的重点是每个开发阶段都有对应验证层次。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>activities interleave · design = architecture + database + interface + component · V-model maps build ↔ test</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k2b" type="checkbox" aria-label="显示或隐藏 Ch2 过程改进补充标注">
+<article class="se-book-card se-ppt-card" data-chapter="2" data-kind="ppt" data-book-start="51" data-book-end="54">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P51–54</span>
+      <span class="se-source-chip">PPT Ch2 · 过程改进 / CMM</span>
+      <span class="se-card-title">Process improvement cycle + maturity levels</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k2b"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 补漏：</strong>过程改进不是口号，而是 measure → analyse → change 的循环；CMM 用五级成熟度衡量组织的过程能力。</div>
+      <p><span class="se-ink-circle">Process improvement</span> means <mark class="se-ink-mark">understanding existing processes and changing these processes</mark> to increase product quality and/or reduce costs and development time.</p>
+      <p>The general process improvement cycle is <span class="se-ink-underline">process measurement → process analysis → process change</span>, followed by another measurement of the changed process.</p>
+      <p>The five capability maturity levels are <span class="se-ink-underline">Initial, Managed, Defined, Quantitatively managed, and Optimizing</span>. High maturity relies on documented process, quantitative control, and continuous process improvement.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>两种改进路线：</strong>process maturity 强调制度化、可预测性和最佳实践；agile 强调低开销、快速交付和响应变化。
+      小公司若采用重型 CMM，正式化开销可能反而拖慢项目。
+      <ul>
+        <li>先测基线，再分析瓶颈</li>
+        <li>一次只改少量过程</li>
+        <li>改完再测，形成闭环</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>improvement = understand → change · measure → analyse → change → re-measure · CMM 5 levels: Initial / Managed / Defined / Quantitative / Optimizing</div>
+</article>
+
+<h2 id="ch3">Ch3 Agile Development：价值观、XP 与 Scrum</h2>
+<p class="se-chapter-intro">
+  Agile 不是“不写文档”，而是把计划、交付和反馈缩成短循环。XP 的连接点是 test-first、pair programming、refactoring；Scrum 的连接点是 backlog、sprint、scrum master。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-05" type="checkbox" aria-label="显示或隐藏第 5 张原文卡的标注">
+<article class="se-book-card" data-chapter="3" data-kind="chapter" data-book-start="61" data-book-end="62">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P61–62</span>
+      <span class="se-source-chip">PPT Ch3 · Agile 宣言</span>
+      <span class="se-card-title">Agile manifesto</span>
+    </div>
+    <label class="se-toggle" for="se-ann-05"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>The philosophy behind agile methods is reflected in the agile manifesto:</p>
+      <ul>
+        <li><span class="se-ink-underline">Individuals and interactions</span> over processes and tools.</li>
+        <li><span class="se-ink-underline">Working software</span> over comprehensive documentation.</li>
+        <li><span class="se-ink-underline">Customer collaboration</span> over contract negotiation.</li>
+        <li><span class="se-ink-underline">Responding to change</span> over following a plan.</li>
+      </ul>
+      <p>That is, while there is value in the items on the right, we value the items on the left more. <span class="se-ink-check">✓</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>易错点：</strong>四项都是 “X over Y”，不是 “只用 X，完全不要 Y”。简答题必须写出“left has more value”的限定。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>interactions · working software · collaboration · respond to change — “over” not “instead of”</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-06" type="checkbox" aria-label="显示或隐藏第 6 张原文卡的标注">
+<article class="se-book-card" data-chapter="3" data-kind="chapter" data-book-start="70" data-book-end="74">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P70–74</span>
+      <span class="se-source-chip">PPT Ch3 · Scrum / 管理</span>
+      <span class="se-card-title">Agile still needs management</span>
+    </div>
+    <label class="se-toggle" for="se-ann-06"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>Like every other professional software development process, <mark class="se-ink-mark">agile development has to be managed</mark> so that the best use is made of the time and resources available to the team.</p>
+      <p>While this can and does work for small companies developing software products, <mark class="se-ink-mark">it is inappropriate for larger companies</mark> who need to know what is going on in their organization.</p>
+      <p>The starting point for the Scrum sprint cycle is the <span class="se-ink-circle">product backlog</span>—the list of items such as product features, requirements, and engineering improvement that have to be worked on by the Scrum team. Each sprint cycle lasts a fixed length of time, which is usually <span class="se-ink-underline">between 2 and 4 weeks</span>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>术语配对：</strong>Scrum = backlog / sprint / scrum master；XP = user story / test-first / pair / refactor / CI。
+      讨论题里可说 agile 的“轻文档”不适用于强合规或大型分布式团队。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>Agile is managed · Scrum = backlog + sprint · XP = test-first + pair + refactor</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k3" type="checkbox" aria-label="显示或隐藏 Ch3 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="3" data-kind="ppt" data-book-start="63" data-book-end="70">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P63–70</span>
+      <span class="se-source-chip">PPT Ch3 · XP 工程实践</span>
+      <span class="se-card-title">XP practices + scaling limits</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k3"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>XP 是一组互相支撑的工程实践；“测试先行”不是只写测试，而是小增量、自动化、持续集成和重构的闭环。</div>
+      <p>In XP, requirements are expressed as scenarios called <span class="se-ink-circle">user stories</span>, which are implemented as a series of tasks. Programmers work in <span class="se-ink-underline">pairs</span> and develop tests for each task before writing the code. All tests must be successfully executed when new code is integrated.</p>
+      <p>The practices include <mark class="se-ink-mark">incremental planning, small releases, simple design, test-first development, refactoring, pair programming, collective ownership, continuous integration, sustainable pace, and an on-site customer</mark>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>Agile 的适用边界：</strong>P82–86 明确说明大型系统、分布式团队、合同谈判和长期维护会暴露 agile 的弱点。
+      答题不能写“agile 适合所有项目”；要写 small co-located team、快速反馈，以及 documentation、architecture、contract 的补偿措施。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>XP = stories + small releases + test-first + pair + refactor + CI + on-site customer · scaling needs docs / architecture / contracts</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k3b" type="checkbox" aria-label="显示或隐藏 Ch3 敏捷规模化补充标注">
+<article class="se-book-card se-ppt-card" data-chapter="3" data-kind="ppt" data-book-start="75" data-book-end="82">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P75–82</span>
+      <span class="se-source-chip">PPT Ch3 · 敏捷边界 / 规模扩展</span>
+      <span class="se-card-title">When agile stops fitting + multi-team Scrum</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k3b"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 补漏：</strong>Agile 的前提是新产品、小规模同地团队和快速反馈；扩展到大型系统时，合同、架构、文档和跨团队协调必须补上。</div>
+      <p>Agile methods may not be suitable for other types of software development, such as <mark class="se-ink-mark">embedded systems engineering or the development of large and complex systems</mark>.</p>
+      <p>For large, long-lifetime systems, the informality of agile development is incompatible with formal contract definition; agile is most appropriate for new development rather than maintenance; and it was designed for small co-located teams, while much development is now distributed.</p>
+      <p>Multi-team Scrum keeps the Scrum team model but adds <span class="se-ink-underline">role replication</span>, <span class="se-ink-underline">product architects</span>, <span class="se-ink-underline">release alignment</span>, and a <span class="se-ink-circle">Scrum of Scrums</span>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>适用边界速记：</strong>
+      <ul>
+        <li>适合：新产品、需求快速变化、小团队可频繁沟通。</li>
+        <li>不适合直接照搬：大型长期系统、嵌入式、强合同、分布式团队。</li>
+        <li>补偿：前期需求、架构、文档、合同和跨团队同步。</li>
+      </ul>
+      简答题不要写 “Agile 总是更好”；要写它降低了什么开销，又牺牲了什么可预测性。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>agile ≠ universal · new product + co-located + rapid feedback · large systems need upfront requirements + architecture + contracts + Scrum of Scrums</div>
+</article>
+
+<h2 id="ch4">Ch4 Requirements Engineering：用例与结构化规格</h2>
+<p class="se-chapter-intro">
+  实验一几乎就是 60 分实践题的原型：先挑出含糊和遗漏，再画用例图，补标准表格说明，最后写可测量的非功能需求。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-07" type="checkbox" aria-label="显示或隐藏第 7 张原文卡的标注">
+<article class="se-book-card" data-chapter="4" data-kind="chapter" data-book-start="91" data-book-end="97">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P91–97</span>
+      <span class="se-source-chip">教材 Ch4 · 需求分类</span>
+      <span class="se-card-title">Functional vs non-functional</span>
+    </div>
+    <label class="se-toggle" for="se-ann-07"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p><span class="se-ink-circle">Functional requirements</span> are statements of services the system should provide, how the system should react to particular inputs, and how the system should behave in particular situations.</p>
+      <p><span class="se-ink-circle">Non-functional requirements</span> are <mark class="se-ink-mark">constraints on the services or functions offered by the system</mark>. They include timing constraints, constraints on the development process, and constraints imposed by standards.</p>
+      <p>Non-functional requirements often apply to the system as a whole rather than individual features. <span class="se-ink-check">✓</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>可测写法：</strong>不要写 “easy to use”。写成 “after two hours of training, average errors ≤ 2 per hour” 才是 testable NFR。
+      <ul>
+        <li>speed / size / reliability / robustness / portability</li>
+        <li>每条 NFR 都要带 measure</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>functional = what it does · non-functional = constraint · NFR must be measurable</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-08" type="checkbox" aria-label="显示或隐藏第 8 张原文卡的标注">
+<article class="se-book-card" data-chapter="4" data-kind="chapter" data-book-start="108" data-book-end="110">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P108–110</span>
+      <span class="se-source-chip">教材 Ch4 · 结构化规格</span>
+      <span class="se-card-title">Structured specification template</span>
+    </div>
+    <label class="se-toggle" for="se-ann-08"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p><span class="se-ink-circle">Structured natural language</span> is a way of writing system requirements where requirements are written in a <mark class="se-ink-mark">standard way rather than as free-form text</mark>. This approach maintains most of the expressiveness and understandability of natural language, while ensuring that some uniformity is imposed on the specification.</p>
+      <p>When a standard format is used for specifying functional requirements, the following information should be included:</p>
+      <ol>
+        <li>A description of the function or entity being specified.</li>
+        <li>A description of its inputs and the origin of these inputs.</li>
+        <li>A description of its outputs and the destination of these outputs.</li>
+        <li>Information about the information needed for the computation or other entities in the system that are required (the “requires” part).</li>
+        <li>A description of the action to be taken.</li>
+        <li>If a functional approach is used, a precondition setting out what must be true before the function is called, and a postcondition specifying what is true after the function is called.</li>
+        <li>A description of the side effects (if any) of the operation.</li>
+      </ol>
+      <div class="se-field-list">
+        <span>Function</span><span>Inputs</span><span>Source</span><span>Outputs</span><span>Destination</span><span>Requires</span><span>Precondition</span><span>Postcondition</span><span>Side effects</span>
+      </div>
+    </div>
+    <aside class="se-margin-note">
+      <strong>图 4.13 是最稳的模板。</strong>实验一的 “Print the ticket” 就按这九个字段写。
+      如果题目说 use case 表格，改用图 5.4：Actors / Description / Data / Stimulus / Response / Comments。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>standard form &gt; free text · 9 fields · Function–Input–Output–Pre/Post–Side effect</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k4" type="checkbox" aria-label="显示或隐藏 Ch4 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="4" data-kind="ppt" data-book-start="97" data-book-end="112">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P97–112</span>
+      <span class="se-source-chip">教材 Ch4 · 需求过程与 SRS（课件缺失）</span>
+      <span class="se-card-title">Requirements spiral + document</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k4"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>资料核查：</strong>Ch4 课件文件与 Ch1 重复；这里只按教材原文补位。需求工程不是一次性“收集需求”，而是 elicitation、specification、validation、management 的迭代过程。</div>
+      <p>Requirements engineering involves three key activities: <span class="se-ink-underline">elicitation and analysis</span>, <span class="se-ink-underline">specification</span>, and <span class="se-ink-underline">validation</span>. In practice these activities are interleaved and repeated, and the output is a system requirements document.</p>
+      <p>The <span class="se-ink-circle">software requirements document</span> is an official statement of what the system developers should implement. It may include user requirements and a more detailed specification of system requirements.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>需求题三层检查：</strong>
+      <ul>
+        <li>Elicitation：stakeholders、domain、work activities。</li>
+        <li>Specification：user requirements vs system requirements。</li>
+        <li>Validation：realism、consistency、completeness。</li>
+        <li>Management：change impact、traceability、priorities。</li>
+      </ul>
+      Use case 是 elicitation 的辅助，不等于完整 SRS。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>RE = elicit → specify → validate → manage · SRS = official statement of what developers implement · iterate, don’t freeze early</div>
+</article>
+
+<h2 id="ch5">Ch5 System Modeling：一静两动，先认图再下笔</h2>
+<p class="se-chapter-intro">
+  Use case 和 class 是最高频得分点。Class diagram 是静态结构；sequence 和 state 是动态行为。考试如果让三选一，先在书边写一句“我选哪一个，为什么”。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-09" type="checkbox" aria-label="显示或隐藏第 9 张原文卡的标注">
+<article class="se-book-card" data-chapter="5" data-kind="chapter" data-book-start="130" data-book-end="131">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P130–131</span>
+      <span class="se-source-chip">PPT Ch5 · 用例表</span>
+      <span class="se-card-title">Use case + tabular description</span>
+    </div>
+    <label class="se-toggle" for="se-ann-09"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>Each use case represents a <mark class="se-ink-mark">discrete task that involves external interaction with a system</mark>. In its simplest form, a use case is shown as an ellipse, with the actors involved represented as stick figures.</p>
+      <p>Notice that there are two actors in this use case—the operator who is transferring the data and the patient record system. <span class="se-ink-circle">A use case diagram gives a simple overview</span>, and you need to add more detail for a complete interaction description.</p>
+      <p>The detail can be a simple textual description, a structured description in a table, or a sequence diagram. <span class="se-ink-underline">A standard tabular format is often the most useful.</span></p>
+      <figure class="se-figure">
+        <div class="se-table-wrap" style="margin:0">
+          <table class="se-template-table">
+            <tr><th>Actors</th><td>Primary human actor + external system</td></tr>
+            <tr><th>Description</th><td>What interaction is being completed</td></tr>
+            <tr><th>Data</th><td>Information transferred or changed</td></tr>
+            <tr><th>Stimulus</th><td>The event that starts the use case</td></tr>
+            <tr><th>Response</th><td>The observable result</td></tr>
+            <tr><th>Comments</th><td>Preconditions, permissions, exceptions</td></tr>
+          </table>
+        </div>
+        <figcaption>Figure 5.4 的表头重排：考场上直接画这六行。</figcaption>
+      </figure>
+    </div>
+    <aside class="se-margin-note">
+      <strong>图必须有系统边界。</strong>Actor 在框外；use case 在框内；正式 UML 关联线通常不用箭头，箭头只用来表示发起方向。
+      图后紧跟六行表格，分数才完整。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>boundary + actors + use cases → Actor / Description / Data / Stimulus / Response / Comments</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-10" type="checkbox" aria-label="显示或隐藏第 10 张原文卡的标注">
+<article class="se-book-card" data-chapter="5" data-kind="chapter" data-book-start="135" data-book-end="139">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P135–139</span>
+      <span class="se-source-chip">PPT Ch5 · 类图</span>
+      <span class="se-card-title">Class diagram = static structure</span>
+    </div>
+    <label class="se-toggle" for="se-ann-10"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p><span class="se-ink-circle">Class diagrams</span> are used when developing an object-oriented system model to show <mark class="se-ink-mark">the classes in a system and the associations between these classes</mark>. An association is a link between classes indicating that some relationship exists between these classes.</p>
+      <p>To define objects in more detail, you add information about their <span class="se-ink-underline">attributes</span> and <span class="se-ink-underline">operations</span>. The name is in the top section, attributes in the middle, and operations in the lower section.</p>
+      <p><span class="se-ink-underline">Generalization</span> is shown as an arrowhead pointing up to the more general class. <span class="se-ink-underline">Aggregation</span> shows that an object is composed of other objects.</p>
+      <figure class="se-figure">
+        <svg viewBox="0 0 680 235" role="img" aria-label="类图示意：Consultation 与 Doctor 的关联及属性方法">
+          <defs>
+            <marker id="se-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#174fb8"/>
+            </marker>
+          </defs>
+          <g font-family="Segoe UI, sans-serif" font-size="12">
+            <rect x="40" y="34" width="210" height="150" rx="4" fill="#fffdf7" stroke="#174fb8" stroke-width="1.6"/>
+            <rect x="40" y="34" width="210" height="34" rx="4" fill="#e9f0ff" stroke="#174fb8" stroke-width="1.6"/>
+            <text x="145" y="56" text-anchor="middle" font-weight="700" fill="#1d2a44">Consultation</text>
+            <line x1="40" y1="92" x2="250" y2="92" stroke="#9bb5e8"/>
+            <text x="54" y="110" fill="#1d2a44">− date: Date</text>
+            <text x="54" y="128" fill="#1d2a44">− time: Time</text>
+            <text x="54" y="146" fill="#1d2a44">− clinic: Clinic</text>
+            <line x1="40" y1="156" x2="250" y2="156" stroke="#9bb5e8"/>
+            <text x="54" y="174" fill="#1d2a44">+ prescribe()</text>
+
+            <rect x="430" y="34" width="205" height="150" rx="4" fill="#fffdf7" stroke="#174fb8" stroke-width="1.6"/>
+            <rect x="430" y="34" width="205" height="34" rx="4" fill="#e9f0ff" stroke="#174fb8" stroke-width="1.6"/>
+            <text x="532" y="56" text-anchor="middle" font-weight="700" fill="#1d2a44">Doctor</text>
+            <line x1="430" y1="92" x2="635" y2="92" stroke="#9bb5e8"/>
+            <text x="444" y="110" fill="#1d2a44">− name: String</text>
+            <text x="444" y="128" fill="#1d2a44">− phone: String</text>
+            <line x1="430" y1="146" x2="635" y2="146" stroke="#9bb5e8"/>
+            <text x="444" y="164" fill="#1d2a44">+ register()</text>
+
+            <line x1="250" y1="108" x2="430" y2="108" stroke="#174fb8" stroke-width="1.6" marker-end="url(#se-arrow)"/>
+            <text x="340" y="98" text-anchor="middle" fill="#174fb8" font-weight="700">1 consultation → 1 doctor</text>
+            <ellipse cx="120" cy="190" rx="72" ry="12" fill="none" stroke="#174fb8" stroke-width="2" stroke-dasharray="4 2"/>
+          </g>
+        </svg>
+        <figcaption>根据 Figure 5.10 重绘示意：属性、操作、可见性、关联多重度都要写。</figcaption>
+      </figure>
+    </div>
+    <aside class="se-margin-note">
+      <strong>录音重点：</strong>书上的案例可能故意少属性或方法。
+      <ul>
+        <li><code>+</code> public；<code>−</code> private</li>
+        <li>空心三角 = generalization</li>
+        <li>空心菱形 = aggregation</li>
+        <li>实心菱形 = composition</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>Class = name + attrs + ops(+/-) · static · association / generalization / aggregation</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k5" type="checkbox" aria-label="显示或隐藏 Ch5 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="5" data-kind="ppt" data-book-start="126" data-book-end="143">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P126–143</span>
+      <span class="se-source-chip">PPT Ch5 · 五类系统模型</span>
+      <span class="se-card-title">Context, interaction, structure, behaviour</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k5"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>模型是抽象视图，不是系统本身；同一个系统需要互补的多个模型，先判断题目问的是环境、交互、结构还是行为。</div>
+      <p><span class="se-ink-circle">Context models</span> show the operational context of a system and help establish system boundaries. <span class="se-ink-circle">Interaction models</span> help identify user requirements and show how actors and objects interact.</p>
+      <p><span class="se-ink-circle">Structural models</span> show the organization of a system in terms of classes and relationships. <span class="se-ink-circle">Behavioural models</span> show the dynamic behaviour of an executing system, including data-driven and event-driven behaviour.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>选题口令：</strong>
+      <ul>
+        <li>“外部还有哪些系统？” → context diagram。</li>
+        <li>“谁先给谁发消息？” → sequence diagram。</li>
+        <li>“类、属性、关系是什么？” → class diagram。</li>
+        <li>“什么事件触发什么状态？” → state diagram。</li>
+        <li>“业务步骤和分支是什么？” → activity diagram。</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>model = abstract view · context / interaction / structural / behavioural · choose by the question being asked</div>
+</article>
+
+<h2 id="ch6">Ch6 Architectural Design：先选模式，再画组件与连接</h2>
+<p class="se-chapter-intro">
+  架构题不要求把系统做得漂亮，而是要求“组件 + 连接 + 选择理由”。先写你用了哪个 pattern，再画图，再用一句 trade-off 收尾。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-11" type="checkbox" aria-label="显示或隐藏第 11 张原文卡的标注">
+<article class="se-book-card" data-chapter="6" data-kind="chapter" data-book-start="161" data-book-end="169">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P161–169</span>
+      <span class="se-source-chip">PPT Ch6 · 架构模式</span>
+      <span class="se-card-title">Architectural patterns</span>
+    </div>
+    <label class="se-toggle" for="se-ann-11"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>The idea of patterns as a way of <mark class="se-ink-mark">presenting, sharing, and reusing knowledge about software systems</mark> has been adopted in software engineering. An architectural pattern is a reusable, stylized description of a system organization.</p>
+      <p>I present some selected examples of patterns that are widely used and that capture good architectural design principles.</p>
+      <ul>
+        <li><span class="se-ink-underline">Layered architecture</span>: the system functionality is organized into separate layers, and each layer only relies on the facilities and services offered by the layer below.</li>
+        <li><span class="se-ink-underline">Client–server</span>: a commonly used runtime organization for distributed systems.</li>
+        <li><span class="se-ink-underline">Repository</span>: All data in a system is managed in a central repository that is accessible to all system components.</li>
+        <li><span class="se-ink-underline">MVC</span>: Separates presentation and interaction from the system data.</li>
+        <li><span class="se-ink-underline">Pipe and filter</span>: Functional transformations process their inputs and produce outputs. Data flows from one to another and is transformed as it moves through the sequence.</li>
+      </ul>
+    </div>
+    <aside class="se-margin-note">
+      <strong>答题顺序：</strong>pattern 名称 → 组件 → 数据／控制流 → 为什么适合该系统 → 代价。
+      <ul>
+        <li>资产系统 + 多种数据库 → layered</li>
+        <li>视频会议 → client–server</li>
+        <li>语言转 SQL → pipe and filter / layered</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>name the pattern · show components + connectors · state benefit + trade-off</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-12" type="checkbox" aria-label="显示或隐藏第 12 张原文卡的标注">
+<article class="se-book-card" data-chapter="6" data-kind="chapter" data-book-start="170" data-book-end="182">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P170–182</span>
+      <span class="se-source-chip">PPT Ch6 · 应用架构</span>
+      <span class="se-card-title">Application architectures</span>
+    </div>
+    <label class="se-toggle" for="se-ann-12"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p><span class="se-ink-circle">Application architectures</span> encapsulate the principal characteristics of a class of systems. For example, in real-time systems, there might be generic architectural models of different system types, such as data collection systems or monitoring systems.</p>
+      <p>Although instances of these systems differ in detail, the <mark class="se-ink-mark">common architectural structure can be reused</mark> when developing new systems of the same type.</p>
+      <p>Application architecture reuse is often implicit when generic application systems are configured to create a new application. <span class="se-inline-note">← ERP / off-the-shelf</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>实验三的四类系统直接背：</strong>
+      <ul>
+        <li>video conferencing → client–server</li>
+        <li>robot cleaner → sensing–control</li>
+        <li>asset management → layered</li>
+        <li>natural language → SQL → language-processing pipeline</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>application architecture = reusable structure for a class of systems</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k6" type="checkbox" aria-label="显示或隐藏 Ch6 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="6" data-kind="ppt" data-book-start="153" data-book-end="160">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P153–160</span>
+      <span class="se-source-chip">PPT Ch6 · 架构决策与视图</span>
+      <span class="se-card-title">Architecture is decisions, views and trade-offs</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k6"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>架构不是一张漂亮框图；它是一组影响性能、安全、可用性和可维护性的设计决策，必须用多个视图表达。</div>
+      <p>It is impossible to represent all relevant information about a system’s architecture in a single diagram. You usually need to present <mark class="se-ink-mark">multiple views</mark> of the software architecture, because each view answers a different question.</p>
+      <p>There is potential conflict between architectural goals. For example, <span class="se-ink-underline">large components can improve performance</span>, while <span class="se-ink-underline">fine-grain, self-contained components improve maintainability</span>. A compromise or a mixture of patterns may be required.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>答题就写 trade-off：</strong>
+      <ul>
+        <li>Performance：localise critical operations; reduce communication.</li>
+        <li>Security：limit access, isolate sensitive components.</li>
+        <li>Availability：redundancy and controlled failure.</li>
+        <li>Maintainability：small, replaceable, loosely coupled components.</li>
+      </ul>
+      PPT 里的 4+1 views：logical、process、development、physical、scenarios。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>architecture = decisions + views + trade-offs · one diagram cannot show everything · performance ↔ maintainability</div>
+</article>
+
+<h2 id="ch7">Ch7 Design and Implementation：从用例走到可画的类与交互</h2>
+<p class="se-chapter-intro">
+  这一章把“需求里的名词”变成类，把“用例里的步骤”变成时序图或状态图。考试重点是：属性、操作、接口、状态和交互不要混淆。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-13" type="checkbox" aria-label="显示或隐藏第 13 张原文卡的标注">
+<article class="se-book-card" data-chapter="7" data-kind="chapter" data-book-start="184" data-book-end="189">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P184–189</span>
+      <span class="se-source-chip">PPT Ch7 · OOD 流程</span>
+      <span class="se-card-title">Object-oriented design process</span>
+    </div>
+    <label class="se-toggle" for="se-ann-13"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>An object-oriented system is made up of interacting objects that maintain their own local state and provide operations on that state. The representation of the state is private and cannot be accessed directly from outside the object.</p>
+      <p>To develop a system design from concept to detailed object-oriented design, you need to:</p>
+      <ol>
+        <li><span class="se-ink-underline">understand and define the context</span> and external interactions;</li>
+        <li><span class="se-ink-underline">design the system architecture</span>;</li>
+        <li><span class="se-ink-underline">identify the principal objects</span>;</li>
+        <li><span class="se-ink-underline">develop design models</span>;</li>
+        <li><span class="se-ink-underline">specify interfaces</span>.</li>
+      </ol>
+      <p>Use <span class="se-ink-underline">tangible entities (things) in the application domain</span> such as aircraft, roles such as manager, events such as request, interactions such as meetings, locations such as offices, organizational units such as companies, and so on. <span class="se-ink-check">✓</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>五步链就是大题骨架。</strong>每个动词都可以成为一个评分点。
+      <ul>
+        <li>context → actors / boundary</li>
+        <li>architecture → components</li>
+        <li>objects → nouns + responsibilities</li>
+        <li>models → class / sequence / state</li>
+        <li>interfaces → operation signatures</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>context → architecture → objects → design models → interfaces</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-14" type="checkbox" aria-label="显示或隐藏第 14 张原文卡的标注">
+<article class="se-book-card" data-chapter="7" data-kind="chapter" data-book-start="189" data-book-end="195">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P189–195</span>
+      <span class="se-source-chip">PPT Ch7 · 设计模型 / 接口</span>
+      <span class="se-card-title">Design models and interfaces</span>
+    </div>
+    <label class="se-toggle" for="se-ann-14"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>Object classes, attributes, and operations that are initially identified from the informal system description can be a starting point for the design. Information from application domain knowledge or scenario analysis may then be used to refine and extend the initial objects.</p>
+      <p>The weather station example shows classes such as <span class="se-ink-circle">WeatherStation</span>, <span class="se-ink-circle">WeatherData</span>, <span class="se-ink-underline">Ground thermometer</span>, <span class="se-ink-underline">Anemometer</span>, and <span class="se-ink-underline">Barometer</span>.</p>
+      <p>I think three UML model types are particularly useful for adding detail to use case and architectural models: subsystem models, which show logical groupings of objects into coherent subsystems; sequence models, which show the sequence of object interactions; and state machine models, which show how objects change their state in response to events.</p>
+      <p><mark class="se-ink-mark">Interface design</mark> is concerned with specifying the detail of the interface to an object or to a group of objects. This means defining the <span class="se-ink-underline">signatures and semantics</span> of the services that are provided by the object or by a group of objects.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>P189 的 WeatherStation 图：</strong>考试若给不完整类图，先补 identifier 等属性，再补 reportWeather / reportStatus 等操作，最后补 <code>+ / −</code>。
+      接口图用 <code>«interface»</code> 标注。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>classes from nouns · design models = subsystem / sequence / state · interface = signatures</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k7" type="checkbox" aria-label="显示或隐藏 Ch7 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="7" data-kind="ppt" data-book-start="195" data-book-end="206">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P195–206</span>
+      <span class="se-source-chip">PPT Ch7 · 模式、复用与配置管理</span>
+      <span class="se-card-title">Design patterns + implementation issues</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k7"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>模式复用“设计与经验”，不是复制代码；实现阶段还要处理复用成本、配置管理和 host–target 部署。</div>
+      <p>A <span class="se-ink-circle">design pattern</span> is a description of a problem and the essence of its solution, so that the solution may be reused in different settings. It is not a detailed specification; it captures accumulated design wisdom.</p>
+      <p>The Observer pattern separates the display of an object’s state from the object itself. When the subject changes, all registered observers are notified and updated. Its four description elements are <mark class="se-ink-mark">name, problem, solution, and consequences</mark>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>Observer 一句话：</strong>Subject 维护状态并通知；Observer 抽象更新接口；ConcreteObserver 负责具体显示。
+      配置管理至少写 version management、problem tracking、system building、release management；复用要算搜索、评估、适配和集成成本。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>pattern = name + problem + solution + consequences · Observer = subject → observers · config = version / problem / build / release</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k7b" type="checkbox" aria-label="显示或隐藏 Ch7 开源许可证补充标注">
+<article class="se-book-card se-ppt-card" data-chapter="7" data-kind="ppt" data-book-start="206" data-book-end="207">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P206–207</span>
+      <span class="se-source-chip">PPT Ch7 · 开源与许可证</span>
+      <span class="se-card-title">Open source is not “no licence”</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k7b"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 补漏：</strong>开源不等于没有版权、没有条件；GPL、LGPL、BSD 的义务不同，商业项目必须先记录组件与许可证再选型。</div>
+      <p>Publishing the source code of a system does not mean that people from the wider community will necessarily help with its development. Most successful open-source products are <span class="se-ink-underline">platform products rather than application systems</span>.</p>
+      <p>Although a fundamental principle of open-source development is that source code should be freely available, <mark class="se-ink-mark">this does not mean that anyone can do as they wish with that code</mark>. The developer still owns the code and can impose legally binding licence conditions.</p>
+      <p>Three common models are <span class="se-ink-circle">GPL</span> (reciprocal: derivative distribution must stay open), <span class="se-ink-circle">LGPL</span> (allows linking without opening the whole application, but changes to the licensed component must be published), and <span class="se-ink-circle">BSD</span> (nonreciprocal: modifications may be kept proprietary).</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>开源管理六件事：</strong>保存每个组件的许可证、确认类型与义务、跟踪上游演化、培训开发者、审计合规、参与社区。
+      答题时要区分“源码可得”与“可无条件商用”；GPL 的关键词是 reciprocal，BSD 的关键词是 nonreciprocal。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>open source ≠ no licence · GPL reciprocal · LGPL linking + component changes · BSD/MIT nonreciprocal · record + audit + educate</div>
+</article>
+
+<h2 id="ch8">Ch8 Software Testing：等价类先切，边界值再补</h2>
+<p class="se-chapter-intro">
+  实验五直接提示了考场套路：先把输入划成无效低端 / 有效 / 无效高端，再补上下边界和代表值，最后写一个压力测试场景。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-15" type="checkbox" aria-label="显示或隐藏第 15 张原文卡的标注">
+<article class="se-book-card" data-chapter="8" data-kind="chapter" data-book-start="220" data-book-end="222">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P220–222</span>
+      <span class="se-source-chip">PPT Ch8 · 等价类</span>
+      <span class="se-card-title">Equivalence partitions + boundaries</span>
+    </div>
+    <label class="se-toggle" for="se-ann-15"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>The input data and output results of a program can be thought of as members of sets with common characteristics. Programs normally behave in a comparable way for all members of a set. These classes are sometimes called <span class="se-ink-circle">equivalence partitions</span> or domains.</p>
+      <p>Once you have identified a set of partitions, you choose test cases from each of these partitions. A good rule of thumb is to choose test cases on the <mark class="se-ink-mark">boundaries of the partitions</mark>, plus cases close to the <mark class="se-ink-mark">midpoint</mark> of the partition.</p>
+      <p>Program failures often occur when processing atypical values at the edges. <span class="se-ink-check">✓</span></p>
+      <div class="se-table-wrap" style="margin:14px 0 0">
+        <table class="se-test-table">
+          <thead>
+            <tr><th>输入</th><th>无效低端</th><th>有效</th><th>无效高端</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>startHour</td><td>&lt; 10</td><td>10–24</td><td>&gt; 24</td></tr>
+            <tr><td>durationMinutes</td><td>&lt; 15</td><td>15–240</td><td>&gt; 240</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <aside class="se-margin-note">
+      <strong>实验五原题结构：</strong>ScheduleStream(startHour, durationMinutes)。
+      先画分区，再列代表值和边界：9/10/24/25、14/15/240/241，并写预期接受或拒绝。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>partition → representative + boundaries · invalid-low / valid / invalid-high</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-16" type="checkbox" aria-label="显示或隐藏第 16 张原文卡的标注">
+<article class="se-book-card" data-chapter="8" data-kind="chapter" data-book-start="234" data-book-end="240">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P234–240</span>
+      <span class="se-source-chip">PPT Ch8 · 压力 / 用户测试</span>
+      <span class="se-card-title">Stress testing and user testing</span>
+    </div>
+    <label class="se-toggle" for="se-ann-16"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>In performance testing, an effective way to discover defects is to design tests around the limits of the system. This means <span class="se-ink-underline">stressing the system</span> by making demands that are outside the design limits of the software. This is known as <span class="se-ink-circle">stress testing</span>.</p>
+      <p>Stress testing checks that overloading the system causes it to <mark class="se-ink-mark">fail-soft rather than collapse under its load</mark>, and reveals defects that only show up when the system is fully loaded.</p>
+      <p>User testing includes <span class="se-ink-underline">alpha testing</span>, <span class="se-ink-underline">beta testing</span>, and <span class="se-ink-underline">acceptance testing</span>. <span class="se-inline-note">← 三者不要混</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>压力题模板：</strong>场景 → 负载怎么逐级加 → 观察指标 → 失败行为 → 恢复检查。
+      <ul>
+        <li>指标：成功率、P95 延迟、吞吐量</li>
+        <li>失败：限流、超时、数据损坏</li>
+        <li>恢复：降负载后能否恢复</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>stress = beyond limit · observe fail-soft · metrics + recovery · alpha / beta / acceptance</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k8" type="checkbox" aria-label="显示或隐藏 Ch8 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="8" data-kind="ppt" data-book-start="213" data-book-end="230">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P213–230</span>
+      <span class="se-source-chip">PPT Ch8 · V&amp;V 与测试层次</span>
+      <span class="se-card-title">Verification, validation and test levels</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k8"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>verification 是“有没有按规格做对”，validation 是“有没有做用户真正需要的东西”；inspection 与 testing 是互补而不是对立。</div>
+      <p><span class="se-ink-circle">Verification</span> checks that the software meets its stated functional and non-functional requirements. <span class="se-ink-circle">Validation</span> checks that it meets the customer’s expectations and is fit for purpose.</p>
+      <p><span class="se-ink-underline">Inspection</span> analyses the static representation of a system; <span class="se-ink-underline">testing</span> exercises and observes its dynamic behaviour. Development testing then proceeds through <mark class="se-ink-mark">unit → component → system</mark>, followed by release testing and user testing.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>一条链背完：</strong>
+      <ul>
+        <li>V&amp;V：build the product right / build the right product。</li>
+        <li>Inspection：static，能发现遗漏和接口假设。</li>
+        <li>Testing：dynamic，能观察运行时行为和性能。</li>
+        <li>Development → unit / component / system。</li>
+        <li>Release：requirements / scenario / performance / stress。</li>
+        <li>User：alpha / beta / acceptance。</li>
+      </ul>
+      TDD = test-first + automated tests + refactoring + regression。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>verification = build right · validation = right product · inspection static · testing dynamic · unit → component → system → release → user</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k8b" type="checkbox" aria-label="显示或隐藏 Ch8 发布与场景测试补充标注">
+<article class="se-book-card se-ppt-card" data-chapter="8" data-kind="ppt" data-book-start="231" data-book-end="234">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P231–234</span>
+      <span class="se-source-chip">PPT Ch8 · 发布 / 场景测试</span>
+      <span class="se-card-title">Release testing is validation, not development defect testing</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k8b"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 补漏：</strong>release testing 面向开发团队之外的发布物，目标是确认“够不够好”；开发中的 system testing 重点是发现缺陷，两者不要混写。</div>
+      <p><span class="se-ink-circle">Release testing</span> is the process of testing a particular release of a system that is intended for use outside of the development team. The development team should not be responsible for it, and it is a <mark class="se-ink-mark">validation</mark> process rather than development defect testing.</p>
+      <p>Release testing is usually a <span class="se-ink-underline">black-box process</span>: tests are derived from the system specification, and behaviour is judged only from inputs and outputs.</p>
+      <p><span class="se-ink-underline">Requirements-based testing</span> derives one or more tests from each requirement and keeps traceability. <span class="se-ink-underline">Scenario testing</span> builds realistic, credible narratives of how the system will be used.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>对比题模板：</strong>
+      <ul>
+        <li>System testing：开发团队、defect testing、找 bug。</li>
+        <li>Release testing：非开发团队、validation、证明可交付。</li>
+        <li>Requirements-based：每条需求都要有测试与追踪记录。</li>
+        <li>Scenario：真实叙事，不是单个输入的边界值。</li>
+      </ul>
+      用户验收还要区分 alpha、beta 与 acceptance；发布测试本身不是 alpha 测试。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>release = outside team + validation + black-box · requirements-based = traceability · scenario = realistic narrative · system testing = defect finding</div>
+</article>
+
+<h2 id="ch9">Ch9 Software Evolution：演化不是“重写一遍”</h2>
+<p class="se-chapter-intro">
+  这章适合简答：解释为什么系统必须变化、为什么维护越来越贵、遗留系统用什么维度评估。关键词是 evolution、servicing、legacy、maintenance。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-17" type="checkbox" aria-label="显示或隐藏第 17 张原文卡的标注">
+<article class="se-book-card" data-chapter="9" data-kind="chapter" data-book-start="244" data-book-end="247">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P244–247</span>
+      <span class="se-source-chip">PPT Ch9 · 演化</span>
+      <span class="se-card-title">Evolution vs servicing</span>
+    </div>
+    <label class="se-toggle" for="se-ann-17"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>As the software is modified, its structure tends to degrade, and <mark class="se-ink-mark">system changes become more and more expensive</mark>. At some stage in the life cycle, the software reaches a transition point where significant changes and the implementation of new requirements become less and less cost-effective.</p>
+      <p>At this stage, the software moves from <span class="se-ink-circle">evolution</span> to <span class="se-ink-circle">servicing</span>. During servicing, the software is still useful, but only small tactical changes are made.</p>
+      <p>In practice, you should see development and maintenance as a continuum rather than two separate processes. <span class="se-ink-check">✓</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>简答抓手：</strong>change proposals 驱动evolution；结构退化后进入servicing；最终可能retire并迁移数据。
+      变更不是异常，而是软件生命周期的一部分。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>evolution → degraded structure → servicing → retirement · continuum</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-18" type="checkbox" aria-label="显示或隐藏第 18 张原文卡的标注">
+<article class="se-book-card" data-chapter="9" data-kind="chapter" data-book-start="247" data-book-end="256">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P247–256</span>
+      <span class="se-source-chip">PPT Ch9 · 遗留系统</span>
+      <span class="se-card-title">Legacy system + assessment</span>
+    </div>
+    <label class="se-toggle" for="se-ann-18"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p><span class="se-ink-circle">Legacy systems</span> are older software systems that are still in use and play a critical part in the running of the business. They may be vital, but difficult and expensive to maintain.</p>
+      <p>From a business perspective, you have to decide whether or not the business really needs the system. From a technical perspective, you have to assess the quality of the application software and the system's support software and hardware. You then use a combination of the <mark class="se-ink-mark">business value</mark> and the <mark class="se-ink-mark">system quality</mark> to inform your decision on what to do with the legacy system.</p>
+      <p>Software maintenance is the general process of changing a system after it has been delivered. <span class="se-inline-note">← 维护不只修 bug</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>四项判断：</strong>scrap / maintain / reengineer / replace。
+      质量评估看 understandability、documentation、data、performance、language、configuration、test data、personnel。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>legacy = old + critical · assess value / quality / environment · scrap-maintain-reengineer-replace</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k9" type="checkbox" aria-label="显示或隐藏 Ch9 PPT 补充知识标注">
+<article class="se-book-card se-ppt-card" data-chapter="9" data-kind="ppt" data-book-start="256" data-book-end="264">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P256–264</span>
+      <span class="se-source-chip">PPT Ch9 · 维护、再工程与重构</span>
+      <span class="se-card-title">Maintenance + reengineering + refactoring</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k9"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 反复强调：</strong>维护不是“修 bug”的同义词；reengineering 改变系统结构，refactoring 改善代码结构，两者都不等于重写业务功能。</div>
+      <p><span class="se-ink-circle">Software maintenance</span> is the general process of changing a system after it has been delivered. The changes may correct coding errors, correct design errors, adapt to a new environment, or add new functionality.</p>
+      <p>Maintenance costs rise as change corrupts the software structure. <span class="se-ink-underline">Reengineering</span> restructures or rewrites part or all of a legacy system without changing its functionality; <span class="se-ink-underline">refactoring</span> improves the internal structure of code without changing its external behaviour.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>简答速记：</strong>
+      <ul>
+        <li>Maintenance types：fault repair / environmental adaptation / functionality addition。</li>
+        <li>Reengineering：source translation、reverse engineering、program restructuring、modularisation、data reengineering。</li>
+        <li>Refactoring：small behaviour-preserving improvements，常与 automated tests 配套。</li>
+        <li>Bad smells：duplicate code、data clumping、long methods、type embedding。</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>maintenance = after delivery · fault / environment / functionality · reengineer = restructure legacy · refactor = behaviour-preserving cleanup</div>
+</article>
+
+<h2 id="ch22">Ch22 Project Management：讨论题的主场</h2>
+<p class="se-chapter-intro">
+  录音把最后的讨论与项目管理联系起来。答题不要只写“多沟通”，要按 risk、people、team 的教材术语展开，再给具体行动。
+</p>
+
+<input class="se-ann-toggle" id="se-ann-19" type="checkbox" aria-label="显示或隐藏第 19 张原文卡的标注">
+<article class="se-book-card" data-chapter="22" data-kind="chapter" data-book-start="630" data-book-end="638">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P630–638</span>
+      <span class="se-source-chip">PPT Ch22 · 风险</span>
+      <span class="se-card-title">Risk management</span>
+    </div>
+    <label class="se-toggle" for="se-ann-19"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>You can think of a <span class="se-ink-circle">risk</span> as something that you would prefer not to have happen. Risks may threaten the project, the software that is being developed, or the organization.</p>
+      <p>Risk management involves <mark class="se-ink-mark">anticipating risks that might affect the project schedule or the quality of the software being developed, and then taking action to avoid these risks</mark>. Risks can be classified as:</p>
+      <ul>
+        <li><span class="se-ink-underline">project risks</span> — schedule or resources;</li>
+        <li><span class="se-ink-underline">product risks</span> — quality or performance;</li>
+        <li><span class="se-ink-underline">business risks</span> — the organization developing or procuring the system.</li>
+      </ul>
+      <p>The risk management process is <span class="se-ink-underline">risk identification → risk analysis → risk planning → risk monitoring</span>. <span class="se-ink-check">✓</span></p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>讨论题展开法：</strong>先说风险属于哪一类，再说触发指标，最后说预防／应急动作。
+      例：关键架构师离职 = project risk；指标 = 进度落后、团队士气低。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>risk = unwanted event · project / product / business · identify → analyse → plan → monitor</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-20" type="checkbox" aria-label="显示或隐藏第 20 张原文卡的标注">
+<article class="se-book-card" data-chapter="22" data-kind="chapter" data-book-start="638" data-book-end="652">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P638–652</span>
+      <span class="se-source-chip">PPT Ch22 · 人员 / 团队</span>
+      <span class="se-card-title">People management + teamwork</span>
+    </div>
+    <label class="se-toggle" for="se-ann-20"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <p>The people working in a software organization are its greatest assets. It is expensive to recruit and retain good people, and software managers must ensure that engineers can be productive.</p>
+      <p>Four critical factors that influence the relationship between a manager and the people that he or she manages are <span class="se-ink-circle">consistency</span>, <span class="se-ink-circle">respect</span>, <span class="se-ink-circle">inclusion</span>, and <span class="se-ink-circle">honesty</span>.</p>
+      <p>Professional software is developed by project teams. Large teams are usually split into a number of smaller groups; the best size for a software engineering group is <mark class="se-ink-mark">4 to 6 members</mark>, and they should never have more than 12 members.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>讨论题不要空谈：</strong>consistency / respect / inclusion / honesty 各配一个行动。
+      小组 4–6 人；沟通、共同目标、尊重差异、让成员获得认可，是团队凝聚力的关键词。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>consistency · respect · inclusion · honesty · group size 4–6, never &gt; 12</div>
+</article>
+
+<input class="se-ann-toggle" id="se-ann-k22" type="checkbox" aria-label="显示或隐藏 Ch22 项目管理总框架补充标注">
+<article class="se-book-card se-ppt-card" data-chapter="22" data-kind="ppt" data-book-start="628" data-book-end="630">
+  <div class="se-page-strip">
+    <div class="se-page-meta">
+      <span class="se-book-page">P628–630</span>
+      <span class="se-source-chip">PPT Ch22 · PM 全景 / 成功标准</span>
+      <span class="se-card-title">Project success, context factors and five activities</span>
+    </div>
+    <label class="se-toggle" for="se-ann-k22"><span class="sr-only">切换本段原文标注</span></label>
+  </div>
+  <div class="se-book-body">
+    <div class="se-book-text">
+      <div class="se-ppt-focus"><strong>PPT 补漏：</strong>项目管理讨论题先立“成功标准”，再解释软件项目为何难管，最后落到五项基本活动与具体行动。</div>
+      <p>Good management cannot guarantee project success. However, <mark class="se-ink-mark">bad management usually results in project failure</mark>. Important goals are to deliver on time, keep costs within budget, meet customer expectations, and maintain a coherent, well-functioning team.</p>
+      <p>Software management is difficult because the product is <span class="se-ink-circle">intangible</span>, large projects are often <span class="se-ink-circle">one-off</span>, and software processes are <span class="se-ink-circle">variable and organisation-specific</span>.</p>
+      <p>The fundamental management activities are <span class="se-ink-underline">project planning</span>, <span class="se-ink-underline">risk management</span>, <span class="se-ink-underline">people management</span>, <span class="se-ink-underline">reporting</span>, and <span class="se-ink-underline">proposal writing</span>.</p>
+    </div>
+    <aside class="se-margin-note">
+      <strong>情境因素六项：</strong>
+      <ul>
+        <li>company size / software customers</li>
+        <li>software size / software type</li>
+        <li>organizational culture / development process</li>
+      </ul>
+      讨论题开头可写：软件是 intangible、one-off、process-specific，因此不能照搬土木工程的可视化进度管理，要靠 deliverables、reviews 和 risk indicators 建立可见性。
+    </aside>
+  </div>
+  <div class="se-copy-line"><strong>抄到书边：</strong>success = time + budget + expectations + coherent team · intangible / one-off / variable process · plan + risk + people + report + propose</div>
+</article>
+
+<h2 id="exam-practice">五次实验 = 60 分实践题的模板库</h2>
+
+<div class="se-callout is-warning">
+  <strong>先写结构，再填系统内容。</strong>
+  录音反复强调：大题的“考察方式跟实验非常相似”。下面五张模板按实验顺序整理，考试换一个系统，骨架仍然可以复用。
+</div>
+
+<div class="se-template-grid">
+  <article class="se-template is-wide">
+    <h3>实验一 → 用例图 + 结构化规格 + 非功能需求</h3>
+    <p>典型题：自动售票机、直播系统、医疗系统。先挑出含糊／遗漏，再画用例，最后为单个功能写结构化规格。</p>
+    <div class="se-two-col">
+      <div>
+        <h4>Use case diagram checklist</h4>
+        <ol>
+          <li>画 system boundary 矩形，写系统名。</li>
+          <li>actor 放在框外，human actor 用 stick figure，外部系统也可作 actor。</li>
+          <li>use case 用椭圆写在框内，命名为动词短语。</li>
+          <li>图后补六行表：Actors / Description / Data / Stimulus / Response / Comments。</li>
+        </ol>
+      </div>
+      <div>
+        <h4>Structured specification checklist</h4>
+        <ol>
+          <li>Function：一句话说明要完成什么。</li>
+          <li>Inputs + Source：输入是什么，从哪里来。</li>
+          <li>Outputs + Destination：输出是什么，到哪里去。</li>
+          <li>Requires / Precondition / Postcondition / Side effects。</li>
+        </ol>
+      </div>
+    </div>
+    <div class="se-field-list">
+      <span>Actors</span><span>Description</span><span>Data</span><span>Stimulus</span><span>Response</span><span>Comments</span><span>Precondition</span><span>Postcondition</span><span>Side effects</span>
+    </div>
+    <div class="se-callout" style="margin-bottom:0">
+      <strong>非功能需求要可测：</strong>response time ≤ 2 s；availability ≥ 99.9%；after 2 hours training, errors ≤ 2/hour；restart after failure ≤ 60 s。
+    </div>
+  </article>
+
+  <article class="se-template">
+    <h3>实验二 → 系统建模图</h3>
+    <p>题目会给一个业务场景，让你在 activity、use case、sequence、class、state 中选图。</p>
+    <ul>
+      <li>Activity：流程、分支、并行和泳道。</li>
+      <li>Use case：actor 与系统边界。</li>
+      <li>Sequence：对象之间的消息顺序。</li>
+      <li>Class：静态类、属性、操作、关联。</li>
+      <li>State：一个对象在事件下如何迁移状态。</li>
+    </ul>
+  </article>
+
+  <article class="se-template">
+    <h3>实验三 → 架构设计</h3>
+    <p>先判断系统类型，再选架构模式，最后画组件与连接。</p>
+    <ul>
+      <li>视频会议 → client–server，媒体流 / 控制流分开。</li>
+      <li>清洁机器人 → sensors → controller → actuators。</li>
+      <li>资产系统 → presentation / application logic / data management 分层。</li>
+      <li>自然语言转 SQL → tokenise → parse → semantic analyse → generate → execute。</li>
+    </ul>
+    <div class="se-field-list">
+      <span>component</span><span>connector</span><span>data flow</span><span>control flow</span><span>trade-off</span>
+    </div>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>实验四 → 类图、时序图、状态图</h3>
+    <p>同一套系统，题目可能让你补类图，也可能让你在时序图和状态图之间选一个。先判断模型类型，再动笔。</p>
+    <div class="se-two-col">
+      <div>
+        <h4>Sequence diagram：谁在什么顺序发消息</h4>
+        <figure class="se-figure">
+          <svg viewBox="0 0 580 220" role="img" aria-label="时序图示意：学生、注册系统、课程目录">
+            <defs>
+              <marker id="se-seq-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                <path d="M0,0 L9,4.5 L0,9 z" fill="#174fb8"/>
+              </marker>
+            </defs>
+            <g font-family="Segoe UI, sans-serif" font-size="11" fill="#1d2a44">
+              <rect x="32" y="20" width="112" height="32" rx="5" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="88" y="41" text-anchor="middle" font-weight="700">Student</text>
+              <line x1="88" y1="52" x2="88" y2="198" stroke="#9bb5e8" stroke-dasharray="5 4"/>
+              <rect x="232" y="20" width="120" height="32" rx="5" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="292" y="41" text-anchor="middle" font-weight="700">Registration</text>
+              <line x1="292" y1="52" x2="292" y2="198" stroke="#9bb5e8" stroke-dasharray="5 4"/>
+              <rect x="438" y="20" width="112" height="32" rx="5" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="494" y="41" text-anchor="middle" font-weight="700">Catalog</text>
+              <line x1="494" y1="52" x2="494" y2="198" stroke="#9bb5e8" stroke-dasharray="5 4"/>
+              <line x1="88" y1="86" x2="288" y2="86" stroke="#174fb8" marker-end="url(#se-seq-arrow)"/>
+              <text x="176" y="78" text-anchor="middle">request registration</text>
+              <line x1="292" y1="118" x2="490" y2="118" stroke="#174fb8" marker-end="url(#se-seq-arrow)"/>
+              <text x="390" y="110" text-anchor="middle">check places</text>
+              <line x1="494" y1="150" x2="296" y2="150" stroke="#174fb8" marker-end="url(#se-seq-arrow)" stroke-dasharray="4 3"/>
+              <text x="394" y="142" text-anchor="middle">available / full</text>
+              <line x1="292" y1="184" x2="92" y2="184" stroke="#174fb8" marker-end="url(#se-seq-arrow)" stroke-dasharray="4 3"/>
+              <text x="190" y="176" text-anchor="middle">confirm / reject</text>
+            </g>
+          </svg>
+          <figcaption>消息按时间从上到下排列；返回消息用虚线。</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h4>State diagram：一个对象如何改变状态</h4>
+        <figure class="se-figure">
+          <svg viewBox="0 0 580 220" role="img" aria-label="状态图示意：空闲、运行、暂停、结束">
+            <defs>
+              <marker id="se-state-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                <path d="M0,0 L9,4.5 L0,9 z" fill="#174fb8"/>
+              </marker>
+            </defs>
+            <g font-family="Segoe UI, sans-serif" font-size="11" fill="#1d2a44">
+              <circle cx="35" cy="110" r="7" fill="#174fb8"/>
+              <rect x="78" y="83" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="132" y="115" text-anchor="middle" font-weight="700">Idle</text>
+              <rect x="252" y="83" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="306" y="115" text-anchor="middle" font-weight="700">Running</text>
+              <rect x="426" y="34" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="480" y="66" text-anchor="middle" font-weight="700">Paused</text>
+              <rect x="426" y="144" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="480" y="176" text-anchor="middle" font-weight="700">Stopped</text>
+              <line x1="42" y1="110" x2="74" y2="110" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
+              <line x1="186" y1="110" x2="248" y2="110" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
+              <text x="216" y="101" text-anchor="middle">start</text>
+              <line x1="358" y1="100" x2="422" y2="72" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
+              <text x="383" y="75" text-anchor="middle">pause</text>
+              <line x1="422" y1="72" x2="358" y2="100" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
+              <text x="395" y="100" text-anchor="middle">resume</text>
+              <line x1="358" y1="123" x2="422" y2="161" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
+              <text x="382" y="153" text-anchor="middle">stop</text>
+              <line x1="480" y1="88" x2="480" y2="140" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
+              <text x="500" y="118">stop</text>
+            </g>
+          </svg>
+          <figcaption>状态写在圆角框内；箭头标签是 event / guard / action。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>实验五 → 等价类、边界值、压力测试</h3>
+    <p>题目给一个函数或功能，要求设计单元测试用例。不要只列输入，必须有测试编号、输入、预期结果和覆盖的分区。</p>
+    <div class="se-table-wrap" style="margin-top:12px">
+      <table class="se-test-table">
+        <thead>
+          <tr><th>Case</th><th>startHour</th><th>duration</th><th>分区 / 边界</th><th>Expected</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>T01</td><td>17</td><td>60</td><td>valid representative</td><td>accept</td></tr>
+          <tr><td>T02</td><td>10</td><td>60</td><td>lower boundary</td><td>accept</td></tr>
+          <tr><td>T03</td><td>24</td><td>60</td><td>upper boundary</td><td>accept</td></tr>
+          <tr><td>T04</td><td>17</td><td>15</td><td>duration lower boundary</td><td>accept</td></tr>
+          <tr><td>T05</td><td>17</td><td>240</td><td>duration upper boundary</td><td>accept</td></tr>
+          <tr><td>T06</td><td>9</td><td>60</td><td>invalid-low</td><td>reject</td></tr>
+          <tr><td>T07</td><td>25</td><td>60</td><td>invalid-high</td><td>reject</td></tr>
+          <tr><td>T08</td><td>17</td><td>14</td><td>invalid-low</td><td>reject</td></tr>
+          <tr><td>T09</td><td>17</td><td>241</td><td>invalid-high</td><td>reject</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-bottom:0"><strong>压力场景：</strong>从 50 并发开始，按 100 / 200 / 400 逐级翻倍，每级稳定运行 3 分钟；记录成功率、P95 延迟、吞吐量、限流或超时行为，并检查降压后能否恢复、是否出现损坏文件。</p>
+  </article>
+</div>
+
+<div class="se-two-col">
+  <article class="se-mini-card">
+    <h4>三选一怎么选</h4>
+    <ul>
+      <li>架构题：能清楚说出模式、组件和 trade-off 时选。</li>
+      <li>时序题：系统以“参与者按步骤交互”为主时选。</li>
+      <li>状态题：题目出现明显状态名和触发事件时选。</li>
+    </ul>
+  </article>
+  <article class="se-mini-card">
+    <h4>大题共通评分点</h4>
+    <ul>
+      <li>图有标题、边界、图例或说明。</li>
+      <li>图中的每个词都与题目系统对应。</li>
+      <li>图后补一段 2–4 句的文字解释。</li>
+      <li>最后写出模式／模型的 benefit 和 limitation。</li>
+    </ul>
+  </article>
+</div>
+
+<h2 id="drills">三空填空、简答与讨论训练</h2>
+
+<div class="se-quiz-head">
+  <p>填空题按录音结构做成 5 组，每组 3 个相关空。输入后点“检查”可显示参考答案。</p>
+</div>
+
+<div class="quiz-container" data-type="fill">
+  <div class="quiz-q">01. 通用软件过程模型：按阶段推进的是 _____，把开发与验证交叠的是 _____，把现成系统组合起来的是 _____。</div>
+  <div class="se-blank-line">
+    <input type="text" class="fill-input" placeholder="第 1 空">
+    <input type="text" class="fill-input" placeholder="第 2 空">
+    <input type="text" class="fill-input" placeholder="第 3 空">
+  </div>
+  <button class="quiz-btn" onclick="checkFill(this)">检查</button>
+  <div class="quiz-result"></div>
+  <div class="fill-answer se-answer-note" style="display:none">参考答案：waterfall model；incremental development；integration and configuration / reuse-oriented software engineering。</div>
+</div>
+
+<div class="quiz-container" data-type="fill">
+  <div class="quiz-q">02. 需求分类：描述系统应提供什么服务的是 _____；对服务施加时间、标准等约束的是 _____；能被客观测试的约束称为 _____。</div>
+  <div class="se-blank-line">
+    <input type="text" class="fill-input" placeholder="第 1 空">
+    <input type="text" class="fill-input" placeholder="第 2 空">
+    <input type="text" class="fill-input" placeholder="第 3 空">
+  </div>
+  <button class="quiz-btn" onclick="checkFill(this)">检查</button>
+  <div class="quiz-result"></div>
+  <div class="fill-answer se-answer-note" style="display:none">参考答案：functional requirements；non-functional requirements；testable non-functional requirement。</div>
+</div>
+
+<div class="quiz-container" data-type="fill">
+  <div class="quiz-q">03. UML 模型：类图描述 _____ 结构；时序图强调对象之间的 _____ 顺序；状态图强调对象对 _____ 的响应。</div>
+  <div class="se-blank-line">
+    <input type="text" class="fill-input" placeholder="第 1 空">
+    <input type="text" class="fill-input" placeholder="第 2 空">
+    <input type="text" class="fill-input" placeholder="第 3 空">
+  </div>
+  <button class="quiz-btn" onclick="checkFill(this)">检查</button>
+  <div class="quiz-result"></div>
+  <div class="fill-answer se-answer-note" style="display:none">参考答案：static；message / interaction；events。</div>
+</div>
+
+<div class="quiz-container" data-type="fill">
+  <div class="quiz-q">04. 测试：把输入划为具有共同行为的集合叫 _____；选择分区边缘和中间值分别对应 _____ 与 representative values；超过设计负载观察 fail-soft 的测试叫 _____。</div>
+  <div class="se-blank-line">
+    <input type="text" class="fill-input" placeholder="第 1 空">
+    <input type="text" class="fill-input" placeholder="第 2 空">
+    <input type="text" class="fill-input" placeholder="第 3 空">
+  </div>
+  <button class="quiz-btn" onclick="checkFill(this)">检查</button>
+  <div class="quiz-result"></div>
+  <div class="fill-answer se-answer-note" style="display:none">参考答案：equivalence partitioning / equivalence partitions；boundary values；stress testing。</div>
+</div>
+
+<div class="quiz-container" data-type="fill">
+  <div class="quiz-q">05. 项目管理：风险过程可写成 identification → _____ → planning → _____；影响管理者与成员关系的四因素是 consistency、respect、inclusion 和 _____。</div>
+  <div class="se-blank-line">
+    <input type="text" class="fill-input" placeholder="第 1 空">
+    <input type="text" class="fill-input" placeholder="第 2 空">
+    <input type="text" class="fill-input" placeholder="第 3 空">
+  </div>
+  <button class="quiz-btn" onclick="checkFill(this)">检查</button>
+  <div class="quiz-result"></div>
+  <div class="fill-answer se-answer-note" style="display:none">参考答案：analysis；monitoring；honesty。</div>
+</div>
+
+<div class="quiz-container" data-type="essay">
+  <div class="quiz-q">简答 1. 比较 waterfall、incremental development、reuse-oriented software engineering 的适用场景、优点与主要风险。</div>
+  <textarea class="essay-input" placeholder="先列三者，再写适用场景和 trade-off..."></textarea>
+  <button class="quiz-btn" onclick="toggleAnswer(this)">查看参考答案</button>
+  <div class="essay-answer" style="display:none">
+    <strong>Waterfall：</strong>按 specification → design → implementation → testing → maintenance 顺序推进，适合需求相对稳定、需要明确计划和记录的系统，例如安全关键系统；缺点是难以应对后期需求变更。<br><br>
+    <strong>Incremental：</strong>开发和验证交叠，按增量交付，能更快获得用户反馈并降低变更成本；代价是架构和配置管理更复杂。<br><br>
+    <strong>Reuse-oriented：</strong>通过集成和配置现有系统／组件来构建，降低成本和时间；风险是受现成组件能力约束，集成与兼容性可能成为主要工作。
+  </div>
+</div>
+
+<div class="quiz-container" data-type="essay">
+  <div class="quiz-q">简答 2. 为什么 use case 图通常必须搭配结构化说明？请写出至少六个表格字段。</div>
+  <textarea class="essay-input" placeholder="从 diagram overview 与 detailed interaction 的差别回答..."></textarea>
+  <button class="quiz-btn" onclick="toggleAnswer(this)">查看参考答案</button>
+  <div class="essay-answer" style="display:none">
+    用例图只显示 actor、系统边界和 use case 之间的整体关系，不能说明触发条件、数据、响应和异常，因此需要结构化说明补全交互细节。<br><br>
+    可用字段：<strong>Actors、Description、Data、Stimulus、Response、Comments</strong>；也可补 Preconditions、Postconditions、Exceptions。
+  </div>
+</div>
+
+<div class="quiz-container" data-type="essay">
+  <div class="quiz-q">简答 3. 什么是 non-functional requirement？为什么它必须写成可测试的表述？给出两个带 measure 的例子。</div>
+  <textarea class="essay-input" placeholder="先定义，再说 testability，最后给 measurable NFR..."></textarea>
+  <button class="quiz-btn" onclick="toggleAnswer(this)">查看参考答案</button>
+  <div class="essay-answer" style="display:none">
+    Non-functional requirements are constraints on the services or functions offered by the system, such as timing, reliability, security, usability, or process constraints. They must be testable so that acceptance can be judged objectively rather than by opinion.<br><br>
+    例如：<strong>The system shall make 95% of user-visible responses within 2 seconds.</strong><br>
+    例如：<strong>The system shall have at least 99.9% availability during a 30-day period.</strong>
+  </div>
+</div>
+
+<div class="quiz-container" data-type="essay">
+  <div class="quiz-q">讨论题. 一个关键架构师突然离职，项目进度落后，团队成员士气下降。请用项目管理的概念分析风险，并提出应对措施。</div>
+  <textarea class="essay-input" placeholder="风险分类 → 指标 → 预防/应急 → 人员与团队..."></textarea>
+  <button class="quiz-btn" onclick="toggleAnswer(this)">查看参考答案</button>
+  <div class="essay-answer" style="display:none">
+    <strong>风险分类：</strong>关键架构师离职属于 project risk，同时会引发 product risk（设计质量、交付质量）和 business risk（合同与组织信誉）。<br><br>
+    <strong>风险指标：</strong>进度落后、关键 defects 无法关闭、团队沟通变差、士气下降、人员流动上升。<br><br>
+    <strong>预防／应急：</strong>知识共享、结对与文档、明确 backup owner、重新评估关键路径和资源、调整范围或进度；必要时引入外部支持。<br><br>
+    <strong>人员管理：</strong>用 consistency、respect、inclusion、honesty 处理团队关系；保持信息透明，承认成员贡献，控制小组规模，防止沟通链路过长。
+  </div>
+</div>
+
+<h2 id="quiz">综合自测</h2>
+
+<div class="se-quiz-head">
+  <p>12 道选择用于快速检查“概念—图—测试”是否混淆。答错会自动进入现有错题本。</p>
+</div>
+
+<div class="quiz-container" data-correct="0">
+  <div class="quiz-q">1. 哪类系统最适合 waterfall model？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q1" value="0"> 需求相对稳定、需要详细计划和记录的系统</label>
+    <label><input type="radio" name="se-q1" value="1"> 需求每天都在快速变化的小型产品</label>
+    <label><input type="radio" name="se-q1" value="2"> 只由现成组件拼装、无需集成测试的系统</label>
+    <label><input type="radio" name="se-q1" value="3"> 不需要维护的系统</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="2">
+  <div class="quiz-q">2. 下列哪一项最符合 non-functional requirement？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q2" value="0"> 用户可以点击 Print ticket 按钮</label>
+    <label><input type="radio" name="se-q2" value="1"> 系统应保存目的地和票价</label>
+    <label><input type="radio" name="se-q2" value="2"> 95% 的可见响应必须在 2 秒内完成</label>
+    <label><input type="radio" name="se-q2" value="3"> 系统应显示信用卡输入框</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="1">
+  <div class="quiz-q">3. 用例图最容易被扣分的结构性遗漏是？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q3" value="0"> 每个 use case 都画成椭圆</label>
+    <label><input type="radio" name="se-q3" value="1"> 没有画 system boundary，actor 与 use case 位置混杂</label>
+    <label><input type="radio" name="se-q3" value="2"> actor 使用 stick figure</label>
+    <label><input type="radio" name="se-q3" value="3"> 给图写了标题</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="0">
+  <div class="quiz-q">4. 关于 class diagram，哪句话正确？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q4" value="0"> 它描述系统的静态结构，应包含类、属性、操作和关系</label>
+    <label><input type="radio" name="se-q4" value="1"> 它只描述对象状态变化</label>
+    <label><input type="radio" name="se-q4" value="2"> 它按时间顺序描述消息</label>
+    <label><input type="radio" name="se-q4" value="3"> 它不能表示 generalization</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="3">
+  <div class="quiz-q">5. 哪个模型最适合说明“学生先查课程目录，再提交注册，系统检查名额后回复”？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q5" value="0"> class diagram</label>
+    <label><input type="radio" name="se-q5" value="1"> context diagram</label>
+    <label><input type="radio" name="se-q5" value="2"> generalization hierarchy</label>
+    <label><input type="radio" name="se-q5" value="3"> sequence diagram</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="2">
+  <div class="quiz-q">6. State diagram 的核心元素是什么？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q6" value="0"> classes、attributes、operations</label>
+    <label><input type="radio" name="se-q6" value="1"> actors、use cases、system boundary</label>
+    <label><input type="radio" name="se-q6" value="2"> states、events、transitions</label>
+    <label><input type="radio" name="se-q6" value="3"> servers、clients、repositories</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="1">
+  <div class="quiz-q">7. 公用事业资产系统需要整合多个现有数据库，最适合的架构是？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q7" value="0"> pipe and filter</label>
+    <label><input type="radio" name="se-q7" value="1"> layered architecture</label>
+    <label><input type="radio" name="se-q7" value="2"> peer-to-peer file sharing</label>
+    <label><input type="radio" name="se-q7" value="3"> batch transaction only</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="2">
+  <div class="quiz-q">8. 对取值范围 10–24，下列哪组最能体现等价类与边界值组合？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q8" value="0"> 10、15、20 三个有效值</label>
+    <label><input type="radio" name="se-q8" value="1"> 9、14、25 三个无效值</label>
+    <label><input type="radio" name="se-q8" value="2"> 9、10、17、24、25</label>
+    <label><input type="radio" name="se-q8" value="3"> 10、24 两个边界值</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="3">
+  <div class="quiz-q">9. Stress testing 的主要目的是？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q9" value="0"> 证明系统永不失败</label>
+    <label><input type="radio" name="se-q9" value="1"> 只测正常用户的一次操作</label>
+    <label><input type="radio" name="se-q9" value="2"> 取代所有单元测试</label>
+    <label><input type="radio" name="se-q9" value="3"> 观察超载下的 fail-soft、限流、恢复与数据完整性</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="0">
+  <div class="quiz-q">10. 评估 legacy system 时通常同时考虑哪些维度？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q10" value="0"> business value、system quality、business environment</label>
+    <label><input type="radio" name="se-q10" value="1"> 只有代码行数</label>
+    <label><input type="radio" name="se-q10" value="2"> 只有用户界面颜色</label>
+    <label><input type="radio" name="se-q10" value="3"> 只有开发语言版本</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="2">
+  <div class="quiz-q">11. “关键供应商延迟交付硬件”最直接属于哪类风险？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q11" value="0"> people risk</label>
+    <label><input type="radio" name="se-q11" value="1"> business risk only</label>
+    <label><input type="radio" name="se-q11" value="2"> project risk（可能进一步影响 product risk）</label>
+    <label><input type="radio" name="se-q11" value="3"> 不属于风险</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="1">
+  <div class="quiz-q">12. 教材建议的软件工程小组理想规模是？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q12" value="0"> 1–2 人</label>
+    <label><input type="radio" name="se-q12" value="1"> 4–6 人，绝不超过 12 人</label>
+    <label><input type="radio" name="se-q12" value="2"> 20–30 人</label>
+    <label><input type="radio" name="se-q12" value="3"> 越大越好</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="se-source-note">
+  <strong>资料边界：</strong>本页只重排必要的短篇英文原文，并重绘关键图表示意；不公开整本教材、课堂录音、PPT、实验报告或含个人信息的内容。
+  页码依据 Sommerville《Software Engineering》第 10 版纸质页码；录音规则和题型来自老师复习课整理稿，若最终通知有变化，以老师通知为准。
+</div>
+
+<p class="se-final-line">先标书，再做题；所有实践题都先写结构，再填系统内容。</p>

@@ -84,9 +84,9 @@ const subjects = [
 const subjectName = computed(() => subjects.find(([key]) => key === subject.value)?.[1] || '学科')
 const difficultyMeta: Record<Difficulty, { name: string; color: number; css: string; z: number }> =
   {
-    basic: { name: '基础', color: 0x35c98f, css: '#35c98f', z: -150 },
-    intermediate: { name: '中等', color: 0xf0b84b, css: '#f0b84b', z: 0 },
-    advanced: { name: '提高', color: 0xf06f68, css: '#f06f68', z: 150 },
+    basic: { name: '基础', color: 0x1c1c1c, css: '#1c1c1c', z: -150 },
+    intermediate: { name: '中等', color: 0x666666, css: '#666666', z: 0 },
+    advanced: { name: '提高', color: 0x9a9a9a, css: '#9a9a9a', z: 150 },
   }
 const relationNames: Record<string, string> = {
   prerequisite: '先修',
@@ -142,10 +142,7 @@ const neighbors = computed(() => {
 })
 const neighborKeys = computed(() => new Set(neighbors.value.map((item) => item.node!.key)))
 
-const modulePalette = [
-  0x38bdf8, 0x818cf8, 0xc084fc, 0xf472b6, 0xfb7185, 0xf59e0b, 0x84cc16, 0x22c55e, 0x14b8a6,
-  0x06b6d4, 0x60a5fa, 0xa78bfa, 0xe879f9,
-]
+const modulePalette = [0x1c1c1c, 0x333333, 0x484848, 0x5d5d5d, 0x727272, 0x868686, 0x999999]
 function moduleColor(chapter: string) {
   const index = Math.abs([...chapter].reduce((sum, char) => sum + char.charCodeAt(0), 0))
   return modulePalette[index % modulePalette.length]
@@ -209,14 +206,14 @@ function makeLabel(node: GraphNode, size: number) {
   context.scale(ratio, ratio)
   context.font = '600 15px system-ui, sans-serif'
   const textWidth = Math.min(246, context.measureText(node.label).width + 30)
-  context.fillStyle = 'rgba(12, 20, 32, 0.88)'
+  context.fillStyle = 'rgba(20, 20, 20, 0.94)'
   context.beginPath()
   context.roundRect((300 - textWidth) / 2, 8, textWidth, 36, 7)
   context.fill()
   context.strokeStyle = difficultyMeta[node.difficulty].css
   context.lineWidth = 1
   context.stroke()
-  context.fillStyle = '#f7fafc'
+  context.fillStyle = '#fafafa'
   context.textAlign = 'center'
   context.textBaseline = 'middle'
   context.fillText(node.label.slice(0, 18), 150, 26, 230)
@@ -259,7 +256,7 @@ function nodeObject(node: GraphNode) {
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(size * 1.34, 0.45 + (node.mastery / 100) * 0.55, 10, 44),
     new THREE.MeshBasicMaterial({
-      color: node.mastery >= 70 ? 0x7de8c3 : node.mastery >= 35 ? 0x7bb8ff : 0x57677d,
+      color: node.mastery >= 70 ? 0x2b817f : node.mastery >= 35 ? 0x6f6f6f : 0x9a9a9a,
       transparent: true,
       opacity: node.mastery ? 0.9 : 0.42,
     }),
@@ -289,7 +286,7 @@ function renderGraph() {
     if (!forceGraph) {
       forceGraph = new ForceGraph3D(stage.value)
         .numDimensions(3)
-        .backgroundColor('#07101b')
+        .backgroundColor('rgba(0,0,0,0)')
         .showNavInfo(false)
         .nodeId('key')
         .nodeLabel(() => '')
@@ -297,10 +294,10 @@ function renderGraph() {
         .nodeThreeObjectExtend(false)
         .linkColor((edge: any) =>
           edge.relation === 'prerequisite'
-            ? '#f0b84b'
+            ? '#1c1c1c'
             : edge.relation === 'contrasts_with'
-              ? '#f06f68'
-              : '#6f8daa',
+              ? '#7a7a7a'
+              : '#b8b8b8',
         )
         .linkLabel((edge: any) => relationNames[edge.relation] || edge.relation || '相关')
         .linkWidth((edge: any) => (edge.source?.key === selected.value?.key ? 1.8 : 0.8))
@@ -325,7 +322,7 @@ function renderGraph() {
       forceGraph.controls().enableDamping = true
       forceGraph.controls().dampingFactor = 0.08
       forceGraph.cameraPosition({ x: 310, y: 180, z: 360 }, { x: 0, y: 0, z: 0 })
-      const ambient = new THREE.AmbientLight(0xb8d8ff, 1.25)
+      const ambient = new THREE.AmbientLight(0xffffff, 1.25)
       const key = new THREE.DirectionalLight(0xffffff, 1.8)
       key.position.set(180, 220, 260)
       forceGraph.scene().add(ambient, key)
@@ -587,8 +584,7 @@ onBeforeUnmount(() => {
             type="button"
             @click="focusNode(node)"
           >
-            <span>{{ node.chapter }}</span
-            >{{ node.label }}
+            <span>{{ node.chapter }}</span>{{ node.label }}
           </button>
         </details>
       </div>
@@ -621,21 +617,17 @@ onBeforeUnmount(() => {
           <span v-for="item in selected.questionTypes" :key="item">{{ item }}</span>
         </section>
         <p v-if="selected.sourceLocator || selected.sourcePages" class="hs-kg-source-pages">
-          依据：{{
-            selected.sources?.[0]?.fileName || graph?.sources?.[0]?.title || '结构化资料'
-          }}
+          依据：{{ selected.sources?.[0]?.fileName || graph?.sources?.[0]?.title || '结构化资料' }}
           ·
           {{ selected.sourceLocator || `第 ${selected.sourcePages} 页` }}
         </p>
 
         <div class="hs-kg-metrics">
           <div>
-            <strong>{{ selected.degree }}</strong
-            ><span>关联知识</span>
+            <strong>{{ selected.degree }}</strong><span>关联知识</span>
           </div>
           <div>
-            <strong>{{ selected.sources?.length || 0 }}</strong
-            ><span>资料证据</span>
+            <strong>{{ selected.sources?.length || 0 }}</strong><span>资料证据</span>
           </div>
           <div>
             <strong>{{ selected.mastery }}%</strong><span>当前掌握</span>

@@ -4,6 +4,8 @@
 interface ImportMetaEnv {
   readonly VITE_SENTRY_DSN?: string
   readonly VITE_SENTRY_ENVIRONMENT?: string
+  readonly VITE_TURNSTILE_SITE_KEY?: string
+  readonly VITE_TURNSTILE_FORCE?: string
 }
 
 interface ImportMeta {

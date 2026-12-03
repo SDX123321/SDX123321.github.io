@@ -48,7 +48,15 @@ interface WrongAnswer {
 const wrongAnswers = ref<WrongAnswer[]>(loadWrongAnswers())
 const wrongBookOpen = ref(false)
 const course = computed(() => props.course)
-const cleanLabel = (label: string) => label.replace(/<[^>]+>/g, '').trim()
+const cleanLabel = (label: string) =>
+  label
+    .replace(/<span\b[^>]*\bclass=["'][^"']*\bicon\b[^"']*["'][^>]*>.*?<\/span>/gis, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([\da-f]+);/gi, (_, code: string) =>
+      String.fromCodePoint(Number.parseInt(code, 16)),
+    )
+    .trim()
 let chapterHeadings: HTMLElement[] = []
 let scrollSpy: IntersectionObserver | undefined
 let progressFrame = 0
@@ -143,6 +151,18 @@ function handleContentClick(event: MouseEvent) {
   if (container) container.classList.toggle('open')
   header.classList.toggle('open')
   header.nextElementSibling?.classList.toggle('show')
+}
+
+function handleQuizActionCapture(event: MouseEvent) {
+  if (course.value?.id !== 'software-engineering') return
+  const button = (event.target as HTMLElement).closest<HTMLElement>('.quiz-btn')
+  const container = button?.closest<HTMLElement>('.quiz-container')
+  if (!button || !container) return
+  event.preventDefault()
+  event.stopPropagation()
+  if (container.dataset.type === 'fill') checkFill(button)
+  else if (container.dataset.type === 'essay') toggleEssayAnswer(button)
+  else if (container.dataset.correct !== undefined) checkQuiz(button)
 }
 
 function checkFill(button: HTMLElement) {
@@ -399,8 +419,7 @@ function handleKeydown(event: KeyboardEvent) {
       <div class="course-identity">
         <span><CourseIcon :name="course.icon" :size="24" /></span>
         <div>
-          <small>{{ course.shortName }}</small
-          ><strong>{{ course.name }}</strong>
+          <small>{{ course.shortName }}</small><strong>{{ course.name }}</strong>
         </div>
       </div>
       <div class="sidebar-tools">
@@ -417,8 +436,7 @@ function handleKeydown(event: KeyboardEvent) {
           :class="{ active: activeSection === link.id }"
           @click="scrollToSection(link)"
         >
-          <span>{{ cleanLabel(link.label) }}</span
-          ><ChevronRight :size="15" />
+          <span>{{ cleanLabel(link.label) }}</span><ChevronRight :size="15" />
         </button>
       </nav>
       <div class="sidebar-foot">
@@ -439,6 +457,7 @@ function handleKeydown(event: KeyboardEvent) {
           :key="course.id"
           ref="contentElement"
           class="course-content"
+          @click.capture="handleQuizActionCapture"
           @click="handleContentClick"
           v-html="course.html"
         />
@@ -492,8 +511,7 @@ function handleKeydown(event: KeyboardEvent) {
           v-for="(item, index) in [...wrongAnswers].reverse()"
           :key="`${item.time}-${index}`"
         >
-          <small>{{ item.page }}</small
-          ><strong>{{ item.question }}</strong>
+          <small>{{ item.page }}</small><strong>{{ item.question }}</strong>
           <p><span>你的答案</span>{{ item.userAnswer || '未记录' }}</p>
           <p class="correct-answer"><span>正确答案</span>{{ item.correctAnswer }}</p>
         </article>

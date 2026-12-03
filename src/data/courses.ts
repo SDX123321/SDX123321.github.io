@@ -100,6 +100,17 @@ export const courses: Course[] = [
     renderer: 'mathjax',
   },
   {
+    id: 'software-engineering',
+    name: '软件工程（双语）',
+    shortName: '软工',
+    description: '以英文教材原文为底稿，把高频考点、UML 图和五次实验大题直接标注在可检索的段落上。',
+    accent: '#6366f1',
+    softAccent: 'rgba(99,102,241,.16)',
+    icon: 'book',
+    tags: ['10 章原文标注', 'UML 大题模板', '半开卷冲刺'],
+    nav: [],
+  },
+  {
     id: 'gaokao',
     name: '江苏高考真题基因库',
     shortName: '高考题库',

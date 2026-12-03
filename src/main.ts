@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import './styles/app.css'
+import './styles/hallmark.css'
 
 let handshakePromise: Promise<string> | null = null
 const apiBase = import.meta.env.VITE_API_BASE_URL || ''
@@ -45,7 +46,10 @@ window.fetch = async function (input: RequestInfo | URL, init?: RequestInit) {
   request.headers.set('X-API-Key', apiKey)
   const response = await originalFetch(request)
   if (response.status !== 401) return response
-  const result = (await response.clone().json().catch(() => null)) as { error?: string } | null
+  const result = (await response
+    .clone()
+    .json()
+    .catch(() => null)) as { error?: string } | null
   if (result?.error !== 'invalid_api_key') return response
   if (sessionStorage.getItem('visitor_api_key') === apiKey) {
     sessionStorage.removeItem('visitor_api_key')

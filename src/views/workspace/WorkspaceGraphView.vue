@@ -80,11 +80,11 @@ function nodeObject(node: any) {
   const group = new THREE.Group(),
     level = node.difficultyLevel || 'intermediate'
   const colors: Record<string, number> = {
-    basic: 0x22a06b,
-    intermediate: 0xe0a11b,
-    advanced: 0xd64a4a,
+    basic: 0x1c1c1c,
+    intermediate: 0x666666,
+    advanced: 0x9a9a9a,
   }
-  const color = colors[level] || 0x4b78c2
+  const color = colors[level] || 0x4a4a4a
   const size = 5 + Number(node.importance || 0) * 9
   const geometry =
     level === 'basic'
@@ -102,7 +102,7 @@ function nodeObject(node: any) {
     const halo = new THREE.Mesh(
       new THREE.TorusGeometry(size * 1.25, 0.7, 8, 28),
       new THREE.MeshBasicMaterial({
-        color: mastery >= 70 ? 0x36d399 : mastery >= 40 ? 0x60a5fa : 0x94a3b8,
+        color: mastery >= 70 ? 0x2b817f : mastery >= 40 ? 0x6f6f6f : 0x9a9a9a,
         transparent: true,
         opacity: 0.9,
       }),
@@ -116,7 +116,7 @@ function renderGraph() {
   if (!stage.value) return
   if (!scene) {
     scene = new ForceGraph3D(stage.value)
-      .backgroundColor('#10141d')
+      .backgroundColor('rgba(0,0,0,0)')
       .showNavInfo(false)
       .nodeId('key')
       .nodeLabel(
@@ -125,7 +125,7 @@ function renderGraph() {
       )
       .nodeThreeObject(nodeObject)
       .nodeVal((n: any) => 5 + n.importance * 12)
-      .linkColor((e: any) => (e.relation === 'prerequisite' ? '#d97706' : '#94a3b8'))
+      .linkColor((e: any) => (e.relation === 'prerequisite' ? '#1c1c1c' : '#b8b8b8'))
       .linkOpacity(0.55)
       .linkDirectionalArrowLength(4)
       .linkDirectionalArrowRelPos(1)
@@ -298,8 +298,7 @@ onBeforeUnmount(() => {
         <p>{{ selected.summary }}</p>
         <p class="graph-difficulty-reason">{{ selected.difficultyReason }}</p>
         <div class="importance-score">
-          <strong>{{ Math.round(selected.importance * 100) }}</strong
-          ><span>综合重要性</span>
+          <strong>{{ Math.round(selected.importance * 100) }}</strong><span>综合重要性</span>
         </div>
         <dl>
           <div>
@@ -327,8 +326,7 @@ onBeforeUnmount(() => {
             type="button"
             @click="chooseNeighbor(edge)"
           >
-            <span>{{ relationNames[edge.relation] || edge.relation }}</span
-            >查看关联知识点
+            <span>{{ relationNames[edge.relation] || edge.relation }}</span>查看关联知识点
           </button>
         </section>
         <section>

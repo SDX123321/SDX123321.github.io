@@ -126,7 +126,7 @@ function selectHighSchool() {
     <main id="main-content" tabindex="-1">
       <section class="page-container home-intro" aria-labelledby="home-title">
         <div class="home-intro-copy">
-          <h1 id="home-title">把知识复习<span>得更清楚。</span></h1>
+          <h1 id="home-title">把知识复习得更清楚。</h1>
           <p>大学课程笔记、江苏高考真题和复习资料，按科目整理。</p>
           <form class="home-search" role="search" @submit.prevent="showResults">
             <Search :size="20" aria-hidden="true" />
@@ -221,7 +221,13 @@ function selectHighSchool() {
         <div v-else class="home-resource-placeholder" :aria-busy="resourcesLoading">
           <p v-if="resourcesFailed" role="status">资料目录加载失败。</p>
           <p v-else-if="resourcesLoading" role="status">正在加载资料目录…</p>
-          <button v-else type="button" class="load-more" @click="loadResources">
+          <p v-else>课程讲义、真题与答案，按课程和文件类型编目。</p>
+          <button
+            v-if="!resourcesLoading && !resourcesFailed"
+            type="button"
+            class="load-more"
+            @click="loadResources"
+          >
             打开资料目录
           </button>
           <button v-if="resourcesFailed" type="button" class="load-more" @click="loadResources">

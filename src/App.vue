@@ -1,14 +1,19 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { RouterView } from 'vue-router'
 import { Moon, Sun } from 'lucide-vue-next'
+import TurnstileGate from './components/TurnstileGate.vue'
 import { useTheme } from './composables/useTheme'
+import { hasTurnstileVerification } from './features/security/verificationSession'
 
 const { isDark, toggleTheme } = useTheme()
+const verified = ref(hasTurnstileVerification())
 </script>
 
 <template>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <RouterView />
+  <a v-if="verified" class="skip-link" href="#main-content">跳到主要内容</a>
+  <RouterView v-if="verified" />
+  <TurnstileGate v-else @verified="verified = true" />
   <button
     class="theme-switch"
     type="button"

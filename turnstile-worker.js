@@ -2,23 +2,36 @@
  * Cloudflare Worker — Turnstile server-side validation endpoint.
  *
  * Deploy:  npx wrangler deploy
- * Usage:   POST /verify  { "token": "<turnstile-response>" }
+ * Usage:   GET  /config
+ *          POST /verify  { "token": "<turnstile-response>" }
  * Env:     SECRET_KEY  — 通过 `wrangler secret put SECRET_KEY` 设置，不要硬编码
- *          ALLOWED_ORIGIN — 可选，通过 `wrangler secret put ALLOWED_ORIGIN`
- *                           设置成 https://web.zzzzcx.com，开启严格 CORS
+ *          SITE_KEY    — Turnstile sitekey，公开值，放在 wrangler.toml vars
+ *          ALLOWED_HOSTNAMES — 可选，逗号分隔的允许域名
  */
 const CORS = {
-  'Access-Control-Allow-Origin': '*', // 部署时改用 env.ALLOWED_ORIGIN 收紧
+  'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
+  'Cache-Control': 'no-store',
 }
 
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS })
 
-    if (request.method !== 'POST' || !new URL(request.url).pathname.endsWith('/verify')) {
-      return new Response('Not Found', { status: 404, headers: CORS })
+    const pathname = new URL(request.url).pathname
+    if (request.method === 'GET' && pathname.endsWith('/config')) {
+      if (!env?.SITE_KEY) {
+        return Response.json(
+          { error: 'site_key_missing' },
+          { status: 503, headers: CORS },
+        )
+      }
+      return Response.json({ sitekey: env.SITE_KEY }, { headers: CORS })
+    }
+
+    if (request.method !== 'POST') {
+      return Response.json({ success: false, error: 'method_not_allowed' }, { status: 405, headers: CORS })
     }
 
     const SECRET_KEY = env?.SECRET_KEY
@@ -53,11 +66,29 @@ export default {
         body: formData,
       })
       const result = await res.json()
+
+      const allowedHosts = String(env.ALLOWED_HOSTNAMES || '')
+        .split(',')
+        .map((host) => host.trim())
+        .filter(Boolean)
+      const hostnameAllowed =
+        allowedHosts.length === 0 || allowedHosts.includes(String(result.hostname || ''))
+      const actionAllowed =
+        !result.action || !env.TURNSTILE_ACTION || result.action === env.TURNSTILE_ACTION
+      const success = !!result.success && hostnameAllowed && actionAllowed
+
       return Response.json(
-        { success: !!result.success, error: result['error-codes']?.[0] || null },
+        {
+          success,
+          error: success
+            ? null
+            : result['error-codes']?.[0] ||
+              (!hostnameAllowed ? 'hostname_not_allowed' : null) ||
+              (!actionAllowed ? 'action_mismatch' : null),
+        },
         { headers: CORS },
       )
-    } catch (e) {
+    } catch {
       return Response.json(
         { success: false, error: 'upstream_error' },
         { status: 502, headers: CORS },

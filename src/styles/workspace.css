@@ -665,3 +665,171 @@
     min-height: auto;
   }
 }
+
+/* Paper notebook theme for the shared workspace surfaces. */
+body:has(.workspace-shell) .theme-switch {
+  right: 16px;
+}
+
+@media (max-width: 900px) {
+  body:has(.workspace-shell) .theme-switch {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+.workspace-header {
+  padding-right: 72px;
+  border-bottom-color: var(--rule-strong);
+  background: color-mix(in srgb, var(--paper-1) 94%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--paper-shadow) 45%, transparent);
+}
+
+.workspace-brand > span {
+  border: 1px solid color-mix(in srgb, var(--seal) 34%, var(--rule));
+  border-radius: 2px;
+  background: var(--seal-soft);
+  color: var(--seal);
+}
+
+.workspace-header nav a {
+  color: var(--ink-soft);
+}
+
+.workspace-header nav a.router-link-exact-active,
+.workspace-header nav a:hover {
+  color: var(--seal);
+  border-color: var(--seal);
+}
+
+.workspace-account,
+.workspace-icon-button,
+.domain-switch select,
+.graph-toolbar select,
+.graph-search,
+.graph-toolbar > button,
+.graph-zoom,
+.graph-node-title button {
+  border-color: var(--rule);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.workspace-course-grid {
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+
+.workspace-course-grid > a {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--paper-shadow) 48%, transparent);
+}
+
+.workspace-course-grid > a:hover {
+  border-color: var(--seal);
+  background: var(--surface-strong);
+}
+
+.workspace-course-grid > a > span {
+  background: var(--seal);
+}
+
+.workspace-search,
+.workspace-material-list,
+.graph-toolbar,
+.graph-inspector {
+  border-color: var(--rule);
+  background: var(--surface);
+}
+
+.workspace-search button {
+  color: var(--seal);
+}
+
+.workspace-material-list article {
+  border-bottom-color: var(--rule);
+}
+
+.workspace-material-list > article > span.indexed {
+  color: var(--sage);
+}
+
+.graph-toolbar > button.active,
+.graph-toolbar > button:hover {
+  border-color: var(--seal);
+  color: var(--seal);
+}
+
+.graph-canvas {
+  background-color: var(--paper-1);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--rule) 70%, transparent) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 22px 22px;
+}
+
+.graph-canvas-3d {
+  background-color: var(--paper-1);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--rule) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--rule) 38%, transparent) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.graph-node circle {
+  fill: var(--paper-1);
+  stroke: var(--seal);
+}
+
+.graph-node:hover circle,
+.graph-node.selected circle {
+  fill: var(--seal);
+}
+
+.graph-node text {
+  fill: var(--ink);
+  stroke: var(--paper-1);
+}
+
+.graph-inspector {
+  border-left-color: var(--rule);
+}
+
+.graph-inspector dl,
+.graph-inspector dl div {
+  border-color: var(--rule);
+}
+
+.importance-score strong {
+  color: var(--seal);
+  font-family: var(--font-display);
+}
+
+.personal-layer textarea {
+  border-color: var(--rule);
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+
+.graph-level-legend {
+  border-color: var(--rule);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+
+.graph-level-legend span::before {
+  background: var(--ochre);
+}
+
+.graph-level-legend span[data-level='basic']::before {
+  background: var(--sage);
+}
+
+.graph-level-legend span[data-level='advanced']::before {
+  background: var(--seal);
+}

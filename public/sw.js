@@ -1,6 +1,6 @@
 'use strict';
 
-var VERSION = 'v5';
+var VERSION = 'v7';
 var HTML_CACHE = 'exam-review-html-' + VERSION;
 var ASSET_CACHE = 'exam-review-asset-' + VERSION;
 

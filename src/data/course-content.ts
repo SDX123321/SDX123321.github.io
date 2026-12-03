@@ -13,7 +13,7 @@ const navigation = import.meta.glob<NavLink[]>(['./*-nav.js', '!./*gaokao-nav.js
   import: 'navLinks',
 })
 const styles = import.meta.glob<string>(
-  '../styles/courses/{probability,os,algorithm,dsp,marxism,calculus,signals}.css',
+  '../styles/courses/{probability,os,algorithm,dsp,marxism,calculus,signals,software-engineering}.css',
   { query: '?inline', import: 'default' },
 )
 const interactions = {

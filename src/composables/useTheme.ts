@@ -10,7 +10,7 @@ const initialTheme = (): Theme => {
   } catch {
     // Storage can be unavailable in privacy mode.
   }
-  return 'dark'
+  return 'light'
 }
 
 const theme = ref<Theme>(initialTheme())
@@ -19,6 +19,9 @@ function applyTheme(next: Theme) {
   theme.value = next
   document.documentElement.dataset.theme = next
   document.documentElement.classList.toggle('light', next === 'light')
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', next === 'light' ? '#fcfcfb' : '#151515')
   try {
     localStorage.setItem(STORAGE_KEY, next)
   } catch {
