@@ -1,304 +1,309 @@
 <script setup lang="ts">
-/**
- * ExamQuery — 替代 React 的 features/exam/ExamQuery.jsx
- * 根据班级 ID 查询考试安排，带实时倒计时。
- */
-import { ref, onMounted, onUnmounted } from 'vue'
-import { Calendar } from 'lucide-vue-next'
+import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { ArrowUpRight, Search, X } from 'lucide-vue-next'
+import { countdown, examDetails, findExams } from './schedule'
 
-const LS_KEY = 'exam_class_id'
-const LS_DELETED = 'exam_deleted'
-
-interface ExamEntry {
-  course: string
-  date: string
-  start: string
-  end: string
-  room: string
-  teacher: string
-  type: 'school' | 'college'
-  iso: string
-}
-
-function getDeletedExams(): Record<string, string[]> {
-  try {
-    return JSON.parse(localStorage.getItem(LS_DELETED) || '{}')
-  } catch {
-    return {}
-  }
-}
-function isDeleted(classId: string, key: string) {
-  const d = getDeletedExams()
-  return !!(d[classId] && d[classId].includes(key))
-}
-function markDeleted(classId: string, key: string) {
-  const d = getDeletedExams()
-  if (!d[classId]) d[classId] = []
-  if (!d[classId].includes(key)) d[classId].push(key)
-  try {
-    localStorage.setItem(LS_DELETED, JSON.stringify(d))
-  } catch {
-    /* noop */
-  }
-}
-function getCourseKey(e: ExamEntry) {
-  return e.course + '|' + e.date + '|' + e.start
-}
-function cleanOldDeleted(classId: string) {
-  const d = getDeletedExams()
-  if (!d[classId]) return
-  const now = Date.now()
-  d[classId] = d[classId].filter((k) => {
-    const p = k.split('|')
-    return p.length >= 2 && now - new Date(p[1]).getTime() < 30 * 86400000
-  })
-  if (!d[classId].length) delete d[classId]
-  try {
-    localStorage.setItem(LS_DELETED, JSON.stringify(d))
-  } catch {
-    /* noop */
-  }
-}
-function formatDate(ds: string) {
-  const p = ds.split('-'),
-    m = parseInt(p[1]),
-    d = parseInt(p[2])
-  return m + '月' + d + '日 周' + ['日', '一', '二', '三', '四', '五', '六'][new Date(ds).getDay()]
-}
-function countdown(iso: string) {
-  const diff = new Date(iso).getTime() - Date.now()
-  if (diff <= 0) return '已开始！'
-  const d = Math.floor(diff / 86400000),
-    h = Math.floor((diff % 86400000) / 3600000)
-  const m = Math.floor((diff % 3600000) / 60000),
-    s = Math.floor((diff % 60000) / 1000)
-  return d > 0
-    ? `${d} 天 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-    : `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-}
-
+const classKey = 'exam_class_id'
+const input = ref('')
+const submitted = ref('')
 const classId = ref('')
-const queryId = ref('')
-const exams = ref<ExamEntry[]>([])
-const deletedCount = ref(0)
-const showResult = ref(false)
-const msg = ref<{ text: string; type: string } | null>(null)
+const choices = ref<string[]>([])
+const rows = shallowRef<ReturnType<typeof examDetails>[]>([])
 const loading = ref(false)
-const countdowns = ref<Record<number, string>>({})
+const error = ref('')
+const hidden = ref<string[]>([])
+const showPast = ref(false)
+const pageSize = 12
+const limit = ref(pageSize)
+const now = ref(Date.now())
+let timer: ReturnType<typeof setInterval> | undefined
 
-let cachedData: Record<string, ExamEntry[]> | null = null
-let refreshTimer: ReturnType<typeof setInterval> | null = null
-let cdTimer: ReturnType<typeof setInterval> | null = null
+const visible = computed(() => rows.value.filter((exam) => !hidden.value.includes(exam.id)))
+const past = computed(() => visible.value.filter((exam) => exam.endTime <= now.value))
+const upcoming = computed(() => visible.value.filter((exam) => exam.endTime > now.value))
+const displayed = computed(() =>
+  showPast.value ? [...upcoming.value, ...past.value] : upcoming.value,
+)
+const pageRows = computed(() =>
+  classId.value ? displayed.value : displayed.value.slice(0, limit.value),
+)
+const simultaneous = computed(() => {
+  const starts = new Set<number>()
+  const repeated = new Set<number>()
+  if (classId.value) {
+    for (const exam of rows.value) {
+      if (starts.has(exam.startTime)) repeated.add(exam.startTime)
+      starts.add(exam.startTime)
+    }
+  }
+  return repeated
+})
 
-async function loadData() {
-  if (cachedData) return cachedData
-  const w = window as unknown as Record<string, unknown>
-  if (w['EXAM_SCHEDULE_DATA'])
-    return (cachedData = w['EXAM_SCHEDULE_DATA'] as Record<string, ExamEntry[]>)
+watch(
+  () => upcoming.value.length > 0,
+  (active) => {
+    clearInterval(timer)
+    if (active) timer = setInterval(() => (now.value = Date.now()), 1000)
+  },
+)
+onUnmounted(() => clearInterval(timer))
+
+function setHidden(ids: string[]) {
+  hidden.value = ids
   try {
-    const res = await fetch('/files/exam-schedule.json')
-    return (cachedData = (await res.json()) as Record<string, ExamEntry[]>)
+    localStorage.setItem(`exam_hidden_${classId.value}`, JSON.stringify(ids))
   } catch {
-    return new Promise<Record<string, ExamEntry[]>>((resolve) => {
-      const s = document.createElement('script')
-      s.src = '/files/exam-schedule-data.js'
-      s.onload = () => {
-        cachedData = w['EXAM_SCHEDULE_DATA'] as Record<string, ExamEntry[]>
-        resolve(cachedData)
-      }
-      document.head.appendChild(s)
-    })
+    return
   }
 }
 
-async function doQuery(id: string) {
-  if (!id.trim()) return
+async function search(value: string) {
+  const term = value.trim()
+  if (!term || loading.value) return
+  input.value = term
   loading.value = true
+  error.value = ''
   try {
-    const d = await loadData()
-    if (!d) {
-      msg.value = { text: '加载考试数据失败，请稍后再试。', type: 'error' }
-      return
-    }
-    id = id.trim().toUpperCase()
-    let targetId = id,
-      examsArr = d[id]
-    if (!examsArr) {
-      const matches = Object.keys(d).filter((k) => k.includes(id))
-      if (matches.length === 1) {
-        targetId = matches[0]
-        examsArr = d[targetId]
-      } else if (matches.length > 1) {
-        msg.value = {
-          text: '多个匹配：' + matches.slice(0, 8).join('、') + '，请输入完整 ID。',
-          type: 'warn',
-        }
-        return
-      } else {
-        msg.value = { text: '未找到班级「' + id + '」的考试安排。', type: 'warn' }
-        return
+    const schedule = (await import('../../data/exam-schedule.json')).default
+    const result = findExams(schedule, term)
+    classId.value = result.classId
+    submitted.value = classId.value || term
+    choices.value = result.choices
+    rows.value = result.rows.map(examDetails)
+    limit.value = pageSize
+    now.value = Date.now()
+    hidden.value = []
+    if (classId.value) {
+      input.value = classId.value
+      try {
+        localStorage.setItem(classKey, classId.value)
+        const saved = JSON.parse(localStorage.getItem(`exam_hidden_${classId.value}`) || '[]')
+        if (Array.isArray(saved))
+          hidden.value = saved.filter((id) => rows.value.some((exam) => exam.id === id))
+      } catch {
+        hidden.value = []
       }
     }
-    queryId.value = targetId
-    try {
-      localStorage.setItem(LS_KEY, targetId)
-    } catch {
-      /* noop */
-    }
-    cleanOldDeleted(targetId)
-    const now = new Date()
-    let delCnt = 0
-    const visible = examsArr.filter((e) => {
-      if (new Date(e.iso) < now) return false
-      if (isDeleted(targetId, getCourseKey(e))) {
-        delCnt++
-        return false
-      }
-      return true
-    })
-    exams.value = visible
-    deletedCount.value = delCnt
-    showResult.value = true
-    msg.value = null
-    // 倒计时
-    cdTimer && clearInterval(cdTimer)
-    const tick = () => {
-      const m: Record<number, string> = {}
-      visible.forEach((e, i) => {
-        m[i] = countdown(e.iso)
-      })
-      countdowns.value = m
-    }
-    tick()
-    cdTimer = setInterval(tick, 1000)
+    showPast.value = !upcoming.value.length
+  } catch {
+    error.value = '考试安排加载失败，请检查网络后重试。'
   } finally {
     loading.value = false
-    if (refreshTimer) clearInterval(refreshTimer)
-    refreshTimer = setInterval(() => doQuery(queryId.value), 3600000)
-  }
-}
-
-function removeExam(idx: number) {
-  const e = exams.value[idx]
-  markDeleted(queryId.value, getCourseKey(e))
-  exams.value.splice(idx, 1)
-  if (!exams.value.length) {
-    showResult.value = false
-    msg.value = { text: '所有考试已结束或已清除，切换班级可重新查询。', type: 'warn' }
   }
 }
 
 function clearQuery() {
+  input.value = submitted.value = classId.value = error.value = ''
+  rows.value = []
+  choices.value = []
+  hidden.value = []
   try {
-    localStorage.removeItem(LS_KEY)
+    localStorage.removeItem(classKey)
   } catch {
-    /* noop */
+    return
   }
-  if (refreshTimer) clearInterval(refreshTimer)
-  queryId.value = ''
-  exams.value = []
-  showResult.value = false
-  msg.value = null
-  classId.value = ''
-}
-
-function resetDeleted() {
-  const d = getDeletedExams()
-  delete d[queryId.value]
-  try {
-    localStorage.setItem(LS_DELETED, JSON.stringify(d))
-  } catch {
-    /* noop */
-  }
-  doQuery(queryId.value)
 }
 
 onMounted(() => {
-  const saved = localStorage.getItem(LS_KEY)
-  if (saved) {
-    classId.value = saved
-    doQuery(saved)
-  } else loadData()
-})
-onUnmounted(() => {
-  if (refreshTimer) clearInterval(refreshTimer)
-  if (cdTimer) clearInterval(cdTimer)
+  try {
+    const saved = localStorage.getItem(classKey)
+    if (saved) void search(saved)
+  } catch {
+    return
+  }
 })
 </script>
 
 <template>
-  <div class="exam-section">
-    <!-- 查询框 -->
-    <div v-show="!showResult" id="examInput" class="exam-input-wrap">
-      <div class="exam-input-title"><Calendar :size="18" /> 查询考试安排</div>
-      <div class="exam-input-row">
+  <section id="exams" class="home-section page-container exam-section" aria-labelledby="exam-title">
+    <div class="section-heading ember-section-heading">
+      <h2 id="exam-title">期末考试安排</h2>
+      <p>2026.11 – 2027.01</p>
+    </div>
+    <div class="exam-toolbar">
+      <form class="home-search ember-command" @submit.prevent="search(input)">
+        <Search :size="19" aria-hidden="true" />
+        <label class="sr-only" for="exam-query">班级、课程名称或课程代码</label>
         <input
-          id="examClassInput"
-          v-model="classId"
-          placeholder="输入班级 ID（如 B220207）"
+          id="exam-query"
+          v-model="input"
+          type="search"
           autocomplete="off"
           spellcheck="false"
-          @keydown.enter="doQuery(classId)"
+          placeholder="输入班级或课程，如 B241602"
+          :disabled="loading"
         />
-        <button :disabled="loading" @click="doQuery(classId)">
+        <button type="submit" :disabled="loading || !input.trim()">
           {{ loading ? '加载中…' : '查询' }}
         </button>
-      </div>
-      <div class="exam-input-hint">输入班级 ID 即可查看该班所有考试时间、教室和教师信息</div>
-      <div v-if="msg" :class="'exam-msg exam-msg-' + msg.type" style="margin-top: 12px">
-        {{ msg.text }}
-      </div>
+      </form>
+      <span>北京时间 · 班级安排可能包含选修或分考场，请核对个人通知。</span>
     </div>
-
-    <!-- 结果列表 -->
-    <div v-if="showResult" class="exam-result">
-      <div class="exam-header">
-        <div class="exam-title">
-          <span class="exam-class-badge">{{ queryId }}</span> 考试安排
-          <span class="exam-count">{{ exams.length }} 门</span>
+    <div v-if="error" role="alert">{{ error }}</div>
+    <div v-else-if="submitted" class="exam-summary">
+      <strong v-if="choices.length" role="status"
+        >匹配到 {{ choices.length }} 个班级，请选择或补全班号</strong
+      >
+      <strong v-else-if="rows.length" role="status"
+        >{{ submitted }} · 未结束 {{ upcoming.length }} 场</strong
+      >
+      <strong v-else role="status">未查到“{{ submitted }}”，请核对班号或课程名。</strong>
+      <button v-if="past.length" @click="showPast = !showPast">
+        {{ showPast ? '收起' : '查看' }}已结束的 {{ past.length }} 场
+      </button>
+      <button v-if="hidden.length" @click="setHidden([])">恢复隐藏的 {{ hidden.length }} 场</button>
+      <button :disabled="loading" @click="clearQuery">清除查询</button>
+    </div>
+    <div v-if="choices.length" class="exam-choices">
+      <button v-for="name in choices.slice(0, pageSize)" :key="name" @click="search(name)">
+        {{ name }}
+      </button>
+    </div>
+    <ol v-else-if="displayed.length" class="exam-list">
+      <li v-for="exam in pageRows" :key="exam.id" :class="{ finished: now >= exam.endTime }">
+        <div>
+          <time :datetime="exam.date">{{ exam.date }} {{ exam.weekday }}</time>
+          <strong>{{ exam.start }} – {{ exam.end }}</strong>
         </div>
-        <div class="exam-header-btns">
-          <button v-if="deletedCount > 0" class="exam-reset" @click="resetDeleted">
-            恢复 {{ deletedCount }} 门
+        <div>
+          <strong>{{ exam.course }}</strong>
+          <span>{{ exam.code }} · {{ exam.teacher }}</span>
+          <span v-if="!classId">{{ exam.classes.join('、') }}</span>
+          <RouterLink v-if="exam.courseId" :to="`/courses/${exam.courseId}`">
+            复习笔记 <ArrowUpRight :size="14" aria-hidden="true" />
+          </RouterLink>
+        </div>
+        <div>
+          <strong>{{ exam.campus }} · {{ exam.room }}</strong>
+          <span v-if="exam.uncertainRoom">原表未列明教室，请确认地点</span>
+          <span v-if="simultaneous.has(exam.startTime)">同一时段有多条安排，请核对</span>
+        </div>
+        <div class="exam-state">
+          <span v-if="now >= exam.endTime">已结束</span>
+          <strong v-else-if="now >= exam.startTime">进行中</strong>
+          <strong v-else>距开考 {{ countdown(exam.startTime - now) }}</strong>
+          <button
+            v-if="classId"
+            :aria-label="`隐藏${exam.course} ${exam.room}`"
+            title="隐藏此场"
+            @click="setHidden([...hidden, exam.id])"
+          >
+            <X :size="16" />
           </button>
-          <button class="exam-switch" @click="clearQuery">切换班级</button>
         </div>
-      </div>
-      <div v-if="exams.length === 0" class="exam-msg exam-msg-warn">
-        所有考试已结束或已清除，切换班级可重新查询。
-      </div>
-      <div v-else class="exam-scroll-window">
-        <div class="exam-list">
-          <div v-for="(ev, j) in exams" :key="j" class="exam-card">
-            <button class="exam-del" title="移除" @click="removeExam(j)">&times;</button>
-            <div class="exam-card-top">
-              <div class="exam-course">{{ ev.course }}</div>
-              <span :class="'exam-type-tag exam-type-' + ev.type">{{
-                ev.type === 'school' ? '校考' : '院考'
-              }}</span>
-            </div>
-            <div class="exam-card-grid">
-              <div class="exam-info">
-                <span class="exam-label">日期</span
-                ><span class="exam-value">{{ formatDate(ev.date) }}</span>
-              </div>
-              <div class="exam-info">
-                <span class="exam-label">时间</span
-                ><span class="exam-value">{{ ev.start }} - {{ ev.end }}</span>
-              </div>
-              <div class="exam-info">
-                <span class="exam-label">教室</span><span class="exam-value">{{ ev.room }}</span>
-              </div>
-              <div class="exam-info">
-                <span class="exam-label">教师</span><span class="exam-value">{{ ev.teacher }}</span>
-              </div>
-            </div>
-            <div v-if="ev.iso && new Date(ev.iso) > new Date()" class="exam-countdown">
-              距考试还有 <span class="live-countdown">{{ countdowns[j] }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+      </li>
+    </ol>
+    <button v-if="pageRows.length < displayed.length" class="load-more" @click="limit += pageSize">
+      加载更多考试（还剩 {{ displayed.length - pageRows.length }} 场）
+    </button>
+  </section>
 </template>
+
+<style scoped>
+.exam-section {
+  scroll-margin-top: 110px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.exam-toolbar,
+.exam-summary,
+.exam-choices,
+.exam-state {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.exam-toolbar form {
+  flex: 1 1 360px;
+  margin: 0;
+  min-width: 0;
+}
+.exam-toolbar span,
+.exam-list span,
+time {
+  color: var(--text2);
+  font-size: 0.8rem;
+}
+.exam-summary,
+[role='alert'] {
+  margin-top: 14px;
+}
+.exam-summary button,
+.exam-choices button,
+.exam-state button,
+.exam-list a {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 34px;
+  color: var(--accent-strong);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.exam-choices button {
+  padding: 4px 10px;
+  background: var(--accent-soft);
+}
+.exam-section button:hover,
+.exam-list a:hover {
+  text-decoration: underline;
+}
+.exam-list {
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.exam-list li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) 11rem 14rem;
+  padding: 16px 0;
+  gap: 12px;
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.exam-list li:first-child {
+  border-top-color: var(--accent);
+}
+.exam-list li > div:not(.exam-state) {
+  display: grid;
+  gap: 3px;
+}
+.exam-state {
+  justify-content: flex-end;
+  gap: 4px;
+  color: var(--accent-strong);
+}
+.exam-state button {
+  justify-content: center;
+  width: 34px;
+  color: var(--text3);
+}
+.exam-state button:hover {
+  background: var(--bg3);
+}
+.finished {
+  color: var(--text3);
+}
+@media (max-width: 960px) {
+  .exam-list li {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+  .exam-state {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 580px) {
+  .exam-list li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .exam-list li > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+</style>

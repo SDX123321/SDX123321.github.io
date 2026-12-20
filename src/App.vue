@@ -1,20 +1,37 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { RouterView } from 'vue-router'
 import { Moon, Sun } from 'lucide-vue-next'
 import AmbientField from './components/experience/AmbientField.vue'
 import BootIntro from './components/experience/BootIntro.vue'
 import TurnstileGate from './components/TurnstileGate.vue'
+import LoadingIndicator from './components/LoadingIndicator.vue'
+import AccountWidget from './features/account/AccountWidget.vue'
 import { useTheme } from './composables/useTheme'
 import { useChromeMotion } from './composables/useChromeMotion'
 import { announceIntroReady, shouldPlayBootIntro } from './composables/useBootIntro'
 import { hasTurnstileVerification } from './features/security/verificationSession'
+import { pendingPage } from './router'
 
 const { isDark, toggleTheme } = useTheme()
 const verified = ref(hasTurnstileVerification())
 const showIntro = ref(false)
+const showLoading = ref(false)
 
 useChromeMotion()
+
+watch(
+  pendingPage,
+  (pending, _, onCleanup) => {
+    showLoading.value = false
+    if (!pending) return
+    const delay = setTimeout(() => {
+      showLoading.value = true
+    }, 120)
+    onCleanup(() => clearTimeout(delay))
+  },
+  { immediate: true },
+)
 
 if (verified.value) {
   if (shouldPlayBootIntro()) showIntro.value = true
@@ -35,6 +52,11 @@ function finishIntro() {
 <template>
   <AmbientField v-if="verified" />
   <BootIntro v-if="verified && showIntro" @complete="finishIntro" />
+  <LoadingIndicator
+    v-if="verified && showLoading && !showIntro"
+    class="site-loading--route"
+    label="正在加载页面"
+  />
   <a v-if="verified" class="skip-link" href="#main-content">跳到主要内容</a>
   <RouterView v-if="verified" v-slot="{ Component, route }">
     <Transition name="route-shift" mode="out-in">
@@ -42,6 +64,7 @@ function finishIntro() {
     </Transition>
   </RouterView>
   <TurnstileGate v-else @verified="handleVerified" />
+  <AccountWidget v-if="verified" />
   <button
     class="theme-switch"
     type="button"

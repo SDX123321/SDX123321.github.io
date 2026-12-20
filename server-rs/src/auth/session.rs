@@ -115,7 +115,9 @@ pub(crate) async fn auth_user(
     let token = parse_cookie(headers, SESSION_COOKIE).ok_or_else(ApiError::unauthorized)?;
     let token_hash = hash_token(&token);
     let row = sqlx::query(
-        r#"SELECT users.id, users.username, users.role, users.created_at, users.last_login_at
+        r#"SELECT users.id, users.username, users.display_name, users.must_change_password,
+                  users.password_hash <> '!oauth' AS has_password,
+                  users.role, users.created_at, users.last_login_at
            FROM sessions JOIN users ON users.id = sessions.user_id
            WHERE sessions.token_hash = $1 AND sessions.expires_at > now()
              AND users.risk_status = 'active'
@@ -128,6 +130,9 @@ pub(crate) async fn auth_user(
     Ok(UserSession {
         id: row.try_get("id")?,
         username: row.try_get("username")?,
+        display_name: row.try_get("display_name")?,
+        must_change_password: row.try_get("must_change_password")?,
+        has_password: row.try_get("has_password")?,
         role: row.try_get("role")?,
         created_at: row.try_get("created_at")?,
         last_login_at: row.try_get("last_login_at")?,
@@ -191,11 +196,29 @@ pub(crate) async fn api_key_auth(
 ) -> Result<Response, ApiError> {
     let path = req.uri().path();
     if path == "/api/handshake"
+        || (req.method() == Method::GET && path.starts_with("/api/auth/oauth/"))
         || path == "/health/live"
         || path == "/health/ready"
         || path == "/metrics"
         || path == "/api/docs"
         || path.starts_with("/api/docs/")
+    {
+        return Ok(next.run(req).await);
+    }
+
+    if !req.headers().contains_key("x-api-key")
+        && matches!(
+            (req.method(), path),
+            (
+                &Method::POST,
+                "/api/auth/register"
+                    | "/api/auth/login"
+                    | "/api/auth/logout"
+                    | "/api/auth/change-password"
+                    | "/api/me/import-local"
+                    | "/api/study/event"
+            ) | (&Method::GET, "/api/me" | "/api/me/stats")
+        )
     {
         return Ok(next.run(req).await);
     }

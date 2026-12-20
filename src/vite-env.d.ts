@@ -19,6 +19,7 @@ interface Window {
     remove: (id: string) => void
   }
   MathJax?: {
+    startup?: { typeset?: boolean; promise?: Promise<unknown> }
     tex?: { inlineMath: string[][] }
     typesetPromise?: (elements: HTMLElement[]) => Promise<void>
   }

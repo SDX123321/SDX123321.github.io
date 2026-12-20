@@ -13,6 +13,7 @@ export const navLinks = [
   { id: 'ch8', label: 'Ch8 软件测试', keywords: 'equivalence partitions stress testing' },
   { id: 'ch9', label: 'Ch9 软件演化', keywords: 'legacy maintenance evolution' },
   { id: 'ch22', label: 'Ch22 项目管理', keywords: 'risk people teamwork' },
+  { id: 'page-notes', label: '逐页详注 292 页', keywords: '书页 原文 批注 P3 P652' },
   { id: 'exam-practice', label: '实验大题模板', keywords: '60 分 用例 架构 测试' },
   { id: 'drills', label: '三空填空与简答', keywords: '填空 简答 讨论' },
   { id: 'quiz', label: '综合自测', keywords: '选择题 错题本' },

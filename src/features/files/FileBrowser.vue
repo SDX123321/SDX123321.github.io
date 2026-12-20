@@ -5,7 +5,13 @@
  */
 import { ref, computed } from 'vue'
 import { FileText, X } from 'lucide-vue-next'
+import { useAuth } from '../../composables/useAuth'
 import { FILES } from '../../data/files'
+import {
+  ensureAttachmentAuth,
+  openProtectedAttachment,
+  resolveAttachmentUrl,
+} from '../../lib/attachmentAccess'
 
 interface FileEntry {
   n: string
@@ -28,6 +34,7 @@ const TYPE_MAP: Record<string, string> = {
   lab: '实验',
 }
 
+const auth = useAuth()
 const subject = ref('')
 const type = ref('')
 const previewFile = ref<FileEntry | null>(null)
@@ -51,17 +58,20 @@ const filtered = computed(() =>
 )
 
 function fileUrl(f: FileEntry) {
-  return f.p.startsWith('http') ? f.p : '/' + f.p
+  return resolveAttachmentUrl(f.p)
 }
 
-function downloadFile(f: FileEntry) {
-  if (f.t === 'textbook') {
-    if (confirm('该电子课本仅供个人学习交流使用，不得用于商业用途。是否继续？')) {
-      window.open(fileUrl(f), '_blank')
-    }
-    return
-  }
-  window.open(fileUrl(f), '_blank')
+async function openPreview(f: FileEntry) {
+  const allowed = await ensureAttachmentAuth(auth, `请先登录账号后再预览《${f.n}》。`)
+  if (!allowed) return
+  previewFile.value = f
+}
+
+async function downloadFile(f: FileEntry) {
+  await openProtectedAttachment(auth, f.p, {
+    fileName: f.n,
+    isTextbook: f.t === 'textbook',
+  })
 }
 
 function getPreviewUrl(f: FileEntry) {
@@ -150,8 +160,12 @@ function showTip(f: FileEntry, e: MouseEvent) {
           </div>
         </div>
         <div class="fb-actions">
-          <button class="dl-btn dl-btn-preview" @click="previewFile = f">预览</button>
-          <button class="dl-btn dl-btn-download" @click="downloadFile(f)">下载</button>
+          <button class="dl-btn dl-btn-preview" @click="openPreview(f)">
+            {{ auth.user ? '预览' : '登录预览' }}
+          </button>
+          <button class="dl-btn dl-btn-download" @click="downloadFile(f)">
+            {{ auth.user ? '下载' : '登录下载' }}
+          </button>
         </div>
       </div>
     </div>
@@ -203,9 +217,13 @@ function showTip(f: FileEntry, e: MouseEvent) {
         <span class="file-tip-label">大小</span
         ><span class="file-tip-value">{{ tip.file.sz }}</span>
       </div>
-      <div class="file-tip-row">
+      <div v-if="auth.user" class="file-tip-row">
         <span class="file-tip-label">路径</span
         ><span class="file-tip-value file-tip-path">{{ tip.file.p }}</span>
+      </div>
+      <div v-else class="file-tip-row">
+        <span class="file-tip-label">权限</span
+        ><span class="file-tip-value file-tip-path">登录后可预览与下载</span>
       </div>
     </div>
   </Teleport>

@@ -1,6 +1,7 @@
 use super::*;
 
 mod accounts;
+pub(crate) mod oauth;
 mod profile;
 mod progress;
 mod session;

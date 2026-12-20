@@ -16,6 +16,7 @@ use tower_http::cors::{AllowOrigin, CorsLayer};
 mod admin;
 mod auth;
 mod cache;
+mod community;
 mod feishu;
 mod gaokao;
 mod high_school;
@@ -105,6 +106,7 @@ async fn main() -> anyhow::Result<()> {
             for statement in [
                 "DELETE FROM visitor_api_keys WHERE expires_at <= now()",
                 "DELETE FROM sessions WHERE expires_at <= now()",
+                "DELETE FROM oauth_attempts WHERE expires_at <= now()",
             ] {
                 if let Err(error) = sqlx::query(statement).execute(&cleanup_db).await {
                     eprintln!("Expired credential cleanup failed: {error}");
@@ -157,6 +159,7 @@ async fn main() -> anyhow::Result<()> {
         question_assets,
         auth_rate: Default::default(),
         trust_forwarded_ip: env::var("TRUST_PROXY_CLIENT_IP").as_deref() == Ok("true"),
+        oauth: auth::oauth::Settings::from_env()?,
     });
     learning::migrate_seeded_graphs(state.clone());
     let client_origin =
@@ -339,10 +342,27 @@ async fn main() -> anyhow::Result<()> {
         )
         .route("/api/me/knowledge-graph-runs/:id", get(learning::graph_run))
         .route("/api/me/password", post(learning::change_password))
+        .route("/api/auth/change-password", post(learning::change_password))
         .route("/api/auth/register", post(auth::register))
         .route("/api/auth/login", post(auth::login))
         .route("/api/auth/logout", post(auth::logout))
-        .route("/api/me", get(auth::me))
+        .route("/api/auth/oauth/providers", get(auth::oauth::providers))
+        .route("/api/auth/oauth/:provider/start", get(auth::oauth::start))
+        .route(
+            "/api/auth/oauth/:provider/callback",
+            get(auth::oauth::callback),
+        )
+        .route("/api/me", get(auth::me).patch(auth::update_profile))
+        .route(
+            "/api/community",
+            get(community::list).post(community::create),
+        )
+        .route(
+            "/api/community/:id",
+            get(community::detail)
+                .patch(community::update)
+                .delete(community::remove),
+        )
         .route("/api/me/stats", get(auth::me_stats))
         .route("/api/me/import-local", post(auth::import_local))
         .route("/api/study/event", post(auth::study_event))
@@ -372,8 +392,19 @@ async fn main() -> anyhow::Result<()> {
 }
 
 async fn security_headers(req: axum::extract::Request, next: middleware::Next) -> Response {
+    let path = req.uri().path();
+    let account_content = path == "/api/community"
+        || path.starts_with("/api/community/")
+        || path == "/api/me"
+        || path.starts_with("/api/me/");
     let mut response = next.run(req).await;
     let headers = response.headers_mut();
+    if account_content {
+        headers.insert(
+            header::CACHE_CONTROL,
+            HeaderValue::from_static("private, no-store"),
+        );
+    }
     headers.insert(
         header::X_CONTENT_TYPE_OPTIONS,
         HeaderValue::from_static("nosniff"),

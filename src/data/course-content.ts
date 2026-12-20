@@ -5,7 +5,14 @@ export interface CourseContent extends Course {
   stylesheet?: string
 }
 
-const chapters = import.meta.glob<string>(['../content/*.html', '!../content/home-legacy.html'], {
+const chapters = import.meta.glob<string>(
+  ['../content/*.html', '!../content/home-legacy.html', '!../content/*-pages.html'],
+  {
+    query: '?raw',
+    import: 'default',
+  },
+)
+const appendices = import.meta.glob<string>('../content/*-pages.html', {
   query: '?raw',
   import: 'default',
 })
@@ -26,11 +33,23 @@ export async function loadCourseContent(id: string): Promise<CourseContent | und
   const chapter = chapters[`../content/${id}.html`]
   if (!course || !chapter) return
 
-  const [html, nav, stylesheet, interactionScript] = await Promise.all([
+  const [html, appendix, nav, stylesheet, interactionScript] = await Promise.all([
     chapter(),
+    appendices[`../content/${id}-pages.html`]?.(),
     navigation[`./${id}-nav.js`]?.(),
     styles[`../styles/courses/${id}.css`]?.(),
     id === 'os' || id === 'dsp' ? interactions[id]() : undefined,
   ])
-  return { ...course, html, nav: nav ?? course.nav, stylesheet, interactionScript }
+  const withAppendix = html.replace('<!-- COURSE_APPENDIX -->', appendix ?? '')
+  const enrichedHtml = withAppendix.includes('<!-- REPLAY_')
+    ? (await import('./classroom-replay-content')).insertReplayTopics(id, withAppendix)
+    : withAppendix
+
+  return {
+    ...course,
+    html: enrichedHtml,
+    nav: nav ?? course.nav,
+    stylesheet,
+    interactionScript,
+  }
 }

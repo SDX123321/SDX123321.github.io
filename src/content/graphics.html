@@ -1,0 +1,2188 @@
+<header class="replay-review-intro">
+  <h1>计算机图形学复习</h1>
+  <p>
+    按孔令德《计算机图形学基础教程（Visual C++ 版）》<strong>第 3 版</strong>（清华大学出版社，2024）逐章重排：导论与显示设备、基本图元扫描转换、反走样、多边形填充、二维变换与裁剪、三维变换与投影、自由曲线曲面、建模与消隐、光照模型、纹理映射。考点标注了第 3 版页码，计算题写到可直接照抄的步骤。
+  </p>
+  <p>
+    <a href="/materials/graphics/cg-final-exam.pdf" target="_blank" rel="noopener"
+      >打开计算机图形学期末试卷 PDF（需登录）</a
+    >　<a href="/materials/graphics/cg-final-exam.pdf" download="计算机图形学期末试卷.pdf"
+      >下载试卷</a
+    >
+  </p>
+  <nav class="image-practice" aria-label="考点速查">
+    <a href="#exam-scope">试卷结构与页码索引</a>
+    <a href="#intro">显示设备与帧缓冲</a>
+    <a href="#raster">Bresenham 与中点算法</a>
+    <a href="#antialias">反走样与 Wu</a>
+    <a href="#filling">扫描线与顶点计数</a>
+    <a href="#transform">变换矩阵与裁剪</a>
+    <a href="#projection">三视图与透视</a>
+    <a href="#curves">Bezier 与 B 样条</a>
+    <a href="#modeling">背面剔除与 Z-Buffer</a>
+    <a href="#rendering">光照模型</a>
+    <a href="#texture">纹理映射</a>
+  </nav>
+  <!-- REPLAY_LINK -->
+</header>
+
+<h2 id="exam-scope">试卷结构与页码索引</h2>
+<p>
+  <strong>第 3 版说明：</strong>本页页码全部对应手边的第 3 版 PDF（2024 年 6 月第 3 版，ISBN
+  978-7-302-66306-5，352 页扫描件）。第 1 版（2008）页码整体提前约 17 页，翻不到时按小节标题检索即可。
+</p>
+
+<div class="review-table-scroll" role="region" aria-label="试卷结构" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>题型</th>
+        <th>分值</th>
+        <th>题量</th>
+        <th>本卷考点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>一、单选题</td>
+        <td>20 分</td>
+        <td>10 题 × 2 分</td>
+        <td>输出设备、颜色空间、参数方程裁剪、GPU、LCD、线消隐、B 样条、光栅化、复合矩阵、消隐</td>
+      </tr>
+      <tr>
+        <td>二、填空题</td>
+        <td>30 分</td>
+        <td>9 题</td>
+        <td>颜色与波长、扫描线顶点计数、RGB 白色、Phong 高光、GPU 任务、曲率、边界标志、Z-Buffer、三视图</td>
+      </tr>
+      <tr>
+        <td>三、简答题</td>
+        <td>20 分</td>
+        <td>2 题 × 10 分</td>
+        <td>均匀参数化二次插值与 C¹/G¹；扫描线填充四步骤</td>
+      </tr>
+      <tr>
+        <td>四、计算题</td>
+        <td>30 分</td>
+        <td>3 题 × 10 分</td>
+        <td>Bresenham (0,0)→(8,7)；三次 Bezier 的 de Casteljau；绕 P(3,4) 旋转 90°</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="review-table-scroll" role="region" aria-label="第 3 版章节页码索引" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>章</th>
+        <th>页码（第 3 版）</th>
+        <th>核心内容</th>
+        <th>本页位置</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>第 1 章 导论</td>
+        <td>1–27</td>
+        <td>应用、图形与图像、CRT／LCD、帧缓冲、立体显示、图形标准、发展史</td>
+        <td><a href="#intro">导论与图形显示</a></td>
+      </tr>
+      <tr>
+        <td>第 2 章 MFC 绘图基础</td>
+        <td>28–71</td>
+        <td>MFC 上机、CDC 绘图函数、位图操作</td>
+        <td>按复习录音<strong>不考</strong>，本页不展开</td>
+      </tr>
+      <tr>
+        <td>第 3 章 基本图元的扫描转换</td>
+        <td>72–96</td>
+        <td>DDA、Bresenham、中点画线／圆／椭圆、反走样、Wu 算法</td>
+        <td><a href="#raster">扫描转换</a>、<a href="#antialias">反走样</a></td>
+      </tr>
+      <tr>
+        <td>第 4 章 多边形填充</td>
+        <td>97–125</td>
+        <td>顶点／点阵表示、着色模式、三角形光栅化、有效边表、边填充、区域填充</td>
+        <td><a href="#filling">多边形填充</a></td>
+      </tr>
+      <tr>
+        <td>第 5 章 二维变换与裁剪</td>
+        <td>126–152</td>
+        <td>齐次坐标、五种基本变换、复合变换、窗视变换、Cohen-Sutherland／中点／Liang-Barsky</td>
+        <td><a href="#transform">二维变换与裁剪</a></td>
+      </tr>
+      <tr>
+        <td>第 6 章 三维变换与投影</td>
+        <td>153–184</td>
+        <td>4×4 变换矩阵、复合变换、平行／斜／透视投影、三视图、灭点分类</td>
+        <td><a href="#projection">三维变换与投影</a></td>
+      </tr>
+      <tr>
+        <td>第 7 章 自由曲线曲面</td>
+        <td>185–224</td>
+        <td>参数表示、C／G 连续性、Bezier 曲线与曲面、de Casteljau、B 样条</td>
+        <td><a href="#curves">自由曲线曲面</a></td>
+      </tr>
+      <tr>
+        <td>第 8 章 建模与消隐</td>
+        <td>225–255</td>
+        <td>三表／双表结构、欧拉公式、柏拉图多面体、背面剔除、Z-Buffer、画家算法</td>
+        <td><a href="#modeling">建模与消隐</a></td>
+      </tr>
+      <tr>
+        <td>第 9 章 光照模型</td>
+        <td>256–288</td>
+        <td>RGB／HSV／CMY、环境光＋漫反射＋镜面反射、Gouraud／Phong、透明、阴影</td>
+        <td><a href="#rendering">光照模型</a></td>
+      </tr>
+      <tr>
+        <td>第 10 章 纹理映射</td>
+        <td>289–326</td>
+        <td>纹理分类、过程纹理、图像纹理、凹凸／法线／视差映射、环境映射、MipMap</td>
+        <td><a href="#texture">纹理映射</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="cg-fill-cheatsheet">填空题速记（本卷 9 题）</h3>
+<div class="review-table-scroll" role="region" aria-label="填空题速记表" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>题号</th>
+        <th>题干要点</th>
+        <th>答案</th>
+        <th>教材出处</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>颜色是人眼对不同 ____ 的光的能量的感知</td>
+        <td><strong>波长</strong></td>
+        <td>p.256（可见光 400–700 nm）</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>扫描线算法中图 1 多边形 6 个顶点处的交点计数</td>
+        <td>P1=1、P2=1、P3=1、P4=2、P5=1、P6=2（局部极值也可记 0，成对即可）</td>
+        <td>p.110–112（有效边表、下闭上开）</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>RGB 分量取 [0,255] 时表示白色的向量</td>
+        <td><strong>(255, 255, 255)</strong></td>
+        <td>p.258（RGB 立方体顶点）</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Phong 光照模型中使表面呈金属光泽、有高光点，应增大哪种反射系数</td>
+        <td><strong>镜面反射</strong>系数 \(k_s\)</td>
+        <td>p.267–269（镜面反射项）</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>GPU 对图形信息的任务；深度学习中用于</td>
+        <td><strong>几何变换</strong>和<strong>光栅化渲染</strong>；大规模<strong>矩阵运算</strong></td>
+        <td>第 1 章（图形渲染管线，p.7）</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>半径 3 与半径 8 的圆周相比，半径为 ____ 的圆周曲率小</td>
+        <td><strong>8</strong>（\(\kappa = 1/R\)）</td>
+        <td>几何性质</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>边界标志算法：需将多边形边界经过的像素 ____，用 ____ 指示当前点状态，其值为 ____ 时填充当前点</td>
+        <td><strong>置标志</strong>；<strong>布尔标志量（inside）</strong>；<strong>真（true）</strong></td>
+        <td>p.106（边标志算法：打标志→扫描填充）</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Z-Buffer 算法需要比较不同片元同一位置像素的 ____ 值</td>
+        <td><strong>深度（z 值）</strong></td>
+        <td>p.247–248（深度缓冲器）</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>三视图包括哪三种视图</td>
+        <td><strong>主视图（正视图）、俯视图、侧视图（左视图）</strong></td>
+        <td>p.164–167（三视图）</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="intro">第 1 章 导论与图形显示系统</h2>
+<p>
+  <mark class="review-highlight">图形学管“从模型到图像”</mark>：把参数描述的几何模型，经变换、投影、光栅化与着色，变成帧缓冲里的像素阵列。第 1
+  章几乎全是识记题，按“定义 → 应用 → 显示设备 → 标准 → 历史”五条线背。
+</p>
+
+<h3>1.1 基本概念（p.1–8）</h3>
+<ul>
+  <li>
+    <strong>定义（p.1）：</strong>计算机图形学是研究如何在计算机中<strong>有效地表达、处理和显示三维信息</strong>的学科；三维信息既包括真实世界中的三维信息，也包括人脑通过想象产生的虚拟三维信息。
+  </li>
+  <li>
+    <strong>五个应用领域（p.1–6）：</strong>计算机辅助设计（CAD/CAM）、计算机游戏、计算机艺术、虚拟现实、计算机辅助教学（CAI）。
+  </li>
+  <li>
+    <strong>VR 的 3I 特征（p.4）：</strong>沉浸感（immersion）、交互性（interactivity）、构想性（imagination）。VR
+    追求现实环境的真实再现，AR 追求虚实结合。
+  </li>
+  <li>
+    <strong>AR 的三个特点（p.5）：</strong>真实世界与虚拟世界的信息集成；二者具有实时交互性；在真实世界中重新定位虚拟世界。
+  </li>
+  <li>
+    <strong>混合现实 MR（p.5）：</strong>合并现实世界和虚拟世界而产生一种新的可视化环境。MR 是在虚拟世界中增加现实世界的信息，AR
+    是在现实世界中增加虚拟世界的信息。
+  </li>
+  <li>
+    <strong>图形的两大类（p.6）：</strong>一类是基于<strong>线条</strong>表示的几何图形（工程制图、等高线地图、线框图）；另一类是基于<strong>颜色</strong>表示的真实感图形。
+  </li>
+  <li>
+    <strong>两种表示方法（p.6–7）：</strong><strong>参数法</strong>用形状参数与属性参数描述图形，属设计阶段，结果称为<strong>图形</strong>（向量图）；<strong>点阵法</strong>用带颜色的像素点阵表示，属显示阶段，结果称为<strong>图像</strong>（位图）。图形学就是研究把图形（参数法）转换为图像（点阵法）的学科。
+  </li>
+  <li>
+    <strong>四项教学内容（p.7）：</strong>建模（modelling）、渲染（rendering）、动画（animation）、人机交互（HCI），沿图形渲染管线展开。
+  </li>
+  <li>
+    <strong>相关学科（p.8）：</strong>计算机辅助几何设计（CAGD，建曲面模型）、数字图像处理（输入图像→输出图像）、模式识别（从图像恢复三维几何，与图形学互逆）。
+  </li>
+</ul>
+
+<figure class="review-figure" aria-labelledby="cg-pipeline-caption">
+  <figcaption id="cg-pipeline-caption">从几何模型到屏幕像素：图形渲染管线的五个台阶（据 p.7 图 1-13）</figcaption>
+  <svg width="720" height="150" viewBox="0 0 720 150" role="img" aria-label="渲染管线：直线、三角形、网格、光照、纹理五个阶段的示意图">
+    <g font-size="12" fill="currentColor" text-anchor="middle">
+      <rect x="8" y="40" width="120" height="52" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="68" y="62" font-weight="700">① 直线</text>
+      <text x="68" y="80" font-size="11">扫描转换</text>
+      <path d="M 16 84 L 56 50 L 96 66" fill="none" stroke="#8b5cf6" stroke-width="2" />
+      <rect x="152" y="40" width="120" height="52" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="212" y="62" font-weight="700">② 三角形</text>
+      <text x="212" y="80" font-size="11">图元装配</text>
+      <polygon points="182,84 212,52 246,84" fill="#8b5cf6" fill-opacity="0.35" stroke="#8b5cf6" stroke-width="1.6" />
+      <rect x="296" y="40" width="120" height="52" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="356" y="62" font-weight="700">③ 网格</text>
+      <text x="356" y="80" font-size="11">曲面离散</text>
+      <rect x="440" y="40" width="120" height="52" rx="8" fill="#d97706" fill-opacity="0.14" stroke="#d97706" />
+      <text x="500" y="62" font-weight="700">④ 光照</text>
+      <text x="500" y="80" font-size="11">顶点光强+插值</text>
+      <rect x="584" y="40" width="128" height="52" rx="8" fill="#059669" fill-opacity="0.14" stroke="#059669" />
+      <text x="648" y="62" font-weight="700">⑤ 纹理</text>
+      <text x="648" y="80" font-size="11">查表 × 漫反射率</text>
+      <path d="M 132 66 h 16 M 276 66 h 16 M 420 66 h 16 M 564 66 h 16" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.6" />
+      <text x="360" y="122" font-size="11.5" fill="currentColor" fill-opacity="0.75">几何阶段：变换、投影、裁剪　→　光栅阶段：片元、深度测试、着色　→　帧缓冲</text>
+    </g>
+  </svg>
+  <p>
+    考点映射：<strong>光栅化</strong>对应第 ③→④ 步之间的“把几何形状转换成像素（片元）并执行屏幕空间坐标变换”；<strong>GPU</strong>
+    是显卡核心，在管线中负责几何变换（顶点处理）与光栅化渲染（片元绘制）。
+  </p>
+</figure>
+
+<h3>1.2 显示器件与帧缓冲（p.11–22）</h3>
+<ul>
+  <li>
+    <strong>CRT 的五个组成部分（p.11）：</strong>电子枪、偏转系统、荫罩板、荧光粉层、玻璃外壳。彩色 CRT 有红、绿、蓝三支电子枪；电子束经聚焦、加速后轰击荧光粉，靠余辉维持亮度，刷新频率 ≥ 60 Hz 才不闪烁（常用 85 Hz）。
+  </li>
+  <li>
+    <strong>分辨率：</strong>1024×768 表示水平 1024 个像素、垂直 768 个像素；同样大小的屏幕，分辨率越高像素越小。
+  </li>
+  <li>
+    <strong>光栅扫描（p.12–13）：</strong>电子束自左上角沿水平方向从左到右匀速扫描，到行末回扫到下一行左端，扫完整屏形成光栅。光栅扫描显示器是<strong>画点设备</strong>，只能用靠近理想直线的像素点集近似表示。
+  </li>
+  <li>
+    <strong>荫罩板（p.13）：</strong>靠近荧光屏前方、凿有许多小孔的低膨胀钢板，保证三支电子束只轰击与之对应的 RGB 荧光点；Sony 特丽珑用荫栅（aperture grille）与“单枪三束”。
+  </li>
+  <li>
+    <strong>帧缓冲器（p.14–16）：</strong>显示存储器中存放每像素颜色信息的连续内存区域，用<strong>位面</strong>与屏幕像素一一对应；帧缓冲是数字设备，需经<strong>数模转换器（DAC）</strong>把数字量变为模拟信号驱动显示器。
+  </li>
+  <li>
+    <strong>LCD（p.18–19）：</strong>液晶是介于固态与液态之间、具有规则性分子排列的有机化合物；在电场作用下液晶分子旋转，像闸门一样阻隔或透过光线；利用两个偏振方向互相垂直的偏振片 + 彩色滤光片产生颜色。LCD
+    的优点：体积小、重量轻、无闪烁、无辐射；缺点：视角较窄、寿命较短。
+  </li>
+  <li>
+    <strong>三维立体显示（p.19–22）：</strong>人眼瞳孔相距约 <strong>6–7 cm</strong>，左右眼看到的图像存在差异，称为<strong>双目视差图</strong>，其中包含深度提示信息。方法有立体双图（裸眼“对眼”）、红青互补色立体眼镜、偏振光眼镜、视差屏障式裸眼立体显示器。
+  </li>
+  <li>
+    <strong>图形软件标准（p.23）：</strong>1985 年 ISO 批准的第一个图形软件标准是图形核心系统 <strong>GKS</strong>（二维；三维扩充 GKS-3D 于 1988 年批准）；1986 年公布第二个标准 <strong>PHIGS</strong>（后扩充为 PHIGS+，增加三维表面明暗处理）；事实标准有 <strong>OpenGL</strong>（Khronos 组织制定并维护）与 <strong>Direct3D</strong>（微软 DirectX 的 3D 绘图接口）。
+  </li>
+</ul>
+
+<details class="image-example" open>
+  <summary>计算 · 帧缓冲容量 W×H×b/8 字节（p.15–16）</summary>
+  <p>
+    设屏幕分辨率 \(W \times H\)，每像素用 \(b\) 位表示颜色，则帧缓冲容量为
+    \[ \text{容量} = \frac{W \times H \times b}{8}\ \text{字节} \]
+  </p>
+  <div class="review-table-scroll" role="region" aria-label="帧缓冲容量例题" tabindex="0">
+    <table class="review-figure-table">
+      <thead>
+        <tr>
+          <th>显示模式（1024×768）</th>
+          <th>位面数 / DAC</th>
+          <th>可表示颜色数</th>
+          <th>帧缓冲容量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>黑白显示器</td>
+          <td>1 位面 / 1 位 DAC</td>
+          <td>2 色</td>
+          <td>1024×768×1 bit = <strong>96 KB</strong></td>
+        </tr>
+        <tr>
+          <td>灰度显示器（256 级灰度）</td>
+          <td>8 位面 / 8 位 DAC</td>
+          <td>\(2^8\) = 256 级</td>
+          <td>1024×768×8 bit = <strong>768 KB</strong></td>
+        </tr>
+        <tr>
+          <td>真彩色显示器（RGB 各 8 位）</td>
+          <td>24 位面 / 三支 8 位 DAC</td>
+          <td>\(2^{24}\) = 16 777 216 色</td>
+          <td>1024×768×8×3 bit = <strong>2.25 MB</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    单位换算按 \(1\,\text{KB}=1024\,\text{B}\)、\(1\,\text{MB}=1024\,\text{KB}\)。若用颜色索引表（调色板），把位面号作为索引查表，可在不增加位面的情况下扩展颜色数（p.16，如 30 位深彩色）。
+  </p>
+</details>
+
+<h3>1.3 发展史关键年份（p.8–11）</h3>
+<div class="review-table-scroll" role="region" aria-label="图形学发展史时间线" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>年份</th>
+        <th>事件</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1950</td>
+        <td>MIT 旋风一号（Whirlwind I）配备第一台 CRT 显示器，“被动式”图形学</td>
+      </tr>
+      <tr>
+        <td>1957</td>
+        <td>SAGE 半自动地面防空系统试运行，光笔选取图形，“主动式”图形学雏形</td>
+      </tr>
+      <tr>
+        <td>1960</td>
+        <td>波音公司 Hudson 与 Fetter 提出“计算机图形学”术语</td>
+      </tr>
+      <tr>
+        <td>1963</td>
+        <td>Sutherland 完成 Sketchpad 博士论文，交互式图形学诞生（1988 年获图灵奖）</td>
+      </tr>
+      <tr>
+        <td>1964 / 1968</td>
+        <td>Coons 提出插值四条边界的曲面；Bezier 提出曲线曲面理论并用于 UNISURF</td>
+      </tr>
+      <tr>
+        <td>1969 / 1974</td>
+        <td>ACM 成立 SIGGRAPH；1974 年举办第一次年会</td>
+      </tr>
+      <tr>
+        <td>1970 / 1971 / 1975 / 1977</td>
+        <td>Bouknight 光反射模型；Gouraud 光强插值；Phong 法向插值；Blinn 中分向量</td>
+      </tr>
+      <tr>
+        <td>1978 / 1980 / 1982</td>
+        <td>Blinn 凹凸映射；Whitted 光线跟踪；Cook-Torrance 光照模型</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="2"
+  data-explain="第 3 版第 11 页：CRT 主要由电子枪、偏转系统、荫罩板、荧光粉层和玻璃外壳五部分组成。"
+>
+  <p class="quiz-q">01 按第 3 版教材，CRT 的主要组成部分是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-crt" value="0" />电子枪、偏转系统、液晶层、背光源、玻璃外壳</label>
+    <label><input type="radio" name="cg-q-crt" value="1" />电子枪、聚焦系统、偏转系统、荧光粉层、玻璃外壳</label>
+    <label><input type="radio" name="cg-q-crt" value="2" />电子枪、偏转系统、荫罩板、荧光粉层、玻璃外壳</label>
+    <label><input type="radio" name="cg-q-crt" value="3" />电子枪、荫罩板、液晶层、荧光粉层、背光源</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="液晶本身不自发光（需背光源），也不使用阴极射线管；点距越小越清晰，观测角度越大越好。"
+>
+  <p class="quiz-q">02（真题）关于液晶显示器（LCD），以下说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-lcd" value="0" />材料可自发光</label>
+    <label><input type="radio" name="cg-q-lcd" value="1" />观测角度越大越好</label>
+    <label><input type="radio" name="cg-q-lcd" value="2" />点距越大越好</label>
+    <label><input type="radio" name="cg-q-lcd" value="3" />需要阴极射线管</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="打印机把计算机中的图形输出到纸上，属于图形输出设备；键盘、鼠标、扫描仪、数字化仪属于输入设备。"
+>
+  <p class="quiz-q">03（真题）打印机属于何种图形系统？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-printer" value="0" />图形输入设备</label>
+    <label><input type="radio" name="cg-q-printer" value="1" />图形输出设备</label>
+    <label><input type="radio" name="cg-q-printer" value="2" />图形处理器</label>
+    <label><input type="radio" name="cg-q-printer" value="3" />图形交换设备</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="手机、电脑屏幕等发光体使用 RGB 加色系统；HSV 是基于人眼的颜色模型，XYZ 是 CIE 色度系统，LCD 是显示器类型而非颜色空间。"
+>
+  <p class="quiz-q">04（真题）常见的手机屏幕显示画面采用的是以下何种颜色空间？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-cs" value="0" />LCD</label>
+    <label><input type="radio" name="cg-q-cs" value="1" />RGB</label>
+    <label><input type="radio" name="cg-q-cs" value="2" />HSV</label>
+    <label><input type="radio" name="cg-q-cs" value="3" />XYZ</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="3"
+  data-explain="GPU 是显卡（图形处理器）的核心部件，在管线中负责顶点处理与片元处理，在深度学习中用于大规模并行矩阵运算。"
+>
+  <p class="quiz-q">05（真题）GPU 是哪种图形系统中重要的组成部分？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-gpu" value="0" />CCD</label>
+    <label><input type="radio" name="cg-q-gpu" value="1" />显示器</label>
+    <label><input type="radio" name="cg-q-gpu" value="2" />CPU</label>
+    <label><input type="radio" name="cg-q-gpu" value="3" />显卡</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:intro -->
+<h2 id="raster">第 3 章 基本图元的扫描转换</h2>
+<p>
+  <mark class="review-highlight">图形的光栅化</mark>就是在像素点阵中确定最佳逼近于理想图元的像素点集，并用指定颜色显示的过程（p.72）；与按扫描线顺序绘制结合时称为<strong>扫描转换</strong>。显示器是画点设备，直线只能用一组<strong>离理想直线最近的离散像素</strong>表示。
+</p>
+
+<h3 id="cg-line">3.1 直线的扫描转换（p.72–79）</h3>
+<ul>
+  <li>
+    <strong>主位移方向（p.73）：</strong>比较 \(|\Delta x|\) 与 \(|\Delta y|\)：\(|\Delta x| &gt; |\Delta y|\) 取
+    \(x\) 方向为主位移方向；\(|\Delta x| = |\Delta y|\) 两者皆可；\(|\Delta x| &lt; |\Delta y|\) 取 \(y\)
+    方向。主位移方向每次 \(\pm 1\)，另一方向走 0 或 1，靠误差项判定。第一象限含第 1、2 两个八分象限，课本默认推导
+    \(0 &lt; k &lt; 1\) 的第 1 个八分象限。
+  </li>
+  <li>
+    <strong>DDA 数值微分法（p.73–75）：</strong>由微分方程的有限差分近似 \(y_{i+1}=y_i+k\) 得到，属<strong>增量算法</strong>（每一步用前一步加增量）。沿主位移方向每次加 1，另一方向累加 \(k\)，再
+    \(\text{ROUND}(y)=\text{int}(y+0.5)\) 取整。缺点：含浮点运算且取整费时，不便于硬件实现。
+  </li>
+  <li>
+    <strong>Bresenham 算法（p.75–76）：</strong>1965 年为数字绘图仪提出，只用<strong>整数</strong>加减与移位。浮点版：\(d_0=0\)，\(d_{i+1}=d_i+k\)，\(d\ge 0.5\) 时 \(y\) 走一步并 \(d\leftarrow d-1\)；令 \(e=d-0.5\) 消去小数，\(e_0=-0.5\)，\(e_{i+1}\ge 0\) 时取 \((x_i+1,y_i+1)\) 且 \(e\leftarrow e-1\)。
+  </li>
+  <li>
+    <strong>整数 Bresenham（p.76）：</strong>令 \(e=2\Delta x\cdot(d-0.5)\)，得
+    \[ e_0=-\Delta x,\qquad e_{i+1}=e_i+2\Delta y \]
+    当 \(e_{i+1}\ge 0\) 时下一像素取 \((x_i+1,\ y_i+1)\)，同时把 \(e_{i+1}\) 更新为
+    \(e_{i+1}-2\Delta x\)；否则取 \((x_i+1,\ y_i)\)。例题 3-1 用到的判定式“\(e\ge 0\)”就出自这里。
+  </li>
+  <li>
+    <strong>中点算法（p.76–79）：</strong>1967 年 Pitteway 提出、1984 年 Aken 改进。设隐函数
+    \(F(x,y)=y-kx-b\)，直线上的点 \(F=0\)、上方 \(F&gt;0\)、下方 \(F&lt;0\)；把两候选像素连线的<strong>中点</strong>
+    \(M(x_i+1,\ y_i+0.5)\) 代入构造判别式 \(d=F(M)\)：\(d&lt;0\) 取上方像素 \(P_u\)，\(d&gt;0\) 取下方像素
+    \(P_d\)，\(d=0\) 时等距、约定取 \(P_d\)。整数化后 \(d_0=\Delta x-2\Delta y\)，增量分别为
+    \(2\Delta y-2\Delta x\)（\(d&lt;0\)）与 \(2\Delta y\)（\(d&gt;0\)）。<strong>对直线，中点算法与 Bresenham
+    算法产生同样的像素点集（p.73）。</strong>
+  </li>
+</ul>
+
+<h3 id="cg-circle">3.2 圆与椭圆的扫描转换（p.79–88）</h3>
+<ul>
+  <li>
+    <strong>简单方程画圆（p.79–80）：</strong>直角坐标 \(y=\sqrt{R^2-x^2}\) 要开方，且 \(x\) 靠近 \(R\)
+    时像素间断大；极坐标 \(x=R\cos\theta,\ y=R\sin\theta\) 要三角函数，效率低但间断小。
+  </li>
+  <li>
+    <strong>八分法画圆（p.80）：</strong>圆有 \(x=0\)、\(y=0\)、\(x=y\)、\(x=-y\) 四条对称轴，把圆分成 8
+    等份；只计算第一象限内编号 ① 的一个八分圆弧，再由对称性一次生成其余 7 个点：\((x,y)\to(y,x)\to(y,-x)\to(x,-y)\to(-x,-y)\to(-y,-x)\to(-y,x)\to(-x,y)\)。
+  </li>
+  <li>
+    <strong>中点画圆（p.80–83）：</strong>隐函数 \(F(x,y)=x^2+y^2-R^2\)，圆上 \(F=0\)、圆外
+    \(F&gt;0\)、圆内 \(F&lt;0\)。八分圆弧上 \(x\) 为主位移方向，候选为 \(P_d(x_i+1,y_i)\) 与
+    \(P_{dd}(x_i+1,y_i-1)\)，中点 \(M(x_i+1,\ y_i-0.5)\)：\(d&lt;0\) 取 \(P_d\)（不减 1），\(d&gt;0\) 取
+    \(P_{dd}\)（减 1）。初始值 \(d_0=1.25-R\)，整数化（令 \(D=d-0.25\)）后
+    \[ D_0=1-R,\qquad D_{i+1}=\begin{cases}D_i+2x_i+3,& D_i&lt;0\\ D_i+2(x_i-y_i)+5,& D_i\ge 0\end{cases} \]
+  </li>
+  <li>
+    <strong>中点画椭圆（p.83–88）：</strong>四分法（用两条对称轴），隐函数
+    \(F(x,y)=b^2x^2+a^2y^2-a^2b^2\)。椭圆弧上存在<strong>临界点</strong>——法向量分量相等处
+    \(N_x=N_y\)，即 \(2b^2x=2a^2y\)。区域 I（\(N_x&lt;N_y\)）以 \(x\) 为主位移方向，区域 II（\(N_x&gt;N_y\)）以
+    \(y\) 为主位移方向，主位移方向在临界点发生切换——这是椭圆与圆最大的区别。
+  </li>
+</ul>
+
+<figure class="review-figure" aria-labelledby="cg-octant-caption">
+  <figcaption id="cg-octant-caption">八分法画圆：只算一个八分圆弧，四条对称轴生成整圆（据 p.80 图 3-15）</figcaption>
+  <svg width="360" height="300" viewBox="0 0 360 300" role="img" aria-label="圆心在原点、半径为 100 的圆，用四条对称轴分成八份，并标出一个八分圆弧上的点及其七个对称点">
+    <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1">
+      <line x1="30" y1="150" x2="330" y2="150" />
+      <line x1="180" y1="20" x2="180" y2="280" />
+      <line x1="109" y1="79" x2="251" y2="221" />
+      <line x1="251" y1="79" x2="109" y2="221" />
+    </g>
+    <circle cx="180" cy="150" r="100" fill="none" stroke="#8b5cf6" stroke-width="2.2" />
+    <path d="M 180 50 A 100 100 0 0 1 250.7 79.3" fill="none" stroke="#d97706" stroke-width="5" />
+    <g fill="#d97706">
+      <circle cx="200" cy="51.9" r="5" />
+      <circle cx="248.1" cy="100" r="5" />
+      <circle cx="248.1" cy="200" r="5" />
+      <circle cx="200" cy="248.1" r="5" />
+      <circle cx="160" cy="248.1" r="5" />
+      <circle cx="111.9" cy="200" r="5" />
+      <circle cx="111.9" cy="100" r="5" />
+      <circle cx="160" cy="51.9" r="5" />
+    </g>
+    <g font-size="12" fill="currentColor">
+      <text x="205" y="44">P(x, y)</text>
+      <text x="255" y="104">P(y, x)</text>
+      <text x="255" y="204">P(y, −x)</text>
+      <text x="205" y="268">P(x, −y)</text>
+      <text x="92" y="268">P(−x, −y)</text>
+      <text x="42" y="204">P(−y, −x)</text>
+      <text x="42" y="104">P(−y, x)</text>
+      <text x="92" y="44">P(−x, y)</text>
+    </g>
+  </svg>
+  <p>
+    橙色弧为只计算的八分圆弧。手算时先写 \((x,y)\)，再按图中顺序写出七个对称点，可避免漏画象限。注意圆的
+    \(d_0=1.25-R\) 与整数化后的 \(1-R\) 常被写成“\(1.25-R\) 取整”，答题时写清用的是哪一套。
+  </p>
+</figure>
+
+<h3 id="cg-bresenham">真题计算 · Bresenham 画线法扫描转换 (0, 0) 到 (8, 7)</h3>
+<figure class="review-figure" aria-labelledby="cg-bresenham-fig-caption">
+  <figcaption id="cg-bresenham-fig-caption">
+    Bresenham 扫描转换 (0,0) → (8,7) 的像素点阵与理想直线对照
+  </figcaption>
+  <svg width="420" height="270" viewBox="0 0 420 270" role="img" aria-label="从 (0,0) 到 (8,7) 的 Bresenham 像素点阵图，共选中 9 个像素">
+    <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1">
+      <line x1="60" y1="220" x2="380" y2="220" />
+      <line x1="60" y1="194" x2="380" y2="194" />
+      <line x1="60" y1="168" x2="380" y2="168" />
+      <line x1="60" y1="142" x2="380" y2="142" />
+      <line x1="60" y1="116" x2="380" y2="116" />
+      <line x1="60" y1="90" x2="380" y2="90" />
+      <line x1="60" y1="64" x2="380" y2="64" />
+      <line x1="60" y1="38" x2="380" y2="38" />
+      <line x1="60" y1="38" x2="60" y2="220" />
+      <line x1="100" y1="38" x2="100" y2="220" />
+      <line x1="140" y1="38" x2="140" y2="220" />
+      <line x1="180" y1="38" x2="180" y2="220" />
+      <line x1="220" y1="38" x2="220" y2="220" />
+      <line x1="260" y1="38" x2="260" y2="220" />
+      <line x1="300" y1="38" x2="300" y2="220" />
+      <line x1="340" y1="38" x2="340" y2="220" />
+      <line x1="380" y1="38" x2="380" y2="220" />
+    </g>
+    <line x1="60" y1="220" x2="380" y2="38" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 4" />
+    <g fill="#8b5cf6">
+      <circle cx="60" cy="220" r="7" />
+      <circle cx="100" cy="194" r="7" />
+      <circle cx="140" cy="168" r="7" />
+      <circle cx="180" cy="142" r="7" />
+      <circle cx="220" cy="142" r="7" fill="#d97706" />
+      <circle cx="260" cy="116" r="7" />
+      <circle cx="300" cy="90" r="7" />
+      <circle cx="340" cy="64" r="7" />
+      <circle cx="380" cy="38" r="7" />
+    </g>
+    <g font-size="11" fill="currentColor" text-anchor="middle">
+      <text x="60" y="242">0</text>
+      <text x="100" y="242">1</text>
+      <text x="140" y="242">2</text>
+      <text x="180" y="242">3</text>
+      <text x="220" y="242">4</text>
+      <text x="260" y="242">5</text>
+      <text x="300" y="242">6</text>
+      <text x="340" y="242">7</text>
+      <text x="380" y="242">8</text>
+      <text x="46" y="224">0</text>
+      <text x="46" y="198">1</text>
+      <text x="46" y="172">2</text>
+      <text x="46" y="146">3</text>
+      <text x="46" y="120">4</text>
+      <text x="46" y="94">5</text>
+      <text x="46" y="68">6</text>
+      <text x="46" y="42">7</text>
+    </g>
+    <g font-size="11" font-weight="700">
+      <text x="236" y="150" fill="#d97706">(4,3)：e+2Δy = 0，走正右</text>
+    </g>
+  </svg>
+  <p>
+    虚线为理想直线 \(y=\frac{7}{8}x\)。橙色像素是本题唯一的分歧点：在第 3 步算出 \(e+2\Delta y=0\)，真题卷面规定
+    \(e&gt;0\) 才走右上、\(e\le 0\) 走正右，故取 \((4,3)\)。
+  </p>
+</figure>
+
+<details class="image-example" open>
+  <summary>完整解答 · Δx、Δy、|k|、e₀ 与逐步判别表</summary>
+  <p>
+    <strong>已知：</strong>起点 \((0,0)\)，终点 \((8,7)\)。则 \(\Delta x=8\)，\(\Delta y=7\)，斜率
+    \(|k|=\dfrac{7}{8}&lt;1\)，主位移方向为 \(x\) 轴。
+  </p>
+  <p>
+    <strong>初始值与增量：</strong>取整数 Bresenham 的 \(e_0=-\Delta x=-8\)；每步先算
+    \(e'=e+2\Delta y=e+14\)。
+  </p>
+  <ul>
+    <li>若 \(e'&gt;0\)：往<strong>右上</strong>方向 \((x+1,\ y+1)\)，并更新 \(e\leftarrow e'-2\Delta x=e'-16\)；</li>
+    <li>若 \(e'\le 0\)：往<strong>正右</strong>方向 \((x+1,\ y)\)，误差保持 \(e\leftarrow e'\)。</li>
+  </ul>
+  <div class="review-table-scroll" role="region" aria-label="Bresenham 逐步判别表" tabindex="0">
+    <table class="review-figure-table">
+      <thead>
+        <tr>
+          <th>步</th>
+          <th>x</th>
+          <th>y</th>
+          <th>当前 e</th>
+          <th>e + 2Δy</th>
+          <th>方向与更新</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>−8</td><td>6 (&gt;0)</td><td>右上 → (1,1)，e = 6 − 16 = −10</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>−10</td><td>4 (&gt;0)</td><td>右上 → (2,2)，e = 4 − 16 = −12</td></tr>
+        <tr><td>2</td><td>2</td><td>2</td><td>−12</td><td>2 (&gt;0)</td><td>右上 → (3,3)，e = 2 − 16 = −14</td></tr>
+        <tr><td>3</td><td>3</td><td>3</td><td>−14</td><td>0 (≤0)</td><td>正右 → (4,3)，e = 0</td></tr>
+        <tr><td>4</td><td>4</td><td>3</td><td>0</td><td>14 (&gt;0)</td><td>右上 → (5,4)，e = 14 − 16 = −2</td></tr>
+        <tr><td>5</td><td>5</td><td>4</td><td>−2</td><td>12 (&gt;0)</td><td>右上 → (6,5)，e = 12 − 16 = −4</td></tr>
+        <tr><td>6</td><td>6</td><td>5</td><td>−4</td><td>10 (&gt;0)</td><td>右上 → (7,6)，e = 10 − 16 = −6</td></tr>
+        <tr><td>7</td><td>7</td><td>6</td><td>−6</td><td>8 (&gt;0)</td><td>右上 → (8,7)，e = 8 − 16 = −8</td></tr>
+        <tr><td>8</td><td>8</td><td>7</td><td>−8</td><td>—</td><td>到达终点，结束</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>最终像素序列：</strong>(0,0)、(1,1)、(2,2)、(3,3)、(4,3)、(5,4)、(6,5)、(7,6)、(8,7)，共 9 个像素。
+  </p>
+  <p>
+    <strong>口径提醒：</strong>课本整数 Bresenham 写的是“\(e_{i+1}\ge 0\) 时走 (x+1, y+1)”，第 3 步
+    \(e+2\Delta y=0\) 会取 \((4,4)\)，序列为 …(3,3)、(4,4)、(5,4)…；真题卷面写明“e&gt;0 往右上、e≤0
+    往正右”，故答 \((4,3)\)。两种画法端点相同、都自洽，<mark class="review-highlight">答题以卷面给的判据为准</mark>。
+  </p>
+</details>
+
+<div
+  class="quiz-container"
+  data-correct="2"
+  data-explain="光栅化把变换后的几何图元离散化为屏幕空间像素/片元集合；顶点处理只管坐标变换，片元处理负责着色与深度测试。"
+>
+  <p class="quiz-q">06（真题）将几何形状转换成像素（片元）执行屏幕空间坐标变换的过程叫做？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-raster" value="0" />顶点处理</label>
+    <label><input type="radio" name="cg-q-raster" value="1" />片元处理</label>
+    <label><input type="radio" name="cg-q-raster" value="2" />光栅化处理</label>
+    <label><input type="radio" name="cg-q-raster" value="3" />像素化处理</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="Bresenham 的关键是把误差项整数化，只用整数加减与移位即可完成递推，避免了浮点除法和取整。"
+>
+  <p class="quiz-q">07 Bresenham 画线法优于 DDA 的根本原因是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-bres" value="0" />像素点更少</label>
+    <label><input type="radio" name="cg-q-bres" value="1" />误差项整数化，只用整数运算</label>
+    <label><input type="radio" name="cg-q-bres" value="2" />不用判断主位移方向</label>
+    <label><input type="radio" name="cg-q-bres" value="3" />能画出更粗的直线</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<h2 id="antialias">第 3 章 反走样与 Wu 算法</h2>
+<p>
+  <mark class="review-highlight">走样是连续量离散化的必然产物，只能减轻、不能消除</mark>。斜线出现锯齿不是“画错了”，而是像素亮度相同、面积不为零造成的失真。
+</p>
+<ul>
+  <li>
+    <strong>走样（p.88）：</strong>用离散量表示连续量而引起的失真。只有水平线、垂直线和 45° 斜线才不会走样。
+  </li>
+  <li>
+    <strong>反走样分类（p.89）：</strong>硬件方法提高显示器分辨率（受工艺与成本限制）；软件方法有两类——①
+    <strong>超采样算法</strong>：在高分辨率下采样，再在低分辨率下绘制；②
+    <strong>加权区域采样</strong>：把像素看作有限区域，按距离、面积或体积加权调节像素亮度，使边界产生模糊感。
+  </li>
+  <li>
+    <strong>简化模型（p.90）：</strong>直线简化为宽度为零的理想直线，像素简化为间距为 1 的小圆；直线经过每一列时覆盖上下两个像素，按各像素被覆盖的面积（到理想直线的距离）分配亮度。
+  </li>
+  <li>
+    <strong>Wu 算法（p.91–92）：</strong>1991 年 Wu Xiaolin 提出，基于<strong>空间混色原理</strong>——人眼对区域颜色的识别取该区域颜色的平均值。对理想直线上的每一点，同时用<strong>两个不同亮度的相邻像素</strong>表示：距离交点近的像素亮度小（更接近直线色），远的亮度大（更接近背景色），两像素亮度之和为 1。
+  </li>
+  <li>
+    <strong>误差递推（p.92）：</strong>设 \(e\) 为网格交点到下方像素中心的距离，初值 \(e_0=0\)；沿主位移方向每递增 1 像素，\(e\leftarrow e+k\)。当 \(e\ge 1\) 时 \(y\) 方向走一步，\(e\leftarrow e-1\)。编程关键就是递推这个距离误差项。
+  </li>
+  <li>
+    <strong>彩色直线反走样（p.92）：</strong>设直线（前景）颜色 \(C_f(r,g,b)\)、背景颜色 \(C_b(r,g,b)\)，\(e\) 为交点到下方像素的距离，则下方像素亮度为 \(C=(C_f-C_b)\cdot e+C_b\)，上方像素为
+    \(C=(C_f-C_b)\cdot(1-e)+C_b\)。
+  </li>
+</ul>
+
+<figure class="review-figure" aria-labelledby="cg-wu-caption">
+  <figcaption id="cg-wu-caption">Wu 反走样：一个交点用上下两个像素按距离加权（据 p.91 图 3-39）</figcaption>
+  <svg width="430" height="210" viewBox="0 0 430 210" role="img" aria-label="Wu 反走样示意图：理想直线穿过像素列，交点到下方像素距离为 e，下方像素亮度 e，上方像素亮度 1-e">
+    <g stroke="currentColor" stroke-opacity="0.2" fill="none">
+      <rect x="40" y="50" width="60" height="60" />
+      <rect x="100" y="50" width="60" height="60" />
+      <rect x="160" y="50" width="60" height="60" />
+      <rect x="220" y="50" width="60" height="60" />
+      <rect x="280" y="50" width="60" height="60" />
+      <rect x="40" y="110" width="60" height="60" />
+      <rect x="100" y="110" width="60" height="60" />
+      <rect x="160" y="110" width="60" height="60" />
+      <rect x="220" y="110" width="60" height="60" />
+      <rect x="280" y="110" width="60" height="60" />
+    </g>
+    <line x1="30" y1="150" x2="370" y2="70" stroke="#8b5cf6" stroke-width="2.2" />
+    <g fill="#d97706">
+      <rect x="100" y="50" width="60" height="60" fill-opacity="0.28" />
+      <rect x="100" y="110" width="60" height="60" fill-opacity="0.72" />
+      <rect x="220" y="50" width="60" height="60" fill-opacity="0.62" />
+      <rect x="220" y="110" width="60" height="60" fill-opacity="0.38" />
+    </g>
+    <g fill="none" stroke="#d97706" stroke-width="1.6">
+      <circle cx="130" cy="80" r="9" />
+      <circle cx="130" cy="140" r="9" />
+      <circle cx="250" cy="80" r="9" />
+      <circle cx="250" cy="140" r="9" />
+      <circle cx="130" cy="107" r="5" fill="#8b5cf6" stroke="none" />
+      <circle cx="250" cy="107" r="5" fill="#8b5cf6" stroke="none" />
+    </g>
+    <g font-size="12" fill="currentColor">
+      <text x="142" y="104">e</text>
+      <text x="142" y="128" fill="#d97706">1−e</text>
+      <text x="90" y="186" font-size="11">下方像素亮度 = e</text>
+      <text x="216" y="186" font-size="11">上方像素亮度 = 1 − e</text>
+      <text x="332" y="66" font-size="11" fill="#8b5cf6">理想直线</text>
+    </g>
+  </svg>
+  <p>
+    若背景取白、直线取黑：像素离交点越近越黑（亮度值越小），越远越接近背景（亮度值越大）。实际应用中 2 像素宽的直线反走样效果更好。
+  </p>
+</figure>
+
+<div
+  class="quiz-container"
+  data-correct="3"
+  data-explain="走样是用离散量表示连续量引起的失真，是连续图形离散为像素图像后的必然产物；反走样只能减轻，不能完全消除。"
+>
+  <p class="quiz-q">08 关于走样，下列说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-alias" value="0" />走样只出现在水平线</label>
+    <label><input type="radio" name="cg-q-alias" value="1" />提高分辨率可完全消除走样</label>
+    <label><input type="radio" name="cg-q-alias" value="2" />走样是绘图软件计算错误造成的</label>
+    <label><input type="radio" name="cg-q-alias" value="3" />走样是离散量表示连续量引起的失真</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="0"
+  data-explain="Wu 反走样采用空间混色原理，用两个相邻像素共同表示直线上的一个点，并根据像素到理想直线的距离调节亮度。"
+>
+  <p class="quiz-q">09 Wu 反走样算法的核心做法是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-wu" value="0" />用两个相邻像素按距离调节亮度</label>
+    <label><input type="radio" name="cg-q-wu" value="1" />只画一个像素并提高分辨率</label>
+    <label><input type="radio" name="cg-q-wu" value="2" />把直线改成水平线或垂直线</label>
+    <label><input type="radio" name="cg-q-wu" value="3" />用多边形填充代替直线绘制</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:raster -->
+<h2 id="filling">第 4 章 多边形填充</h2>
+<p>
+  填充的输入是<strong>顶点表示法</strong>，输出要的是<strong>点阵表示法</strong>；两者之间的转换就是多边形的光栅化。本章主线是“一条扫描线上求交 → 排序 → 配对 → 着色”四步，以及围绕它做的两种加速。
+</p>
+
+<h3>4.1 多边形的定义与表示（p.97–99）</h3>
+<ul>
+  <li>
+    <strong>定义（p.97）：</strong>多边形是由折线段组成的平面封闭图形，由有序顶点集 \(P=\{P_0,P_1,\dots,P_{n-1}\}\) 与有向边集
+    \(E=\{E_i=P_iP_{i+1}\}\) 定义，\(P_n=P_0\) 保证闭合。
+  </li>
+  <li>
+    <strong>凸多边形（p.98）：</strong>任意两顶点间的连线都在多边形之内，所有内角小于 180°。
+  </li>
+  <li>
+    <strong>凹多边形（p.98）：</strong>任意两顶点间的连线有不在多边形内部的部分，至少有一个内角大于 180°。
+  </li>
+  <li>
+    <strong>环（p.98）：</strong>多边形内部包含另外的多边形。规定每条有向边左侧为内部，则外轮廓逆时针、内轮廓顺时针。
+  </li>
+  <li>
+    <strong>顶点表示法（p.98）：</strong>用顶点序列描述。直观、占内存少、易于几何变换，但没指出哪些像素在多边形内，<strong>不能直接填充</strong>；对应线框模型。
+  </li>
+  <li>
+    <strong>点阵表示法（p.98）：</strong>用内部像素点集描述。丢失了几何信息，但便于直接用帧缓冲设置颜色，是<strong>填充所需的表示形式</strong>；对应表面模型。
+  </li>
+</ul>
+
+<h3>4.2 着色模式与马赫带（p.99–101）</h3>
+<ul>
+  <li>
+    <strong>平面着色（p.99）：</strong>取多边形任意一个顶点的颜色填充整个内部，内部单一颜色。
+  </li>
+  <li>
+    <strong>光滑着色（p.99–100）：</strong>内部任一点颜色由各顶点颜色做<strong>双线性插值</strong>得到，又称 Gouraud
+    着色。插值顺序：先沿边插值出扫描线两端 D、E 的颜色，再沿扫描线插值出跨度内任一点 F 的颜色。
+  </li>
+  <li>
+    <strong>马赫带效应（p.101）：</strong>1868 年 Mach 发现。相邻矩形块亮度轻微跳变时，边界处亮度对比度被视觉系统放大：一侧看到更亮的线、另一侧看到更暗的线。它是<strong>心理现象而非物理现象</strong>，会使平面着色的多边形边界特别明显，解决方法是改用光滑着色。
+  </li>
+</ul>
+
+<h3>4.3 边界像素处理规则（p.101–104）</h3>
+<ul>
+  <li>
+    <strong>左闭右开：</strong>填充跨度内的像素，但<strong>不填充每条扫描线上最右的那个像素</strong>，避免相邻多边形共享边界被重复着色。
+  </li>
+  <li>
+    <strong>下闭上开：</strong>最后一条扫描线 \(y=y_{\max}\) 不填充，即边在 \(y_{\max}\) 处即被删除。
+  </li>
+  <li>
+    课本以 <code>FillSolidRect()</code> 为例：它填充左边界和下边界，不填充右边界和上边界。所有扫描转换算法对“&lt;、&gt;、≤、≥”都十分敏感。
+  </li>
+</ul>
+
+<h3>4.4 三角形光栅化（p.104–110）</h3>
+<ul>
+  <li>
+    <strong>标准算法（p.104）：</strong>先按 \(y\) 递增排序顶点 \(P_0,P_1,P_2\)，把普通三角形拆成<strong>平顶三角形</strong>与<strong>平底三角形</strong>。顶点 \(P_1\) 所在扫描线与主边 \(P_0P_2\) 的交点为 \(P\)，比较 \(P_x\) 与 \(P_{1x}\) 判定左／右三角形。扫描线每上移一单位，交点 \(x\) 增量为斜率倒数 \(m=1/k\)。
+  </li>
+  <li>
+    <strong>Bresenham 边标志算法（p.105–106，Ackland &amp; Weste 1981）：</strong>两步——①
+    <strong>打标志</strong>：用 Bresenham 把三条边离散成标志点，存入 Left[] 和 Right[] 数组（用叉积
+    \(N=P_0P_2\times P_0P_1\) 的 \(z\) 分量正负判定左、右三角形）；②
+    <strong>填充</strong>：逐条扫描线，把一对标志点之间的像素按双线性插值颜色填充。特别适合硬件实现，不需要维护有效边表。
+  </li>
+  <li>
+    <strong>重心坐标算法（p.107–110）：</strong>把三角形内一点 \(P\) 与三个顶点连成三个子三角形，用面积比（重心坐标
+    \(\alpha,\beta,\gamma\)，满足 \(\alpha+\beta+\gamma=1\)）插值颜色；三边方程可直接给出重心坐标，适合并行硬件。
+  </li>
+</ul>
+
+<h3>4.5 有效边表算法（p.110–116）</h3>
+<ol>
+  <li><strong>求交：</strong>计算当前扫描线与多边形各<strong>有效边</strong>的交点横坐标。</li>
+  <li><strong>排序：</strong>把所有交点按 \(x\) 坐标递增排列。</li>
+  <li><strong>配对：</strong>相邻两个交点配成一对，每对代表扫描线与多边形相交的一个跨度（span）。</li>
+  <li><strong>着色：</strong>把跨度内的像素置为填充色（按“左闭右开”处理右端点）。</li>
+</ol>
+<ul>
+  <li>
+    <strong>有效边（p.111）：</strong>与当前扫描线相交的边。扫描线由边的低端点向高端点移动时，交点 \(x\) 每次加斜率倒数
+    \(m=1/k\)。
+  </li>
+  <li>
+    <strong>有效边表 AET 的结点（p.112）：</strong>\(x\)（当前交点）、\(y_{\max}\)（该边高端点的扫描线号，用于判断何时删除）、\(m\)（\(x\) 的增量，即斜率倒数）、指针 next。AET 按 \(x\) 递增排列。
+  </li>
+  <li>
+    <strong>边表 ET 与桶表（p.112–115）：</strong>桶表按扫描线顺序管理边的出现位置，边存放在其<strong>低端点</strong>所在扫描线的桶里，桶内按 \(x\) 递增、\(x\) 相等时按 \(m\) 递增排序。边表在结构上就是“边低端点处的有效边表”，可共用同一结点类。<strong>水平边的 \(m=\infty\)，建边表时不考虑。</strong>
+  </li>
+  <li>
+    <strong>删除规则（p.112）：</strong>下一条扫描线 \(y\) 与某边的 \(y_{\max}\) 相等时，按“<strong>下闭上开</strong>”删除该边。
+  </li>
+</ul>
+
+<div class="review-table-scroll" role="region" aria-label="填充算法对比" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>算法</th>
+        <th>核心思想</th>
+        <th>优缺点 / 考点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>有效边表算法（p.110）</td>
+        <td>维护 ET 与 AET，逐条扫描线求交、排序、配对、着色</td>
+        <td>每像素只访问一次、可做光滑着色；维护与排序各种表的开销大。可处理凸、凹、环</td>
+      </tr>
+      <tr>
+        <td>边填充算法（p.117）</td>
+        <td>Ackland 与 Weste 提出：对每条边，把交点<strong>右侧</strong>全部像素取补色，在包围盒内做</td>
+        <td>利用取补性质（取补两次恢复原色）；内部取补奇数次显示为填充色。效率受边右侧像素数影响</td>
+      </tr>
+      <tr>
+        <td>区域填充（p.120）</td>
+        <td>从区域内的<strong>种子像素</strong>出发把颜色扩展到整个连通域</td>
+        <td>四邻接点／八邻接点对应四连通域／八连通域；八连通算法可填四连通域，反之不行</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li>
+    <strong>种子填充（p.121–123）：</strong>边界表示用边界填充算法（BoundaryFill），内点表示用泛填充算法（FloodFill）。递归实现受系统栈深度限制，只能填约 50×50
+    像素；工程上用<strong>堆栈</strong>（后进先出）：种子入栈 → 栈顶出栈并着色 → 按“左上右下”（八连通再加四个对角）把符合条件的邻接像素入栈。还有扫描线种子填充，一次压入一整段。
+  </li>
+</ul>
+
+<h3 id="cg-scanline">真题简答与填空 · 扫描线四步骤与顶点交点计数</h3>
+<details class="image-example" open>
+  <summary>简答（本卷简答 2）：一条扫描线上多边形的填充可分为哪几个步骤？</summary>
+  <ol>
+    <li><strong>求交</strong>：计算扫描线与多边形各有效边的交点横坐标（边连贯性：\(x_{i+1}=x_i+m=x_i+1/k\)）。</li>
+    <li><strong>排序</strong>：把所有交点按 \(x\) 坐标递增顺序排序。</li>
+    <li><strong>配对</strong>：相邻两个交点两两配对，每对界定一个位于多边形内部的跨度。</li>
+    <li><strong>着色</strong>：用填充色写入跨度内的全部像素，右端点按“左闭右开”不填。</li>
+  </ol>
+  <p>答满四步并写出“交点按 x 递增排序”“左闭右开”这两个关键词即可拿满分。</p>
+</details>
+
+<figure class="review-figure" aria-labelledby="cg-vertex-caption">
+  <figcaption id="cg-vertex-caption">真题图 1 的多边形与 6 个顶点处的交点计数（据本卷填空 2）</figcaption>
+  <svg width="470" height="250" viewBox="0 0 470 250" role="img" aria-label="多边形 P1 到 P6 与三条扫描线示意图，并标注各顶点交点计数 1、1、1、2、1、2">
+    <g stroke="currentColor" stroke-opacity="0.14">
+      <line x1="30" y1="55" x2="440" y2="55" />
+      <line x1="30" y1="90" x2="440" y2="90" />
+      <line x1="30" y1="150" x2="440" y2="150" />
+      <line x1="30" y1="190" x2="440" y2="190" />
+      <line x1="30" y1="215" x2="440" y2="215" />
+      <line x1="60" y1="30" x2="60" y2="230" stroke-dasharray="2 6" />
+      <line x1="130" y1="30" x2="130" y2="230" stroke-dasharray="2 6" />
+      <line x1="255" y1="30" x2="255" y2="230" stroke-dasharray="2 6" />
+      <line x1="330" y1="30" x2="330" y2="230" stroke-dasharray="2 6" />
+      <line x1="390" y1="30" x2="390" y2="230" stroke-dasharray="2 6" />
+    </g>
+    <line x1="20" y1="55" x2="450" y2="55" stroke="#8b5cf6" stroke-opacity="0.5" stroke-dasharray="5 4" />
+    <line x1="20" y1="90" x2="450" y2="90" stroke="#d97706" stroke-opacity="0.6" stroke-dasharray="5 4" />
+    <line x1="20" y1="150" x2="450" y2="150" stroke="#059669" stroke-opacity="0.55" stroke-dasharray="5 4" />
+    <line x1="20" y1="215" x2="450" y2="215" stroke="#8b5cf6" stroke-opacity="0.5" stroke-dasharray="5 4" />
+    <polygon
+      points="130,90 60,90 85,150 255,215 390,190 330,55"
+      fill="#8b5cf6"
+      fill-opacity="0.12"
+      stroke="#8b5cf6"
+      stroke-width="2.2"
+    />
+    <g fill="#8b5cf6">
+      <circle cx="130" cy="90" r="5.5" fill="#d97706" />
+      <circle cx="60" cy="90" r="5.5" fill="#d97706" />
+      <circle cx="85" cy="150" r="5.5" fill="#059669" />
+      <circle cx="255" cy="215" r="5.5" />
+      <circle cx="390" cy="190" r="5.5" fill="#059669" />
+      <circle cx="330" cy="55" r="5.5" />
+    </g>
+    <g font-size="11.5" fill="currentColor">
+      <text x="138" y="82" fill="#d97706" font-weight="700">P1 → 1</text>
+      <text x="24" y="84" fill="#d97706" font-weight="700">P2 → 1</text>
+      <text x="36" y="168" fill="#059669" font-weight="700">P3 → 1</text>
+      <text x="248" y="240" font-weight="700">P4 → 2（局部极小）</text>
+      <text x="398" y="204" fill="#059669" font-weight="700">P5 → 1</text>
+      <text x="338" y="46" font-weight="700">P6 → 2（局部极大）</text>
+    </g>
+  </svg>
+  <p>
+    <strong>判定规则：</strong>扫描线过顶点时，看该顶点相邻两条边的另一端在扫描线的哪一侧——
+    <mark class="review-highlight">异侧（单调顶点）计 1；同侧（局部极值）计 2（或按“计 0”约定，只要成对）；水平边不入边表，其两个端点各自按剩下的那条边计 1</mark>。
+  </p>
+</figure>
+
+<details class="image-example" open>
+  <summary>填空 2 详解 · 为什么是 P1=1、P2=1、P3=1、P4=2、P5=1、P6=2</summary>
+  <p>按 \(y\) 从高到低排：\(P_6\) 最高；\(P_1\) 与 \(P_2\) 同高，连成一条<strong>水平边 P1P2</strong>；\(P_3\) 次之；\(P_5\) 再次；\(P_4\) 最低。</p>
+  <ul>
+    <li><strong>P1</strong>：一边水平（P1P2，不计），另一边 P1P6 朝上 → 只贡献 1 个交点。</li>
+    <li><strong>P2</strong>：一边水平（不计），另一边 P2P3 朝下 → 1 个交点。</li>
+    <li><strong>P3</strong>：P2 在上、P4 在下，两端点在扫描线<strong>异侧</strong> → 1 个交点。</li>
+    <li><strong>P4</strong>：P3、P5 都在上方，<strong>同侧（局部极小）</strong> → 2 个交点。</li>
+    <li><strong>P5</strong>：P4 在下、P6 在上，异侧 → 1 个交点。</li>
+    <li><strong>P6</strong>：P1、P5 都在下方，<strong>同侧（局部极大）</strong> → 2 个交点。</li>
+  </ul>
+  <p>
+    校验：扫描线 \(y=y_{P1}=y_{P2}\) 上 P1 与 P2 合计 1+1=2 个交点，为偶数，正好配对；经过 P4、P6 的扫描线各 2 个交点，为偶数。若采用“极值计 0”的约定，则 P4=0、P6=0，配对结果不变。
+  </p>
+</details>
+
+<div
+  class="quiz-container"
+  data-correct="2"
+  data-explain="点阵表示法用内部像素点集描述多边形，便于直接设置帧缓冲颜色，是填充所需的表示形式；顶点表示法信息完整但不能直接填充。"
+>
+  <p class="quiz-q">10 多边形填充所需要的表示形式是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-poly" value="0" />顶点表示法</label>
+    <label><input type="radio" name="cg-q-poly" value="1" />参数表示法</label>
+    <label><input type="radio" name="cg-q-poly" value="2" />点阵表示法</label>
+    <label><input type="radio" name="cg-q-poly" value="3" />线框表示法</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="水平边的斜率为 0、斜率倒数 m 无穷大，它本身就是扫描线，因此建边表时不考虑；其两个端点各按另一条非水平边计 1 个交点。"
+>
+  <p class="quiz-q">11 扫描线算法中，水平边如何处理？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-edge" value="0" />放进边表，按 m=0 处理</label>
+    <label><input type="radio" name="cg-q-edge" value="1" />不放进边表，其端点各按另一条边计 1</label>
+    <label><input type="radio" name="cg-q-edge" value="2" />当作两条边分别求交</label>
+    <label><input type="radio" name="cg-q-edge" value="3" />按 m=∞ 参与排序</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="0"
+  data-explain="边界标志算法分两步：先把多边形边界经过的像素打上标志（置标志），再逐行扫描，用布尔标志量 inside 指示当前点是否在内部，值为真时填充。"
+>
+  <p class="quiz-q">12 边界标志算法中，用哪个量指示当前点状态？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-flag" value="0" />布尔标志量 inside，每遇边界翻转一次</label>
+    <label><input type="radio" name="cg-q-flag" value="1" />当前点的颜色值</label>
+    <label><input type="radio" name="cg-q-flag" value="2" />当前边的斜率</label>
+    <label><input type="radio" name="cg-q-flag" value="3" />扫描线号 y</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:filling -->
+
+<h2 id="transform">第 5 章 二维变换与裁剪</h2>
+<p>
+  <mark class="review-highlight">变换顺序不可交换</mark>：矩阵乘法不满足交换律，复合变换必须按实际作用顺序左乘（列向量约定）或右乘（行向量约定）。做题时先把每一步写成矩阵，再连乘，最后用一个点验算。
+</p>
+<!-- REPLAY_FIGURE:graphics-transform -->
+
+<h3>5.1 齐次坐标与基本变换（p.126–132）</h3>
+<ul>
+  <li>
+    <strong>齐次坐标（p.127）：</strong>用 \(n+1\) 维向量表示 \(n\) 维向量。二维点 \(P(x,y)\) 的齐次坐标为
+    \((wx,wy,w)\)，\(w=1\) 时是规范化齐次坐标。引入后变换可统一写成矩阵相乘 \(P'=PT\)（课本用行向量右乘）。
+  </li>
+  <li>
+    <strong>变换矩阵的分块（p.128）：</strong>\(3\times3\) 矩阵的四个子块分别负责：比例／旋转／反射／错切、平移、投影、整体比例变换。
+  </li>
+  <li>
+    <strong>物体变换与坐标变换（p.128）：</strong>物体变换是同一矩阵作用于物体全部顶点、坐标系不动；坐标变换是坐标系改变而物体不动，两者变换矩阵互为逆矩阵。
+  </li>
+</ul>
+
+<div class="review-table-scroll" role="region" aria-label="二维基本变换矩阵" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>基本变换（行向量右乘 \(P'=PT\)）</th>
+        <th>3×3 变换矩阵 T</th>
+        <th>坐标效果</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>平移 \((T_x,T_y)\)</td>
+        <td>\(\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\T_x&amp;T_y&amp;1\end{bmatrix}\)</td>
+        <td>\((x+T_x,\ y+T_y)\)</td>
+      </tr>
+      <tr>
+        <td>比例 \((S_x,S_y)\)，相对原点</td>
+        <td>\(\begin{bmatrix}S_x&amp;0&amp;0\\0&amp;S_y&amp;0\\0&amp;0&amp;1\end{bmatrix}\)</td>
+        <td>\((S_xx,\ S_yy)\)</td>
+      </tr>
+      <tr>
+        <td>绕原点逆时针旋转 \(\beta\)</td>
+        <td>\(\begin{bmatrix}\cos\beta&amp;\sin\beta&amp;0\\-\sin\beta&amp;\cos\beta&amp;0\\0&amp;0&amp;1\end{bmatrix}\)</td>
+        <td>\((x\cos\beta-y\sin\beta,\ x\sin\beta+y\cos\beta)\)</td>
+      </tr>
+      <tr>
+        <td>关于 \(x\) 轴反射</td>
+        <td>\(\begin{bmatrix}1&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;1\end{bmatrix}\)</td>
+        <td>\((x,\ -y)\)</td>
+      </tr>
+      <tr>
+        <td>关于 \(y\) 轴反射</td>
+        <td>\(\begin{bmatrix}-1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}\)</td>
+        <td>\((-x,\ y)\)</td>
+      </tr>
+      <tr>
+        <td>沿 \(x\) 方向错切（\(b=\tan\theta\)）</td>
+        <td>\(\begin{bmatrix}1&amp;0&amp;0\\b&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}\)</td>
+        <td>\((x+by,\ y)\)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  <strong>仿射变换（p.132）：</strong>\(x'=a_{11}x+a_{12}y+a_{13}\)，\(y'=a_{21}x+a_{22}y+a_{23}\)，即坐标是原坐标的线性函数加常数。平移、比例、旋转、反射、错切都是仿射变换的特例；仿射变换保持平行性、有限点映射为有限点。
+</p>
+
+<h3>5.2 复合变换与绕任意参考点旋转（p.133–136）</h3>
+<ul>
+  <li>
+    <strong>复合变换（p.133）：</strong>\(P'=P\cdot T_1\cdot T_2\cdots T_n=P\cdot T\)，注意相乘顺序与变换顺序一致（行向量右乘），<strong>不可交换</strong>。
+  </li>
+  <li>
+    <strong>绕任意参考点（p.133）：</strong>比例与旋转是相对参考点的变换，要写成复合变换：<strong>先平移到原点 → 旋转／比例 → 再平移回去</strong>。以点
+    \(Q\) 为参考：\(T = T_{\text{移}}\cdot R_\beta\cdot T_{\text{反移}}\)（行向量约定）。
+  </li>
+  <li>
+    <strong>绕任意方向（p.134–136）：</strong>先把该方向旋转到与坐标轴重合，变换后再反向旋转还原。
+  </li>
+</ul>
+
+<h3>5.3 窗口、视区与窗视变换（p.136–141）</h3>
+<ul>
+  <li>
+    <strong>常用坐标系（p.136–139）：</strong>世界坐标系 WCS（实数域、右手系）、用户／局部坐标系 UCS、观察坐标系 VCS、屏幕坐标系 SCS（实数域二维，原点在屏幕中心）、设备坐标系 DCS（整数域，原点在左上角、单位是像素）、规格化设备坐标系 NDCS（规格化到 [0,1]）。
+  </li>
+  <li>
+    <strong>窗口与视区（p.139）：</strong>在<strong>观察坐标系</strong>中定义显示内容的矩形区域称为<strong>窗口</strong>（裁剪的参照物）；在<strong>屏幕坐标系</strong>中定义输出图形的矩形区域称为<strong>视区</strong>。二者大小可以不同，一个屏幕可定义多个视区。
+  </li>
+  <li>
+    <strong>窗视变换（p.139–141）：</strong>窗口左下角移到原点 → 比例缩放到视区大小 → 反平移到视区左下角。比例系数
+    \(s_x=\dfrac{x_{v\max}-x_{v\min}}{x_{w\max}-x_{w\min}}\)，\(s_y=\dfrac{y_{v\max}-y_{v\min}}{y_{w\max}-y_{w\min}}\)。
+  </li>
+</ul>
+
+<h3>5.4 直线段裁剪（p.141–147）</h3>
+<ul>
+  <li>
+    <strong>Cohen-Sutherland 编码裁剪（p.141–144）：</strong>窗口四边把平面分成 9 个区域，每个端点赋 4 位区域码
+    \(RC\)：第 1 位 \(C_L\)（左，\(x&lt;x_{wL}\)）、第 2 位 \(C_R\)（右，\(x&gt;x_{wR}\)）、第 3 位
+    \(C_B\)（下，\(y&lt;y_{wB}\)）、第 4 位 \(C_T\)（上，\(y&gt;y_{wT}\)），在处理程序里对应
+    <code>LEFT=1, RIGHT=2, BOTTOM=4, TOP=8</code>。
+    <ul>
+      <li><strong>简取：</strong>\(RC_0 \,|\, RC_1=0\)（两端点都在窗口内）。</li>
+      <li><strong>简弃：</strong>\(RC_0 \,\&amp;\, RC_1\ne 0\)（两端点在窗口外同一侧）。</li>
+      <li><strong>求交：</strong>其余情况按左、右、下、上的固定顺序求交，用交点替换窗口外的端点并重新编码，循环直到简取或简弃。</li>
+    </ul>
+    与上／下边界 \(y=y_w\) 求交：\(x=x_0+(x_1-x_0)\dfrac{y_w-y_0}{y_1-y_0}\)；与左／右边界 \(x=x_w\) 求交：\(y=y_0+(y_1-y_0)\dfrac{x_w-x_0}{x_1-x_0}\)。
+  </li>
+  <li>
+    <strong>中点分割裁剪（p.144–145）：</strong>思想与 Cohen-Sutherland 相同，但对第 3 种情况不求交点，而是用二分法不断取中点把线段对分，对每段重复“简取／简弃”，直到每段完全在窗口内或完全在窗口外。只用加法与移位，易于硬件实现。中点
+    \(P_m=\left(\dfrac{x_0+x_1}{2},\dfrac{y_0+y_1}{2}\right)\)。
+  </li>
+  <li>
+    <strong>Liang-Barsky 参数裁剪（p.145–147）：</strong>把直线段写成参数方程
+    \[ P(t)=P_0+t(P_1-P_0),\quad 0\le t\le 1 \]
+    把“与窗口求交”转化为“解一组不等式求参数区间”：裁剪条件统一为 \(p_k t\le q_k\)（\(k=1,2,3,4\) 依次对应左、右、下、上边界），
+    \(p_k&lt;0\) 时交点在起点一侧、更新 \(t_0=\max(t_0,q_k/p_k)\)；\(p_k&gt;0\) 时交点在终点一侧、更新
+    \(t_1=\min(t_1,q_k/p_k)\)；最后若 \(t_0\le t_1\) 则保留区间 \([t_0,t_1]\) 内的部分。
+  </li>
+  <li>
+    <strong>多边形裁剪（p.148–150）：</strong>直接对每条边做直线裁剪会把封闭多边形切成开口折线，必须补上窗口边界段。
+    <strong>Sutherland-Hodgman 逐边裁剪算法</strong>用窗口四条边（顺序无关，通常左、右、下、上）依次裁剪多边形，输出仍是顶点序列；对每条边看起点、终点的内外关系共 4
+    种情形：外→内保存交点与终点、内→内保存终点、内→外保存交点、外→外不保存。输出为凸多边形时正确；凹多边形可能产生多余连线，此时应先把凹多边形分割为凸多边形，或改用
+    Weiler-Atherton 算法。
+  </li>
+</ul>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="Liang-Barsky 以直线段的参数方程 P(t)=P0+t(P1-P0) 为基础，把二维裁剪转化为求参数 t 的一维区间；Cohen-Sutherland 用 4 位区域编码，中点分割用二分法。"
+>
+  <p class="quiz-q">13（真题）下列哪种直线段裁剪算法需要将直线段表示为参数方程？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-clip" value="0" />中点画线法</label>
+    <label><input type="radio" name="cg-q-clip" value="1" />Liang-Barsky 算法</label>
+    <label><input type="radio" name="cg-q-clip" value="2" />Cohen-Sutherland 算法</label>
+    <label><input type="radio" name="cg-q-clip" value="3" />内点表示法</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<h3 id="cg-rotate">真题计算 · 三角形绕 P(3,4) 逆时针旋转 90°</h3>
+<details class="image-example">
+  <summary>单选题（本卷 Q9）· 先沿 X 右移 8，再沿 Y 放大 3 倍，最后关于 Y 轴对称翻转，求复合矩阵</summary>
+  <p>按行向量右乘约定 \(P'=P\,T_1T_2T_3\)（课本约定）：</p>
+  <p>
+    \[ M = \begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\8&amp;0&amp;1\end{bmatrix}
+    \begin{bmatrix}1&amp;0&amp;0\\0&amp;3&amp;0\\0&amp;0&amp;1\end{bmatrix}
+    \begin{bmatrix}-1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{bmatrix}
+    = \begin{bmatrix}-1&amp;0&amp;0\\0&amp;3&amp;0\\-8&amp;0&amp;1\end{bmatrix} \]
+  </p>
+  <p>
+    换成列向量左乘，取转置即 \(\begin{bmatrix}-1&amp;0&amp;-8\\0&amp;3&amp;0\\0&amp;0&amp;1\end{bmatrix}\)，对应卷面选项
+    <strong>C</strong>。用原点 \((0,0)\) 验算：右移 8 得 \((8,0)\)，Y 放大 3 倍仍为 \((8,0)\)，关于 Y 轴对称得
+    \((-8,0)\)，与矩阵第三列一致。
+  </p>
+</details>
+
+<figure class="review-figure" aria-labelledby="cg-rotate-fig-caption">
+  <figcaption id="cg-rotate-fig-caption">△ABC 绕 P(3,4) 逆时针旋转 90° 前后的位置（本卷计算 3）</figcaption>
+  <svg width="360" height="270" viewBox="0 0 360 270" role="img" aria-label="坐标网格上展示原三角形 A(2,5) B(1,1) C(5,4) 绕 P(3,4) 逆时针旋转 90 度得到 A'(2,3) B'(6,2) C'(3,6)">
+    <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
+      <line x1="60" y1="230" x2="312" y2="230" />
+      <line x1="60" y1="198" x2="312" y2="198" />
+      <line x1="60" y1="166" x2="312" y2="166" />
+      <line x1="60" y1="134" x2="312" y2="134" />
+      <line x1="60" y1="102" x2="312" y2="102" />
+      <line x1="60" y1="70" x2="312" y2="70" />
+      <line x1="60" y1="38" x2="312" y2="38" />
+      <line x1="60" y1="38" x2="60" y2="230" />
+      <line x1="96" y1="38" x2="96" y2="230" />
+      <line x1="132" y1="38" x2="132" y2="230" />
+      <line x1="168" y1="38" x2="168" y2="230" />
+      <line x1="204" y1="38" x2="204" y2="230" />
+      <line x1="240" y1="38" x2="240" y2="230" />
+      <line x1="276" y1="38" x2="276" y2="230" />
+      <line x1="312" y1="38" x2="312" y2="230" />
+    </g>
+    <polygon points="132,70 96,198 240,102" fill="#8b5cf6" fill-opacity="0.14" stroke="#8b5cf6" stroke-width="2" />
+    <polygon points="132,134 276,166 168,38" fill="#059669" fill-opacity="0.15" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" />
+    <circle cx="168" cy="102" r="5" fill="#d97706" />
+    <g font-size="11" fill="currentColor">
+      <text x="108" y="64" fill="#8b5cf6" font-weight="700">A(2,5)</text>
+      <text x="70" y="213" fill="#8b5cf6" font-weight="700">B(1,1)</text>
+      <text x="245" y="102" fill="#8b5cf6" font-weight="700">C(5,4)</text>
+      <text x="174" y="116" fill="#d97706" font-weight="700">P(3,4)</text>
+      <text x="86" y="150" fill="#059669" font-weight="700">A'(2,3)</text>
+      <text x="280" y="172" fill="#059669" font-weight="700">B'(6,2)</text>
+      <text x="174" y="34" fill="#059669" font-weight="700">C'(3,6)</text>
+      <text x="60" y="248" text-anchor="middle">0</text>
+      <text x="96" y="248" text-anchor="middle">1</text>
+      <text x="132" y="248" text-anchor="middle">2</text>
+      <text x="168" y="248" text-anchor="middle">3</text>
+      <text x="204" y="248" text-anchor="middle">4</text>
+      <text x="240" y="248" text-anchor="middle">5</text>
+      <text x="276" y="248" text-anchor="middle">6</text>
+      <text x="45" y="234">0</text>
+      <text x="45" y="202">1</text>
+      <text x="45" y="170">2</text>
+      <text x="45" y="138">3</text>
+      <text x="45" y="106">4</text>
+      <text x="45" y="74">5</text>
+      <text x="45" y="42">6</text>
+    </g>
+  </svg>
+  <p>
+    紫实线为原三角形，绿虚线为旋转后三角形。秒验方向：\(C-P=(2,0)\xrightarrow{+90^\circ}(0,2)\Rightarrow C'=(3,6)\)。
+  </p>
+</figure>
+
+<details class="image-example" open>
+  <summary>完整解答 · 每一步变换矩阵与最终复合矩阵</summary>
+  <p><strong>第 1 步：把旋转中心 \(P(3,4)\) 平移到原点。</strong></p>
+  <p>\[ T_1=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\-3&amp;-4&amp;1\end{bmatrix} \]</p>
+  <p><strong>第 2 步：绕原点逆时针旋转 \(90^\circ\)。</strong>\(\cos90^\circ=0,\ \sin90^\circ=1\)，按行向量约定：</p>
+  <p>\[ R=\begin{bmatrix}0&amp;1&amp;0\\-1&amp;0&amp;0\\0&amp;0&amp;1\end{bmatrix} \]</p>
+  <p><strong>第 3 步：把原点平移回 \(P(3,4)\)。</strong></p>
+  <p>\[ T_2=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\3&amp;4&amp;1\end{bmatrix} \]</p>
+  <p><strong>复合矩阵（行向量右乘）：</strong></p>
+  <p>\[ M=T_1\,R\,T_2=\begin{bmatrix}0&amp;1&amp;0\\-1&amp;0&amp;0\\7&amp;1&amp;1\end{bmatrix} \]</p>
+  <p>
+    即 \((x',y')=(-y+7,\ x+1)\)。<em>若改用列向量左乘约定，各矩阵与复合矩阵均为上述矩阵的转置，即
+    \(M=\begin{bmatrix}0&amp;-1&amp;7\\1&amp;0&amp;1\\0&amp;0&amp;1\end{bmatrix}\)。</em>
+  </p>
+  <p><strong>代入三个顶点：</strong></p>
+  <ul>
+    <li>\(A(2,5)\to(-5+7,\ 2+1)=\mathbf{(2,3)}\)</li>
+    <li>\(B(1,1)\to(-1+7,\ 1+1)=\mathbf{(6,2)}\)</li>
+    <li>\(C(5,4)\to(-4+7,\ 5+1)=\mathbf{(3,6)}\)</li>
+  </ul>
+  <p>验算：三个顶点到 \(P\) 的距离不变（\(|PA|=\sqrt2\)，\(|PB|=\sqrt{13}\)，\(|PC|=2\)），且旋转前后相对矢量按 \(90^\circ\) 旋转，正确。</p>
+</details>
+<!-- REPLAY_TOPICS:transform -->
+<h2 id="projection">第 6 章 三维变换与投影</h2>
+<p>
+  现实世界是三维的，显示器是二维的，因此要用<strong>投影变换</strong>把三维降为二维。投影中心到投影面的距离为有限值时是<strong>透视投影</strong>，为无穷大时是<strong>平行投影</strong>；平行投影又分为正投影（方向垂直于投影面）与斜投影（不垂直）。
+</p>
+
+<h3>6.1 三维变换矩阵（p.153–162）</h3>
+<ul>
+  <li>
+    <strong>4×4 矩阵的分块（p.153）：</strong>左上 \(3\times3\) 子块负责比例、旋转、反射、错切；第 4 行前 3 列负责平移；第 4 列前 3 行负责投影变换；右下角元素负责整体比例变换。
+  </li>
+  <li>
+    <strong>旋转（p.155）：</strong>转角正向遵守<strong>右手螺旋法则</strong>——大拇指指向旋转轴正向，四指转向为正向。绕 \(z\) 轴的旋转矩阵与二维旋转同形，只是升到 \(4\times4\)：
+    \[ R_z(\beta)=\begin{bmatrix}\cos\beta&amp;\sin\beta&amp;0&amp;0\\-\sin\beta&amp;\cos\beta&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{bmatrix} \]
+    绕 \(x\) 轴、\(y\) 轴同理（分别在 \(yOz\)、\(zOx\) 平面内旋转）。
+  </li>
+  <li>
+    <strong>反射（p.156–157）：</strong>分关于坐标轴的反射与关于坐标平面的反射。如关于 \(xOy\) 面反射为 \((x,y,-z)\)，即 \(z\) 坐标取反。
+  </li>
+  <li>
+    <strong>复合变换（p.158–160）：</strong>绕任意参考点的变换仍是“平移→变换→反平移”；绕任意方向（向量 \(P_0P_1\)）的旋转变换要先把该方向旋转到与某坐标轴重合（先绕 \(y\) 轴转 \(\varphi\) 使方向落入坐标平面，再绕 \(x\) 轴转至与轴重合），绕轴旋转后再反向旋转还原，共 7 步矩阵相乘。
+  </li>
+  <li>
+    <strong>坐标系变换（p.160–162）：</strong>把物体从世界坐标系变换到观察坐标系，等同于物体不动而坐标系改变，变换矩阵与物体变换互为逆向理解。
+  </li>
+</ul>
+
+<h3>6.2 平行投影与三视图（p.163–169）</h3>
+<ul>
+  <li>
+    <strong>正交投影矩阵（p.163）：</strong>向 \(xOy\) 面正投影只需把 \(z\) 坐标置零，
+    \[ T_{正}=\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;1\end{bmatrix} \]
+    正投影的最大特点是<strong>投影后的尺寸与物体离视点的远近无关</strong>，常用于绘制三视图。
+  </li>
+  <li>
+    <strong>三视图（p.164–167）：</strong>视线取平行投影线，正对物体看过去，把可见边界用正投影画出的图形称为视图。正面记为 \(V\)、水平面记为 \(H\)、侧面记为 \(W\)；三视图是主视图、俯视图、侧视图的总称（另有后视图、上视图、右视图，不常用）。按第 3 版的投影约定：
+    <ul>
+      <li><strong>主视图（正视图）</strong>：向 \(yOz\) 面正投影，\(x'=0,\ y'=y,\ z'=z\)，变换矩阵
+        \(T_V=\begin{bmatrix}0&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{bmatrix}\)。</li>
+      <li><strong>俯视图</strong>：先向 \(xOz\) 面正投影（\(y'=0\)），再把 \(xOz\) 面绕 \(z\) 轴<strong>顺时针 \(90^\circ\)</strong> 旋转，使它在 \(yOz\) 平面内表示，\(T_H=T_{xOz}\,T_{Rz}\)。</li>
+      <li><strong>侧视图（左视图）</strong>：先向 \(xOy\) 面正投影（\(z'=0\)），再把 \(xOy\) 面绕 \(y\) 轴<strong>逆时针 \(90^\circ\)</strong> 旋转，\(T_W=T_{xOy}\,T_{Ry}\)。</li>
+    </ul>
+    三个变换矩阵中 \(x\) 坐标恒为 0，说明三视图都落在 \(yOz\) 平面内。三视图具有<strong>“长对正、高平齐、宽相等”</strong>的特点；它们仍彼此相连，若只用一个视区绘制，还要再对各视图施加平移（主视图平移参数 \((0,t_y,t_z)\)，俯视图、侧视图类似）把它们分开。
+  </li>
+  <li>
+    <strong>斜投影（p.167–169）：</strong>投影方向不垂直于投影面，用两个角描述：\(\alpha\)（投影方向与投影面的夹角）与 \(\beta\)。
+    <ul>
+      <li><strong>斜等测</strong>：\(\cot\alpha=1\)（\(\alpha=45^\circ\)），垂直于投影面的直线段投影长度不变。</li>
+      <li><strong>斜二测</strong>：\(\cot\alpha=\frac12\)（约 \(63.4^\circ\)），垂直于投影面的直线段投影长度减半，更符合视觉经验。</li>
+    </ul>
+  </li>
+</ul>
+
+<figure class="review-figure" aria-labelledby="cg-threeview-caption">
+  <figcaption id="cg-threeview-caption">三视图的形成与“长对正、高平齐、宽相等”（据 p.164–167 图 6-8～6-11 与式 6-36～6-38）</figcaption>
+  <svg width="620" height="250" viewBox="0 0 620 250" role="img" aria-label="三视图示意图：主视图、俯视图、侧视图的位置关系与三条对齐规则">
+    <g font-size="12" fill="currentColor">
+      <rect x="30" y="20" width="150" height="110" rx="4" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="105" y="16" text-anchor="middle" font-weight="700">主视图（V 面）</text>
+      <text x="105" y="80" text-anchor="middle" font-size="11">向 yOz 面投影：x′ = 0</text>
+      <rect x="30" y="150" width="150" height="80" rx="4" fill="#059669" fill-opacity="0.12" stroke="#059669" />
+      <text x="105" y="245" text-anchor="middle" font-weight="700">俯视图（H 面）</text>
+      <text x="105" y="195" text-anchor="middle" font-size="11">向 xOz 面投影后绕 z 轴顺时针 90°</text>
+      <rect x="250" y="20" width="110" height="110" rx="4" fill="#d97706" fill-opacity="0.12" stroke="#d97706" />
+      <text x="305" y="16" text-anchor="middle" font-weight="700">侧视图（W 面）</text>
+      <text x="305" y="80" text-anchor="middle" font-size="11">向 xOy 面投影后绕 y 轴逆时针 90°</text>
+      <line x1="30" y1="130" x2="30" y2="150" stroke="currentColor" stroke-dasharray="3 3" />
+      <line x1="105" y1="130" x2="105" y2="150" stroke="currentColor" stroke-dasharray="3 3" />
+      <line x1="180" y1="130" x2="180" y2="150" stroke="currentColor" stroke-dasharray="3 3" />
+      <line x1="360" y1="20" x2="390" y2="20" stroke="currentColor" stroke-dasharray="3 3" />
+      <line x1="360" y1="130" x2="390" y2="130" stroke="currentColor" stroke-dasharray="3 3" />
+      <text x="430" y="60" font-size="12">长对正：主↔俯 左右对齐</text>
+      <text x="430" y="82" font-size="12">高平齐：主↔侧 上下对齐</text>
+      <text x="430" y="104" font-size="12">宽相等：俯↔侧 前后尺寸相同</text>
+      <text x="430" y="134" font-size="11" fill="currentColor" fill-opacity="0.75">三个矩阵 x 坐标恒为 0 → 都在 yOz 平面内</text>
+    </g>
+  </svg>
+  <p>
+    答题提醒：这是第 3 版的投影约定（主视图投到 \(yOz\)，俯视图投到 \(xOz\) 后绕 \(z\) 轴顺时针转 \(90^\circ\)，侧视图投到 \(xOy\) 后绕 \(y\) 轴逆时针转 \(90^\circ\)），不要与机械制图习惯混用。三个视图仍会彼此相连，若用单一视区绘制还要再加平移分离。
+  </p>
+</figure>
+
+<h3>6.3 透视投影（p.169–181）</h3>
+<ul>
+  <li>
+    <strong>基本术语（p.169）：</strong>观察者的眼睛位置称为<strong>视点</strong>（观察坐标系原点）；垂直于屏幕的中心视线与屏幕的交点称为<strong>视心</strong>；视点到视心的距离称为<strong>视距</strong> \(d\)（相机中称焦距）；视点到物体的距离称为<strong>视径</strong> \(R\)。
+  </li>
+  <li>
+    <strong>三个坐标系（p.169–170）：</strong>世界坐标系（右手系，物体中心在原点）、观察坐标系（左手系，原点在视点，\(z_v\) 沿中心视线、\(x_v\) 向右、\(y_v\) 向上）、屏幕坐标系（左手系，原点在视心，\(x_s,y_s\) 与观察系同向）。
+  </li>
+  <li>
+    <strong>世界 → 观察（p.170–174）：</strong>平移把世界原点移到视点，再绕 \(z\)、\(y\)、\(x\) 旋转并做一次反射把右手系变左手系，得到观察变换矩阵 \(T_v\)。改变 \(\varphi,\theta\) 让视点在球面上转动，增大 \(R\) 物体投影变小。
+  </li>
+  <li>
+    <strong>观察 → 屏幕（p.174–176）：</strong>由相似三角形得
+    \[ x_s=\frac{d\cdot x_v}{z_v},\qquad y_s=\frac{d\cdot y_v}{z_v} \]
+    写成矩阵即透视矩阵把 \(1/d\) 放在第 4 列，透视投影变换矩阵中 \(T_{persp}\) 的元素为 \(1/d\)（投影中心在无穷远时 \(d\to\infty\)，退化为平行投影）。
+  </li>
+  <li>
+    <strong>透视投影分类（p.176–179）：</strong>不与屏幕平行的平行线投影后会汇聚于一点，称为<strong>灭点</strong>；坐标轴方向的灭点称为主灭点，最多 3 个。主灭点数由屏幕切割世界坐标轴的数目决定：
+    <ul>
+      <li><strong>一点透视</strong>：1 个主灭点——屏幕仅与一个坐标轴正交，与另外两个平行（如 \(\varphi=90^\circ,\ \theta=0^\circ\)，屏幕平行于 \(xOy\) 面）。</li>
+      <li><strong>二点透视</strong>：2 个主灭点——屏幕与两个坐标轴相交，与另一个平行。</li>
+      <li><strong>三点透视</strong>：3 个主灭点——屏幕与三个坐标轴都相交。</li>
+    </ul>
+  </li>
+  <li>
+    <strong>屏幕坐标系的透视深度（p.179–181）：</strong>透视变换后要保留伪深度坐标，使遮挡判断可以简化为比较 \(z\) 值；采用伪深度非常适合于隐藏面的剔除。
+  </li>
+</ul>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="三视图是主视图（正视图）、俯视图（侧投影到水平面后旋转）、侧视图（左视图）的总称；三个视图都落在同一个平面内。"
+>
+  <p class="quiz-q">14 工程三视图指的是哪三个视图？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-view" value="0" />主视图、俯视图、右视图</label>
+    <label><input type="radio" name="cg-q-view" value="1" />主视图、俯视图、左视图</label>
+    <label><input type="radio" name="cg-q-view" value="2" />正视图、后视图、俯视图</label>
+    <label><input type="radio" name="cg-q-view" value="3" />主视图、侧视图、仰视图</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="0"
+  data-explain="一点透视有 1 个主灭点，屏幕仅与一个坐标轴正交、与另外两个坐标轴平行；主灭点最多 3 个，对应三个坐标轴。"
+>
+  <p class="quiz-q">15 关于透视投影，下列说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-persp" value="0" />屏幕与一个坐标轴正交时为一点透视</label>
+    <label><input type="radio" name="cg-q-persp" value="1" />主灭点最多有 4 个</label>
+    <label><input type="radio" name="cg-q-persp" value="2" />平行于屏幕的平行线仍会汇聚成灭点</label>
+    <label><input type="radio" name="cg-q-persp" value="3" />透视投影下尺寸与视距无关</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:projection -->
+
+<h2 id="curves">第 7 章 自由曲线曲面</h2>
+<p>
+  工程上不用高次多项式硬拟合，而是用<strong>分段低次</strong>参数曲线拼接。Bezier 管“整体造型、几何直观”，B 样条管“局部可控、自动光滑”，两者的分水岭是<mark class="review-highlight">基函数的支撑区间</mark>。
+</p>
+
+<h3>7.1 表示形式与连续性（p.185–187）</h3>
+<ul>
+  <li>
+    <strong>三种表示（p.186）：</strong>显式 \(y=f(x)\)、隐式 \(F(x,y)=0\)、参数式
+    \(P(t)=(x(t),y(t))\)。参数式可直接进行几何变换、易于写成向量与矩阵形式，因此图形学中一般用参数方程。
+  </li>
+  <li>
+    <strong>参数连续性（p.186–187）：</strong>\(C^0\) 在结合点坐标相同；\(C^1\) 一阶导数相同；\(C^2\) 一阶、二阶导数都相同。
+  </li>
+  <li>
+    <strong>几何连续性（p.187）：</strong>只要求参数成比例而非相等。\(G^0\) 与 \(C^0\) 相同；\(G^1\) 一阶导数方向相同、大小成比例；\(G^2\) 一阶、二阶导数成比例，即<strong>曲率一致</strong>。
+  </li>
+  <li>
+    通常 \(C\) 连续能保证 \(G\) 连续，反之不成立。造型中一般只用 \(C^0/C^1\) 与 \(G^0/G^1\)。
+  </li>
+</ul>
+
+<h3>7.2 Bezier 曲线（p.187–196）</h3>
+<ul>
+  <li>
+    <strong>由来（p.187）：</strong>1959 年 Citroen 的 de Casteljau 发明，1962 年 Renault 的 Bezier
+    给出计算公式并用于 UNISURF。Bezier 的思想“<strong>面向几何而不是面向代数</strong>”。
+  </li>
+  <li>
+    <strong>定义（p.187–188）：</strong>给定 \(n+1\) 个控制点 \(P_0,\dots,P_n\)，
+    \[ P(t)=\sum_{i=0}^{n}P_i\,B_{i,n}(t),\qquad B_{i,n}(t)=C_n^i\,t^i(1-t)^{n-i},\quad t\in[0,1] \]
+    \(B_{i,n}(t)\) 就是 Bernstein 基函数，恰好是二项式 \([t+(1-t)]^n\) 的展开式。曲线次数为 \(n\)，需要
+    \(n+1\) 个顶点；工程常用二次与三次。
+  </li>
+  <li>
+    <strong>三次 Bezier（p.189）：</strong>
+    \[ P(t)=(1-t)^3P_0+3t(1-t)^2P_1+3t^2(1-t)P_2+t^3P_3 \]
+    矩阵形式
+    \[ P(t)=\begin{bmatrix}t^3&amp;t^2&amp;t&amp;1\end{bmatrix}\begin{bmatrix}-1&amp;3&amp;-3&amp;1\\3&amp;-6&amp;3&amp;0\\-3&amp;3&amp;0&amp;0\\1&amp;0&amp;0&amp;0\end{bmatrix}\begin{bmatrix}P_0\\P_1\\P_2\\P_3\end{bmatrix} \]
+  </li>
+  <li>
+    <strong>de Casteljau 递推（p.190–192）：</strong>几何作图法，逐层线性插值
+    \[ P_i^{r}(t)=(1-t)P_i^{r-1}(t)+tP_{i+1}^{r-1}(t),\qquad P_i^0=P_i \]
+    递推 \(r\) 次后 \(P_0^n(t)\) 就是曲线上参数为 \(t\) 的点。全部递推点构成一个直角三角形，最后收敛到曲线上的点。当 \(t\) 从 0 到 1、步长取 0.1 时可用 10 段折线表示曲线。
+  </li>
+  <li>
+    <strong>性质（p.192–194）：</strong>
+    <ul>
+      <li><strong>端点性质：</strong>\(P(0)=P_0\)，\(P(1)=P_n\)，曲线过首末端点。</li>
+      <li><strong>端点切矢：</strong>\(P'(0)=n(P_1-P_0)\)，\(P'(1)=n(P_n-P_{n-1})\)，首末端点切矢在控制多边形首末边上、模长为 \(n\) 倍；二阶导矢只与最前／最后的 3 个控制点有关。</li>
+      <li><strong>对称性：</strong>控制点次序颠倒，曲线形状不变、走向相反。</li>
+      <li><strong>凸包性：</strong>由 Bernstein 基的正性与权性（\(\sum B_{i,n}(t)\equiv1\)），曲线位于控制多边形构成的凸包内。</li>
+      <li><strong>几何不变性与仿射不变性：</strong>位置形状只依赖控制点；对曲线做仿射变换等于先对控制点变换再重建曲线。</li>
+      <li><strong>变差缩减性：</strong>任意直线与曲线的交点数不多于该直线与控制多边形的交点数——曲线比控制多边形更光滑。</li>
+    </ul>
+  </li>
+  <li>
+    <strong>拼接（p.194–195）：</strong>两段三次 Bezier \(P(t)\)、\(Q(t)\) 光滑拼接，要求 \(P_2,P_3(Q_0),Q_1\)
+    三点共线，且 \(P_2\) 与 \(Q_1\) 位于公共点两侧（\(G^1\) 连续）；若闭合还要求 \(P_1,P_0(Q_0?),Q_2\) 三点共线。若要求
+    \(C^1\)，则还须两侧切矢模长相等。
+  </li>
+  <li>
+    <strong>用三次 Bezier 逼近四分之一圆（p.195–196）：</strong>取控制点 \((0,1),(m,1),(1,m),(1,0)\)，由
+    \(t=\frac12\) 处的值解得 \(m=\dfrac{4(\sqrt2-1)}{3}\approx0.5523\)，称为<strong>魔术常数</strong>。四段拼接成近似圆，需 12 个控制点。注意：三次
+    Bezier <strong>不能精确</strong>表示圆弧，只有有理二次 Bezier 才能。
+  </li>
+  <li>
+    <strong>Bezier 曲面（p.196–203）：</strong>由两个方向的控制网格张量积定义，
+    \(P(u,v)=\sum\sum P_{i,j}B_{i,m}(u)B_{j,n}(v)\)；双三次 Bezier 曲面片由 \(4\times4=16\) 个控制点定义，同样具有端点、凸包、几何不变性等性质。
+  </li>
+</ul>
+
+<h3>7.3 B 样条曲线（p.204–221）</h3>
+<ul>
+  <li>
+    <strong>动机（p.204）：</strong>Bezier 的不足——控制点个数决定次数；高次时逼近程度差；基函数在 [0,1] 全支撑，<strong>不能局部修改</strong>；拼接复杂。1972 年 Gordon 与 Riesenfeld 用 B 样条基函数取代 Bernstein 基函数。
+  </li>
+  <li>
+    <strong>定义（p.204–206）：</strong>
+    \[ P(t)=\sum_{i=0}^{n}P_i\,F_{i,k}(t) \]
+    \(F_{i,k}\) 是 \(k\) 次 B 样条基函数，用 de Boor-Cox 递推定义：
+    \[ F_{i,0}(t)=\begin{cases}1,&t\in[t_i,t_{i+1})\\0,&\text{其他}\end{cases},\qquad F_{i,k}(t)=\frac{t-t_i}{t_{i+k}-t_i}F_{i,k-1}(t)+\frac{t_{i+k+1}-t}{t_{i+k+1}-t_{i+1}}F_{i+1,k-1}(t) \]
+    “B”即 <strong>Basis Spline（基样条）</strong>，因为 B 样条基是多项式样条空间具有<strong>最小支撑</strong>的一组基。
+  </li>
+  <li>
+    <strong>节点向量与定义域（p.206）：</strong>节点向量 \(T=[t_0,t_1,\dots]\) 非递减；\(n+1\) 个控制点配 \(n+1\) 个 \(k\) 次基函数，需
+    \(n+k+2\) 个节点。定义域 \(t\in[t_k,t_{n+1}]\)，共含 \(n+1-k\) 个节点区间，故 \(n+1\) 个控制点定义
+    \(n+1-k\) 段 \(k\) 次曲线。
+  </li>
+  <li>
+    <strong>局部性质（p.207）：</strong>\(k\) 次 B 样条曲线上一点至多与 \(k+1\) 个控制点有关；移动第 \(i\) 个控制点，只影响支撑区间
+    \([t_i,t_{i+k+1}]\) 内那部分曲线。
+  </li>
+  <li>
+    <strong>分类（p.207–208）：</strong>节点等距分布为<strong>均匀</strong> B 样条，任意分布为<strong>非均匀</strong> B 样条；均匀基函数呈周期性，可规范化到 \([0,1]\)。
+  </li>
+  <li>
+    <strong>二次均匀 B 样条（p.209–211）：</strong>3 个控制点定义一段抛物线；起点在 \(P_0P_1\) 边中点，终点在
+    \(P_1P_2\) 边中点，\(P(\frac12)\) 是三角形中线 \(P_1P_m\) 的中点且切线平行于 \(P(0)P(1)\)。\(n+1\) 个控制点定义
+    \(n-1\) 段，连接处 \(G^1/C^1\) 连续。
+  </li>
+  <li>
+    <strong>三次均匀 B 样条（p.212–214）：</strong>4 个控制点定义一段；起点在 \(\triangle P_0P_1P_2\)
+    底边中线上距 \(P_0\) 三分之一点，切矢平行于 \(\overline{P_0P_2}\) 且长度为其一半；\(n+1\) 个控制点定义
+    \(n-2\) 段，连接处达到<strong>二阶</strong>连续。
+  </li>
+  <li>
+    <strong>连续性对比：</strong>Bezier 是整体生成，改变一个控制点影响整条曲线；B 样条分段生成、各段自然连接，局部修改不影响远处。
+  </li>
+</ul>
+
+<div
+  class="quiz-container"
+  data-correct="3"
+  data-explain="B-Spline 全称 Basis Spline（基样条），B 代表 Basis，指 B 样条基函数具有最小支撑的性质。"
+>
+  <p class="quiz-q">16（真题）B 样条曲线曲面中“B”的含义是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-bspline" value="0" />Bernstein</label>
+    <label><input type="radio" name="cg-q-bspline" value="1" />Buffer</label>
+    <label><input type="radio" name="cg-q-bspline" value="2" />Bezier</label>
+    <label><input type="radio" name="cg-q-bspline" value="3" />Basis</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<h3 id="cg-interp">真题简答 1 · 均匀参数化二次插值与 C¹/G¹ 连续</h3>
+<details class="image-example" open>
+  <summary>给定 P₀(0,0)、P₁(110,50)、P₂(220,0)，求 t∈[0,1] 的二次插值曲线并比较 C¹ 与 G¹</summary>
+  <p><strong>（1）均匀参数化求插值曲线：</strong>3 个点在 \([0,1]\) 上均匀取节点 \(t_0=0,\ t_1=0.5,\ t_2=1\)。设
+    \(P(t)=at^2+bt+c\)：</p>
+  <ul>
+    <li>由 \(P(0)=c=(0,0)\)；</li>
+    <li>对 \(x(t)\)：\(0.25a_x+0.5b_x=110,\ a_x+b_x=220\Rightarrow a_x=0,\ b_x=220\)，即 \(x(t)=220t\)；</li>
+    <li>对 \(y(t)\)：\(0.25a_y+0.5b_y=50,\ a_y+b_y=0\Rightarrow a_y=-200,\ b_y=200\)，即 \(y(t)=-200t^2+200t\)。</li>
+  </ul>
+  <p>故插值曲线为 \(\;P(t)=(220t,\ -200t^2+200t),\ t\in[0,1]\)。检验：\(t=0.5\) 时 \(P=(110,50)\)，\(t=1\) 时
+    \(P=(220,0)\)。</p>
+  <p><strong>（2）C¹ 与 G¹ 连续的异同：</strong></p>
+  <ul>
+    <li><strong>相同点：</strong>两者在拼接点处都位置连续（\(C^0/G^0\)），且切线<strong>方向相同</strong>，视觉上光滑无折角。</li>
+    <li><strong>不同点：</strong>\(C^1\)（一阶参数连续）要求两侧一阶导矢量方向相同<strong>且模长相等</strong>，即 \(P'(1)=Q'(0)\)；\(G^1\)（一阶几何连续）只要求一阶导矢量方向相同、<strong>成比例</strong>，即 \(Q'(0)=\alpha P'(1)\ (\alpha&gt;0)\)，不要求模长相等。</li>
+    <li>因此 \(C^1\Rightarrow G^1\)，反之不一定成立。</li>
+  </ul>
+</details>
+
+<h3 id="cg-bezier">真题计算 2 · 三次 Bezier 曲线与 de Casteljau 三角形</h3>
+<figure class="review-figure" aria-labelledby="cg-decasteljau-caption">
+  <figcaption id="cg-decasteljau-caption">de Casteljau 递推三角形：P₀(8,8)、P₁(16,32)、P₂(128,64)、P₃(64,32)，取 t = 1/2</figcaption>
+  <svg width="500" height="200" viewBox="0 0 500 200" role="img" aria-label="三次 Bezier 曲线在 t=1/2 处的 de Casteljau 递推三角形，最终收敛到 (63,41)">
+    <g font-size="11.5" text-anchor="middle" fill="currentColor">
+      <rect x="20" y="18" width="90" height="30" rx="6" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="65" y="37">P₀⁰ (8, 8)</text>
+      <rect x="140" y="18" width="96" height="30" rx="6" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="188" y="37">P₁⁰ (16, 32)</text>
+      <rect x="266" y="18" width="100" height="30" rx="6" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="316" y="37">P₂⁰ (128, 64)</text>
+      <rect x="394" y="18" width="92" height="30" rx="6" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
+      <text x="440" y="37">P₃⁰ (64, 32)</text>
+      <rect x="78" y="68" width="96" height="30" rx="6" fill="#059669" fill-opacity="0.12" stroke="#059669" />
+      <text x="126" y="87">P₀¹ (12, 20)</text>
+      <rect x="204" y="68" width="96" height="30" rx="6" fill="#059669" fill-opacity="0.12" stroke="#059669" />
+      <text x="252" y="87">P₁¹ (72, 48)</text>
+      <rect x="330" y="68" width="96" height="30" rx="6" fill="#059669" fill-opacity="0.12" stroke="#059669" />
+      <text x="378" y="87">P₂¹ (96, 48)</text>
+      <rect x="140" y="118" width="98" height="30" rx="6" fill="#d97706" fill-opacity="0.12" stroke="#d97706" />
+      <text x="189" y="137">P₀² (42, 34)</text>
+      <rect x="266" y="118" width="98" height="30" rx="6" fill="#d97706" fill-opacity="0.12" stroke="#d97706" />
+      <text x="315" y="137">P₁² (84, 48)</text>
+      <rect x="196" y="164" width="112" height="30" rx="6" fill="#8b5cf6" fill-opacity="0.22" stroke="#8b5cf6" stroke-width="2" />
+      <text x="252" y="183" font-weight="700">P₀³ = (63, 41)</text>
+    </g>
+    <g stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2">
+      <line x1="65" y1="48" x2="115" y2="68" />
+      <line x1="188" y1="48" x2="138" y2="68" />
+      <line x1="188" y1="48" x2="240" y2="68" />
+      <line x1="316" y1="48" x2="264" y2="68" />
+      <line x1="316" y1="48" x2="366" y2="68" />
+      <line x1="440" y1="48" x2="390" y2="68" />
+      <line x1="126" y1="98" x2="176" y2="118" />
+      <line x1="252" y1="98" x2="202" y2="118" />
+      <line x1="252" y1="98" x2="302" y2="118" />
+      <line x1="378" y1="98" x2="328" y2="118" />
+      <line x1="189" y1="148" x2="240" y2="164" />
+      <line x1="315" y1="148" x2="264" y2="164" />
+    </g>
+  </svg>
+  <p>
+    附带细分性质：左斜边 \((8,8),(12,20),(42,34),(63,41)\) 与右斜边 \((63,41),(84,48),(96,48),(64,32)\)
+    分别是原曲线在 \([0,\tfrac12]\) 与 \([\tfrac12,1]\) 上的新控制顶点。
+  </p>
+</figure>
+
+<details class="image-example" open>
+  <summary>完整解答 · 逐层取中点，算出 t = 1/2 处的点</summary>
+  <p><strong>第 1 层（相邻控制点取中点）：</strong></p>
+  <ul>
+    <li>\(P_0^1=\frac{P_0+P_1}{2}=\left(\frac{8+16}{2},\frac{8+32}{2}\right)=(12,20)\)</li>
+    <li>\(P_1^1=\frac{P_1+P_2}{2}=\left(\frac{16+128}{2},\frac{32+64}{2}\right)=(72,48)\)</li>
+    <li>\(P_2^1=\frac{P_2+P_3}{2}=\left(\frac{128+64}{2},\frac{64+32}{2}\right)=(96,48)\)</li>
+  </ul>
+  <p><strong>第 2 层：</strong></p>
+  <ul>
+    <li>\(P_0^2=\frac{P_0^1+P_1^1}{2}=(42,34)\)</li>
+    <li>\(P_1^2=\frac{P_1^1+P_2^1}{2}=(84,48)\)</li>
+  </ul>
+  <p><strong>第 3 层：</strong>\(P_0^3=\frac{P_0^2+P_1^2}{2}=\left(\frac{42+84}{2},\frac{34+48}{2}\right)=\mathbf{(63,\ 41)}\)。</p>
+  <p>
+    <strong>用 Bernstein 基验算：</strong>\(t=\frac12\) 时四个基函数值为 \(\frac18,\frac38,\frac38,\frac18\)，
+    \[ P\left(\tfrac12\right)=\frac18\left[(8,8)+3(16,32)+3(128,64)+(64,32)\right]=\frac18(504,328)=\mathbf{(63,41)} \]
+  </p>
+</details>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="圆周曲率 κ=1/R，半径越大曲率越小，因此半径 8 的圆周曲率小于半径 3 的圆周。"
+>
+  <p class="quiz-q">17（真题）半径为 3 的圆周和半径为 8 的圆周的曲率相比，哪个曲率小？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-kappa" value="0" />半径 3 的圆周</label>
+    <label><input type="radio" name="cg-q-kappa" value="1" />半径 8 的圆周</label>
+    <label><input type="radio" name="cg-q-kappa" value="2" />两者相等</label>
+    <label><input type="radio" name="cg-q-kappa" value="3" />无法比较</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:curves -->
+
+<h2 id="modeling">第 8 章 建模与消隐</h2>
+<p>
+  三维物体要“站得住”，靠的是<strong>顶点表（几何信息）＋面表（拓扑信息）</strong>；要“看得对”，靠的是<strong>消隐</strong>——隐线算法面向线框模型，隐面算法面向表面／实体模型。
+</p>
+
+<h3>8.1 数据结构与常用模型（p.225–242）</h3>
+<ul>
+  <li>
+    <strong>几何信息与拓扑信息（p.225）：</strong>几何信息描述几何元素的空间位置（坐标）；拓扑信息描述几何元素之间的连接关系。只有几何信息时表示不唯一（同样 5 个顶点可连成不同多面体），必须配合拓扑信息。边界表示法 BRep 按“体—面—边—点”层次记录。
+  </li>
+  <li>
+    <strong>三表结构（p.226）：</strong>顶点表记录顶点坐标，边表记录每条边的起止顶点索引，面表记录每个面的边索引。<strong>欧拉公式</strong>
+    \[ V+F-E=2 \]
+    立方体 \(V=8,\ F=6,\ E=12\)。
+  </li>
+  <li>
+    <strong>三种模型（p.227–228）：</strong>
+    <ul>
+      <li><strong>线框模型：</strong>只有顶点表和边表，能产生任意方向视图、保持正确投影关系；不能做明暗处理，存在二义性。</li>
+      <li><strong>表面模型：</strong>在线框模型上增加面表，可着色、加光照与纹理；仍无体积概念，不能做并、交、差运算。</li>
+      <li><strong>实体模型：</strong>明确定义表面哪一侧存在实体，表面有正反之分；面表中顶点按从外部观察的<strong>逆时针</strong>顺序排列（右手螺旋法则定外法向），相邻表面公共棱边方向相反；可做集合运算。</li>
+    </ul>
+  </li>
+  <li>
+    <strong>双表结构（p.228–230）：</strong>实际建模时只用<strong>顶点表 + 面表</strong>。实体模型下相邻面共享棱边方向相反，无法唯一确定棱边顶点顺序，因此放弃边表；缺点是每条棱边会被两个面各画一次（立方体从边表看 12 条边，从面表看是 24 条边）。
+  </li>
+  <li>
+    <strong>柏拉图多面体（p.231）：</strong>只有 5 种正多面体，均属凸多面体。对偶多面体有相同的边数 \(E\)，且一个的 \(V\) 等于另一个的 \(F\)。
+  </li>
+</ul>
+
+<div class="review-table-scroll" role="region" aria-label="柏拉图多面体几何信息" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>正多面体</th>
+        <th>顶点数 V</th>
+        <th>边数 E</th>
+        <th>面数 F</th>
+        <th>面的形状</th>
+        <th>对偶多面体</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>正四面体</td><td>4</td><td>6</td><td>4</td><td>正三角形</td><td>正四面体</td></tr>
+      <tr><td>正六面体</td><td>8</td><td>12</td><td>6</td><td>正方形</td><td>正八面体</td></tr>
+      <tr><td>正八面体</td><td>6</td><td>12</td><td>8</td><td>正三角形</td><td>正六面体</td></tr>
+      <tr><td>正十二面体</td><td>20</td><td>30</td><td>12</td><td>正五边形</td><td>正二十面体</td></tr>
+      <tr><td>正二十面体</td><td>12</td><td>30</td><td>20</td><td>正三角形</td><td>正十二面体</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  检验：每个都满足 \(V+F-E=2\)（如正十二面体 \(20+12-30=2\)）。曲面体（球、圆柱、圆锥、圆环）先用参数方程离散成经纬网格，再给出顶点表与面表（p.232–242）。
+</p>
+
+<h3>8.2 消隐算法分类（p.242–243）</h3>
+<ul>
+  <li>
+    <strong>隐线算法 vs 隐面算法：</strong>隐线算法消除不可见的边界线，主要针对线框模型，只画可见棱边；隐面算法消除不可见的表面，针对表面模型，用指定颜色填充可见表面，一般不画棱边。
+  </li>
+  <li>
+    <strong>Sutherland 的三类分法：</strong>①
+    <strong>物体空间法</strong>——在三维观察空间中按模型几何关系判断可见性，与显示器分辨率无关；②
+    <strong>图像空间法</strong>——在投影后的二维图像空间中利用帧缓冲信息判断遮挡，受分辨率限制；③
+    <strong>物像空间法</strong>——两个空间同时进行。
+  </li>
+</ul>
+
+<h3>8.3 隐线算法：背面剔除（p.243–246）</h3>
+<ul>
+  <li>
+    <strong>凸多面体：</strong>连接表面上任意两点的线段完全位于凸多面体之内，所以每个表面<strong>要么完全可见、要么完全不可见</strong>，只需判断外法向量与视向量的夹角。
+    \[ \cos\theta=\frac{N\cdot S}{|N||S|}=n\cdot s \]
+    <ul>
+      <li>\(n\cdot s&gt;0\)（\(0^\circ\le\theta&lt;90^\circ\)）：表面可见，绘制边界；</li>
+      <li>\(n\cdot s=0\)（\(\theta=90^\circ\)）：外法向量与视向量垂直，表面退化为一条直线；</li>
+      <li>\(n\cdot s&lt;0\)（\(90^\circ&lt;\theta\le180^\circ\)）：表面不可见，不绘制。</li>
+    </ul>
+    因此以 \(n\cdot s&gt;0\) 作为绘制可见表面的条件，称为<strong>背面剔除</strong>（back culling / back-face removal）。立方体从任一方向只能看到 3 个面，剔除 3 个后向面。
+  </li>
+  <li>
+    <strong>曲面体（p.246）：</strong>用三角形或四边形网格逼近曲面，对每个网格用其外法向量与视向量点积判断；球面上一点的平均外法向量可直接用该点的位置向量代替。
+  </li>
+</ul>
+
+<figure class="review-figure" aria-labelledby="cg-cull-caption">
+  <figcaption id="cg-cull-caption">背面剔除：n·s &gt; 0 的表面可见（据 p.243–245 图 8-50～8-56）</figcaption>
+  <svg width="460" height="220" viewBox="0 0 460 220" role="img" aria-label="立方体的可见面与背向面示意，标出法向量 n 与视向量 s">
+    <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M60,70 L220,70 L220,190 L60,190 Z" fill="#8b5cf6" fill-opacity="0.2" />
+      <path d="M60,70 L130,30 L290,30 L220,70" fill="#8b5cf6" fill-opacity="0.1" />
+      <path d="M220,70 L290,30 L290,150 L220,190" fill="#059669" fill-opacity="0.12" />
+    </g>
+    <g stroke="#8b5cf6" stroke-width="1.6" fill="none">
+      <line x1="140" y1="130" x2="110" y2="105" />
+      <line x1="110" y1="105" x2="118" y2="100" />
+      <line x1="110" y1="105" x2="120" y2="112" />
+      <line x1="255" y1="110" x2="330" y2="70" />
+      <line x1="330" y1="70" x2="320" y2="68" />
+      <line x1="330" y1="70" x2="324" y2="80" />
+    </g>
+    <g font-size="12" fill="currentColor">
+      <text x="88" y="160" font-weight="700">前面</text>
+      <text x="88" y="176" font-size="11">n·s &gt; 0 可见</text>
+      <text x="126" y="96" fill="#8b5cf6" font-weight="700">n</text>
+      <text x="336" y="72" fill="#8b5cf6" font-weight="700">s</text>
+      <text x="236" y="128" font-size="11" fill="#059669">侧面</text>
+      <text x="30" y="206" font-size="11">背面：n·s &lt; 0，不绘制边界</text>
+      <text x="330" y="40" font-size="11">视点</text>
+    </g>
+  </svg>
+  <p>
+    答题关键词：凸多面体表面“要么全可见、要么全不可见”；可见性判据 \(n\cdot s&gt;0\)；从任一方向只看到立方体 3 个面。
+  </p>
+</figure>
+
+<h3>8.4 隐面算法：Z-Buffer 与画家算法（p.247–252）</h3>
+<ul>
+  <li>
+    <strong>深度缓冲器算法 Z-Buffer（p.247–250）：</strong>1974 年提出，属图像空间消隐算法。需要两个缓冲器——<strong>深度缓冲器</strong>（每像素存深度值，初始化为最大深度）与<strong>帧缓冲器</strong>（存颜色，初始化为背景色）。
+    <ul>
+      <li>对每个片元 \((x,y,z)\)：若 \(z &lt; zBuffer(x,y)\)（越小越靠近视点），则把该片元颜色写入帧缓冲，并用 \(z\) 更新深度缓冲；否则丢弃。</li>
+      <li>实质是在每条视线上找离视点最近的 \(z\) 值；物体表面可按任意次序写入，<strong>无需按深度排序</strong>，有利于硬件实现；缺点是要占用大量存储单元。</li>
+      <li>面内深度可用增量法：由平面方程 \(Ax+By+Cz+D=0\) 得 \(z=\dfrac{-Ax-By-D}{C}\)，同一扫描线上 \(z\) 每像素增量为
+        \(-\dfrac{A}{C}\)，可由一步加法完成。若 \(C=0\)，表面在 \(xOy\) 面投影为直线，可不考虑。</li>
+    </ul>
+  </li>
+  <li>
+    <strong>深度排序算法／画家算法（p.251）：</strong>同时使用物体空间与图像空间的算法。先把各表面按离视点远近排序形成深度优先级表，离视点远者（\(z\) 大）在表头；再按表头到表尾顺序逐个投影绘制，后画的覆盖先画的。用队列实现。
+    <ul>
+      <li><strong>Z-Buffer 的消隐粒度是像素，画家算法的消隐粒度是多边形</strong>（因此画家算法还能画出小面轮廓线）。</li>
+      <li>Z-Buffer 是计算机图形学中最主要的消隐算法，也是 OpenGL 中唯一使用的隐面算法；实际使用时常先做背面剔除预处理。</li>
+    </ul>
+  </li>
+</ul>
+
+<div
+  class="quiz-container"
+  data-correct="0"
+  data-explain="已知线与面的位置关系时，可以据此判断哪些边界线被面遮挡，对应隐线算法（线消隐）；面消隐处理的是被遮挡的表面。"
+>
+  <p class="quiz-q">18（真题）若已知线与面的位置关系，则可做以下哪种消隐处理？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-hide" value="0" />线消隐</label>
+    <label><input type="radio" name="cg-q-hide" value="1" />面消隐</label>
+    <label><input type="radio" name="cg-q-hide" value="2" />体消隐</label>
+    <label><input type="radio" name="cg-q-hide" value="3" />结构消隐</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="2"
+  data-explain="A 正确：封闭多面体消隐时可按外法向量与视向量点积直接剔除后向面。B 错：参数曲线具有几何不变性（与坐标系无关）。C 错：图形更强调几何表示，图像才强调灰度色彩。D 错：B 样条常采用低次分段，次数并非越高越好。"
+>
+  <p class="quiz-q">19（真题）以下说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-ten" value="0" />消隐时可以直接去掉后向面</label>
+    <label><input type="radio" name="cg-q-ten" value="1" />参数曲线具有与坐标系相关的优点</label>
+    <label><input type="radio" name="cg-q-ten" value="2" />图形更强调灰度信息</label>
+    <label><input type="radio" name="cg-q-ten" value="3" />B 样条曲线的次数越高越能方便地表示曲线</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:modeling -->
+<h2 id="rendering">第 9 章 光照模型</h2>
+<p>
+  <mark class="review-highlight">光照模型算的是“到达视点的光强”</mark>。简单光照模型（ADS 模型／Blinn-Phong）＝环境光＋漫反射光＋镜面反射光三项叠加；记住三项各依赖什么，比背公式更重要。
+</p>
+
+<h3>9.1 颜色模型（p.256–261）</h3>
+<ul>
+  <li>
+    <strong>颜色与光（p.256–257）：</strong>可见光波长约 <strong>400–700 nm</strong>；光本身没有颜色，颜色是光线刺激视觉器官产生的主观印象。视网膜上的视锥细胞（约 700 万，感亮、辨色）与视杆细胞（约 1 亿以上，感暗、不辨色）。三刺激理论：三种视锥细胞分别对红（700 nm）、绿（546 nm）、蓝（436 nm）最敏感，即 RGB 三原色。
+  </li>
+  <li>
+    <strong>加色与减色（p.257–258）：</strong>RGB 是<strong>加色</strong>系统（显示器等发光体），原色相加越多越亮，等量 R+G+B 得白色；CMY 是<strong>减色</strong>系统（印刷品等反射体），用青、品红、黄吸收其补色，原色越多越暗。两种系统的原色互为补色。
+  </li>
+  <li>
+    <strong>RGB 颜色模型（p.258）：</strong>单位立方体表示，(0,0,0) 黑、(1,1,1) 白，三轴上顶点为红、绿、蓝，其余三顶点为品红、黄、青；主对角线由黑到白是灰度色（无色调）。每分量 1 字节（0–255）时共
+    \(2^{24}=16\,777\,216\) 色，称 24 位真彩色；再加 \(\alpha\) 分量得 RGBA。
+  </li>
+  <li>
+    <strong>HSV 颜色模型（p.259–260）：</strong>色调 H（0°–360°，黑色和白色无色调）、饱和度 S（颜色纯度，加白降低）、明度 V（相对明暗，加黑降低）。RGB 立方体沿主对角线看，在
+    \(R+G+B=1\) 平面上投影成正六边形，主对角线对应 V 轴，模型为底面朝上的倒置六棱锥。HSV 基于人眼配色过程，但<strong>不能直接计算光强</strong>，不适合图形学光照计算。
+  </li>
+</ul>
+
+<h3>9.2 简单光照模型（p.262–270）</h3>
+<ul>
+  <li>
+    <strong>基本假定（p.263）：</strong>光源为点光源；只考虑红、绿、蓝三种波长；物体不透明，颜色只由反射光决定；反射光分漫反射与镜面反射；物体之间的相互反射用<strong>环境光</strong>统一表示。三项合成称为 ADS 模型或 Blinn-Phong 模型：
+    \[ I = I_a + I_d + I_s \]
+    环境光与漫反射光与视点位置无关，只有镜面反射光与视点位置密切相关。
+  </li>
+  <li>
+    <strong>材质属性（p.263–265）：</strong>环境反射率 \(k_a\)、漫反射率 \(k_d\)、镜面反射率 \(k_s\) 与高光指数 \(n\)。漫反射率决定物体颜色（如 \(k_d=(1.0,0.5,0.0)\) 表示反射全部红光、一半绿光、不反射蓝光）。常见材质表：金、银、红宝石、绿宝石等。
+  </li>
+  <li>
+    <strong>环境光（p.265）：</strong>
+    \[ I_e = k_a I_a,\qquad 0&lt;k_a&lt;1 \]
+    \(I_a\) 为环境光强，\(k_a\) 为环境反射率；环境光可视为间接光照，代表场景的全局光照水平。
+  </li>
+  <li>
+    <strong>漫反射光（p.265–266）：</strong>服从 Lambert 余弦定律——反射光强与入射光和表面法线夹角 \(\theta\) 的余弦成正比：
+    \[ I_d = k_d I_p\cos\theta = k_d I_p\,(\mathbf{N}\cdot\mathbf{L}),\qquad 0\le\theta&lt;\frac{\pi}{2} \]
+    \(\theta\ge90^\circ\) 时 \(\mathbf{N}\cdot\mathbf{L}\le0\)，说明光源在背面，贡献取 0，实用写法
+    \(I_d=k_dI_p\max(\mathbf{N}\cdot\mathbf{L},0)\)。漫反射光均匀向各方向散射，与视点无关；正是漫反射使物体有颜色。
+  </li>
+  <li>
+    <strong>镜面反射光（p.266–269）：</strong>表面光滑，反射光集中在反射方向附近，形成高光。Phong 用余弦幂次经验公式：
+    \[ I_s = k_s I_p\cos^n\alpha = k_s I_p\,(\mathbf{R}\cdot\mathbf{V})^n,\qquad 0\le\alpha&lt;\frac{\pi}{2} \]
+    \(n\) 为高光指数（1–1000，光滑金属 \(n\) 大、高光斑小而亮；粗糙表面 \(n\) 小、高光斑大而散）。镜面反射光的颜色与入射光相同，故高光区只反映光源颜色，与物体颜色无关。反射向量
+    \[ \mathbf{R}=2(\mathbf{N}\cdot\mathbf{L})\mathbf{N}-\mathbf{L} \]
+  </li>
+  <li>
+    <strong>Blinn-Phong 改进（p.269–270）：</strong>用<strong>中分向量</strong>
+    \(\mathbf{H}=\dfrac{\mathbf{L}+\mathbf{V}}{|\mathbf{L}+\mathbf{V}|}\) 代替 \(\mathbf{R}\)，以
+    \(\cos\alpha\approx\mathbf{N}\cdot\mathbf{H}\) 计算半角，有
+    \[ I_s = k_s I_p\max(\mathbf{N}\cdot\mathbf{H},0)^n \]
+    因 L、V 为常向量，H 只需算一次，节省时间；高光区域比 Phong 略大，可适当加大 \(n\)（Blinn 建议 50–60）。
+  </li>
+  <li>
+    <strong>光源衰减（p.270）：</strong>点光源光强随距离 \(d\) 按二次函数倒数衰减，只对漫反射与镜面反射起作用：
+    \[ f(d)=\frac{1}{a_0+a_1d+a_2d^2} \]
+    \(a_0\) 为常数项（防止 \(d\) 很小时分母过小，并把结果限制在 1 以内）、\(a_1\) 为一次项、\(a_2\) 为二次项。多个点光源时逐光源求和。
+  </li>
+</ul>
+
+<figure class="review-figure" aria-labelledby="cg-phong-caption">
+  <figcaption id="cg-phong-caption">Phong 与 Blinn-Phong 的五个向量：N、L、R、V 与中分向量 H（据 p.267–269 图 9-15～9-21）</figcaption>
+  <svg width="420" height="230" viewBox="0 0 420 230" role="img" aria-label="光照几何示意：表面法线 N、入射光向量 L、反射向量 R、视向量 V 与中分向量 H">
+    <line x1="30" y1="170" x2="390" y2="170" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6" />
+    <circle cx="210" cy="170" r="4" fill="currentColor" />
+    <g stroke-width="1.8" fill="none">
+      <line x1="210" y1="170" x2="210" y2="60" stroke="#8b5cf6" />
+      <line x1="210" y1="170" x2="120" y2="70" stroke="#d97706" />
+      <line x1="210" y1="170" x2="300" y2="70" stroke="#059669" />
+      <line x1="210" y1="170" x2="330" y2="140" stroke="#2563eb" />
+      <line x1="210" y1="170" x2="238" y2="84" stroke="#db2777" stroke-dasharray="5 3" />
+    </g>
+    <g font-size="12" font-weight="700">
+      <text x="218" y="58" fill="#8b5cf6">N（法向量）</text>
+      <text x="44" y="58" fill="#d97706">L（指向光源）</text>
+      <text x="306" y="58" fill="#059669">R（反射方向）</text>
+      <text x="336" y="152" fill="#2563eb">V（指向视点）</text>
+      <text x="96" y="110" fill="#db2777">H（中分向量）</text>
+    </g>
+    <g font-size="11" fill="currentColor">
+      <text x="210" y="196" text-anchor="middle">N、L 决定入射角 θ；R、V 决定镜面角 α；H 平分 L 与 V</text>
+      <text x="210" y="216" text-anchor="middle" fill-opacity="0.75">漫反射与视点无关，镜面反射随视点移动而改变</text>
+    </g>
+  </svg>
+  <p>
+    漫反射 \(I_d=k_dI_p(\mathbf{N}\cdot\mathbf{L})\)（Lambert 余弦定律）；镜面反射 Phong 版
+    \(I_s=k_sI_p(\mathbf{R}\cdot\mathbf{V})^n\)、Blinn-Phong 版 \(I_s=k_sI_p(\mathbf{N}\cdot\mathbf{H})^n\)。
+    记法提醒：\(\theta\) 是 L 与 N 的夹角（入射角），\(\alpha\) 是 R 与 V 的夹角；H 与 N 的夹角是 \(\alpha/2\)，所以两个模型的高光形状略有差异。
+  </p>
+</figure>
+
+<h3>9.3 光滑着色（p.270–276）</h3>
+<ul>
+  <li>
+    <strong>顶点法向量（p.272）：</strong>每个顶点往往被多个三角形共享，要求曲面光滑时一个顶点只能有一个法向量，取共享该顶点的所有三角形面法向量的平均值（可按面积加权）后规范化。折痕处（立方体棱边、圆柱侧面与上下底面交界）不应取平均，否则会把该有的硬边抹平。
+  </li>
+  <li>
+    <strong>Gouraud 明暗处理（p.273–274）：</strong>1971 年提出，<strong>双线性光强插值</strong>。步骤：① 算顶点平均法向量 → ② 对每个顶点调用光照模型得顶点光强 → ③ 沿三角形边插值出边上每点光强 → ④ 沿扫描线插值出跨度内每点光强，再分解为 RGB。等价于“顶点着色器”。
+  </li>
+  <li>
+    <strong>Phong 明暗处理（p.274–275）：</strong>1975 年提出，<strong>双线性法向插值</strong>。步骤：① 算顶点法向量 → ② 插值得到三角形内每点的法向量（需重新规范化）→ ③ 对每个像素用法向量调用光照模型算光强。等价于“像素着色器”，计算量是 Gouraud 的 4–5 倍。
+  </li>
+</ul>
+
+<div class="review-table-scroll" role="region" aria-label="三种着色模式对比" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr>
+        <th>明暗处理</th>
+        <th>插值对象</th>
+        <th>光照计算位置</th>
+        <th>高光与代价</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Flat／平面着色</td>
+        <td>不插值，一面一色</td>
+        <td>每个面 1 次</td>
+        <td>最快，马赫带明显、边界呈片状</td>
+      </tr>
+      <tr>
+        <td>Gouraud 着色</td>
+        <td>插值<strong>光强（颜色）</strong></td>
+        <td>每个顶点 1 次</td>
+        <td>计算量小，但高光只能落在多边形顶点周围，无法落在面内</td>
+      </tr>
+      <tr>
+        <td>Phong 着色</td>
+        <td>插值<strong>法向量</strong>后再算光照</td>
+        <td>每个像素 1 次</td>
+        <td>高光可落在多边形内部，最真实，计算量 4–5 倍</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>
+  <strong>易混点（p.276）：</strong>Phong 明暗处理（Phong shading，法向插值）与 Phong 光照模型（Phong reflection model，ADS 经验模型）是两个不同概念。Phong shading 是“用 Phong reflection model 的 Phong 着色模式”。
+</p>
+
+<h3>9.4 法线变换与进阶模型（p.276–286）</h3>
+<ul>
+  <li>
+    <strong>法线变换（p.276–277）：</strong>顶点做变换时法向量也必须跟着变换；简单变换不能保证法向量仍垂直于变换后的表面（非均匀比例变换时尤其明显）。应使用变换矩阵的<strong>逆转置</strong>：
+    \(\mathbf{N}'=(\mathbf{M}^{-1})^{\mathsf T}\mathbf{N}\)。
+  </li>
+  <li>
+    <strong>Cook-Torrance 模型（p.277–281）：</strong>1982 年提出，基于微镜面理论的物理光照模型。把粗糙表面看作无数朝向各异的微小镜面，镜面反射项取
+    \[ R_s=\frac{F\,D\,G}{\pi(\mathbf{N}\cdot\mathbf{L})(\mathbf{N}\cdot\mathbf{V})} \]
+    <ul>
+      <li>\(F\)：Fresnel 项，描述每个光滑微镜面的反射光与入射光关系（常用 Schlick 近似）；</li>
+      <li>\(D\)：微镜面分布函数（Beckmann 分布），描述法线朝向 H 的微镜面占比，表面越粗糙反射越发散；</li>
+      <li>\(G\)：几何衰减因子，代表微镜面之间的遮挡。</li>
+    </ul>
+    与 Blinn-Phong 的本质区别：镜面高光颜色与材质有关（金属的反射光带材质颜色），适合绘制金属磨光表面；Blinn-Phong 认为镜面反射光就是光源色，金属看上去像塑料。
+  </li>
+  <li>
+    <strong>简单透明（p.281–283）：</strong>忽略折射，对视线上的两个表面光强做线性插值
+    \[ I = tI_A + (1-t)I_B \]
+    \(t\) 为透明度（\(t=1\) 完全透明看到后面的 B，\(t=0\) 完全不透明）。\(t\) 取曲面单位法向量的 \(z\) 分量可做非线性透明（边缘衰减）。透明物体不能直接套用 Z-Buffer，须按从后往前绘制并保留每步结果；绘制透明物体时不做背面剔除。
+  </li>
+  <li>
+    <strong>简单阴影（p.283–286）：</strong>单点位置光源下分<strong>自身阴影</strong>（物体挡住自己的某些面）与<strong>投射阴影</strong>（物体挡住光使地面另一侧无光照）。多点光源下完全被遮挡的是<strong>本影</strong>（硬阴影），部分被遮挡的是<strong>半影</strong>（软阴影）。投射阴影算法与可见面算法思路一样：从光源位置做一次消隐，从光源看不见的表面就在阴影中。
+  </li>
+</ul>
+
+<div
+  class="quiz-container"
+  data-correct="1"
+  data-explain="Phong 模型中镜面反射项 k_s·I_p·(R·V)^n 控制高光强度与金属光泽；漫反射决定粗糙表面的柔和明暗，环境光提供基础亮度。"
+>
+  <p class="quiz-q">20（真题）在 Phong 光照模型中，若要使三维模型表面呈现金属光泽并具有明显高光点，应增大哪种光的反射系数？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-phong" value="0" />环境光反射系数</label>
+    <label><input type="radio" name="cg-q-phong" value="1" />镜面反射系数</label>
+    <label><input type="radio" name="cg-q-phong" value="2" />漫反射系数</label>
+    <label><input type="radio" name="cg-q-phong" value="3" />透射系数</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="2"
+  data-explain="Gouraud 对顶点光强做双线性插值，高光只能出现在多边形顶点附近；Phong 对法向量插值后逐像素计算光照，高光可以落在多边形内部。"
+>
+  <p class="quiz-q">21 Gouraud 着色与 Phong 着色的本质区别是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-shade" value="0" />前者用平面着色，后者用光滑着色</label>
+    <label><input type="radio" name="cg-q-shade" value="1" />前者不算法向量，后者算法向量</label>
+    <label><input type="radio" name="cg-q-shade" value="2" />前者插值光强，后者插值法向量后逐像素算光照</label>
+    <label><input type="radio" name="cg-q-shade" value="3" />前者用于曲线，后者用于曲面</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<h2 id="texture">第 10 章 纹理映射</h2>
+<p>
+  纹理是物体表面的细节（花纹、线条、凹坑）。纹理映射用图像、函数或其他数据源改变表面外观。简单光照模型里能逐点变化的只有<strong>漫反射率</strong>与<strong>法向量</strong>——改变前者得到颜色纹理，改变后者得到几何纹理（凹凸）。
+</p>
+
+<h3>10.1 纹理分类与映射过程（p.289–291）</h3>
+<ul>
+  <li>
+    <strong>维数分类（p.289）：</strong>一维（线）纹理、二维（面）纹理、三维（体）纹理；最常用的是二维纹理。
+  </li>
+  <li>
+    <strong>三个空间（p.289）：</strong>纹理空间用 \((u,v)\) 表示（单位正方形），物体空间用 \((x,y,z)\) 或参数 \((u,v)\) 表示，屏幕空间用 \((x,y)\) 表示。
+  </li>
+  <li>
+    <strong>两次映射（p.290）：</strong>① 纹理空间 → 物体（参数）空间，称为表面的<strong>参数化</strong>；② 物体（参数）空间 → 屏幕空间，即<strong>透视投影</strong>。整体可理解为对图像的扭曲操作。
+  </li>
+  <li>
+    <strong>颜色纹理 vs 几何纹理（p.290–291）：</strong>颜色纹理（过程纹理、图像纹理）改变漫反射率；几何纹理（凹凸纹理）扰动物体表面法向量。纹理映射的 ADS 模型必须是<strong>像素级</strong>（PhongShader）而不是顶点级（GouraudShader）。
+  </li>
+</ul>
+
+<h3>10.2 过程纹理与参数化（p.291–296）</h3>
+<ul>
+  <li>
+    <strong>过程纹理（p.292）：</strong>用数学函数描述纹理，存储空间小、分辨率无限。棋盘函数
+    \[ T(u,v)=\begin{cases}a,&\lfloor u+b\rfloor+\lfloor v+b\rfloor\ \text{为偶数}\\ b,&\text{为奇数}\end{cases} \]
+    把棋盘纹理绑定到立方体各面、用纹理值代替漫反射率，再用 Phong 明暗处理即可（要求三个侧面贴图形成的共有小立方体同色）。
+  </li>
+  <li>
+    <strong>参数化曲面（p.292–294）：</strong>球、圆柱、圆锥、圆环都是二次曲面，只能近似展开成平面：球面按余纬角 \(\varphi\) 与经度角 \(\theta\) 线性映射到 \([0,1]\times[0,1]\)，两极处变形严重；圆柱侧面展开是长方形，除左右接缝外无变形；圆锥展开是扇形；圆环可切成两个方向上的矩形。
+  </li>
+  <li>
+    <strong>三维纹理（p.294–296）：</strong>物体空间每点直接对应三维纹理值，纹理连贯、无拼接走样。木纹用一组共轴圆柱面，按到轴线所经过的圆柱面个数奇偶取“明”“暗”，再用扰动、扭曲、倾斜三个操作打破规则感。
+  </li>
+  <li>
+    <strong>透视校正（p.296–300）：</strong>纹理坐标的线性插值是在屏幕空间做的，透视投影后会产生近大远小，导致纹理“鼓起／凹陷”。原因是纹理应绑定在观察坐标系中的三角形上，需按 \(1/z\) 做透视校正插值。
+  </li>
+</ul>
+
+<h3>10.3 图像纹理、凹凸映射与环境映射（p.300–318）</h3>
+<ul>
+  <li>
+    <strong>图像纹理（p.300–306）：</strong>读入图像后，多面体按平面作映射，曲面体按参数化后查表取色。茶壶的 32 片曲面可每片映射一幅图，也可让多个曲面片合起来映射一幅大图。
+  </li>
+  <li>
+    <strong>凹凸映射（p.306–310，Blinn 1978）：</strong>不修改几何模型，只对法向量作微小扰动。设扰动函数 \(F(u,v)\)，新表面
+    \(P'=P+F(u,v)N\)，求偏导叉积并忽略高阶项后
+    \[ N'=N+F_u(N\times P_v)+F_v(N\times P_u) \]
+    “无中生有”——表面实际仍光滑（轮廓线不变），只是明暗变化产生皱褶幻象；对不受光照的物体，法线改变没有意义。
+  </li>
+  <li>
+    <strong>高度图与法线图（p.310–313）：</strong>高度图是灰度图，黑低白高，按相邻像素差分求 \(F_u,F_v\)；法线图直接存储扰动后的法向量，RGB 三分量分别对应 \(x,y,z\) 分量，需从 \([0,1]\) 映射回 \([-1,1]\)。1996 年 Krishnamurty 与 Levoy 提出把法向量存进纹理。
+    <ul>
+      <li><strong>切线空间 TBN：</strong>T 指向纹理 \(u\) 增加方向、B 指向 \(v\) 增加方向（副切向量／副法向量）、N 为面法向量；计算光照时用 TBN 矩阵把法线从切线空间变到物体空间。切线空间保证法向量始终指向正 \(z\)，同一张法线图可用于任意朝向的表面。</li>
+    </ul>
+  </li>
+  <li>
+    <strong>视差映射（p.314–315）：</strong>除漫反射图、法线图外再用高度图，按高度缩放视向量得到偏移量，去查另一点的纹理坐标，模拟“真的发生了位移”的视差。偏置贴图（displacement mapping）则真正改变网格顶点几何，轮廓线也会凹凸；凹凸／视差贴图只是绘制时的幻象。
+  </li>
+  <li>
+    <strong>环境映射（p.315–318）：</strong>用球面（球方法映射）或立方体六面（立方体方法映射）记录周围环境，模拟镜面反射与折射效果。
+  </li>
+  <li>
+    <strong>OBJ 文件（p.318–321）：</strong>文本格式，<code>v</code> 顶点坐标、<code>vt</code> 纹理坐标、<code>vn</code> 法向量、<code>f</code> 面（用 v/vt/vn 三元组索引）。
+  </li>
+</ul>
+
+<h3>10.4 纹理反走样（p.321–323）</h3>
+<ul>
+  <li>
+    <strong>问题：</strong>屏幕大于纹理时是放大（一个纹素对应多个像素），屏幕小于纹理时是缩小（多个纹素挤进一个像素）。最近点采样会产生块状图案或摩尔纹。
+  </li>
+  <li>
+    <strong>纹理双线性内插：</strong>放大时取周围 4 个相邻纹素做双线性插值，消除块状与锯齿，代价是略微模糊，缩放比例不大时效果可接受。
+  </li>
+  <li>
+    <strong>MipMap 金字塔（1983 年 Williams 提出）：</strong>预先从原图逐级把宽高减半生成一串分辨率递减的图像；层级数
+    \[ m=\lfloor\log_2 n\rfloor+1 \]
+    （原图 256×256 时共 9 级，MipMap0 到 MipMap8）。下一级像素取上一级 4 个相邻像素颜色平均值。存储量比原图多约 \(\frac13\)（等比级数 \(1+\frac14+\frac1{16}+\cdots=\frac43\)）。渲染时离视点近用高分辨率、远处用低分辨率，消除摩尔纹。
+  </li>
+</ul>
+
+<div
+  class="quiz-container"
+  data-correct="0"
+  data-explain="法线贴图存储的是扰动后的法向量而不是高度；它只改变光照计算中的法向，不改变几何轮廓，因此茶壶的边界剪影仍是光滑的。"
+>
+  <p class="quiz-q">22 关于法线贴图（法线映射），下列说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-nmap" value="0" />扰动法向量产生凹凸幻象，不改变轮廓线</label>
+    <label><input type="radio" name="cg-q-nmap" value="1" />直接移动网格顶点，轮廓线会变凹凸</label>
+    <label><input type="radio" name="cg-q-nmap" value="2" />存储的是表面高度而不是法向量</label>
+    <label><input type="radio" name="cg-q-nmap" value="3" />必须配合 Gouraud 顶点着色器使用</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div
+  class="quiz-container"
+  data-correct="3"
+  data-explain="MipMap 预先逐级把分辨率减半，渲染时按距离选择合适层级，用来消除纹理缩小产生的摩尔纹；它比原图只多约 1/3 存储量。"
+>
+  <p class="quiz-q">23 MipMap 技术的主要作用是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-q-mip" value="0" />增加纹理的色深</label>
+    <label><input type="radio" name="cg-q-mip" value="1" />让法向量脱离切线空间</label>
+    <label><input type="radio" name="cg-q-mip" value="2" />把过程纹理换成图像纹理</label>
+    <label><input type="radio" name="cg-q-mip" value="3" />按距离选用不同分辨率层级，消除摩尔纹</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:rendering -->

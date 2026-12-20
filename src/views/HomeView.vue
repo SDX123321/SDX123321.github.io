@@ -5,14 +5,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpenCheck,
+  CalendarDays,
   Clock3,
   GraduationCap,
   LibraryBig,
+  PlayCircle,
   Search,
   Target,
   TrendingUp,
 } from 'lucide-vue-next'
 import CourseIcon from '../components/CourseIcon.vue'
+import LoadingIndicator from '../components/LoadingIndicator.vue'
+import ExamQuery from '../features/exam/ExamQuery.vue'
 import { prefersReducedMotion, waitForIntroReady } from '../composables/useBootIntro'
 import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
 import { courses } from '../data/courses'
@@ -176,6 +180,7 @@ function selectHighSchool() {
         </RouterLink>
         <nav class="home-navigation" aria-label="主导航">
           <a href="#courses">大学课程</a>
+          <RouterLink to="/classroom-replays">课堂录播笔记</RouterLink>
           <RouterLink to="/high-school" @click="selectHighSchool">高中学习站</RouterLink>
           <a href="#resources" @click="loadResources">复习资料</a>
         </nav>
@@ -185,17 +190,12 @@ function selectHighSchool() {
     <main id="main-content" tabindex="-1">
       <section class="page-container home-intro ember-hero" aria-labelledby="home-title">
         <div class="home-intro-copy">
-          <div class="home-hero-meta" data-reveal>
-            <span class="home-kicker">随想与复习 / STUDY JOURNAL</span>
-            <span class="home-issue">NO. 01</span>
-          </div>
           <h1 id="home-title" ref="heroTitle" class="home-title">
             <span class="home-title-line" data-hero-line>把知识复习</span>
             <span class="home-title-line home-title-accent" data-hero-line>得更清楚。</span>
           </h1>
           <p class="home-hero-lead" data-reveal data-reveal-delay="90">
-            大学课程笔记、江苏高考真题和复习资料，按科目整理。<br />
-            先读懂，再练习，最后把错题变成下一次复习的起点。
+            大学课程笔记、课堂录播、复习资料与江苏高考真题。
           </p>
           <form
             class="home-search ember-command"
@@ -243,7 +243,6 @@ function selectHighSchool() {
         >
           <div class="ember-index-head">
             <p class="study-index-title"><LibraryBig :size="17" aria-hidden="true" />复习索引</p>
-            <span>INDEX / 01</span>
           </div>
           <a class="study-index-entry study-index-university" href="#courses">
             <span class="study-index-icon"><BookOpenCheck :size="23" aria-hidden="true" /></span>
@@ -253,6 +252,22 @@ function selectHighSchool() {
             </span>
             <ArrowDown :size="19" aria-hidden="true" />
           </a>
+          <a class="study-index-entry" href="#exams">
+            <span class="study-index-icon"><CalendarDays :size="21" aria-hidden="true" /></span>
+            <span>
+              <strong>期末考试安排</strong>
+              <small>按班级或课程查时间、考场</small>
+            </span>
+            <ArrowDown :size="19" aria-hidden="true" />
+          </a>
+          <RouterLink class="study-index-entry" to="/classroom-replays">
+            <span class="study-index-icon"><PlayCircle :size="20" aria-hidden="true" /></span>
+            <span>
+              <strong>课堂录播</strong>
+              <small>逐课知识点 · 回看时间戳</small>
+            </span>
+            <ArrowUpRight :size="19" aria-hidden="true" />
+          </RouterLink>
           <RouterLink
             class="study-index-entry study-index-high-school"
             to="/high-school"
@@ -265,9 +280,10 @@ function selectHighSchool() {
             </span>
             <ArrowUpRight :size="19" aria-hidden="true" />
           </RouterLink>
-          <p class="ember-index-foot">READ / PRACTISE / RETURN</p>
         </nav>
       </section>
+
+      <ExamQuery />
 
       <section
         id="courses"
@@ -275,30 +291,19 @@ function selectHighSchool() {
         aria-labelledby="courses-title"
       >
         <div class="section-heading ember-section-heading" data-reveal>
-          <span class="home-section-no">01</span>
-          <div>
-            <p class="home-section-kicker">CURRICULUM / 大学期末</p>
-            <h2 id="courses-title" ref="resultsHeading" tabindex="-1">大学课程</h2>
-          </div>
+          <h2 id="courses-title" ref="resultsHeading" tabindex="-1">大学课程</h2>
           <p role="status">{{ query.trim() ? '找到 ' : '' }}{{ filteredCourses.length }} 门课程</p>
         </div>
         <div v-if="filteredCourses.length" class="home-course-grid ember-course-list">
           <RouterLink
-            v-for="(course, index) in filteredCourses"
+            v-for="course in filteredCourses"
             :key="course.id"
             v-edge-glow
             class="home-course-card ember-course-row"
             :style="{ '--course-accent': course.accent, '--course-soft': course.softAccent }"
             :to="`/courses/${course.id}`"
-            data-reveal
-            :data-reveal-delay="index * 55"
           >
-            <span class="home-course-no" aria-hidden="true">
-              {{ String(index + 1).padStart(2, '0') }}
-            </span>
-            <div class="home-course-card-top">
-              <span class="home-course-icon"><CourseIcon :name="course.icon" :size="22" /></span>
-            </div>
+            <span class="home-course-icon"><CourseIcon :name="course.icon" :size="20" /></span>
             <div class="home-course-copy">
               <h3>{{ course.name }}</h3>
               <p>{{ course.description }}</p>
@@ -306,7 +311,7 @@ function selectHighSchool() {
                 <li v-for="tag in course.tags" :key="tag">{{ tag }}</li>
               </ul>
             </div>
-            <span class="home-course-arrow"><ArrowUpRight :size="20" aria-hidden="true" /></span>
+            <span class="home-course-arrow"><ArrowUpRight :size="17" aria-hidden="true" /></span>
           </RouterLink>
         </div>
         <div v-else class="no-results">
@@ -323,16 +328,12 @@ function selectHighSchool() {
         aria-labelledby="resources-title"
       >
         <div class="section-heading ember-section-heading" data-reveal>
-          <span class="home-section-no">02</span>
-          <div>
-            <p class="home-section-kicker">ARCHIVE / 讲义与真题</p>
-            <h2 id="resources-title">复习资料</h2>
-          </div>
+          <h2 id="resources-title">复习资料</h2>
         </div>
         <component :is="resources" v-if="resources" />
         <div v-else class="home-resource-placeholder" :aria-busy="resourcesLoading">
           <p v-if="resourcesFailed" role="status">资料目录加载失败。</p>
-          <p v-else-if="resourcesLoading" role="status">正在加载资料目录…</p>
+          <LoadingIndicator v-else-if="resourcesLoading" label="正在加载资料目录" />
           <p v-else>课程讲义、真题与答案，按课程和文件类型编目。</p>
           <button
             v-if="!resourcesLoading && !resourcesFailed"
@@ -354,11 +355,7 @@ function selectHighSchool() {
         aria-labelledby="method-title"
       >
         <div class="section-heading ember-section-heading" data-reveal>
-          <span class="home-section-no">03</span>
-          <div>
-            <p class="home-section-kicker">METHOD / 复习节奏</p>
-            <h2 id="method-title">复习方法</h2>
-          </div>
+          <h2 id="method-title">复习方法</h2>
         </div>
         <ol class="home-method-grid">
           <li data-reveal>

@@ -315,20 +315,56 @@ html:has(.home-shell) { scroll-padding-top: 18px; }
 }
 .resource-search input::placeholder { color: var(--home-muted); }
 .resource-toolbar select { width: 100%; cursor: pointer; }
-.resource-count { margin-block: 12px; }
+.resource-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-block: 12px;
+}
+.resource-count { margin: 0; }
+.resource-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: var(--home-panel);
+  color: var(--home-ink);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.resource-login-btn:hover { border-color: var(--home-mint); color: var(--home-mint); }
+.resource-auth-notice {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--home-mint);
+  background: color-mix(in srgb, var(--home-mint) 9%, var(--home-panel));
+  color: var(--home-ink);
+  font-size: .82rem;
+}
 .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .resource-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
+  width: 100%;
   min-height: 78px;
   padding: 12px;
   border: 1px solid var(--home-line);
   border-radius: 9px;
   background: var(--home-panel);
   color: var(--home-muted);
+  font: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
+  appearance: none;
 }
 .resource-card:hover { border-color: var(--home-mint); }
 .resource-card small, .resource-card strong, .resource-card div > span { display: block; }

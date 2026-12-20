@@ -1,0 +1,277 @@
+<header class="replay-review-intro">
+  <h1>数据库应用期末复习</h1>
+  <p>按王珊等《数据库系统概论》第 6 版基础篇组织，覆盖绪论与三级模式、E–R 落表、关系代数与除法、SQL 高频查询模板、安全性（DAC/MAC/角色/审计）以及完整性与触发器。所有例题统一沿用 <code>Student(Sno, Sname, Sdept)</code>、<code>Course(Cno, Cname, Cpno, Ccredit)</code>、<code>SC(Sno, Cno, Grade)</code> 经典选课库。</p>
+  <nav class="image-practice" aria-label="数据库高频考点速查">
+    <a href="#db-three-schema">三级模式与两级映像</a>
+    <a href="#db-er-mapping">E–R 转关系模式</a>
+    <a href="#db-division">关系代数与除法手算</a>
+    <a href="#db-sql-templates">高频 SQL 五大模板</a>
+    <a href="#db-security-matrix">DAC vs MAC 安全控制</a>
+    <a href="#db-integrity-rules">三类完整性与触发器</a>
+  </nav>
+  <!-- REPLAY_LINK -->
+</header>
+
+<h2 id="intro">第 1 章 · 绪论与数据模型</h2>
+<p>从业务语义画学生、课程和修读联系，再决定怎样落成表。学号、课程号用来标识各自实体，<u class="review-rule">成绩属于一次具体的修读关系</u>。</p>
+
+<h3 id="db-three-schema">三级模式结构与两级数据独立性</h3>
+<figure class="review-figure" aria-labelledby="db-schema-fig-caption">
+  <figcaption id="db-schema-fig-caption">数据库三级模式结构与两级映像（逻辑独立性 vs 物理独立性）</figcaption>
+  <svg viewBox="0 0 560 215" role="img" aria-label="数据库三级模式架构图：外模式经外模式/模式映像对应模式提供逻辑独立性，模式经模式/内模式映像对应内模式提供物理独立性">
+    <g font-family="Segoe UI, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor">
+      <rect x="28" y="16" width="128" height="36" rx="6" fill="#0e7490" fill-opacity="0.14" stroke="#0e7490" />
+      <text x="92" y="38" font-weight="700">外模式 1（视图 A）</text>
+      <rect x="216" y="16" width="128" height="36" rx="6" fill="#0e7490" fill-opacity="0.14" stroke="#0e7490" />
+      <text x="280" y="38" font-weight="700">外模式 2（视图 B）</text>
+      <rect x="404" y="16" width="128" height="36" rx="6" fill="#0e7490" fill-opacity="0.14" stroke="#0e7490" />
+      <text x="468" y="38" font-weight="700">外模式 n（应用视角）</text>
+
+      <line x1="92" y1="52" x2="245" y2="88" stroke="#0e7490" stroke-width="1.4" />
+      <line x1="280" y1="52" x2="280" y2="88" stroke="#0e7490" stroke-width="1.4" />
+      <line x1="468" y1="52" x2="315" y2="88" stroke="#0e7490" stroke-width="1.4" />
+      <text x="112" y="77" font-size="10.5" fill="#0e7490" font-weight="700">外模式/模式映像</text>
+      <text x="448" y="77" font-size="10.5" fill="#0e7490" font-weight="700">→ 保证【逻辑独立性】</text>
+
+      <rect x="148" y="90" width="264" height="40" rx="6" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="1.6" />
+      <text x="280" y="114" font-weight="700">模式 / 概念模式（全局逻辑结构，唯一）</text>
+
+      <line x1="280" y1="130" x2="280" y2="164" stroke="#d97706" stroke-width="1.6" />
+      <text x="164" y="152" font-size="10.5" fill="#d97706" font-weight="700">模式/内模式映像（唯一）</text>
+      <text x="415" y="152" font-size="10.5" fill="#d97706" font-weight="700">→ 保证【物理独立性】</text>
+
+      <rect x="148" y="166" width="264" height="38" rx="6" fill="#d97706" fill-opacity="0.14" stroke="#d97706" />
+      <text x="280" y="189" font-weight="700">内模式 / 存储模式（索引、聚簇、物理存储，唯一）</text>
+    </g>
+  </svg>
+  <p>记忆口诀：<strong>外对模式保逻辑，模式对内保物理</strong>。当表新增列或改数据类型（模式变更）时，只需改外模式/模式映像，应用程序无需修改；当增加索引或换存储方式（内模式变更）时，只需改模式/内模式映像，逻辑模式不变。</p>
+</figure>
+
+<h3 id="db-er-mapping">数据模型对比与 E–R 图转关系模式</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>联系类型</th><th>E–R 转关系模式规则</th><th>选课系统实例</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1 : 1</strong></td><td>可独立成表，也可将任一方主码与联系属性并入另一方</td><td>班级与班长：在班级表中加 <code>MonitorSno</code> 外码</td></tr>
+    <tr><td><strong>1 : N</strong></td><td>将 <strong>1 方的主码</strong>与联系属性并入 <strong>N 方关系</strong>中作为外码</td><td>学院(1) — 学生(N)：在 <code>Student</code> 中加入 <code>DeptId</code></td></tr>
+    <tr><td><strong>M : N</strong></td><td><strong>必须单独建一张联系表</strong>，其主码为双方主码的组合，并包含联系自身属性</td><td>学生(M) — 选课 — 课程(N)：建 <code>SC(<u>Sno, Cno</u>, Grade)</code></td></tr>
+  </tbody>
+</table>
+<!-- REPLAY_FIGURE:database-enrollment -->
+
+<div class="quiz-container" data-correct="1" data-explain="数据物理独立性由模式/内模式映像保证：存储结构或索引变化时只需调整该映像，全局逻辑模式与应用程序都不受影响。">
+  <p class="quiz-q">01　为加速查询给选课表新增 B+ 树索引，而 SQL 应用程序无需改动，这体现了数据库的哪项特性？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-q1" value="0" />数据逻辑独立性（外模式/模式映像）</label>
+    <label><input type="radio" name="db-q1" value="1" />数据物理独立性（模式/内模式映像）</label>
+    <label><input type="radio" name="db-q1" value="2" />实体完整性</label>
+    <label><input type="radio" name="db-q1" value="3" />数据冗余度最小化</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:intro -->
+
+<h2 id="relational">第 2 章 · 关系模型与关系查询</h2>
+<p>一张关系表要先明确属性域、<mark class="review-highlight">候选码</mark>及元组语义。查询时先确定结果保留哪些列，再分析筛行、配对和<u class="review-rule">「全部满足」</u>条件，最后检查重复项及输出属性。</p>
+<ul>
+  <li><strong>码的层次辨析：</strong>能唯一标识元组的属性集称为<strong>超码</strong>；去掉任何属性都不再唯一标识的极小超码称为<strong>候选码</strong>；从中选定一个作为<strong>主码（Primary Key）</strong>；包含在任一候选码中的属性称为<strong>主属性</strong>；参照另一表主码的属性称为<strong>外码（Foreign Key）</strong>。</li>
+  <li><strong>并相容条件：</strong>执行集合运算 \(R \cup S\)、\(R - S\)、\(R \cap S\) 要求两个关系<strong>目数（列数）相同</strong>且对应列来自相同的域。</li>
+</ul>
+
+<h3 id="db-division">关系代数 8 大运算与关系除法手算</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>运算</th><th>符号</th><th>功能与易错点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>选择（行筛）</td><td>\(\sigma_F(R)\)</td><td>选出满足条件 \(F\) 的行，列数不变</td></tr>
+    <tr><td>投影（列筛）</td><td>\(\pi_A(R)\)</td><td>选出指定列并<strong>自动消除重复行</strong></td></tr>
+    <tr><td>并 / 差 / 交</td><td>\(\cup,\ -,\ \cap\)</td><td>需满足并相容；\(R \cap S = R - (R - S)\)</td></tr>
+    <tr><td>笛卡尔积</td><td>\(R \times S\)</td><td>\(m\) 行 × \(n\) 行得 \(mn\) 行，列数为两表之和</td></tr>
+    <tr><td>自然连接</td><td>\(R \bowtie S\)</td><td>按<strong>同名属性相等</strong>连接并自动去掉重复列</td></tr>
+    <tr><td>除法（全部）</td><td>\(R \div S\)</td><td>专门解决“<strong>查询选修了全部课程的学生</strong>”这类全称量词题</td></tr>
+  </tbody>
+</table>
+
+<details class="image-example" open>
+  <summary>手算经典 · 用关系代数与除法查询“选修了全部课程的学生学号”</summary>
+  <p>设投影后的选课关系为 \(R(\text{Sno}, \text{Cno}) = \pi_{\text{Sno},\text{Cno}}(\text{SC})\)，全部课程号集合为 \(S(\text{Cno}) = \pi_{\text{Cno}}(\text{Course})\)：</p>
+  <ul>
+    <li><strong>象集理解：</strong>对每个学号 \(x\)，求他在 \(R\) 中选修过的课程集合（象集 \(C_x\)）；若 \(S \subseteq C_x\)（涵盖所有课程），则 \(x\) 进入结果。</li>
+    <li><strong>关系代数表达式：</strong>\(\pi_{\text{Sno},\text{Cno}}(\text{SC}) \div \pi_{\text{Cno}}(\text{Course})\)。</li>
+    <li><strong>等价基本运算展开：</strong>\(R \div S = \pi_{\text{Sno}}(R) - \pi_{\text{Sno}}\bigl((\pi_{\text{Sno}}(R) \times S) - R\bigr)\)。含义非常直观：先算出“所有学生 × 所有课程”的理想全集，减去实际选课记录得到“缺选清单”，再从全体学生里剔除有缺选记录的学生！</li>
+  </ul>
+</details>
+
+<div class="quiz-container" data-correct="2" data-explain="自然连接是一种特殊的等值连接，要求两个关系在所有同名属性上取值相等，并在结果中去掉重复的同名属性列。">
+  <p class="quiz-q">02　关于自然连接 \(R \bowtie S\) 与一般等值连接的区别，下列说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-q2" value="0" />自然连接要求两表必须并相容</label>
+    <label><input type="radio" name="db-q2" value="1" />自然连接会保留两表所有的重复属性列</label>
+    <label><input type="radio" name="db-q2" value="2" />自然连接按同名属性等值匹配并消去重复属性列</label>
+    <label><input type="radio" name="db-q2" value="3" />自然连接等价于左外连接</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:relational -->
+
+<h2 id="sql">第 3 章 · 关系数据库标准语言 SQL</h2>
+<p>用同一套学生选课表练三类题：查高分选课、查修课人数、查未选课学生。检查联接能否漏行或复制行、空值如何比较、<u class="review-rule">分组条件落在 WHERE 还是 HAVING</u>。</p>
+<!-- REPLAY_FIGURE:database-sql -->
+<figure class="review-figure" aria-labelledby="database-join-caption">
+  <figcaption id="database-join-caption">以内连接和左连接查学生选课</figcaption>
+  <table class="review-figure-table" aria-labelledby="database-join-caption">
+    <thead>
+      <tr><th scope="col">学生</th><th scope="col">INNER JOIN</th><th scope="col">LEFT JOIN</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">张同学有选课</th><td>课程 C01</td><td>课程 C01</td></tr>
+      <tr><th scope="row">李同学无选课</th><td>无此行</td><td>保留此行，课程号为 <mark class="review-highlight">NULL</mark></td></tr>
+    </tbody>
+  </table>
+  <p>以学生表为左表、按学号连接。若要保留未匹配的学生，检查<u class="review-rule">右表的筛选条件放在 ON 还是 WHERE</u>。</p>
+</figure>
+
+<h3 id="db-sql-templates">高频 SQL 考试五大实战模板</h3>
+<details class="image-example" open>
+  <summary>模板 1–5 · 分组聚集、左连接查缺、自连接先修课、相关子查询与双重 NOT EXISTS</summary>
+  <p><strong>1. WHERE vs HAVING（查询选修人数超过 30 人且及格率高、平均分 ≥ 80 的课程）：</strong></p>
+  <pre><code>SELECT Cno, COUNT(Sno) AS StudentCount, AVG(Grade) AS AvgGrade
+FROM SC
+WHERE Grade IS NOT NULL
+GROUP BY Cno
+HAVING COUNT(Sno) &gt; 30 AND AVG(Grade) &gt;= 80
+ORDER BY AvgGrade DESC;</code></pre>
+  <p><strong>2. LEFT JOIN 查未选课学生（或用 NOT EXISTS）：</strong></p>
+  <pre><code>SELECT S.Sno, S.Sname
+FROM Student S
+LEFT JOIN SC ON S.Sno = SC.Sno
+WHERE SC.Cno IS NULL;</code></pre>
+  <p><strong>3. 自连接（查询每一门课的间接先修课，即先修课的先修课）：</strong></p>
+  <pre><code>SELECT FIRST.Cno, SECOND.Cpno AS IndirectCpno
+FROM Course FIRST, Course SECOND
+WHERE FIRST.Cpno = SECOND.Cno;</code></pre>
+  <p><strong>4. 相关子查询（查询每个学生超过他自己选修课程平均成绩的课程号）：</strong></p>
+  <pre><code>SELECT Sno, Cno
+FROM SC x
+WHERE Grade &gt;= (
+  SELECT AVG(Grade) FROM SC y WHERE y.Sno = x.Sno
+);</code></pre>
+  <p><strong>5. 双重 NOT EXISTS（查询选修了全部课程的学生——对应关系除法）：</strong></p>
+  <pre><code>SELECT Sname
+FROM Student S
+WHERE NOT EXISTS (
+  SELECT * FROM Course C
+  WHERE NOT EXISTS (
+    SELECT * FROM SC
+    WHERE SC.Sno = S.Sno AND SC.Cno = C.Cno
+  )
+);</code></pre>
+  <p><strong>SQL 高频扣分陷阱：</strong>① 判断空值必须写 <code>IS NULL / IS NOT NULL</code>，绝不能写 <code>= NULL</code>；② 聚集函数不能直接写在 <code>WHERE</code> 子句中；③ <code>COUNT(*)</code> 统计所有行（含 NULL），<code>COUNT(Grade)</code> 自动忽略 <code>Grade</code> 为 NULL 的行；④ <code>LIKE</code> 中 <code>%</code> 匹配任意长度字符，<code>_</code> 仅匹配单个字符。</p>
+</details>
+
+<div class="quiz-container" data-correct="1" data-explain="WHERE 在 GROUP BY 分组前过滤单行记录，不能包含聚集函数；HAVING 在 GROUP BY 分组后过滤分组，用于对 COUNT/AVG/SUM 等聚集结果设条件。">
+  <p class="quiz-q">03　在 SQL 查询中，要筛选“选修课程超过 3 门的学生学号”，条件 <code>COUNT(Cno) &gt; 3</code> 必须写在？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-q3" value="0" />WHERE 子句中</label>
+    <label><input type="radio" name="db-q3" value="1" />GROUP BY 之后的 HAVING 子句中</label>
+    <label><input type="radio" name="db-q3" value="2" />FROM 子句的 ON 条件中</label>
+    <label><input type="radio" name="db-q3" value="3" />ORDER BY 子句中</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="0" data-explain="若把右表条件 SC.Grade &gt;= 60 放进 WHERE，则未选课学生（SC.Grade 为 NULL）会被过滤掉，使 LEFT JOIN 退化为 INNER JOIN。">
+  <p class="quiz-q">04　执行 <code>Student LEFT JOIN SC ON Student.Sno = SC.Sno</code> 时，若在 <code>WHERE</code> 中再加 <code>SC.Grade &gt;= 60</code>，结果会怎样？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-q4" value="0" />未选课学生被滤掉，效果退化为内连接</label>
+    <label><input type="radio" name="db-q4" value="1" />仍保留未选课学生且成绩显示为 NULL</label>
+    <label><input type="radio" name="db-q4" value="2" />触发语法错误</label>
+    <label><input type="radio" name="db-q4" value="3" />返回笛卡尔积</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:sql -->
+
+<h2 id="security">第 4 章 · 数据库安全性</h2>
+<p>区分<mark class="review-highlight">身份鉴别、权限控制和审计</mark>。设计成绩系统时，分别写学生读取自己的成绩、教师更新授课班成绩、教务审计变更这三种权限需求。</p>
+
+<h3 id="db-security-matrix">DAC vs MAC 安全控制、角色授权与视图机制</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>安全机制</th><th>核心原理</th><th>SQL 语句 / 判定规则</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>自主存取控制（DAC）</td><td>用户对不同对象拥有不同权限，且可自主转授</td><td><code>GRANT SELECT, UPDATE(Grade) ON SC TO U1 WITH GRANT OPTION;</code><br><code>REVOKE UPDATE(Grade) ON SC FROM U1 CASCADE;</code></td></tr>
+    <tr><td>强制存取控制（MAC）</td><td>系统为主体（用户/进程）和客体（表/行）分配不可篡改的密级（绝密 &gt; 机密 &gt; 秘密 &gt; 公开）</td><td><strong>下读上写（Bell-LaPadula）：</strong><br>① 仅当主体许可证级别 \(\ge\) 客体密级时可<strong>读</strong>；<br>② 仅当主体许可证级别 \(\le\) 客体密级时可<strong>写</strong>（防止高密级数据泄密到低密级）。</td></tr>
+    <tr><td>角色授权（Role）</td><td>把一组权限打包成角色，再批量授予多个用户</td><td><code>CREATE ROLE Teacher; GRANT UPDATE(Grade) ON SC TO Teacher; GRANT Teacher TO U2;</code></td></tr>
+    <tr><td>视图 + 审计</td><td>视图隐藏敏感列/行实现行级隔离；审计记录事后追责</td><td>为各系建本系学生视图后仅授视图 <code>SELECT</code>；对 <code>SC</code> 的 <code>UPDATE</code> 开启 <code>AUDIT</code></td></tr>
+  </tbody>
+</table>
+
+<div class="quiz-container" data-correct="2" data-explain="MAC（强制存取控制）遵循“下读上写”原则：主体密级必须大于等于客体密级才能读，小于等于客体密级才能写，从而杜绝高密级信息向低密级泄漏。">
+  <p class="quiz-q">05　在强制存取控制（MAC）中，密级为“机密”的用户对密级为“秘密”的表具有什么权限？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-q5" value="0" />可读可写</label>
+    <label><input type="radio" name="db-q5" value="1" />不可读，可写</label>
+    <label><input type="radio" name="db-q5" value="2" />可读，不可写</label>
+    <label><input type="radio" name="db-q5" value="3" />不可读，不可写</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:security -->
+
+<h2 id="integrity">第 5 章 · 数据库完整性</h2>
+<p>从业务规则倒推约束。例如<u class="review-rule">选课必须关联已有学生及课程</u>，成绩必须在规定范围内，并提前约定课程被删除或编号变更时如何处理选课记录。</p>
+
+<h3 id="db-integrity-rules">三类完整性、参照违约动作与触发器</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>完整性类别</th><th>约束内容</th><th>SQL 定义与违约处理</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>实体完整性</td><td>主码（<code>PRIMARY KEY</code>）值唯一且<strong>任何主属性都不能取 NULL</strong></td><td><code>PRIMARY KEY (Sno, Cno)</code></td></tr>
+    <tr><td>参照完整性</td><td>外码（<code>FOREIGN KEY</code>）要么取 <code>NULL</code>，要么等于被参照表某主码值</td><td><code>ON DELETE NO ACTION / CASCADE / SET NULL</code><br><code>ON UPDATE CASCADE</code></td></tr>
+    <tr><td>用户定义完整性</td><td>属性取值范围、非空、唯一或跨列业务约束</td><td><code>NOT NULL</code>、<code>UNIQUE</code>、<code>CHECK (Grade BETWEEN 0 AND 100)</code></td></tr>
+  </tbody>
+</table>
+
+<details class="image-example" open>
+  <summary>实战模板 · 建表完整性约束 + 成绩修改审计触发器（BEFORE / AFTER）</summary>
+  <pre><code>CREATE TABLE SC (
+  Sno   CHAR(9),
+  Cno   CHAR(4),
+  Grade SMALLINT CHECK (Grade BETWEEN 0 AND 100),
+  PRIMARY KEY (Sno, Cno),
+  FOREIGN KEY (Sno) REFERENCES Student(Sno) ON DELETE CASCADE,
+  FOREIGN KEY (Cno) REFERENCES Course(Cno)  ON DELETE NO ACTION ON UPDATE CASCADE
+);
+
+-- 触发器：成绩被修改且变动超过 10 分时写入审计日志表
+CREATE TRIGGER trg_grade_audit
+AFTER UPDATE OF Grade ON SC
+REFERENCING OLD ROW AS OldRow NEW ROW AS NewRow
+FOR EACH ROW
+WHEN (ABS(NewRow.Grade - OldRow.Grade) &gt; 10)
+INSERT INTO GradeAudit(Sno, Cno, OldGrade, NewGrade, ChangedAt)
+VALUES (OldRow.Sno, OldRow.Cno, OldRow.Grade, NewRow.Grade, CURRENT_TIMESTAMP);</code></pre>
+  <p><strong>触发器三要素（ECA 模型）：</strong><strong>Event</strong>（<code>INSERT / UPDATE / DELETE</code>）、<strong>Condition</strong>（<code>WHEN</code> 触发条件）、<strong>Action</strong>（<code>BEFORE / AFTER</code> 触发体，分 <code>FOR EACH ROW</code> 行级与 <code>FOR EACH STATEMENT</code> 语句级）。</p>
+</details>
+
+<div class="quiz-container" data-correct="1" data-explain="实体完整性要求主码中的所有主属性都不能为空值；在 SC(Sno, Cno, Grade) 中主码是 (Sno, Cno)，二者均不可为 NULL，而外码在非主码位置允许为 NULL。">
+  <p class="quiz-q">06　对于选课表 <code>SC(<u>Sno, Cno</u>, Grade)</code>，插入元组 <code>('2024001', NULL, 85)</code> 首先违反哪类完整性？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-q6" value="0" />用户定义完整性</label>
+    <label><input type="radio" name="db-q6" value="1" />实体完整性</label>
+    <label><input type="radio" name="db-q6" value="2" />仅违反参照完整性</label>
+    <label><input type="radio" name="db-q6" value="3" />不违反任何完整性</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:integrity -->

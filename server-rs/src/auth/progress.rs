@@ -32,8 +32,8 @@ pub(crate) async fn get_stats(db: &PgPool, user_id: Uuid) -> Result<Value, ApiEr
     }
 }
 
-pub(crate) async fn upsert_snapshot(
-    db: &PgPool,
+pub(crate) async fn upsert_snapshot<'connection>(
+    db: impl sqlx::PgExecutor<'connection>,
     user_id: Uuid,
     snapshot: &ProgressSnapshot,
     mode: &str,

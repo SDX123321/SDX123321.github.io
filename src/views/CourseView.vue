@@ -1,13 +1,5 @@
 <script setup lang="ts">
-import {
-  computed,
-  defineAsyncComponent,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-} from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   ArrowLeft,
@@ -22,15 +14,21 @@ import {
   X,
 } from 'lucide-vue-next'
 import CourseIcon from '../components/CourseIcon.vue'
+import CommunityPanel from '../features/annotation/CommunityPanel.vue'
+import { useAuth } from '../composables/useAuth'
+import { isAttachmentUrl, openProtectedAttachment } from '../lib/attachmentAccess'
+import { renderLatex } from '../lib/renderLatex'
 import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
 import type { CourseContent } from '../data/course-content'
 import type { NavLink } from '../types/course'
+import '../styles/classroom-concept-visuals.css'
 
 const AlgorithmTrainer = defineAsyncComponent(
   () => import('../features/algorithm/AlgorithmTrainer.vue'),
 )
 const props = defineProps<{ course?: CourseContent; loadFailed?: boolean }>()
 const router = useRouter()
+const auth = useAuth()
 const contentElement = ref<HTMLElement | null>(null)
 const sidebarOpen = ref(false)
 const searchOpen = ref(false)
@@ -65,16 +63,14 @@ let revealedElements: HTMLElement[] = []
 
 watch(
   course,
-  async (next, _, onCleanup) => {
+  (next, _, onCleanup) => {
     if (!next) return
-    let current = true
     const style = document.createElement('style')
     if (next.stylesheet) {
       style.textContent = next.stylesheet
       document.head.prepend(style)
     }
     onCleanup(() => {
-      current = false
       style.remove()
       chapterHeadings = []
       unobserveReveals(revealedElements)
@@ -85,11 +81,11 @@ watch(
       document.getElementById('course-interactions')?.remove()
     })
     localStorage.setItem('review_recent_course', next.id)
-    await nextTick()
-    if (current) enhanceContent()
   },
   { immediate: true },
 )
+
+watch(contentElement, enhanceContent, { flush: 'post' })
 
 function scrollToSection(link: NavLink) {
   const target = document.getElementById(link.id)
@@ -129,6 +125,22 @@ function reloadCourse() {
 
 function handleContentClick(event: MouseEvent) {
   const target = event.target as HTMLElement
+  const anchor = target.closest<HTMLAnchorElement>('a[href]')
+  if (anchor) {
+    const rawHref = anchor.getAttribute('href') || ''
+    if (anchor.hasAttribute('download') || isAttachmentUrl(rawHref)) {
+      if (!auth.user) {
+        event.preventDefault()
+        const downloadAttr = anchor.getAttribute('download')
+        void openProtectedAttachment(auth, rawHref, {
+          fileName: downloadAttr || anchor.textContent?.trim() || undefined,
+          download: anchor.hasAttribute('download'),
+          reason: '请先登录账号后再查看或下载课程附件。',
+        })
+        return
+      }
+    }
+  }
   const fillButton = target.closest<HTMLElement>('[onclick*="checkFill"]')
   if (fillButton) {
     event.preventDefault()
@@ -158,10 +170,13 @@ function handleContentClick(event: MouseEvent) {
 }
 
 function handleQuizActionCapture(event: MouseEvent) {
-  if (course.value?.id !== 'software-engineering') return
   const button = (event.target as HTMLElement).closest<HTMLElement>('.quiz-btn')
   const container = button?.closest<HTMLElement>('.quiz-container')
   if (!button || !container) return
+  if (!['software-engineering', 'image', 'graphics'].includes(course.value?.id ?? '')) return
+  // Let inline legacy handlers run only if they invoke custom course-specific functions.
+  const inline = button.getAttribute('onclick')
+  if (inline && !/\b(?:checkQuiz|checkFill|toggleAnswer)\b/.test(inline)) return
   event.preventDefault()
   event.stopPropagation()
   if (container.dataset.type === 'fill') checkFill(button)
@@ -211,9 +226,11 @@ function checkQuiz(button: HTMLElement) {
   const chosen = Number(selected.value)
   const labels = container.querySelectorAll('label')
   const isCorrect = chosen === correct
-  result.textContent = isCorrect
+  const explain = container.dataset.explain?.trim()
+  const verdict = isCorrect
     ? '回答正确'
     : `再想一想，正确答案是 ${labels[correct]?.textContent?.trim() ?? ''}`
+  result.textContent = explain ? `${verdict}。解析：${explain}` : verdict
   result.className = `quiz-result ${isCorrect ? 'quiz-correct' : 'quiz-wrong'}`
   result.style.display = 'block'
   if (!isCorrect) {
@@ -311,27 +328,15 @@ function loadCourseInteractions() {
 async function renderMath() {
   const renderer = course.value?.renderer
   const content = contentElement.value
-  if (!renderer || !content) return
-  if (renderer === 'katex') {
-    const core = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist'
-    await Promise.all([
-      loadMathAsset(`${core}/katex.min.css`, 'style'),
-      loadMathAsset(`${core}/katex.min.js`, 'script').then(() =>
-        loadMathAsset(`${core}/contrib/auto-render.min.js`, 'script'),
-      ),
-    ])
-    if (content !== contentElement.value || course.value?.renderer !== renderer) return
-    window.renderMathInElement?.(content, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '\\[', right: '\\]', display: true },
-        { left: '\\(', right: '\\)', display: false },
-        { left: '$', right: '$', display: false },
-      ],
-      throwOnError: false,
-    })
-  } else {
+  if (!content) return
+  const isCurrent = () => content === contentElement.value
+  if (renderer !== 'mathjax') {
+    await renderLatex(content, isCurrent)
+    return
+  }
+  try {
     window.MathJax ??= {
+      startup: { typeset: false },
       tex: {
         inlineMath: [
           ['$', '$'],
@@ -340,8 +345,12 @@ async function renderMath() {
       },
     }
     await loadMathAsset('https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', 'script')
-    if (content !== contentElement.value || course.value?.renderer !== renderer) return
-    await window.MathJax?.typesetPromise?.([content])
+    await window.MathJax.startup?.promise
+    if (isCurrent() && window.MathJax.typesetPromise) {
+      await window.MathJax.typesetPromise([content])
+    }
+  } catch {
+    await renderLatex(content, isCurrent)
   }
 }
 
@@ -476,6 +485,7 @@ function handleKeydown(event: KeyboardEvent) {
     />
 
     <main id="main-content" class="course-main" :class="course.id">
+      <CommunityPanel :resource="`course/${course.id}`" :source="contentElement" />
       <template v-if="course.html">
         <div
           :key="course.id"

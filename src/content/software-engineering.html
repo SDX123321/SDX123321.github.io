@@ -7,10 +7,12 @@
   </p>
   <div class="se-hero-meta">
     <span>教材原文重排</span>
+    <span>292 页逐页详注</span>
     <span>蓝色墨水标注</span>
     <span>实验题模板</span>
     <span>中英文混答</span>
   </div>
+  <p><!-- REPLAY_LINK --></p>
 </section>
 
 <div class="se-stats">
@@ -82,6 +84,7 @@
 <div class="se-callout">
   <strong>本页所有页码都是 Sommerville《Software Engineering》第 10 版的教材印刷页码。</strong>
   进考场后直接按蓝色大页码翻书；书边批注也统一写“P + 书页”，不再做任何页码换算。
+  <a href="#page-notes">打开 292 页逐页详注 →</a>
 </div>
 
 <div class="se-table-wrap">
@@ -100,8 +103,8 @@
       <tr><td>Ch3 Agile development</td><td><span class="se-page-callout">P58–86</span></td><td>概念、讨论</td><td>Agile 原则、XP、Scrum</td></tr>
       <tr><td>Ch4 Requirements</td><td><span class="se-page-callout">P87–123</span></td><td>60 分实践</td><td>需求类型、结构化规格、用例</td></tr>
       <tr><td>Ch5 System modeling</td><td><span class="se-page-callout">P124–152</span></td><td>60 分实践</td><td>用例表、类图、时序／状态图</td></tr>
-      <tr><td>Ch6 Architectural design</td><td><span class="se-page-callout">P153–183</span></td><td>60 分实践</td><td>架构模式、应用架构、P179–180 习题</td></tr>
-      <tr><td>Ch7 Design &amp; implementation</td><td><span class="se-page-callout">P184–211</span></td><td>60 分实践</td><td>OOD 流程、设计模型、接口、Section Quiz</td></tr>
+      <tr><td>Ch6 Architectural design</td><td><span class="se-page-callout">P153–181</span></td><td>60 分实践</td><td>架构模式、应用架构、P179–180 习题</td></tr>
+      <tr><td>Ch7 Design &amp; implementation</td><td><span class="se-page-callout">P182–211</span></td><td>60 分实践</td><td>OOD 流程、设计模型、接口、Section Quiz</td></tr>
       <tr><td>Ch8 Software testing</td><td><span class="se-page-callout">P212–240</span></td><td>60 分实践</td><td>V&amp;V、审查、等价类、TDD、压力测试</td></tr>
       <tr><td>Ch9 Software evolution</td><td><span class="se-page-callout">P241–268</span></td><td>概念、简答</td><td>演化、遗留系统、维护、再工程与重构</td></tr>
       <tr><td>Ch22 Project management</td><td><span class="se-page-callout">P627–652</span></td><td>讨论题主盘</td><td>风险、人员、团队、XP、P652 习题</td></tr>
@@ -456,6 +459,7 @@
 <h2 id="ch1">Ch1 Introduction：概念题的底座</h2>
 <p class="se-chapter-intro">
   这一章通常不会单独出 60 分实践题，但最容易进入三空填空和简答。把“专业软件、工程质量属性、软件工程定义”写成一条线。
+  <br><span lang="en">Software engineering covers the production and maintenance of professional software. Its essential quality attributes are maintainability, dependability and security, efficiency, and acceptability.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-01" type="checkbox" aria-label="显示或隐藏第 1 张原文卡的标注">
@@ -547,9 +551,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>process = specify · develop · validate · evolve · issues = heterogeneity / change / trust / scale · no universal method</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch1 -->
 <h2 id="ch2">Ch2 Software Processes：比较题的高频区</h2>
 <p class="se-chapter-intro">
   重点是三种通用过程模型各自解决什么问题、又留下什么问题。看到“requirements change”就马上联想到 rework、prototype、incremental development。
+  <br><span lang="en">Compare the waterfall model, incremental development, and integration and configuration. Prototyping and incremental delivery can help anticipate changes and reduce rework.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-03" type="checkbox" aria-label="显示或隐藏第 3 张原文卡的标注">
@@ -667,9 +673,12 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>improvement = understand → change · measure → analyse → change → re-measure · CMM 5 levels: Initial / Managed / Defined / Quantitative / Optimizing</div>
 </article>
 
+<!-- REPLAY_FIGURE:software-verification -->
+<!-- REPLAY_TOPICS:ch2 -->
 <h2 id="ch3">Ch3 Agile Development：价值观、XP 与 Scrum</h2>
 <p class="se-chapter-intro">
   Agile 不是“不写文档”，而是把计划、交付和反馈缩成短循环。XP 的连接点是 test-first、pair programming、refactoring；Scrum 的连接点是 backlog、sprint、scrum master。
+  <br><span lang="en">Agile development works in short feedback cycles. Extreme Programming (XP) emphasizes test-first development, pair programming, and refactoring. Scrum organizes work around a Product Backlog and Sprints.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-05" type="checkbox" aria-label="显示或隐藏第 5 张原文卡的标注">
@@ -778,9 +787,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>agile ≠ universal · new product + co-located + rapid feedback · large systems need upfront requirements + architecture + contracts + Scrum of Scrums</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch3 -->
 <h2 id="ch4">Ch4 Requirements Engineering：用例与结构化规格</h2>
 <p class="se-chapter-intro">
   实验一几乎就是 60 分实践题的原型：先挑出含糊和遗漏，再画用例图，补标准表格说明，最后写可测量的非功能需求。
+  <br><span lang="en">Identify ambiguous and missing requirements, model actor goals with a use case diagram, document each use case in a structured specification, and make non-functional requirements measurable.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-07" type="checkbox" aria-label="显示或隐藏第 7 张原文卡的标注">
@@ -875,9 +886,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>RE = elicit → specify → validate → manage · SRS = official statement of what developers implement · iterate, don’t freeze early</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch4 -->
 <h2 id="ch5">Ch5 System Modeling：一静两动，先认图再下笔</h2>
 <p class="se-chapter-intro">
   Use case 和 class 是最高频得分点。Class diagram 是静态结构；sequence 和 state 是动态行为。考试如果让三选一，先在书边写一句“我选哪一个，为什么”。
+  <br><span lang="en">A class diagram shows static structure. A sequence diagram shows the order of messages, and a state machine diagram shows how events trigger state transitions.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-09" type="checkbox" aria-label="显示或隐藏第 9 张原文卡的标注">
@@ -1010,9 +1023,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>model = abstract view · context / interaction / structural / behavioural · choose by the question being asked</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch5 -->
 <h2 id="ch6">Ch6 Architectural Design：先选模式，再画组件与连接</h2>
 <p class="se-chapter-intro">
   架构题不要求把系统做得漂亮，而是要求“组件 + 连接 + 选择理由”。先写你用了哪个 pattern，再画图，再用一句 trade-off 收尾。
+  <br><span lang="en">Choose an architectural pattern based on the dominant system requirements, draw its components and connectors, and explain the main trade-off.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-11" type="checkbox" aria-label="显示或隐藏第 11 张原文卡的标注">
@@ -1108,9 +1123,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>architecture = decisions + views + trade-offs · one diagram cannot show everything · performance ↔ maintainability</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch6 -->
 <h2 id="ch7">Ch7 Design and Implementation：从用例走到可画的类与交互</h2>
 <p class="se-chapter-intro">
   这一章把“需求里的名词”变成类，把“用例里的步骤”变成时序图或状态图。考试重点是：属性、操作、接口、状态和交互不要混淆。
+  <br><span lang="en">Identify candidate classes from requirements and derive interactions and state transitions from use cases. Distinguish attributes, operations, interfaces, states, and messages in the design.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-13" type="checkbox" aria-label="显示或隐藏第 13 张原文卡的标注">
@@ -1224,9 +1241,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>open source ≠ no licence · GPL reciprocal · LGPL linking + component changes · BSD/MIT nonreciprocal · record + audit + educate</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch7 -->
 <h2 id="ch8">Ch8 Software Testing：等价类先切，边界值再补</h2>
 <p class="se-chapter-intro">
   实验五直接提示了考场套路：先把输入划成无效低端 / 有效 / 无效高端，再补上下边界和代表值，最后写一个压力测试场景。
+  <br><span lang="en">Use equivalence partitioning to divide a bounded input range into valid and invalid classes. Select representative values, apply boundary value analysis, and define a stress test beyond the expected workload.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-15" type="checkbox" aria-label="显示或隐藏第 15 张原文卡的标注">
@@ -1355,9 +1374,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>release = outside team + validation + black-box · requirements-based = traceability · scenario = realistic narrative · system testing = defect finding</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch8 -->
 <h2 id="ch9">Ch9 Software Evolution：演化不是“重写一遍”</h2>
 <p class="se-chapter-intro">
   这章适合简答：解释为什么系统必须变化、为什么维护越来越贵、遗留系统用什么维度评估。关键词是 evolution、servicing、legacy、maintenance。
+  <br><span lang="en">Explain why software evolves, distinguish evolution from servicing, and assess legacy systems using both business value and system quality.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-17" type="checkbox" aria-label="显示或隐藏第 17 张原文卡的标注">
@@ -1437,9 +1458,11 @@
   <div class="se-copy-line"><strong>抄到书边：</strong>maintenance = after delivery · fault / environment / functionality · reengineer = restructure legacy · refactor = behaviour-preserving cleanup</div>
 </article>
 
+<!-- REPLAY_TOPICS:ch9 -->
 <h2 id="ch22">Ch22 Project Management：讨论题的主场</h2>
 <p class="se-chapter-intro">
   录音把最后的讨论与项目管理联系起来。答题不要只写“多沟通”，要按 risk、people、team 的教材术语展开，再给具体行动。
+  <br><span lang="en">Frame project management decisions around risk management, people management, and teamwork. Describe what action to take, who owns it, and how progress will be monitored.</span>
 </p>
 
 <input class="se-ann-toggle" id="se-ann-19" type="checkbox" aria-label="显示或隐藏第 19 张原文卡的标注">
@@ -1524,6 +1547,10 @@
   </div>
   <div class="se-copy-line"><strong>抄到书边：</strong>success = time + budget + expectations + coherent team · intangible / one-off / variable process · plan + risk + people + report + propose</div>
 </article>
+
+<!-- REPLAY_FIGURE:software-risk -->
+<!-- REPLAY_TOPICS:ch22 -->
+<!-- COURSE_APPENDIX -->
 
 <h2 id="exam-practice">五次实验 = 60 分实践题的模板库</h2>
 
@@ -1709,6 +1736,414 @@
   </article>
 </div>
 
+<div class="se-callout">
+  <strong>历年真题与复习提纲精讲（2021/2022 南邮中文卷 B0302271S + 双语卷 B0301101S + 复习资料汇总）：</strong>
+  以下卡片提炼自附件库中的两套期末试卷与三份复习提纲，涵盖设计类评价、聚合与组合、组合模式、圈复杂度演算、SOLID 原则综合论述与高频概念盘。完整原卷可在首页<a href="/#resources">复习资料</a>中登录后下载。
+</div>
+
+<div class="se-template-grid">
+  <article class="se-template">
+    <h3>真题建模 1 → 设计类质量与聚合／组合辨析</h3>
+    <p><strong>司机驾车错位题（中文卷）：</strong>图中把 <code>车牌编号</code>、<code>go()</code>、<code>stop()</code> 放在“司机”类，把 <code>驾照编号</code>、<code>drive()</code> 放在“车”类，属于职责与属性严重错位，破坏高内聚。</p>
+    <figure class="se-figure">
+      <svg viewBox="0 0 540 155" role="img" aria-label="UML 聚合与组合代码建模对照：Car 空心菱形聚合 Engine，Head 实心菱形组合 Mouth">
+        <g font-family="Segoe UI, sans-serif" font-size="11" fill="#1d2a44">
+          <text x="135" y="18" text-anchor="middle" font-weight="700">Case 1 · 聚合（外部注入）</text>
+          <rect x="20" y="30" width="90" height="44" rx="4" fill="#e9f0ff" stroke="#174fb8"/>
+          <text x="65" y="50" text-anchor="middle" font-weight="700">Car</text>
+          <text x="65" y="66" text-anchor="middle" font-size="9.5">setEngine()</text>
+          <polygon points="110,52 122,45 134,52 122,59" fill="#ffffff" stroke="#174fb8" stroke-width="1.5"/>
+          <line x1="134" y1="52" x2="170" y2="52" stroke="#174fb8" stroke-width="1.5"/>
+          <rect x="170" y="30" width="84" height="44" rx="4" fill="#e9f0ff" stroke="#174fb8"/>
+          <text x="212" y="56" text-anchor="middle" font-weight="700">Engine</text>
+          <text x="135" y="96" text-anchor="middle" font-size="10">空心菱形：生命周期独立，可更换</text>
+
+          <line x1="274" y1="14" x2="274" y2="140" stroke="#9bb5e8" stroke-dasharray="4 3"/>
+
+          <text x="405" y="18" text-anchor="middle" font-weight="700">Case 2 · 组合（内部 new）</text>
+          <rect x="292" y="30" width="90" height="44" rx="4" fill="#e9f0ff" stroke="#174fb8"/>
+          <text x="337" y="50" text-anchor="middle" font-weight="700">Head</text>
+          <text x="337" y="66" text-anchor="middle" font-size="9.5">new Mouth()</text>
+          <polygon points="382,52 394,45 406,52 394,59" fill="#174fb8" stroke="#174fb8" stroke-width="1.5"/>
+          <line x1="406" y1="52" x2="442" y2="52" stroke="#174fb8" stroke-width="1.5"/>
+          <rect x="442" y="30" width="84" height="44" rx="4" fill="#e9f0ff" stroke="#174fb8"/>
+          <text x="484" y="56" text-anchor="middle" font-weight="700">Mouth</text>
+          <text x="405" y="96" text-anchor="middle" font-size="10">实心菱形：同生共死，强拥有</text>
+          <text x="270" y="132" text-anchor="middle" font-size="10" fill="#475569">区分口诀：外部传入参数用空心（聚合），构造器里自己 new 用实心（组合）。</text>
+        </g>
+      </svg>
+      <figcaption>双语卷 I-1 两段 Java 代码对应的 UML 聚合与组合类图</figcaption>
+    </figure>
+    <ul>
+      <li><strong>“组织良好的”设计类四项评价标准：</strong>完整性与充分性（Completeness &amp; Sufficiency）、原始性（Primitiveness，操作不冗余）、高内聚性（High Cohesion）、低耦合性（Low Coupling）。</li>
+    </ul>
+  </article>
+
+  <article class="se-template">
+    <h3>真题建模 2 → 组合模式（Composite）类图方案</h3>
+    <p><strong>高频原题：</strong>Windows 资源管理器（中文卷）与嵌套水果盘组合（双语卷），本质同为树形“部分–整体”递归结构。</p>
+    <figure class="se-figure">
+      <svg viewBox="0 0 540 190" role="img" aria-label="组合模式类图：抽象 Component 派生 Leaf 和 Composite，Composite 聚合 0..* Component">
+        <g font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1d2a44">
+          <rect x="165" y="14" width="190" height="44" rx="4" fill="#e9f0ff" stroke="#174fb8" stroke-width="1.5"/>
+          <text x="260" y="32" text-anchor="middle" font-weight="700">&lt;&lt;abstract&gt;&gt; FileNode / FruitItem</text>
+          <text x="260" y="49" text-anchor="middle">+ display() / operation()</text>
+
+          <polygon points="260,58 253,70 267,70" fill="#ffffff" stroke="#174fb8" stroke-width="1.5"/>
+          <line x1="260" y1="70" x2="260" y2="92" stroke="#174fb8" stroke-width="1.5"/>
+          <line x1="125" y1="92" x2="395" y2="92" stroke="#174fb8" stroke-width="1.5"/>
+          <line x1="125" y1="92" x2="125" y2="112" stroke="#174fb8" stroke-width="1.5"/>
+          <line x1="395" y1="92" x2="395" y2="112" stroke="#174fb8" stroke-width="1.5"/>
+
+          <rect x="40" y="112" width="170" height="58" rx="4" fill="#f8fafc" stroke="#174fb8"/>
+          <text x="125" y="131" text-anchor="middle" font-weight="700">Leaf：File / Apple, Banana</text>
+          <text x="125" y="150" text-anchor="middle">+ display()</text>
+
+          <rect x="295" y="112" width="200" height="58" rx="4" fill="#f8fafc" stroke="#174fb8"/>
+          <text x="395" y="131" text-anchor="middle" font-weight="700">Composite：Folder / Plate</text>
+          <text x="395" y="147" text-anchor="middle">- children: List&lt;Component&gt;</text>
+          <text x="395" y="162" text-anchor="middle">+ add() / remove() / display()</text>
+
+          <!-- Self aggregation from Composite to Component -->
+          <polygon points="495,140 505,134 515,140 505,146" fill="#ffffff" stroke="#174fb8" stroke-width="1.4"/>
+          <polyline points="515,140 526,140 526,36 355,36" fill="none" stroke="#174fb8" stroke-width="1.4"/>
+          <text x="378" y="30" font-size="10">0..*</text>
+        </g>
+      </svg>
+      <figcaption>组合模式通用类图：容器继承抽象基类同时聚合 0..* 个抽象子节点</figcaption>
+    </figure>
+    <ul>
+      <li><strong>选择理由（3 分得分点）：</strong>① <strong>透明性与一致性</strong>：客户端以统一接口处理单个文件/水果与多层目录/嵌套果盘；② <strong>易于递归扩展</strong>：新增叶子或容器层级无需修改既有遍历与展示代码，满足开闭原则（OCP）。</li>
+    </ul>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>真题建模 3 → 顺序图 vs 状态图 &amp; 电商拆单活动图 &amp; 并发开发模型</h3>
+    <div class="se-two-col">
+      <div>
+        <h4>SafeHome 行为建模对比（中文卷）+ 电商拆单（双语卷）</h4>
+        <ul>
+          <li><strong>顺序图（Sequence Diagram）：</strong>强调<strong>跨多个对象按时间顺序传递消息的交互协作</strong>（Homeowner → Control panel → System → Sensors），用于看“谁在何时调用了谁”。</li>
+          <li><strong>状态图（State Diagram）：</strong>聚焦<strong>单个类（<code>ControlPanel</code>）在事件与守卫条件驱动下的内部状态迁移</strong>（Reading → Comparing → Locked / Selecting），用于看“单一对象生命周期如何流转”。</li>
+        </ul>
+        <figure class="se-figure">
+          <svg viewBox="0 0 520 170" role="img" aria-label="电商购物车按供应商地址拆单活动图：分叉并行生成上海、北京、广州配送单再汇合">
+            <g font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1d2a44" text-anchor="middle">
+              <circle cx="30" cy="85" r="7" fill="#174fb8"/>
+              <line x1="37" y1="85" x2="62" y2="85" stroke="#174fb8" stroke-width="1.5"/>
+              <rect x="62" y="65" width="96" height="40" rx="14" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="110" y="82">读取购物车</text><text x="110" y="97">按城市分组</text>
+              <line x1="158" y1="85" x2="188" y2="85" stroke="#174fb8" stroke-width="1.5"/>
+              <rect x="188" y="24" width="6" height="122" fill="#174fb8"/>
+              <line x1="194" y1="40" x2="224" y2="40" stroke="#174fb8" stroke-width="1.4"/>
+              <line x1="194" y1="85" x2="224" y2="85" stroke="#174fb8" stroke-width="1.4"/>
+              <line x1="194" y1="130" x2="224" y2="130" stroke="#174fb8" stroke-width="1.4"/>
+              <rect x="224" y="24" width="128" height="32" rx="12" fill="#f8fafc" stroke="#174fb8"/>
+              <text x="288" y="44">生成上海配送单（C01/C02）</text>
+              <rect x="224" y="69" width="128" height="32" rx="12" fill="#f8fafc" stroke="#174fb8"/>
+              <text x="288" y="89">生成北京配送单（S03/N01）</text>
+              <rect x="224" y="114" width="128" height="32" rx="12" fill="#f8fafc" stroke="#174fb8"/>
+              <text x="288" y="134">生成广州配送单（D01）</text>
+              <line x1="352" y1="40" x2="382" y2="40" stroke="#174fb8" stroke-width="1.4"/>
+              <line x1="352" y1="85" x2="382" y2="85" stroke="#174fb8" stroke-width="1.4"/>
+              <line x1="352" y1="130" x2="382" y2="130" stroke="#174fb8" stroke-width="1.4"/>
+              <rect x="382" y="24" width="6" height="122" fill="#174fb8"/>
+              <line x1="388" y1="85" x2="412" y2="85" stroke="#174fb8" stroke-width="1.5"/>
+              <rect x="412" y="65" width="74" height="40" rx="14" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="449" y="82">汇总物流</text><text x="449" y="97">通知用户</text>
+              <line x1="486" y1="85" x2="500" y2="85" stroke="#174fb8" stroke-width="1.5"/>
+              <circle cx="508" cy="85" r="8" fill="none" stroke="#174fb8" stroke-width="1.5"/>
+              <circle cx="508" cy="85" r="4.5" fill="#174fb8"/>
+            </g>
+          </svg>
+          <figcaption>双语卷 I-3：活动图使用粗黑条 Fork / Join 表达并行拆单与汇总</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h4>并发开发模型（Concurrent Model · 双语卷 II-2）</h4>
+        <p>将软件工程活动表示为一组并发存在的状态机，由客户需求变更、评审缺陷或完成信号驱动迁移，适合多工程团队协作与 C/S 产品开发。</p>
+        <figure class="se-figure">
+          <svg viewBox="0 0 520 170" role="img" aria-label="并发开发模型状态流转图：Inactive 到 Under development，经 Under review、Under revision、Baselined 到 Done，可回流 Awaiting changes">
+            <g font-family="Segoe UI, sans-serif" font-size="10" fill="#1d2a44" text-anchor="middle">
+              <rect x="18" y="20" width="84" height="28" rx="8" fill="#f8fafc" stroke="#174fb8"/>
+              <text x="60" y="38" font-weight="700">Inactive</text>
+              <rect x="136" y="20" width="126" height="28" rx="8" fill="#e9f0ff" stroke="#174fb8" stroke-width="1.5"/>
+              <text x="199" y="38" font-weight="700">Under development</text>
+              <rect x="300" y="20" width="96" height="28" rx="8" fill="#e9f0ff" stroke="#174fb8"/>
+              <text x="348" y="38" font-weight="700">Under review</text>
+              <rect x="136" y="76" width="126" height="28" rx="8" fill="#fff7ed" stroke="#d97706"/>
+              <text x="199" y="94" font-weight="700">Awaiting changes</text>
+              <rect x="300" y="76" width="96" height="28" rx="8" fill="#fff7ed" stroke="#d97706"/>
+              <text x="348" y="94" font-weight="700">Under revision</text>
+              <rect x="300" y="130" width="96" height="28" rx="8" fill="#ecfdf5" stroke="#059669"/>
+              <text x="348" y="148" font-weight="700">Baselined</text>
+              <rect x="428" y="130" width="76" height="28" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+              <text x="466" y="148" font-weight="700">Done</text>
+
+              <line x1="102" y1="34" x2="134" y2="34" stroke="#174fb8" stroke-width="1.4"/>
+              <line x1="262" y1="34" x2="298" y2="34" stroke="#174fb8" stroke-width="1.4"/>
+              <line x1="348" y1="48" x2="348" y2="74" stroke="#d97706" stroke-width="1.4"/>
+              <line x1="300" y1="90" x2="264" y2="90" stroke="#d97706" stroke-width="1.4"/>
+              <line x1="199" y1="76" x2="199" y2="50" stroke="#d97706" stroke-width="1.4"/>
+              <polyline points="396,34 466,34 466,128" fill="none" stroke="#059669" stroke-width="1.4"/>
+              <line x1="396" y1="144" x2="426" y2="144" stroke="#059669" stroke-width="1.4"/>
+              <polyline points="348,104 348,128" fill="none" stroke="#059669" stroke-width="1.4"/>
+              <text x="454" y="82" font-size="9.5" fill="#059669">评审通过</text>
+              <text x="275" y="156" font-size="9.5" fill="#475569">例：需求建模进入评审时，架构与编码活动可同步处于开发中</text>
+            </g>
+          </svg>
+          <figcaption>并发模型优势：随时可查项目各活动精确状态，同时支持迭代变更与多团队并行</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>真题论述 → 需求导出双卷 6 问对照、过程框架调整与团队组织</h3>
+    <div class="se-table-wrap">
+      <table class="se-test-table">
+        <thead>
+          <tr><th>试卷</th><th>需求导出提问</th><th>核心目标（9 分要点）</th><th>对系统构建方案选择的作用（6 分要点）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>中文卷 1)</td><td>成功的解决方案将带来什么样的经济效益？</td><td>明确商业价值、成本收益比与预算上限</td><td>决定投入规模与技术选型（自研 vs 复用/购买），剔除性价比过低的方案</td></tr>
+          <tr><td>中文卷 2)</td><td>如何描述“良好”输出的特征？</td><td>界定关键输出、性能/质量指标与验收标准</td><td>直接约束架构模式、算法精度与接口设计，为备选方案提供客观评估标尺</td></tr>
+          <tr><td>中文卷 3)</td><td>你是回答问题的合适人选吗？</td><td>校验受访者业务权威性与信息可信度</td><td>防止因非核心人员片面描述导致需求偏差、走错总体架构路线</td></tr>
+          <tr><td>双语卷 1)</td><td>Who is behind the request for this work?</td><td>识别发起人、资助方与核心利益相关者</td><td>明确决策权与优先级冲突仲裁方，确保方案对齐业务目标</td></tr>
+          <tr><td>双语卷 2)</td><td>What problem(s) will this solution address?</td><td>界定问题域边界、痛点根因与目标范围</td><td>防止需求蔓延或过度设计，锁定最直接解决核心痛点的技术方案</td></tr>
+          <tr><td>双语卷 3)</td><td>Can anyone else provide additional information?</td><td>发掘隐性干系人并补全遗漏场景与约束</td><td>提高需求完备性，避免后期因外部接口/运维约束遗漏而返工</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul style="margin-top:12px">
+      <li><strong>5 框架活动 + 8 普适活动适应性调整（中文卷 II-2）：</strong>五大框架活动为<strong>沟通（获取需求）、策划（制定进度与风险计划）、建模（分析与设计模型）、构建（编码与测试）、部署（交付与反馈）</strong>；8 项普适活动含项目跟踪与控制、风险管理、SQA、技术评审、度量、SCM、复用管理与工作产品准备。不同项目应按<strong>问题复杂度、规模与周期、需求变化率、关键可靠性要求、团队能力与企业文化</strong>调整工作流严谨度、文档粒度、评审频率与迭代节奏。</li>
+      <li><strong>团队组织选择因素（IBM OS/360 / Brooks 教训）与 Boehm 项目特征：</strong>选择团队结构需权衡<strong>问题难度、程序规模、团队存续时间、问题可模块化程度、质量与可靠性要求、交付日期严苛度、项目所需沟通程度</strong>；按 Boehm 原则，项目计划须明确<strong>项目目标、里程碑与进度、职责分工、管理与技术方法、所需资源</strong>（简单项目可按比例裁剪计划）。</li>
+    </ul>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>真题白盒测试 → 控制流图、环路复杂性（圈复杂度）与独立路径</h3>
+    <p>圈复杂度三种等价算法：\(V(G) = E - N + 2\)（边数 − 节点数 + 2）、\(V(G) = P + 1\)（判定节点数 + 1）、\(V(G) = \text{平面区域数}\)（含外围无界区域，即封闭圈数 + 1）。每条独立路径必须至少引入一条先前未经过的新边。</p>
+    <div class="se-two-col">
+      <div>
+        <h4>中文卷真题 · 绝对值求和代码（序号 ①–⑩）</h4>
+        <figure class="se-figure">
+          <svg viewBox="0 0 320 230" role="img" aria-label="中文卷绝对值求和程序控制流图，节点 1 到 10，判定节点 2、3、7，圈复杂度 V(G)=4">
+            <g font-family="Segoe UI, sans-serif" font-size="11" fill="#1d2a44" text-anchor="middle">
+              <circle cx="160" cy="20" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="160" y="24">1</text>
+              <circle cx="160" cy="54" r="11" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/><text x="160" y="58" font-weight="700">2</text>
+              <circle cx="95" cy="92" r="11" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/><text x="95" y="96" font-weight="700">3</text>
+              <circle cx="55" cy="132" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="55" y="136">4</text>
+              <circle cx="135" cy="132" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="135" y="136">5</text>
+              <circle cx="95" cy="170" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="95" y="174">6</text>
+              <circle cx="235" cy="108" r="11" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/><text x="235" y="112" font-weight="700">7</text>
+              <circle cx="198" cy="154" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="198" y="158">8</text>
+              <circle cx="272" cy="154" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="272" y="158">9</text>
+              <circle cx="235" cy="200" r="11" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/><text x="235" y="204">10</text>
+              <g stroke="#174fb8" stroke-width="1.4" fill="none">
+                <line x1="160" y1="31" x2="160" y2="43"/>
+                <line x1="150" y1="60" x2="104" y2="85"/>
+                <line x1="170" y1="60" x2="226" y2="100"/>
+                <line x1="87" y1="100" x2="63" y2="124"/>
+                <line x1="103" y1="100" x2="127" y2="124"/>
+                <line x1="63" y1="140" x2="87" y2="162"/>
+                <line x1="127" y1="140" x2="103" y2="162"/>
+                <path d="M 84 170 Q 18 150 30 62 Q 40 36 149 52" stroke="#d97706"/>
+                <line x1="227" y1="116" x2="205" y2="145"/>
+                <line x1="243" y1="116" x2="265" y2="145"/>
+                <line x1="205" y1="163" x2="227" y2="192"/>
+                <line x1="265" y1="163" x2="243" y2="192"/>
+              </g>
+              <text x="95" y="136" font-size="9.5" fill="#64748b">R1</text>
+              <text x="40" y="92" font-size="9.5" fill="#64748b">R2</text>
+              <text x="235" y="158" font-size="9.5" fill="#64748b">R3</text>
+              <text x="285" y="34" font-size="9.5" fill="#64748b">外 R4</text>
+            </g>
+          </svg>
+          <figcaption>橙框为 3 个判定节点（②、③、⑦），N=10, E=12 → V(G)=4</figcaption>
+        </figure>
+        <ul>
+          <li><strong>4 条基本独立路径：</strong>
+            <ol>
+              <li><code>1 → 2 → 7 → 9 → 10</code></li>
+              <li><code>1 → 2 → 7 → 8 → 10</code></li>
+              <li><code>1 → 2 → 3 → 4 → 6 → 2 → 7 → 8 → 10</code></li>
+              <li><code>1 → 2 → 3 → 5 → 6 → 2 → 7 → 8 → 10</code></li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h4>双语卷真题 · 流程图（序号 1–11）</h4>
+        <figure class="se-figure">
+          <svg viewBox="0 0 320 230" role="img" aria-label="双语卷流程图对应控制流图，节点 1 到 11，判定节点 1、3、6，圈复杂度 V(G)=4">
+            <g font-family="Segoe UI, sans-serif" font-size="11" fill="#1d2a44" text-anchor="middle">
+              <circle cx="150" cy="22" r="11" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/><text x="150" y="26" font-weight="700">1</text>
+              <circle cx="150" cy="54" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="150" y="58">2</text>
+              <circle cx="150" cy="86" r="11" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/><text x="150" y="90" font-weight="700">3</text>
+              <circle cx="105" cy="120" r="11" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/><text x="105" y="124" font-weight="700">6</text>
+              <circle cx="215" cy="116" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="215" y="120">4</text>
+              <circle cx="215" cy="152" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="215" y="156">5</text>
+              <circle cx="72" cy="154" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="72" y="158">7</text>
+              <circle cx="138" cy="154" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="138" y="158">8</text>
+              <circle cx="105" cy="184" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="105" y="188">9</text>
+              <circle cx="165" cy="206" r="11" fill="#e9f0ff" stroke="#174fb8"/><text x="165" y="210">10</text>
+              <circle cx="34" cy="206" r="11" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/><text x="34" y="210">11</text>
+              <g stroke="#174fb8" stroke-width="1.4" fill="none">
+                <line x1="150" y1="33" x2="150" y2="43"/>
+                <line x1="150" y1="65" x2="150" y2="75"/>
+                <line x1="141" y1="93" x2="113" y2="112"/>
+                <line x1="160" y1="91" x2="205" y2="111"/>
+                <line x1="215" y1="127" x2="215" y2="141"/>
+                <line x1="97" y1="128" x2="79" y2="145"/>
+                <line x1="113" y1="128" x2="131" y2="145"/>
+                <line x1="79" y1="162" x2="97" y2="177"/>
+                <line x1="131" y1="162" x2="113" y2="177"/>
+                <line x1="116" y1="189" x2="154" y2="202"/>
+                <line x1="208" y1="162" x2="174" y2="199"/>
+                <polyline points="139,22 34,22 34,195" stroke="#059669"/>
+                <path d="M 176 206 L 280 206 L 280 12 L 161 12" stroke="#d97706"/>
+              </g>
+              <text x="105" y="158" font-size="9.5" fill="#64748b">R1</text>
+              <text x="172" y="148" font-size="9.5" fill="#64748b">R2</text>
+              <text x="252" y="100" font-size="9.5" fill="#64748b">R3</text>
+              <text x="285" y="224" font-size="9.5" fill="#64748b">外 R4</text>
+            </g>
+          </svg>
+          <figcaption>橙框为 3 个判定节点（1、3、6），N=11, E=13 → V(G)=4</figcaption>
+        </figure>
+        <ul>
+          <li><strong>4 条基本独立路径：</strong>
+            <ol>
+              <li><code>1 → 11</code></li>
+              <li><code>1 → 2 → 3 → 4 → 5 → 10 → 1 → 11</code></li>
+              <li><code>1 → 2 → 3 → 6 → 7 → 9 → 10 → 1 → 11</code></li>
+              <li><code>1 → 2 → 3 → 6 → 8 → 9 → 10 → 1 → 11</code></li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>压轴综合题 → 依赖倒置（DIP）+ Liskov 替换（LSP）→ 开闭原则（OCP）</h3>
+    <p>两套真题最后一道 15 分大题（中文卷：游戏人物 <code>Player</code> 组合四肢并实现 <code>GameRule</code> 接口；双语卷：绘图系统抽象基类 <code>Shape</code> 派生 <code>Rectangle / Circle / Polygon</code>）均考查同一核心推理链：</p>
+    <figure class="se-figure">
+      <svg viewBox="0 0 580 150" role="img" aria-label="DIP 与 LSP 共同支撑 OCP 的架构机制图">
+        <g font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1d2a44" text-anchor="middle">
+          <rect x="20" y="45" width="128" height="54" rx="6" fill="#e9f0ff" stroke="#174fb8" stroke-width="1.5"/>
+          <text x="84" y="67" font-weight="700">高层模块 / Client</text>
+          <text x="84" y="85" font-size="9.5">Player / Canvas</text>
+
+          <line x1="148" y1="72" x2="210" y2="72" stroke="#174fb8" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="179" y="62" font-size="9.5" fill="#174fb8" font-weight="700">DIP 依赖抽象</text>
+
+          <rect x="212" y="38" width="146" height="68" rx="6" fill="#fff7ed" stroke="#d97706" stroke-width="1.6"/>
+          <text x="285" y="58" font-weight="700">&lt;&lt;Interface / Abstract&gt;&gt;</text>
+          <text x="285" y="76" font-weight="700">GameRule / Shape</text>
+          <text x="285" y="94" font-size="9.5">update() / resize() / display()</text>
+
+          <line x1="358" y1="72" x2="416" y2="30" stroke="#059669" stroke-width="1.5"/>
+          <line x1="358" y1="72" x2="416" y2="72" stroke="#059669" stroke-width="1.5"/>
+          <line x1="358" y1="72" x2="416" y2="114" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+          <rect x="418" y="14" width="146" height="30" rx="5" fill="#f8fafc" stroke="#059669"/>
+          <text x="491" y="33">Body / Rectangle</text>
+          <rect x="418" y="57" width="146" height="30" rx="5" fill="#f8fafc" stroke="#059669"/>
+          <text x="491" y="76">Arms / Circle</text>
+          <rect x="418" y="100" width="146" height="30" rx="5" fill="#ecfdf5" stroke="#059669" stroke-dasharray="4 3"/>
+          <text x="491" y="119" font-weight="700" fill="#059669">+ 新增扩展（不改高层）</text>
+          <text x="392" y="142" font-size="9.5" fill="#059669" font-weight="700">LSP 子类透明替换 → 达成 OCP</text>
+        </g>
+      </svg>
+      <figcaption>核心逻辑链：DIP 解耦高层与细节 → LSP 保证多态替换无副作用 → OCP 达成对扩展开放、对修改关闭</figcaption>
+    </figure>
+    <div class="se-two-col">
+      <div>
+        <h4>三原则协同机制（答题骨架）</h4>
+        <ol>
+          <li><strong>面向对象的核心概念体现：</strong>抽象（<code>GameRule / Shape</code>）、封装（属性与操作绑定）、继承／实现（泛化与接口实现）、组合（<code>Player</code> 组合四肢）、多态与动态绑定（统一调用 <code>update() / resize() / display()</code>）。</li>
+          <li><strong>依赖倒置原则（DIP）：</strong>高层调度模块与具体实现类都依赖于抽象接口／基类（<code>GameRule</code> 或 <code>Shape</code>），而非彼此直接依赖具体类，切断高层与细节的硬耦合。</li>
+          <li><strong>Liskov 替换原则（LSP）：</strong>凡是使用基类／接口引用的地方，都可以透明替换为任意子类或实现类（如 <code>PlayerArms</code> 或 <code>Circle</code>）而不破坏程序语义。</li>
+          <li><strong>达成开闭原则（OCP）：</strong>在 DIP 与 LSP 保障下，新增肢体部件或新几何图形（如 <code>Triangle</code>）只需新增子类并实现统一方法（<strong>对扩展开放</strong>），无需修改已有调度与渲染主流程（<strong>对修改关闭</strong>）。</li>
+        </ol>
+      </div>
+      <div>
+        <h4>构件基本设计七原则速查</h4>
+        <ul>
+          <li><strong>OCP 开闭原则：</strong>对扩展开放，对修改关闭。</li>
+          <li><strong>LSP 里氏替换原则：</strong>子类可透明替换基类。</li>
+          <li><strong>DIP 依赖倒置原则：</strong>依赖抽象，不依赖具体实现。</li>
+          <li><strong>ISP 接口分离原则：</strong>多个专用小接口优于一个臃肿通用接口。</li>
+          <li><strong>REP 发布复用等价性原则：</strong>复用的粒度即发布的粒度。</li>
+          <li><strong>CCP 共同封装原则：</strong>一同变更的类应打包在一起。</li>
+          <li><strong>CRP 共同复用原则：</strong>不能一起复用的类不应分到同一包。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>复习资料全景表 · 六大过程模型 &amp; 五大体系结构风格</h3>
+    <div class="se-table-wrap">
+      <table class="se-test-table">
+        <thead>
+          <tr><th>过程模型</th><th>核心特点 / 优点</th><th>主要缺点 / 风险</th><th>典型适用场景</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>瀑布模型（线性）</td><td>里程碑明确、阶段评审规范、易计划与预算</td><td>缺乏灵活性难改需求；测试与客户确认在最后，小错逐级放大</td><td>需求清晰稳定、规模可控的项目</td></tr>
+          <tr><td>原型模型</td><td>与用户充分沟通澄清模糊需求；开发快、风险低、对用户友好</td><td>易忽略非功能/运行环境差异；原型过快收敛、文档与资源难管</td><td>需求不明确、交互界面关键的系统</td></tr>
+          <tr><td>螺旋模型（演化）</td><td>融入风险分析与持续客户参与；支持动态变更与可扩展产品</td><td>风险分析失效即致失败；迭代过多增成本；需专家级开发与风控团队</td><td>大型、复杂、高风险软件系统</td></tr>
+          <tr><td>协同 / 并发模型</td><td>各活动并行且状态可随时查阅；对 C/S 与多团队工程极有效</td><td>状态同步与配置管理复杂度较高</td><td>多团队协同的复杂产品工程</td></tr>
+          <tr><td>统一过程（UP）</td><td>用例驱动、以架构为中心、重视质量文档与持续客户参与</td><td>增量集成阶段重叠易引发复杂问题；需专家团队</td><td>中大型面向对象企业级系统</td></tr>
+          <tr><td>喷泉模型</td><td>各阶段相互重叠无缝过渡；增量演进、自然支持面向对象构件复用</td><td>阶段边界弱，项目进度与管理控制较难</td><td>纯面向对象软件开发</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px"><strong>软件体系结构 = 构件 + 连接件 + 拓扑结构 + 约束 + 质量。</strong>五大风格：<strong>① 以数据为中心</strong>（共享仓库）、<strong>② 数据流</strong>（管道–过滤器）、<strong>③ 调用和返回</strong>（主程序/子程序、远程调用）、<strong>④ 面向对象</strong>、<strong>⑤ 层次体系结构</strong>。设计三步骤：建立上下文 → 定义体系结构原型 → 将体系结构细化为构件。</p>
+  </article>
+
+  <article class="se-template is-wide">
+    <h3>复习提纲高频基础盘 · 结构化/OOA/设计/测试与三角形等价类</h3>
+    <div class="se-two-col">
+      <div>
+        <h4>核心基础概念补全（来自第 1–8 章提纲与简答汇总）</h4>
+        <ul>
+          <li><strong>软件定义与危机：</strong>软件 = 程序 + 数据 + 文档（+ 服务）；按功能分为系统软件、支撑软件、应用软件；软件工程三要素 = <strong>方法、工具、过程</strong>；解决软件危机三措施 = <strong>技术方法、开发工具、组织管理</strong>；可行性分析五维度 = 技术、经济、社会、开发方案、运行可行性。</li>
+          <li><strong>Hooker 七原则 &amp; CMMI：</strong>存在价值、保持简洁、保持愿景、关注使用者、面向未来、提前计划复用、认真思考；CMMI 五步过程评估 = <strong>启动、诊断、建立、执行、学习</strong>。</li>
+          <li><strong>需求与分析方法：</strong>需求工程 6 任务 = 起始、获取、细化、协商、规格说明、确认、管理；结构化分析（SA）面向数据流，指导思想“自顶向下、逐步求精”（原则：抽象与分解），SA = 数据流 + 数据处理（加工）+ 数据存储 + 端点 + 处理说明 + 数据字典；OOA = 对象/类 + 结构与连接 + 继承 + 封装 + 消息通信（建立对象模型、动态模型、功能模型）。</li>
+          <li><strong>设计、E-R 图与界面：</strong>软件设计分总体设计（概要设计）与详细设计（过程设计）；层次结构四指标 = <strong>深度、宽度、扇出、扇入</strong>；详细设计工具四要求 = 无歧义、模块化、强制结构化、简洁易编辑；<strong>CRC 卡片</strong> = 类—职责—协作者；E-R 图用矩形表示实体集、菱形表示联系、椭圆表示属性、下划线标主键、虚下划线标外键、双线标多值属性、虚椭圆标派生属性；用户界面四原则 = 合适性、简便易操作、便于交互控制、媒体组合恰当。</li>
+          <li><strong>测试与维护：</strong>Myers 三原则（为发现错误执行程序 / 好方案极可能发现未知错误 / 成功的测试发现了尚未发现的错误）；黑盒 8 法 = 等价类划分、边界值分析、错误推测、因果图、判定表驱动、正交实验、功能图、场景设计；高阶测试 = 确认、系统、α/β、恢复、安全、压力、性能测试；软件维护四类 = <strong>完善性、适应性、纠错性、预防性维护</strong>；质量管理三内容 = 质量计划、质量保证、质量控制。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>黑盒等价类经典例题 · 三角形三边判定</h4>
+        <div class="se-table-wrap">
+          <table class="se-test-table">
+            <thead>
+              <tr><th>类别</th><th>测试数据</th><th>预期结果</th><th>覆盖说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>有效类 1</td><td>3, 4, 5</td><td>一般三角形</td><td>三个正数 + 两边之和大于第三边 + 三边不等</td></tr>
+              <tr><td>有效类 2</td><td>6, 6, 4</td><td>等腰三角形</td><td>三个正数 + 等腰条件</td></tr>
+              <tr><td>有效类 3</td><td>3, 3, 3</td><td>等边三角形</td><td>三个正数 + 等边条件</td></tr>
+              <tr><td>无效类 1</td><td>1, 2</td><td>非三角形</td><td>输入个数不足三个</td></tr>
+              <tr><td>无效类 2</td><td>0, 1, 2</td><td>非三角形</td><td>含 0 边长</td></tr>
+              <tr><td>无效类 3</td><td>−4, 3, 4</td><td>非三角形</td><td>含负数边长</td></tr>
+              <tr><td>无效类 4</td><td>a, 2, 3</td><td>非三角形</td><td>含非数字字符</td></tr>
+              <tr><td>无效类 5</td><td>1, 2, 4</td><td>非三角形</td><td>两边之和不大于第三边</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="se-callout" style="margin-top:12px;margin-bottom:0">
+          <strong>经典案例速记：</strong>① <strong>图书馆系统 OOA</strong>（4 角色：图书管理员、借书者、一般浏览者、系统管理员；借书时序 6 步：借书 → 验证可借性 → 创建借书记录 → 更新图书标题 → 更新图书书目 → 更新借书者）；② <strong>南邮本科生选题系统</strong>（老师/学生/管理员三角色用例图 + 选课/选导师判断回路活动图 + Student/Teacher/Admin/Course 四类图 + M:N 选题 ERD）。
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+
 <h2 id="drills">三空填空、简答与讨论训练</h2>
 
 <div class="se-quiz-head">
@@ -1775,6 +2210,30 @@
   <div class="fill-answer se-answer-note" style="display:none">参考答案：analysis；monitoring；honesty。</div>
 </div>
 
+<div class="quiz-container" data-type="fill">
+  <div class="quiz-q">06（复习提纲）. 软件工程三要素为 _____、工具、_____；解决软件危机的主要措施涵盖技术方法、开发工具与 _____。</div>
+  <div class="se-blank-line">
+    <input type="text" class="fill-input" placeholder="第 1 空">
+    <input type="text" class="fill-input" placeholder="第 2 空">
+    <input type="text" class="fill-input" placeholder="第 3 空">
+  </div>
+  <button class="quiz-btn" onclick="checkFill(this)">检查</button>
+  <div class="quiz-result"></div>
+  <div class="fill-answer se-answer-note" style="display:none">参考答案：方法；过程；组织管理。</div>
+</div>
+
+<div class="quiz-container" data-type="fill">
+  <div class="quiz-q">07（真题高频）. 构件设计中，对扩展开放、对修改关闭的是 _____；子类可替换基类的是 _____；依赖抽象而非具体实现的是 _____。</div>
+  <div class="se-blank-line">
+    <input type="text" class="fill-input" placeholder="第 1 空">
+    <input type="text" class="fill-input" placeholder="第 2 空">
+    <input type="text" class="fill-input" placeholder="第 3 空">
+  </div>
+  <button class="quiz-btn" onclick="checkFill(this)">检查</button>
+  <div class="quiz-result"></div>
+  <div class="fill-answer se-answer-note" style="display:none">参考答案：开闭原则（OCP）；Liskov 替换原则（LSP）；依赖倒置原则（DIP）。</div>
+</div>
+
 <div class="quiz-container" data-type="essay">
   <div class="quiz-q">简答 1. 比较 waterfall、incremental development、reuse-oriented software engineering 的适用场景、优点与主要风险。</div>
   <textarea class="essay-input" placeholder="先列三者，再写适用场景和 trade-off..."></textarea>
@@ -1808,6 +2267,27 @@
 </div>
 
 <div class="quiz-container" data-type="essay">
+  <div class="quiz-q">简答 4（真题）. 在面向对象设计中，依赖倒置原则（DIP）和 Liskov 替换原则（LSP）如何共同支撑开闭原则（OCP）？结合图形绘制（Shape）或游戏人物（Player / GameRule）说明。</div>
+  <textarea class="essay-input" placeholder="先写 DIP 依赖抽象，再写 LSP 子类可替换，最后落脚到 OCP 对扩展开放、对修改关闭..."></textarea>
+  <button class="quiz-btn" onclick="toggleAnswer(this)">查看参考答案</button>
+  <div class="essay-answer" style="display:none">
+    <strong>DIP（依赖倒置）：</strong>高层模块与具体实现类都面向抽象基类 <code>Shape</code>（或接口 <code>GameRule</code>）编程，而不是直接依赖具体子类，消除了高层对具体实现的耦合。<br><br>
+    <strong>LSP（里氏替换）：</strong><code>Rectangle / Circle / Polygon</code>（或各肢体实现类）均严格遵循抽象契约，在任意需要基类／接口的位置都可以透明替换，运行时通过多态动态绑定执行各自逻辑。<br><br>
+    <strong>满足 OCP（开闭原则）：</strong>当需要新增图形（如 <code>Triangle</code>）或新角色部件时，只需新增子类并实现抽象方法（对扩展开放），原有高层调度与绘制逻辑无需改动（对修改关闭）。
+  </div>
+</div>
+
+<div class="quiz-container" data-type="essay">
+  <div class="quiz-q">简答 5（真题）. 软件工程 5 个框架活动分别承担什么任务？面对不同规模与特点的项目，应从哪些方面进行过程适应性调整？</div>
+  <textarea class="essay-input" placeholder="先列沟通、策划、建模、构建、部署五项任务，再写调整维度..."></textarea>
+  <button class="quiz-btn" onclick="toggleAnswer(this)">查看参考答案</button>
+  <div class="essay-answer" style="display:none">
+    <strong>五大框架活动：</strong>① <strong>沟通</strong>（获取与澄清需求）；② <strong>策划</strong>（估算工作量、进度、资源与风险）；③ <strong>建模</strong>（建立需求分析模型与软件设计模型）；④ <strong>构建</strong>（编写代码并执行测试）；⑤ <strong>部署</strong>（向客户交付增量或成品并收集反馈）。<br><br>
+    <strong>适应性调整维度：</strong>可根据项目规模与复杂度、需求稳定程度、可靠性/安全等级、交付周期紧迫度、团队经验与组织文化，灵活调整：① 过程流类型（线性/迭代/并行）；② 每项活动的任务集合与工作产品粒度；③ 评审、度量与质量保证（SQA）的严格程度；④ 客户参与频率与团队自治方式。
+  </div>
+</div>
+
+<div class="quiz-container" data-type="essay">
   <div class="quiz-q">讨论题. 一个关键架构师突然离职，项目进度落后，团队成员士气下降。请用项目管理的概念分析风险，并提出应对措施。</div>
   <textarea class="essay-input" placeholder="风险分类 → 指标 → 预防/应急 → 人员与团队..."></textarea>
   <button class="quiz-btn" onclick="toggleAnswer(this)">查看参考答案</button>
@@ -1822,10 +2302,10 @@
 <h2 id="quiz">综合自测</h2>
 
 <div class="se-quiz-head">
-  <p>12 道选择用于快速检查“概念—图—测试”是否混淆。答错会自动进入现有错题本。</p>
+  <p>18 道选择用于快速检查“概念—图—原则—测试”是否混淆。答错会自动进入现有错题本。</p>
 </div>
 
-<div class="quiz-container" data-correct="0">
+<div class="quiz-container" data-correct="0" data-explain="瀑布模型按严格顺序推进并强调前置文档与阶段评审，最适合需求明确、稳定、改动代价高的系统。">
   <div class="quiz-q">1. 哪类系统最适合 waterfall model？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q1" value="0"> 需求相对稳定、需要详细计划和记录的系统</label>
@@ -1837,7 +2317,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="2">
+<div class="quiz-container" data-correct="2" data-explain="响应时间（95% 在 2 秒内）是对系统服务施加的可量化性能约束，属于典型的可测试非功能需求；其余三项均为功能行为。">
   <div class="quiz-q">2. 下列哪一项最符合 non-functional requirement？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q2" value="0"> 用户可以点击 Print ticket 按钮</label>
@@ -1849,7 +2329,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="1">
+<div class="quiz-container" data-correct="1" data-explain="用例图的核心语义是界定系统边界：actor 在框外，use case 椭圆在系统边界框内；漏画边界会让系统职责不清。">
   <div class="quiz-q">3. 用例图最容易被扣分的结构性遗漏是？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q3" value="0"> 每个 use case 都画成椭圆</label>
@@ -1861,7 +2341,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="0">
+<div class="quiz-container" data-correct="0" data-explain="类图表达静态结构（类、属性、操作及关联/泛化/聚合/组合关系）；状态变化用状态图，消息时序用顺序图。">
   <div class="quiz-q">4. 关于 class diagram，哪句话正确？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q4" value="0"> 它描述系统的静态结构，应包含类、属性、操作和关系</label>
@@ -1873,7 +2353,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="3">
+<div class="quiz-container" data-correct="3" data-explain="题目描述多个对象（学生、注册系统、课程目录）按时间先后依次交互消息，最适合用顺序图（sequence diagram）。">
   <div class="quiz-q">5. 哪个模型最适合说明“学生先查课程目录，再提交注册，系统检查名额后回复”？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q5" value="0"> class diagram</label>
@@ -1885,7 +2365,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="2">
+<div class="quiz-container" data-correct="2" data-explain="状态图（State diagram）的核心三要素是状态（states）、触发事件（events）以及状态迁移（transitions）。">
   <div class="quiz-q">6. State diagram 的核心元素是什么？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q6" value="0"> classes、attributes、operations</label>
@@ -1897,7 +2377,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="1">
+<div class="quiz-container" data-correct="1" data-explain="分层架构把表示层、应用逻辑层与底层多数据库访问隔离，便于整合多个异构遗留数据库并逐层演化。">
   <div class="quiz-q">7. 公用事业资产系统需要整合多个现有数据库，最适合的架构是？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q7" value="0"> pipe and filter</label>
@@ -1909,7 +2389,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="2">
+<div class="quiz-container" data-correct="2" data-explain="9 和 25 覆盖下/上无效边界，10 和 24 覆盖有效上下边界，17 作为有效等价类内部代表值，五者组合最完整。">
   <div class="quiz-q">8. 对取值范围 10–24，下列哪组最能体现等价类与边界值组合？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q8" value="0"> 10、15、20 三个有效值</label>
@@ -1921,7 +2401,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="3">
+<div class="quiz-container" data-correct="3" data-explain="压力测试通过持续加压超过设计负载，检验系统能否优雅降级（fail-soft）、正确限流与降压恢复，且不损坏数据。">
   <div class="quiz-q">9. Stress testing 的主要目的是？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q9" value="0"> 证明系统永不失败</label>
@@ -1933,7 +2413,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="0">
+<div class="quiz-container" data-correct="0" data-explain="评估遗留系统需同时从业务价值与技术/系统质量（含运行与业务环境）二维评估，才能决策保留、重构、替换还是退役。">
   <div class="quiz-q">10. 评估 legacy system 时通常同时考虑哪些维度？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q10" value="0"> business value、system quality、business environment</label>
@@ -1945,7 +2425,7 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="2">
+<div class="quiz-container" data-correct="2" data-explain="硬件延迟交付首先威胁项目进度与计划（project risk），进而可能迫使压缩质量或功能而影响产品风险（product risk）。">
   <div class="quiz-q">11. “关键供应商延迟交付硬件”最直接属于哪类风险？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q11" value="0"> people risk</label>
@@ -1957,13 +2437,85 @@
   <div class="quiz-result"></div>
 </div>
 
-<div class="quiz-container" data-correct="1">
+<div class="quiz-container" data-correct="1" data-explain="Sommerville 教材指出小型开发组理想规模为 4–6 人，通常不应超过 12 人，避免沟通路径爆炸与管理内耗。">
   <div class="quiz-q">12. 教材建议的软件工程小组理想规模是？</div>
   <div class="quiz-options">
     <label><input type="radio" name="se-q12" value="0"> 1–2 人</label>
     <label><input type="radio" name="se-q12" value="1"> 4–6 人，绝不超过 12 人</label>
     <label><input type="radio" name="se-q12" value="2"> 20–30 人</label>
     <label><input type="radio" name="se-q12" value="3"> 越大越好</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="2" data-explain="Mouth 在 Head 构造器内直接 new 创建，生命周期完全绑定于 Head（同生共死），属于强拥有关系即组合（Composition，实心菱形）。">
+  <div class="quiz-q">13.（真题）在 Java 代码中，<code>Head</code> 类的构造函数内部直接执行 <code>mouth = new Mouth()</code>，最准确的 UML 类关系是？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q13" value="0"> 依赖（Dependency）</label>
+    <label><input type="radio" name="se-q13" value="1"> 聚合（Aggregation，空心菱形）</label>
+    <label><input type="radio" name="se-q13" value="2"> 组合（Composition，实心菱形）</label>
+    <label><input type="radio" name="se-q13" value="3"> 泛化（Generalization）</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="0" data-explain="文件夹/文件与水果盘/水果均构成递归树形“部分–整体”结构，组合模式让客户端统一操作叶子与容器节点，且易扩展。">
+  <div class="quiz-q">14.（真题）设计 Windows 资源管理器（文件夹可嵌套文件与子文件夹）或嵌套水果盘时，最适合采用哪种设计模式？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q14" value="0"> 组合模式（Composite Pattern）</label>
+    <label><input type="radio" name="se-q14" value="1"> 单例模式（Singleton Pattern）</label>
+    <label><input type="radio" name="se-q14" value="2"> 享元模式（Flyweight Pattern）</label>
+    <label><input type="radio" name="se-q14" value="3"> 备忘录模式（Memento Pattern）</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="V(G) = E - N + 2 = 12 - 10 + 2 = 4，也等于 P + 1 = 3 + 1 = 4，因此最少需要 4 条线性无关的基本独立路径。">
+  <div class="quiz-q">15.（真题）某程序控制流图有 10 个节点、12 条边、3 个判定节点，其环路复杂性（圈复杂度）与最少基本独立路径数分别为？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q15" value="0"> 3 与 3</label>
+    <label><input type="radio" name="se-q15" value="1"> 4 与 4</label>
+    <label><input type="radio" name="se-q15" value="2"> 5 与 4</label>
+    <label><input type="radio" name="se-q15" value="3"> 4 与 3</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="3" data-explain="共同封装原则（CCP）指出：因相同原因一同变更的类应打包在同一个构件/包中，减少跨包联动修改成本。">
+  <div class="quiz-q">16.（复习资料）关于软件构件的包原则，“一同变更的类应该合在一起”描述的是哪一条原则？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q16" value="0"> 接口分离原则（ISP）</label>
+    <label><input type="radio" name="se-q16" value="1"> 发布复用等价性原则（REP）</label>
+    <label><input type="radio" name="se-q16" value="2"> 共同复用原则（CRP）</label>
+    <label><input type="radio" name="se-q16" value="3"> 共同封装原则（CCP）</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="0" data-explain="软件层次结构图四个核心指标是深度（控制层数）、宽度（同层最大模块数）、扇出（直接调用下级模块数）和扇入（被上级调用数）。">
+  <div class="quiz-q">17.（复习提纲）软件层次结构图的四个核心度量指标是？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q17" value="0"> 深度、宽度、扇出、扇入</label>
+    <label><input type="radio" name="se-q17" value="1"> 长度、面积、耦合、内聚</label>
+    <label><input type="radio" name="se-q17" value="2"> 节点数、边数、区域数、路径数</label>
+    <label><input type="radio" name="se-q17" value="3"> 输入、加工、存储、输出</label>
+  </div>
+  <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
+  <div class="quiz-result"></div>
+</div>
+
+<div class="quiz-container" data-correct="2" data-explain="Myers 强调测试的目的是尽可能多地发现程序中的错误而非证明无错，因此“发现了尚未发现的错误”才是成功的测试。">
+  <div class="quiz-q">18.（复习提纲）以下哪项属于按照 Myers 观点定义的“成功的测试”？</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="se-q18" value="0"> 证明软件完全没有错误的测试</label>
+    <label><input type="radio" name="se-q18" value="1"> 所有用例都一次通过且未发现缺陷的测试</label>
+    <label><input type="radio" name="se-q18" value="2"> 发现了尚未发现的错误的测试</label>
+    <label><input type="radio" name="se-q18" value="3"> 仅测试正常输入路径的测试</label>
   </div>
   <button class="quiz-btn" onclick="checkQuiz(this)">检查答案</button>
   <div class="quiz-result"></div>

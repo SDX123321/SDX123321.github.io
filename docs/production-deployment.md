@@ -49,3 +49,47 @@ For rollback, restore the database backup if a migration is not backward compati
 - Backups: daily PostgreSQL backups plus material-storage snapshots; test restoration quarterly.
 - Ollama: pin model names, verify embedding dimensions after changes, and keep the previous model available during index rebuild.
 - Release gate: CI green, migration backup complete, OpenAPI lint clean, smoke load test within thresholds, and rollback owner assigned.
+
+## Oracle static site
+
+`stu.zzzzcx.com` serves `~/site-deploy/current` on the Oracle host. Run `git pull`
+in `~/site-deploy/source`. When `main` advances, the checkout's `post-merge` hook
+runs the deployment. A pull that is already up to date has no release to build.
+The `post-rewrite` hook also handles completed rebases.
+
+The deployment stages a clean checkout, applies `~/site-deploy/workspace.patch`
+while locally synchronized changes are pending upstream, and preserves the
+host's account and comments frontend. It runs lint, type checking, tests, and a
+production build before switching the Nginx release symlink. Build logs and
+release directories are under `~/site-deploy/logs` and `~/site-deploy/releases`.
+The existing API services and study files remain in `~/SDX123321.github.io`.
+
+Course and replay annotations use the Rust API and PostgreSQL. Deploy the revised
+API against the account database before publishing the frontend. On startup it
+applies migration `202612040001_community_entries.sql`. Route `/api/community`,
+`/api/community/*`, `/api/handshake`, and the native account endpoints under
+`/api/auth`, `/api/me`, and `/api/study` to that same API. Keep the SPA fallback
+for direct visits to shared links. The Oracle integration uses the built-in
+account and course panel when the checkout includes them.
+
+Retry the current revision with `~/site-deploy/bin/deploy`. If the workspace patch
+conflicts with a future pull, regenerate it against the updated upstream branch
+before retrying. To roll back, point `~/site-deploy/current` at a retained
+release, then check `/deployment-revision.txt` and the application routes.
+
+## 第三方登录
+
+每个平台都可以单独启用。将对应的 `OAUTH_<平台>_CLIENT_ID` 和
+`OAUTH_<平台>_CLIENT_SECRET` 写入受保护的服务环境，Oracle 使用
+`/etc/exam-review.env`。将 `OAUTH_PUBLIC_ORIGIN` 设为站点的 HTTPS 源。
+部署后端和前端后重启 API，账号中心会显示已配置的平台。
+
+| 平台 | 后台配置 | Oracle 回调地址 |
+| --- | --- | --- |
+| Google | 创建网页应用 OAuth 客户端，配置同意屏幕和授权重定向 URI | `https://stu.zzzzcx.com/api/auth/oauth/google/callback` |
+| X | 在开发者后台启用 OAuth 2.0，选择机密 Web 应用，允许 `tweet.read` 和 `users.read` | `https://stu.zzzzcx.com/api/auth/oauth/x/callback` |
+| Telegram | 在 BotFather 的 Web Login 中登记站点和回调，使用默认 RS256 签名 | `https://stu.zzzzcx.com/api/auth/oauth/telegram/callback` |
+
+把 `/api/auth/oauth/` 全部转发到 Rust API。OAuth 代理应避免记录回调的查询字符串。
+单独验证每个平台的首次注册、再次登录和取消授权。成功授权后会回到发起登录的复习页。
+同一个平台身份始终进入同一个账号。各平台身份分别注册，现有密码账号可继续使用。

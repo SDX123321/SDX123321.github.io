@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { shallowRef } from 'vue'
+import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import type { CourseContent } from '../data/course-content'
 
@@ -11,17 +12,60 @@ declare module 'vue-router' {
 }
 
 const loadCourseView = () => import('../views/CourseView.vue')
+export const pendingPage = shallowRef<RouteLocationNormalized | null>(null)
+
+function findReplayAnchor(id: string, replayPage: boolean) {
+  const pageSelector = replayPage ? '.replay-page' : '.course-main'
+  const getAnchor = () => document.querySelector<HTMLElement>(`${pageSelector} #${id}`)
+  const anchor = getAnchor()
+  if (anchor) return Promise.resolve(anchor)
+
+  return new Promise<HTMLElement | null>((resolve) => {
+    const observer = new MutationObserver(() => {
+      const target = getAnchor()
+      if (!target) return
+      clearTimeout(timeout)
+      observer.disconnect()
+      resolve(target)
+    })
+    const timeout = setTimeout(() => {
+      observer.disconnect()
+      resolve(null)
+    }, 1500)
+    observer.observe(document.body, { childList: true, subtree: true })
+  })
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  scrollBehavior(to, _from, savedPosition) {
+  async scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    const target = to.hash ? document.getElementById(to.hash.slice(1)) : null
+    if (
+      to.path === from.path &&
+      to.hash === from.hash &&
+      to.query.course === from.query.course &&
+      to.query.note !== from.query.note
+    )
+      return false
+    const id = to.hash.slice(1)
+    const replayPage = to.name === 'classroom-replays'
+    const reviewPage = to.name === 'course' || to.name === 'course-section'
+    if ((reviewPage || replayPage) && typeof to.query.note === 'string') return false
+    const isReplayLink = (replayPage || reviewPage) && /^replay-\d{4}-\d{2}-\d{2}-\d{4}$/.test(id)
+    const target = isReplayLink
+      ? await findReplayAnchor(id, replayPage)
+      : document.getElementById(id)
     if (target) return { el: target, top: 92 }
     return { top: 0 }
   },
   routes: [
     { path: '/', name: 'home', component: HomeView },
+    {
+      path: '/classroom-replays',
+      name: 'classroom-replays',
+      component: () => import('../views/ClassroomReplayView.vue'),
+      meta: { title: '课堂录播笔记｜期末复习笔记' },
+    },
     {
       path: '/workspace/:domain(high-school|university)',
       component: () => import('../components/WorkspaceShell.vue'),
@@ -114,6 +158,10 @@ const router = createRouter({
   ],
 })
 
+router.beforeEach((to, from) => {
+  if (to.path !== from.path || !from.name) pendingPage.value = to
+})
+
 router.beforeEach(async (to, from) => {
   if (to.name !== 'course' && to.name !== 'course-section') return
   const courseId = String(to.params.courseId)
@@ -130,11 +178,17 @@ router.beforeEach(async (to, from) => {
   if (course) to.meta.course = course
 })
 
-router.afterEach((to) => {
+router.afterEach((to, _from, failure) => {
+  if (pendingPage.value === to) pendingPage.value = null
+  if (failure) return
   const title = to.meta.course
     ? `${to.meta.course.name}｜期末复习笔记`
     : (to.meta.title ?? '期末复习笔记')
   document.title = title
+})
+
+router.onError((_error, to) => {
+  if (pendingPage.value === to) pendingPage.value = null
 })
 
 export default router

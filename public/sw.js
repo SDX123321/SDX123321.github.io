@@ -1,6 +1,6 @@
 'use strict';
 
-var VERSION = 'v8';
+var VERSION = 'v12';
 var HTML_CACHE = 'exam-review-html-' + VERSION;
 var ASSET_CACHE = 'exam-review-asset-' + VERSION;
 
@@ -29,7 +29,7 @@ self.addEventListener('fetch', function (event) {
 
   var url = new URL(req.url);
   if (url.origin !== location.origin || req.headers.has('range')) return;
-  if (/^\/(?:api|health|metrics)(?:\/|$)/.test(url.pathname)) return;
+  if (/^\/(?:api|health|metrics|materials)(?:\/|$)/.test(url.pathname)) return;
 
   var isHTML = req.headers.get('accept') || '';
   if (req.mode === 'navigate' || isHTML.indexOf('text/html') !== -1) {

@@ -5,7 +5,9 @@
  */
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Search } from 'lucide-vue-next'
+import { useAuth } from '../../composables/useAuth'
 import { FILES } from '../../data/files'
+import { openProtectedAttachment } from '../../lib/attachmentAccess'
 
 interface FileEntry {
   n: string // name
@@ -18,6 +20,7 @@ interface FileEntry {
   c: string // color
 }
 
+const auth = useAuth()
 const query = ref('')
 const results = ref<FileEntry[]>([])
 const focused = ref(false)
@@ -25,10 +28,6 @@ const selectedIdx = ref(-1)
 const inputRef = ref<HTMLInputElement | null>(null)
 
 let fuse: any = null
-
-function fileUrl(f: FileEntry) {
-  return f.p.startsWith('http') ? f.p : '/' + f.p
-}
 
 function doSearch(q: string) {
   query.value = q
@@ -44,9 +43,12 @@ function doSearch(q: string) {
     .map((m: any) => m.item)
 }
 
-function openFile(f: FileEntry) {
-  window.open(fileUrl(f), '_blank')
+async function openFile(f: FileEntry) {
   focused.value = false
+  await openProtectedAttachment(auth, f.p, {
+    fileName: f.n,
+    isTextbook: f.t === 'textbook',
+  })
 }
 
 function onKeydown(e: KeyboardEvent) {

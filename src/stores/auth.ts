@@ -7,6 +7,8 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 export interface SessionUser {
   id: string
   username: string
+  displayName?: string | null
+  hasPassword?: boolean
   role: string
   [key: string]: unknown
 }
@@ -26,15 +28,21 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<SessionUser | null>(null)
   const stats = ref<AuthStats | null>(null)
   const loading = ref(true)
+  const accountOpen = ref(false)
+  const authPrompt = ref('')
   const busy = ref(false)
   const apiAvailable = ref(true)
   const mustChangePassword = ref(false)
-  const lastImport = ref<{ imported: number; snapshot: unknown } | null>(null)
+  const lastImport = ref<{ imported: boolean; snapshot: unknown } | null>(null)
   let pendingRefresh: Promise<SessionUser | null> | undefined
   let initialization: Promise<SessionUser | null> | undefined
+  let sessionVersion = 0
 
-  async function api(path: string, options: RequestInit = {}): Promise<Record<string, unknown>> {
-    const response = await fetch(`${API_BASE}${path}`, {
+  async function api<T = Record<string, unknown>>(
+    path: string,
+    options: RequestInit = {},
+  ): Promise<T> {
+    const response = await fetch(`${API_BASE.replace(/\/$/, '')}${path}`, {
       ...options,
       credentials: 'include',
       headers: {
@@ -42,26 +50,31 @@ export const useAuthStore = defineStore('auth', () => {
         ...((options.headers as Record<string, string>) || {}),
       },
     })
-    const data = (await response.json().catch(() => ({}))) as Record<string, unknown>
+    const data = (response.status === 204 ? undefined : await response.json().catch(() => null)) as
+      Record<string, unknown> | null | undefined
     if (!response.ok) {
       const error = Object.assign(
-        new Error((data['error'] as string) || `HTTP ${response.status}`),
+        new Error((data?.['error'] as string) || `HTTP ${response.status}`),
         {
           status: response.status,
         },
       )
       throw error
     }
-    return data
+    if (data == null && response.status !== 204) throw new Error('invalid_response')
+    return data as T
   }
 
   async function refreshStats(): Promise<AuthStats | null> {
+    const version = sessionVersion
     try {
       const data = await api('/api/me/stats')
+      if (version !== sessionVersion) return null
       stats.value = data['stats'] as AuthStats
       apiAvailable.value = true
       return stats.value
     } catch (e: unknown) {
+      if (version !== sessionVersion) return null
       const err = e as { status?: number }
       if (err.status === 401) stats.value = null
       else apiAvailable.value = false
@@ -82,18 +95,22 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function refreshSession(): Promise<SessionUser | null> {
+    const version = sessionVersion
     try {
       const data = await api('/api/me')
-      user.value = (data['user'] ?? data) as SessionUser
+      if (version !== sessionVersion) return null
+      const session = (data['user'] ?? data) as SessionUser
+      if (!session.id || !session.username) throw new Error('invalid_response')
+      user.value = session
       mustChangePassword.value = Boolean(data['mustChangePassword'])
       apiAvailable.value = true
       await refreshStats()
       return user.value
     } catch (e: unknown) {
+      if (version !== sessionVersion) return null
       const err = e as { status?: number }
-      if (err.status === 401) user.value = null
+      if (err.status === 401) clearSession()
       else apiAvailable.value = false
-      mustChangePassword.value = false
       return null
     } finally {
       loading.value = false
@@ -102,16 +119,19 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function importLocalProgress(): Promise<unknown> {
     const payload = collectLocalProgressSnapshot()
+    const version = sessionVersion
     try {
       const data = await api('/api/me/import-local', {
         method: 'POST',
         body: JSON.stringify(payload),
       })
+      if (version !== sessionVersion) return null
       stats.value = data['stats'] as AuthStats
-      lastImport.value = { imported: data['imported'] as number, snapshot: payload.snapshot }
+      lastImport.value = { imported: Boolean(data['imported']), snapshot: payload.snapshot }
       apiAvailable.value = true
       return data
     } catch (e: unknown) {
+      if (version !== sessionVersion) return null
       const err = e as { status?: number }
       apiAvailable.value = err.status === 401 ? apiAvailable.value : false
       return null
@@ -129,9 +149,13 @@ export const useAuthStore = defineStore('auth', () => {
         method: 'POST',
         body: JSON.stringify({ username, password }),
       })
-      user.value = data['user'] as SessionUser
+      const session = data['user'] as SessionUser | undefined
+      if (!session?.id || !session.username) throw new Error('invalid_response')
+      sessionVersion += 1
+      user.value = session
+      authPrompt.value = ''
+      mustChangePassword.value = Boolean(data['mustChangePassword'])
       apiAvailable.value = true
-      await importLocalProgress()
       await refreshStats()
       return user.value
     } finally {
@@ -142,11 +166,38 @@ export const useAuthStore = defineStore('auth', () => {
   async function logout(): Promise<void> {
     try {
       await api('/api/auth/logout', { method: 'POST', body: '{}' })
-    } catch {
-      /* session may already be expired */
+      clearSession()
+    } catch (error) {
+      if ((error as { message?: string }).message !== 'not_authenticated') {
+        apiAvailable.value = false
+        return
+      }
+      clearSession()
     }
+  }
+
+  function clearSession() {
+    if (user.value) sessionVersion += 1
     user.value = null
     stats.value = null
+    mustChangePassword.value = false
+    lastImport.value = null
+  }
+
+  async function updateProfile(displayName: string) {
+    const version = sessionVersion
+    const result = await api<{ user: SessionUser }>('/api/me', {
+      method: 'PATCH',
+      body: JSON.stringify({ displayName }),
+    })
+    if (version === sessionVersion) user.value = result.user
+  }
+
+  async function changePassword(currentPassword: string, newPassword: string) {
+    await api('/api/me/password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword }),
+    })
     mustChangePassword.value = false
   }
 
@@ -158,7 +209,7 @@ export const useAuthStore = defineStore('auth', () => {
       return true
     } catch (e: unknown) {
       const err = e as { status?: number }
-      if (err.status === 401) user.value = null
+      if (err.status === 401) clearSession()
       else apiAvailable.value = false
       return false
     }
@@ -172,7 +223,7 @@ export const useAuthStore = defineStore('auth', () => {
       return true
     } catch (e: unknown) {
       const err = e as { status?: number }
-      if (err.status === 401) user.value = null
+      if (err.status === 401) clearSession()
       else apiAvailable.value = false
       return false
     }
@@ -186,16 +237,27 @@ export const useAuthStore = defineStore('auth', () => {
       return (data['weaknesses'] as unknown[]) || []
     } catch (e: unknown) {
       const err = e as { status?: number }
-      if (err.status === 401) user.value = null
+      if (err.status === 401) clearSession()
       else apiAvailable.value = false
       return []
     }
+  }
+
+  function requireLogin(reason = '请先登录账号后再下载附件。') {
+    authPrompt.value = reason
+    accountOpen.value = true
+  }
+
+  function clearAuthPrompt() {
+    authPrompt.value = ''
   }
 
   return {
     user,
     stats,
     loading,
+    accountOpen,
+    authPrompt,
     busy,
     apiAvailable,
     mustChangePassword,
@@ -203,6 +265,11 @@ export const useAuthStore = defineStore('auth', () => {
     login: (u: string, p: string) => authenticate('login', u, p),
     register: (u: string, p: string) => authenticate('register', u, p),
     logout,
+    api,
+    requireLogin,
+    clearAuthPrompt,
+    updateProfile,
+    changePassword,
     initialize,
     refresh,
     refreshStats,

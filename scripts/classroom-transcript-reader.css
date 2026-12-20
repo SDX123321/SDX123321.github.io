@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light dark;
+  --ink: #25241f;
+  --muted: #57564d;
+  --paper: #fbfaf6;
+  --surface: #fffdf8;
+  --line: #d9d5c8;
+  --accent: #1d6456;
+  --pale: #e6efe9;
+  --mark: #ffe4a3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0eadf;
+    --muted: #c4baa8;
+    --paper: #201f1b;
+    --surface: #292821;
+    --line: #535044;
+    --accent: #a1d5c2;
+    --pale: #31463c;
+    --mark: #ffd680;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.site-bar {
+  padding: 0.85rem max(1rem, calc((100% - 66rem) / 2));
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.site-bar a { font-weight: 700; }
+main { max-width: 68rem; margin-inline: auto; padding: clamp(1rem, 4vw, 3rem) 1rem 4rem; }
+section { margin: 2.5rem 0; }
+h1, h2 { font-family: "Songti SC", "SimSun", Georgia, serif; line-height: 1.25; }
+h1 { margin: 0.25rem 0 0.75rem; font-size: clamp(2rem, 6vw, 3.5rem); }
+h2 { margin: 0 0 0.6rem; font-size: clamp(1.45rem, 3vw, 2rem); }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.14em; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.meta, time, small, figcaption, .note-line { color: var(--muted); }
+.meta, .note-line, figcaption { font-size: 0.9rem; }
+time { font-variant-numeric: tabular-nums; font-size: 0.86rem; }
+.site-bar a, .course-links a, .badge { text-decoration: none; }
+.course-links, .links, .filters { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; }
+.course-links a, button {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  font: inherit;
+}
+button { color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { background: var(--pale); border-color: var(--accent); }
+.lesson-list { padding-left: 0; list-style: none; }
+.lesson-list li, .transcript-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+.lesson-list small { display: block; }
+.annotation, .transcript, .status {
+  margin: 0.75rem 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface);
+}
+summary { cursor: pointer; }
+.annotation summary time { display: inline-block; margin-inline-start: 0.45rem; }
+.annotation-body { padding: 0.15rem 0.2rem 0.45rem; }
+.badge {
+  display: inline-block;
+  max-width: 100%;
+  margin-block: 0.1rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: 0.25rem;
+  background: var(--pale);
+  color: var(--ink);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.badge.cue { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+blockquote {
+  margin: 0.75rem 0;
+  padding: 0.2rem 0.65rem;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
+figure { margin: 1rem 0; max-width: 48rem; }
+figure img { display: block; width: auto; max-width: 100%; max-height: 37rem; border: 1px solid var(--line); }
+.transcript { margin-top: 1.5rem; }
+.transcript summary span { margin-left: 0.4rem; color: var(--muted); font-size: 0.88rem; }
+.transcript-body { margin-top: 0.6rem; }
+.transcript-row:target, .annotation:target { background: var(--pale); }
+.transcript-row p { margin: 0.15rem 0 0.4rem; overflow-wrap: anywhere; }
+.review-cues { grid-column: 2; margin: 0.15rem 0 0.55rem; padding-left: 1.2rem; }
+.review-cues li, .cue-index li { margin-block: 0.35rem; }
+.review-cues strong, .review-cues time, .cue-index strong { margin-inline-end: 0.35rem; }
+.cue-index { padding-inline-start: 1.3rem; }
+.cue-index > li > a { display: inline-block; min-width: 4.5rem; }
+mark { background: var(--mark); color: #292012; }
+@media (max-width: 36rem) {
+  .lesson-list li, .transcript-row { grid-template-columns: 1fr; gap: 0; }
+  .annotation summary time { margin-inline-start: 0; }
+  .review-cues { grid-column: 1; }
+}

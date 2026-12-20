@@ -17,6 +17,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://web.zzzzcx.com" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/src/styles/loading.css" />
     <!-- 第三方资源预连接：R2 图片托管 + KaTeX/MathJax CDN -->
     <link rel="preconnect" href="https://r2.zzzzcx.cn" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -67,7 +68,12 @@
     </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="site-loading site-loading--initial" role="status">
+        <span class="site-loading__spinner" aria-hidden="true"></span>
+        <span>正在加载页面</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

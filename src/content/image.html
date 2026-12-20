@@ -1,0 +1,267 @@
+<header class="replay-review-intro">
+  <h1>数字图像处理期末复习</h1>
+  <p>按《2026复习》原课件的第 1、2、3、4、5、7 章整理。每章先看中英文概念，再做自测。点击页码可回到原题和图表。</p>
+  <p><a href="/materials/image/2026-review.pdf" target="_blank" rel="noopener">打开 2026 复习课件 · 128 页 PDF</a>　<a href="/materials/image/2026-review.pdf" download="2026复习.pdf">下载课件</a></p>
+  <nav class="image-practice" aria-label="计算题速查">
+    <a href="#equalization">直方图均衡化</a>
+    <a href="#median">邻域滤波</a>
+    <a href="#bilinear">双线性插值</a>
+    <a href="#dft">二维 DFT</a>
+    <a href="#sobel">Sobel 梯度</a>
+  </nav>
+  <!-- REPLAY_LINK -->
+</header>
+<h2 id="intro">第 1 章 · 图像处理概论</h2>
+<a class="course-replay-source" href="/materials/image/2026-review.pdf#page=2" target="_blank" rel="noopener">课件第 2–15 页 · Introduction</a>
+<p>看题时先辨认任务目标。要改善显示效果可用<mark class="review-highlight">增强</mark>，要从模糊或噪声观测估计清晰图像用<mark class="review-highlight">复原</mark>，从投影等间接观测推回结构属于<mark class="review-highlight">重建</mark>。</p>
+<p lang="en"><strong>Introduction to Digital Image Processing.</strong> Enhancement improves visual appearance, restoration estimates the original image from blurred or noisy observations, and reconstruction recovers structure from indirect measurements such as projections.</p>
+<h3>如何解释一幅数字图像？</h3>
+<p>用二维函数 \(f(x,y)\) 描述灰度图像。像素的位置由离散坐标决定，像素值取自有限个灰度级。二值图只有两个灰度级，8 位灰度图最多有 256 级。像素总数相同的图像也可能具有不同的灰度分辨率。</p>
+<details class="image-example">
+  <summary>简答 · 列举三项研究内容，并解释各自的作用</summary>
+  <p>以扫描纸质文档为例。采集与表示（acquisition and representation）把纸面转换成像素矩阵；增强（enhancement）提高文字与纸张的对比度；分割（segmentation）把文字从背景中提取出来。还可以用压缩编码（compression and coding）减少传输的数据量。</p>
+</details>
+<div class="quiz-container" data-correct="1" data-explain="位深从 8 位降为 4 位，每个像素可表示的灰度级数从 256 降为 16，即灰度分辨率降低；像素网格不变说明空间采样密度与像素总数都不变。">
+  <p class="quiz-q">01　将 8 位灰度图转换为 4 位，像素网格保持不变。哪一项降低了？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="image-q1" value="0" />空间采样密度</label>
+    <label><input type="radio" name="image-q1" value="1" />灰度分辨率</label>
+    <label><input type="radio" name="image-q1" value="2" />像素总数</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:intro -->
+<h2 id="basics">第 2 章 · 数字图像处理基础</h2>
+<a class="course-replay-source" href="/materials/image/2026-review.pdf#page=16" target="_blank" rel="noopener">课件第 16–42 页 · Fundamentals</a>
+<p>从像素网格、位深、通道和编码四个角度描述数字图像。做存储题时写清<u class="review-rule">每个像素占多少位</u>。做显示题时检查颜色通道顺序和取值范围。</p>
+<p lang="en"><strong>Digital Image Fundamentals.</strong> Describe an image by its sampling grid, bit depth, channels, and encoding. State the bits per pixel when calculating storage. Check channel order and intensity range when displaying the image.</p>
+<h3>采样决定位置，量化决定取值</h3>
+<p><strong>Sampling</strong> 把连续空间划分为像素网格。采样太稀，细条纹可能出现混叠。<strong>Quantization</strong> 把连续亮度映射到有限等级。量化过粗，渐变区域容易出现色带。每通道 \(b\) 位最多表示 \(2^b\) 级。</p>
+<p>例如 512 × 512 的 RGB 图像，每通道 8 位，忽略文件头、行填充和压缩，像素数据占 512 × 512 × 3 = 786 432 字节，即 768 KiB。</p>
+<!-- REPLAY_FIGURE:image-digitization -->
+<h3>从视觉到颜色模型</h3>
+<p>弱光下主要依靠杆状细胞（rods）感知明暗。明亮环境下，锥状细胞（cones）帮助辨色和分辨细节。</p>
+<ul>
+  <li><strong>RGB</strong> 用红、绿、蓝光做加法混色，适合显示器。<strong>CMYK</strong> 用青、品红、黄和黑墨做减法混色，适合印刷。</li>
+  <li><strong>HSI</strong> 把色调、饱和度、强度分开。若要调亮画面并尽量保持色调，可先考虑调整 I 分量。</li>
+  <li><strong>YCbCr</strong> 将亮度信息与蓝、红两路色差信息分开，便于视频编码时降低色度采样率。</li>
+</ul>
+<div class="quiz-container" data-correct="2" data-explain="YCbCr 把亮度 Y 与蓝色/红色色差 Cb、Cr 分离，人眼对色度不如亮度敏感，因此视频编码常对 Cb/Cr 做 4:2:0 子采样来大幅压缩体积。">
+  <p class="quiz-q">02　视频压缩时想单独降低色度分辨率，适合用哪种模型？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="image-q2" value="0" />RGB</label>
+    <label><input type="radio" name="image-q2" value="1" />CMYK</label>
+    <label><input type="radio" name="image-q2" value="2" />YCbCr</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:basics -->
+<h2 id="enhancement">第 3 章 · 图像增强</h2>
+<a class="course-replay-source" href="/materials/image/2026-review.pdf#page=43" target="_blank" rel="noopener">课件第 43–87 页 · Image Enhancement</a>
+<p><mark class="review-highlight">点运算</mark>查灰度映射表，<mark class="review-highlight">邻域运算</mark>用周围像素。狭窄灰度分布可尝试拉伸或直方图修正，孤立脉冲可尝试中值滤波。卷积题至少检查<u class="review-rule">核翻转、边界、系数和与输出范围</u>。</p>
+<p lang="en"><strong>Image Enhancement.</strong> Point operations remap individual intensities. Neighborhood operations use nearby pixels. Contrast stretching or histogram adjustment can improve narrow intensity ranges. Median filtering suppresses isolated impulse noise. For convolution, check kernel orientation, boundary handling, coefficient sum, and output range.</p>
+<h3>灰度变换与直方图</h3>
+<p>负片变换 \(s=L-1-r\) 反转明暗。对数变换 \(s=c\log(1+r)\) 扩展暗部、压缩亮部。幂律变换 \(s=r^\gamma\) 在输入归一化至 [0, 1] 时，\(0&lt;\gamma&lt;1\) 提亮中间调，\(\gamma&gt;1\) 压暗中间调。</p>
+<figure class="review-figure" aria-labelledby="image-point-op-caption">
+  <figcaption id="image-point-op-caption">常见点运算曲线对比（归一化灰度 r ∈ [0,1] → s ∈ [0,1]）</figcaption>
+  <svg viewBox="0 0 420 205" role="img" aria-label="对比恒等变换、负片、γ 小于 1（提亮暗部）与 γ 大于 1（压暗暗部）的灰度映射曲线">
+    <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2">
+      <line x1="65" y1="165" x2="235" y2="165" /><line x1="65" y1="25" x2="65" y2="165" />
+      <rect x="65" y="25" width="170" height="140" fill="none" stroke-dasharray="3 3" />
+    </g>
+    <line x1="65" y1="165" x2="235" y2="25" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="5 4" />
+    <line x1="65" y1="25" x2="235" y2="165" stroke="#db2777" stroke-width="2" />
+    <path d="M 65 165 Q 88 52 235 25" fill="none" stroke="#059669" stroke-width="2.2" />
+    <path d="M 65 165 Q 208 142 235 25" fill="none" stroke="#2563eb" stroke-width="2.2" />
+    <g font-size="11" fill="currentColor">
+      <text x="150" y="186" text-anchor="middle">输入灰度 r（0 → L−1）</text>
+      <text x="52" y="96" text-anchor="end">输出 s</text>
+      <text x="256" y="48" fill="#059669" font-weight="700">● 0 &lt; γ &lt; 1 / 对数：扩展暗部、提亮</text>
+      <text x="256" y="80" fill="#2563eb" font-weight="700">● γ &gt; 1：扩展亮部、压暗中间调</text>
+      <text x="256" y="112" fill="#db2777" font-weight="700">● 负片：s = L − 1 − r（反转明暗）</text>
+      <text x="256" y="144" fill="currentColor" fill-opacity="0.7">┈ 恒等映射：s = r</text>
+    </g>
+  </svg>
+</figure>
+<p>直方图统计各灰度的像素数，不能恢复像素位置。把图像切成互不重叠的块，逐级相加各块的计数直方图可得整图直方图。若各块已经归一化，要按像素数加权。</p>
+<h3 id="equalization">直方图均衡化 · Histogram equalization</h3>
+<p>先将每级像素数除以总数，再从低灰度向高灰度累加得到 CDF。按课件的四舍五入规则映射，最后合并落在同一输出级的像素数。</p>
+<figure class="review-figure" aria-labelledby="image-histogram-caption">
+  <figcaption id="image-histogram-caption">四个像素均衡化前后的直方图</figcaption>
+  <table class="review-figure-table review-histogram" aria-labelledby="image-histogram-caption">
+    <thead>
+      <tr><th scope="col">灰度</th><th scope="col">输入像素数</th><th scope="col">输出像素数</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">0</th><td><span style="--bar:50%">2</span></td><td><span style="--bar:0%">0</span></td></tr>
+      <tr><th scope="row">1</th><td><span style="--bar:25%">1</span></td><td><span style="--bar:0%">0</span></td></tr>
+      <tr><th scope="row">2</th><td><span style="--bar:0%">0</span></td><td><span style="--bar:75%">3</span></td></tr>
+      <tr><th scope="row">3</th><td><span style="--bar:25%">1</span></td><td><span style="--bar:25%">1</span></td></tr>
+    </tbody>
+  </table>
+  <p>使用 sₖ = ⌊3·CDF(rₖ)+0.5⌋。输入灰度 0 和 1 都映到 2，说明离散均衡化后<u class="review-rule">多个灰度可能合并，输出也可能有空档</u>。</p>
+</figure>
+<details class="image-example">
+  <summary>第 66–67 页 · 64 × 64 图像有 8 个灰度级，均衡化后哪些灰度会合并？</summary>
+  <p>按输入灰度 0 到 7 排列，像素数依次为 790、1023、850、656、329、245、122、81，总数为 4096。<a href="/materials/image/2026-review.pdf#page=66" target="_blank" rel="noopener">查看原表</a></p>
+  <p>以灰度 2 为例，累计像素数为 2663，乘以 7 再除以 4096 得到约 4.55，四舍五入为 5。全部映射结果依次为 <strong>1、3、5、6、6、7、7、7</strong>。</p>
+  <p>输出灰度 6 有 656 + 329 = 985 个像素，灰度 7 有 245 + 122 + 81 = 448 个。其余非空级 1、3、5 分别有 790、1023、850 个，合计仍为 4096。</p>
+  <p>换一组数再练习。<a href="/materials/image/2026-review.pdf#page=70" target="_blank" rel="noopener">第 70 页课堂题</a>的前三级共 2526 个像素，7 × 2526 / 4096 ≈ 4.32，因此灰度 2 映到 4。</p>
+</details>
+<h3 id="median">邻域滤波 · Averaging and median filtering</h3>
+<p>均值滤波是线性低通运算，归一化模板系数之和为 1。它能减弱随机波动，也可能模糊边缘。中值滤波是非线性排序运算，孤立的极亮或极暗像素通常落在排序两端，因而适合处理椒盐噪声。</p>
+<details class="image-example">
+  <summary>第 76 页 · 同一个 3 × 3 窗口，均值与中值相差多少？</summary>
+  <p><a href="/materials/image/2026-review.pdf#page=76" target="_blank" rel="noopener">原题阴影区</a>的三行依次为 [15, 1, 2]、[1, 2, 0]、[2, 2, 3]。九个数之和为 28，均值为 28/9 ≈ 3.11。若要求取最近整数，结果为 3。</p>
+  <p>从小到大排列为 0、1、1、2、<strong>2</strong>、2、2、3、15。第 5 个数为中值 2，和未取整的均值相差 10/9。滑动窗口时每次都从原图取数。</p>
+</details>
+<p>平滑之后若要突出边缘，可用一阶差分估计梯度，也可用二阶拉普拉斯算子。采用四邻域和减去中心值四倍的定义时，锐化图像为 \(g=f-\nabla^2 f\)。若模板整体反号，锐化公式中的符号也要相应改变。</p>
+<div class="quiz-container" data-correct="0" data-explain="灰度直方图仅统计各灰度值出现的像素个数，与像素所在空间坐标无关；打乱位置会彻底破坏轮廓和局部邻域均值。">
+  <p class="quiz-q">03　随机打乱一幅灰度图中全部像素的位置，哪一项一定保持不变？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="image-q3" value="0" />灰度直方图</label>
+    <label><input type="radio" name="image-q3" value="1" />目标轮廓</label>
+    <label><input type="radio" name="image-q3" value="2" />每个位置的邻域均值</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="1" data-explain="中值滤波通过排序取中位数，能直接剔除落在两端的极亮（255）和极暗（0）孤立椒盐脉冲噪声，同时比均值滤波更好地保留清晰边缘。">
+  <p class="quiz-q">03b　一幅医学图像受到明显的孤立黑白椒盐噪声污染，且需要尽量保留边缘，应优先选用？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="image-q3b" value="0" />3×3 均值滤波</label>
+    <label><input type="radio" name="image-q3b" value="1" />3×3 中值滤波</label>
+    <label><input type="radio" name="image-q3b" value="2" />拉普拉斯锐化滤波</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:enhancement -->
+<h2 id="geometry">第 4 章 · 图像的几何变换</h2>
+<a class="course-replay-source" href="/materials/image/2026-review.pdf#page=88" target="_blank" rel="noopener">课件第 88–95 页 · Geometric Transformations</a>
+<p>复合变换先写坐标约定，再逐步组合矩阵。对实际离散图像，目标像素常落在原图的非整数位置，需要选择<u class="review-rule">插值和越界规则</u>。</p>
+<p lang="en"><strong>Geometric Image Transformations.</strong> State the coordinate convention before composing transformation matrices. When an output pixel maps to a noninteger source coordinate, choose an interpolation method and define how to handle coordinates outside the image.</p>
+<h3 id="bilinear">坐标变换与灰度重采样</h3>
+<p>按第 91 页的列向量约定，齐次坐标写作 \((x,y,1)^\mathsf{T}\)。仿射矩阵左上角 2 × 2 部分控制缩放、旋转、镜像与错切，右侧前两项控制平移。若先缩放 S，再平移 T，复合矩阵为 TS。</p>
+<p>校正几何畸变时，先建立校正函数，再逐点变换坐标，最后重采样。可遍历目标网格，用逆变换求原图位置。最近邻插值取最近的像素，双线性插值则对四个邻点加权。</p>
+<figure class="review-figure" aria-labelledby="image-bilinear-fig-caption">
+  <figcaption id="image-bilinear-fig-caption">双线性插值单位方格加权示意：先横向插值，再纵向插值</figcaption>
+  <svg viewBox="0 0 420 175" role="img" aria-label="四个角点灰度 10、30、50、90 在 (0.25, 0.5) 处先横向得 15 与 60，再纵向得 37.5">
+    <g font-family="Segoe UI, sans-serif" font-size="11.5" fill="currentColor">
+      <rect x="64" y="34" width="150" height="104" fill="#db2777" fill-opacity="0.06" stroke="#db2777" stroke-width="1.6" />
+      <line x1="101.5" y1="34" x2="101.5" y2="138" stroke="#059669" stroke-dasharray="4 3" stroke-width="1.5" />
+      <circle cx="64" cy="34" r="4.5" fill="#db2777" /><text x="54" y="28" text-anchor="end" font-weight="700">10</text>
+      <circle cx="214" cy="34" r="4.5" fill="#db2777" /><text x="224" y="28" font-weight="700">30</text>
+      <circle cx="64" cy="138" r="4.5" fill="#db2777" /><text x="54" y="148" text-anchor="end" font-weight="700">50</text>
+      <circle cx="214" cy="138" r="4.5" fill="#db2777" /><text x="224" y="148" font-weight="700">90</text>
+      <circle cx="101.5" cy="34" r="4.5" fill="#059669" /><text x="108" y="24" fill="#059669" font-weight="700">上 15</text>
+      <circle cx="101.5" cy="138" r="4.5" fill="#059669" /><text x="108" y="156" fill="#059669" font-weight="700">下 60</text>
+      <circle cx="101.5" cy="86" r="6" fill="#d97706" /><text x="114" y="90" fill="#d97706" font-weight="700">(0.25, 0.5) → 37.5</text>
+      <text x="256" y="64" font-size="11">1. 横向权重 (0.75, 0.25)：</text>
+      <text x="268" y="84" font-size="11">上 = 0.75×10 + 0.25×30 = 15</text>
+      <text x="268" y="102" font-size="11">下 = 0.75×50 + 0.25×90 = 60</text>
+      <text x="256" y="126" font-size="11">2. 纵向权重 (0.5, 0.5)：</text>
+      <text x="268" y="146" font-size="11" font-weight="700">结果 = 0.5×15 + 0.5×60 = 37.5</text>
+    </g>
+  </svg>
+</figure>
+<details class="image-example">
+  <summary>补充算例 · 映回原图的位置为 (0.25, 0.5)，怎样插值？</summary>
+  <p>按<a href="/materials/image/2026-review.pdf#page=93" target="_blank" rel="noopener">第 93 页示意图</a>，设单位方格上排左右灰度为 10、30，下排为 50、90。横向从左到右，纵向从上到下。</p>
+  <p>先按横向权重 0.75 和 0.25 得到上排 15、下排 60，再按纵向权重各 0.5 插值，结果为 <strong>37.5</strong>。检查结果是否落在四个邻点的最小值与最大值之间。</p>
+</details>
+<div class="quiz-container" data-correct="1" data-explain="分割标签图的像素值是离散类别 ID（如 1=背景、2=道路、3=建筑），双线性插值会产生无意义的中间类别编号，必须使用最近邻插值。">
+  <p class="quiz-q">04　对分割标签图缩放，希望保留原有类别编号，应选哪种插值？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="image-q4" value="0" />双线性插值</label>
+    <label><input type="radio" name="image-q4" value="1" />最近邻插值</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:geometry -->
+<h2 id="frequency">第 5 章 · 频域处理</h2>
+<a class="course-replay-source" href="/materials/image/2026-review.pdf#page=96" target="_blank" rel="noopener">课件第 96–110 页 · Frequency-Domain Processing</a>
+<p>计算前先确认<u class="review-rule">频谱是否中心化</u>，卷积目标是循环卷积还是线性卷积。</p>
+<p lang="en"><strong>Frequency-Domain Processing.</strong> Check whether the spectrum is centered. A direct DFT-domain product gives circular convolution. Pad the inputs sufficiently when the desired result is linear convolution.</p>
+<h3 id="dft">二维离散傅里叶变换 · 2D DFT</h3>
+<p>按第 104 页约定，正变换用负指数，逆变换用正指数并除以 \(MN\)。幅度谱为 \(|F|\)，相位谱为 \(\arg F\)，能量谱为 \(|F|^2\)。直流项 \(F(0,0)\) 等于所有像素之和，除以像素数才是均值。</p>
+<details class="image-example">
+  <summary>第 105 页 · 两行像素分别是 [3, 5]、[4, 2]，求四个频率系数</summary>
+  <p><a href="/materials/image/2026-review.pdf#page=105" target="_blank" rel="noopener">对照原题</a>，行坐标为 x，列坐标为 y。尺寸为 2 × 2 时，指数项化为 \((-1)^{ux+vy}\)。逐项代入只需加减。</p>
+  <ul>
+    <li>直流分量 F(0, 0) = 3 + 5 + 4 + 2 = <strong>14</strong>。</li>
+    <li>按列交替变号 F(0, 1) = 3 − 5 + 4 − 2 = <strong>0</strong>。</li>
+    <li>按行交替变号 F(1, 0) = 3 + 5 − 4 − 2 = <strong>2</strong>。</li>
+    <li>行列同时交替 F(1, 1) = 3 − 5 − 4 + 2 = <strong>−4</strong>。</li>
+  </ul>
+  <p>逆变换验算左上角像素，(14 + 0 + 2 − 4) / 4 = 3。</p>
+</details>
+<p><strong>中心化。</strong>原始 DFT 的零频位于索引 (0, 0)。对偶数尺寸图像，先乘 \((-1)^{x+y}\) 再变换，或对频谱做 fftshift，可将零频移到中心。第 108 页的“低频在中心”采用中心化后的显示方式。</p>
+<p><strong>滤波。</strong>在频域将图像频谱与滤波器逐点相乘，\(G(u,v)=H(u,v)F(u,v)\)，再逆变换。低通保留缓慢变化的亮度结构，高通突出边缘和细节，也可能放大噪声。</p>
+<!-- REPLAY_FIGURE:image-frequency -->
+<div class="quiz-container" data-correct="2" data-explain="按正变换定义，直流项 F(0,0) = ΣΣ f(x,y) 等于所有像素灰度之和，而非均值：8 × 8 × 2 = 128。">
+  <p class="quiz-q">05　8 × 8 图像中每个像素值都是 2，按课件正变换定义，F(0, 0) 为多少？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="image-q5" value="0" />2</label>
+    <label><input type="radio" name="image-q5" value="1" />64</label>
+    <label><input type="radio" name="image-q5" value="2" />128</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:frequency -->
+<h2 id="segmentation">第 7 章 · 图像分割</h2>
+<a class="course-replay-source" href="/materials/image/2026-review.pdf#page=111" target="_blank" rel="noopener">课件第 111–128 页 · Image Segmentation</a>
+<p><mark class="review-highlight">全局阈值</mark>适合前景和背景亮度较易区分的图。<u class="review-rule">若光照变化明显，可考虑局部阈值</u>。边缘法找灰度变化位置，连通分析则把已经标记的邻接前景归为同一对象。</p>
+<p lang="en"><strong>Image Segmentation.</strong> Global thresholding works when foreground and background intensities are well separated. Local thresholding can accommodate uneven illumination. Edge detection locates sharp intensity changes, and connected-component analysis groups adjacent foreground pixels into regions.</p>
+<h3>阈值分割与区域生长</h3>
+<p>阈值分割（thresholding）按灰度判断归属。第 118 页的二值化规则为 \(f(x,y)\ge T\) 时输出 1，其余输出 0。对双峰直方图，可先用相邻三个灰度级的频率均值平滑，再选择两峰之间的谷底作为阈值。</p>
+<p>区域生长（region growing）同时要求相似和相邻。先选种子，再规定邻域和相似性准则，循环吸收符合条件的邻点，直到没有新点加入。即使两个像素灰度相同，若没有满足准则的连通路径，也不会从同一种子生长到一起。</p>
+<h3 id="sobel">边缘检测 · Sobel 与 Laplacian</h3>
+<p>一阶梯度描述灰度变化的大小与方向。按第 127 页的模板，\(G_x\) 用右列减左列，\(G_y\) 用下行减上行，权重均为 1、2、1。梯度指向灰度增大最快的方向，与局部边缘切线垂直。</p>
+<figure class="review-figure" aria-labelledby="image-sobel-fig-caption">
+  <figcaption id="image-sobel-fig-caption">Sobel 梯度模板（Gₓ、Gᵧ）与四邻域拉普拉斯模板速查</figcaption>
+  <svg viewBox="0 0 510 130" role="img" aria-label="Sobel Gx、Sobel Gy 与四邻域 Laplacian 3x3 卷积模板">
+    <g font-family="Segoe UI, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor">
+      <text x="80" y="18" font-weight="700">Sobel Gₓ（右减左）</text>
+      <rect x="26" y="28" width="108" height="84" rx="4" fill="#db2777" fill-opacity="0.06" stroke="#db2777" />
+      <text x="46" y="52">−1</text><text x="80" y="52">0</text><text x="114" y="52">+1</text>
+      <text x="46" y="76">−2</text><text x="80" y="76">0</text><text x="114" y="76">+2</text>
+      <text x="46" y="100">−1</text><text x="80" y="100">0</text><text x="114" y="100">+1</text>
+
+      <text x="255" y="18" font-weight="700">Sobel Gᵧ（下减上）</text>
+      <rect x="201" y="28" width="108" height="84" rx="4" fill="#059669" fill-opacity="0.06" stroke="#059669" />
+      <text x="221" y="52">−1</text><text x="255" y="52">−2</text><text x="289" y="52">−1</text>
+      <text x="221" y="76">0</text><text x="255" y="76">0</text><text x="289" y="76">0</text>
+      <text x="221" y="100">+1</text><text x="255" y="100">+2</text><text x="289" y="100">+1</text>
+
+      <text x="430" y="18" font-weight="700">Laplacian ∇²f（中心 −4）</text>
+      <rect x="376" y="28" width="108" height="84" rx="4" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" />
+      <text x="396" y="52">0</text><text x="430" y="52">+1</text><text x="464" y="52">0</text>
+      <text x="396" y="76">+1</text><text x="430" y="76" font-weight="700">−4</text><text x="464" y="76">+1</text>
+      <text x="396" y="100">0</text><text x="430" y="100">+1</text><text x="464" y="100">0</text>
+    </g>
+  </svg>
+  <p>记忆要点：三个边缘/锐化模板所有系数之和均为 <strong>0</strong>（平坦常数区响应为 0）；平滑均值模板系数之和为 <strong>1</strong>（保持整体亮度不变）。</p>
+</figure>
+<details class="image-example">
+  <summary>第 127 页 · 计算 A 点的梯度，并核对 B、C 两点</summary>
+  <p><a href="/materials/image/2026-review.pdf#page=127" target="_blank" rel="noopener">查看矩阵与 A、B、C 的位置</a>。以 A 为中心的窗口三行为 [0, 0, 1]、[2, 3, 6]、[5, 4, 2]。按图中模板直接逐项相乘。</p>
+  <p>右列减左列得到 \(G_x=(1+12+2)-(0+4+5)=6\)。下行减上行得到 \(G_y=(5+8+2)-(0+0+1)=14\)。</p>
+  <p>梯度幅值为 \(\sqrt{6^2+14^2}=2\sqrt{58}\)，方向角约 66.8°。B 点梯度为 (1, −9)，C 点为 (11, 3)。求角度时用 atan2 结合两个分量的符号判断象限。</p>
+</details>
+<p>拉普拉斯算子使用二阶差分，对噪声敏感。高斯–拉普拉斯算子（LoG）先做高斯平滑，再求二阶导数，可用过零点定位候选边缘。</p>
+<div class="quiz-container" data-correct="0" data-explain="规则为 f(x,y) >= T 时输出 1，否则输出 0。99 < 100 → 0，100 >= 100 → 1，101 >= 100 → 1，故为 [0, 1, 1]。">
+  <p class="quiz-q">07　按课件的二值化规则，阈值是 100，输入 [99, 100, 101] 的输出是什么？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="image-q7" value="0" />[0, 1, 1]</label>
+    <label><input type="radio" name="image-q7" value="1" />[0, 0, 1]</label>
+    <label><input type="radio" name="image-q7" value="2" />[1, 1, 0]</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<!-- REPLAY_TOPICS:segmentation -->

@@ -23,7 +23,7 @@ pub(crate) async fn register(
     Json(input): Json<AuthInput>,
 ) -> Result<Response, ApiError> {
     enforce_auth_rate(&state, &headers, peer, "register", 10)?;
-    if !validate_auth(&input) {
+    if !validate_auth(&input) || input.password.len() > 72 {
         record_auth_event(
             &state,
             &headers,
@@ -74,6 +74,9 @@ pub(crate) async fn register(
     let user = UserSession {
         id: row.try_get("id")?,
         username: row.try_get("username")?,
+        display_name: None,
+        must_change_password: false,
+        has_password: true,
         role: row.try_get("role")?,
         created_at: row.try_get("created_at")?,
         last_login_at: row.try_get("last_login_at")?,
@@ -90,7 +93,7 @@ pub(crate) async fn register(
     .await;
     let mut response = (
         StatusCode::CREATED,
-        Json(json!({ "user": UserOut::from(user) })),
+        Json(json!({ "user": UserOut::from(user), "mustChangePassword": false })),
     )
         .into_response();
     response.headers_mut().insert(
@@ -124,7 +127,7 @@ pub(crate) async fn login(
             .into_response());
     }
     let row = sqlx::query(
-        "SELECT id, username, password_hash, role, risk_status, locked_until, created_at FROM users WHERE username = $1",
+        "SELECT id, username, display_name, must_change_password, password_hash, role, risk_status, locked_until, created_at FROM users WHERE username = $1",
     )
     .bind(input.username.trim())
     .fetch_optional(&state.db)
@@ -165,6 +168,12 @@ pub(crate) async fn login(
             .into_response());
     }
     let password_hash: String = row.try_get("password_hash")?;
+    if password_hash == oauth::NO_PASSWORD {
+        return Err(ApiError::new(
+            StatusCode::UNAUTHORIZED,
+            "invalid_credentials",
+        ));
+    }
     if !bcrypt_verify(input.password, &password_hash).unwrap_or(false) {
         let user_id: Uuid = row.try_get("id")?;
         sqlx::query("UPDATE users SET failed_login_count=failed_login_count+1,locked_until=CASE WHEN failed_login_count+1>=5 THEN now()+interval '15 minutes' ELSE locked_until END WHERE id=$1")
@@ -194,6 +203,9 @@ pub(crate) async fn login(
     let user = UserSession {
         id: user_id,
         username: row.try_get("username")?,
+        display_name: row.try_get("display_name")?,
+        must_change_password: row.try_get("must_change_password")?,
+        has_password: true,
         role: row.try_get("role")?,
         created_at: row.try_get("created_at")?,
         last_login_at: Some(Utc::now()),
@@ -208,7 +220,10 @@ pub(crate) async fn login(
         "info",
     )
     .await;
-    let mut response = Json(json!({ "user": UserOut::from(user) })).into_response();
+    let must_change_password = user.must_change_password;
+    let mut response =
+        Json(json!({ "user": UserOut::from(user), "mustChangePassword": must_change_password }))
+            .into_response();
     response.headers_mut().insert(
         header::SET_COOKIE,
         HeaderValue::from_str(&session_cookie(&token)).map_err(|_| ApiError::server())?,

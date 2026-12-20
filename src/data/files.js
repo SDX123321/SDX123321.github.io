@@ -1,4 +1,11 @@
 export const FILES = [
+    {s:"software-engineering",sn:"软件工程",c:"#6366f1",n:"2021-2022-2 软件工程期末试卷（A）.pdf",p:"/materials/software-engineering/2021-2022-2-se-a.pdf",sz:"0.5MB",t:"exam",tn:"历年试卷"},
+    {s:"software-engineering",sn:"软件工程",c:"#6366f1",n:"2021-2022-2 软件工程（双语）期末试卷（A）.pdf",p:"/materials/software-engineering/2021-2022-2-se-bilingual-a.pdf",sz:"0.6MB",t:"exam",tn:"历年试卷"},
+    {s:"software-engineering",sn:"软件工程",c:"#6366f1",n:"软件工程期末复习提纲（第1-8章）.docx",p:"/materials/software-engineering/se-review-outline.docx",sz:"0.7MB",t:"review",tn:"复习资料"},
+    {s:"software-engineering",sn:"软件工程",c:"#6366f1",n:"软件工程核心概念简答题汇总.doc",p:"/materials/software-engineering/se-qa-summary.doc",sz:"20KB",t:"review",tn:"复习资料"},
+    {s:"software-engineering",sn:"软件工程",c:"#6366f1",n:"软件工程综合复习资料（模型、测试与UML图）.doc",p:"/materials/software-engineering/se-comprehensive-notes.doc",sz:"5.9MB",t:"review",tn:"复习资料"},
+    {s:"graphics",sn:"计算机图形学",c:"#8b5cf6",n:"计算机图形学期末试卷.pdf",p:"/materials/graphics/cg-final-exam.pdf",sz:"2.0MB",t:"exam",tn:"历年试卷"},
+    {s:"image",sn:"数字图像处理",c:"#db2777",n:"2026复习.pdf",p:"/materials/image/2026-review.pdf",sz:"4.0MB",t:"slides",tn:"课件"},
 {s:"algorithm",sn:"算法",c:"#7c3aed",n:"1-算法概述.pdf",p:"https://r2.zzzzcx.cn/files/algorithm/1-算法概述.pdf",sz:"12.6MB",t:"slides",tn:"课件"},
     {s:"algorithm",sn:"算法",c:"#7c3aed",n:"2021-22第二学期期末算法试卷a卷-试卷.pdf",p:"https://r2.zzzzcx.cn/files/algorithm/2021-22第二学期期末算法试卷a卷-试卷.pdf",sz:"0.3MB",t:"exam",tn:"历年试卷"},
     {s:"algorithm",sn:"算法",c:"#7c3aed",n:"2_递归与分治策略.pdf",p:"https://r2.zzzzcx.cn/files/algorithm/2_递归与分治策略.pdf",sz:"1.8MB",t:"slides",tn:"课件"},

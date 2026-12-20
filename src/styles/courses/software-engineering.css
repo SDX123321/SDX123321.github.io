@@ -1307,6 +1307,427 @@ body:has(.course-main.software-engineering) .chapter-nav button:nth-of-type(16) 
   text-align: center;
 }
 
+.se-callout a {
+  margin-left: 8px;
+  color: var(--se-blue);
+  font-weight: 750;
+  text-underline-offset: 3px;
+}
+
+.se-page-coverage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 24px;
+}
+
+.se-page-coverage > div {
+  min-height: 90px;
+  padding: 14px 16px;
+  border: 1px solid var(--se-border);
+  border-radius: 14px;
+  background: var(--se-panel);
+}
+
+.se-page-coverage strong {
+  display: block;
+  color: var(--se-blue);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.se-page-coverage span {
+  display: block;
+  margin-top: 7px;
+  color: var(--se-dim);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.se-page-toolbar {
+  position: sticky;
+  z-index: 3;
+  top: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 0 0 18px auto;
+  padding: 8px 10px;
+  border: 1px solid var(--se-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--se-panel) 92%, transparent);
+  box-shadow: 0 10px 30px rgba(3, 7, 18, 0.14);
+  backdrop-filter: blur(14px);
+}
+
+.se-page-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.se-page-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--se-text);
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.se-page-toggle-knob {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border: 1px solid var(--se-border);
+  border-radius: 999px;
+  background: var(--se-panel-2);
+  transition:
+    border-color 0.18s,
+    background 0.18s;
+}
+
+.se-page-toggle-knob::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--se-dim);
+  content: "";
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+
+.se-page-toggle-input:checked + .se-page-toggle .se-page-toggle-knob {
+  border-color: var(--se-blue);
+  background: var(--se-ink-soft);
+}
+
+.se-page-toggle-input:checked + .se-page-toggle .se-page-toggle-knob::after {
+  background: var(--se-blue);
+  transform: translateX(15px);
+}
+
+.se-page-toggle-input:focus-visible + .se-page-toggle {
+  outline: 2px solid var(--se-blue);
+  outline-offset: 3px;
+}
+
+.se-page-toolbar-hint {
+  color: var(--se-dim);
+  font-size: 0.7rem;
+}
+
+.se-page-chapter-index {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 26px;
+}
+
+.se-page-chapter-index a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--se-border);
+  border-radius: 10px;
+  background: var(--se-panel);
+  color: var(--se-text);
+  text-decoration: none;
+  transition:
+    border-color 0.18s,
+    background 0.18s,
+    transform 0.18s;
+}
+
+.se-page-chapter-index a:hover {
+  border-color: var(--se-blue);
+  background: var(--se-panel-2);
+  transform: translateY(-2px);
+}
+
+.se-page-chapter-index strong {
+  color: var(--se-indigo);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.se-page-chapter-index span {
+  color: var(--se-dim);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.68rem;
+}
+
+.se-page-ledger {
+  display: grid;
+  gap: 34px;
+}
+
+.se-page-chapter {
+  scroll-margin-top: 100px;
+}
+
+.se-page-chapter + .se-page-chapter {
+  margin-top: 24px;
+  padding-top: 34px;
+  border-top: 1px solid var(--se-border);
+}
+
+.se-page-chapter-head {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+
+.se-page-chapter-no {
+  color: var(--se-indigo);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.se-page-chapter-head h3 {
+  margin: 0 0 7px;
+  color: var(--se-text);
+  font-size: 1.28rem;
+}
+
+.se-page-chapter-head p {
+  max-width: 76ch;
+  margin: 0;
+  color: var(--se-dim);
+  font-size: 0.84rem;
+}
+
+.se-page-chapter-range {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  color: var(--se-blue);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.se-page-chapter-range small {
+  color: var(--se-dim);
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.se-page-section {
+  margin-top: 28px;
+}
+
+.se-page-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.se-page-section-range {
+  display: block;
+  color: var(--se-blue);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.se-page-section-head h4 {
+  margin: 3px 0 0;
+  color: var(--se-text);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.se-page-section-note {
+  max-width: 86ch;
+  margin: 8px 0 14px;
+  color: var(--se-dim);
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+.se-page-rows {
+  display: grid;
+  gap: 10px;
+}
+
+.se-page-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) minmax(210px, 268px);
+  overflow: hidden;
+  border: 1px solid var(--se-paper-edge);
+  border-left: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--se-paper);
+  color: var(--se-paper-text);
+  box-shadow: 0 4px 14px rgba(33, 29, 21, 0.06);
+  scroll-margin-top: 116px;
+}
+
+.se-page-row.is-core {
+  border-left-color: var(--se-ink);
+  box-shadow:
+    0 4px 14px rgba(33, 29, 21, 0.06),
+    inset 0 0 0 1px var(--se-ink-soft);
+}
+
+.se-page-number {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 17px 8px;
+  border-right: 1px dashed var(--se-paper-edge);
+  color: var(--se-ink);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.se-page-number:hover {
+  background: var(--se-ink-soft);
+}
+
+.se-page-excerpt {
+  padding: 16px 18px 15px;
+}
+
+.se-page-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 7px;
+  color: #5e6168;
+  font-family: "IBM Plex Sans", "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+}
+
+.se-page-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 9px;
+  color: #767b84;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.61rem;
+  line-height: 1.5;
+}
+
+.se-page-term {
+  padding: 1px 6px;
+  border: 1px solid rgba(23, 79, 184, 0.2);
+  border-radius: 999px;
+  background: rgba(23, 79, 184, 0.045);
+  color: #245aa8;
+  font-size: 0.6rem;
+}
+
+.se-page-core {
+  display: inline-flex;
+  align-items: center;
+  min-height: 19px;
+  padding: 1px 7px;
+  border: 1px solid var(--se-ink-soft);
+  border-radius: 999px;
+  background: var(--se-ink-soft);
+  color: var(--se-ink);
+  font-size: 0.61rem;
+  letter-spacing: 0.06em;
+}
+
+.se-page-excerpt p {
+  margin: 0;
+  color: var(--se-paper-text);
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 0.91rem;
+  line-height: 1.72;
+}
+
+.se-page-excerpt .se-ink-mark {
+  padding: 0 2px;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 10%,
+      rgba(86, 151, 255, 0.24) 10%,
+      rgba(86, 151, 255, 0.24) 88%,
+      transparent 88%
+    );
+  color: #173f86;
+}
+
+.se-page-note {
+  padding: 15px 16px 14px;
+  border-left: 1px dashed var(--se-paper-edge);
+  background: rgba(23, 79, 184, 0.045);
+  color: #3b3d42;
+  font-size: 0.79rem;
+  line-height: 1.65;
+}
+
+.se-page-note strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--se-ink);
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+}
+
+.se-page-note p {
+  margin: 0 0 10px;
+}
+
+.se-page-copy {
+  display: block;
+  padding-top: 8px;
+  border-top: 1px solid var(--se-paper-edge);
+  color: #245aa8;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.68rem;
+  line-height: 1.55;
+}
+
+body:has(#se-page-original-only:checked) .se-page-ledger .se-page-note,
+body:has(#se-page-original-only:checked) .se-page-ledger .se-page-focus,
+body:has(#se-page-original-only:checked) .se-page-ledger .se-page-terms {
+  display: none;
+}
+
+body:has(#se-page-original-only:checked) .se-page-ledger .se-page-row {
+  grid-template-columns: 74px minmax(0, 1fr);
+}
+
+body:has(#se-page-original-only:checked) .se-page-ledger .se-page-excerpt .se-ink-mark {
+  background: transparent;
+  color: inherit;
+}
+
 @media (max-width: 1360px) {
   .se-book-body {
     grid-template-columns: minmax(0, 88ch);
@@ -1346,6 +1767,25 @@ body:has(.course-main.software-engineering) .chapter-nav button:nth-of-type(16) 
   .se-drill-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .se-page-coverage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .se-page-chapter-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .se-page-row,
+  body:has(#se-page-original-only:checked) .se-page-ledger .se-page-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .se-page-note {
+    grid-column: 1 / -1;
+    border-top: 1px dashed var(--se-paper-edge);
+    border-left: 0;
+  }
 }
 
 @media (max-width: 680px) {
@@ -1374,6 +1814,48 @@ body:has(.course-main.software-engineering) .chapter-nav button:nth-of-type(16) 
 
   .se-drill-index {
     grid-template-columns: 1fr;
+  }
+
+  .se-page-toolbar {
+    position: static;
+    width: 100%;
+    margin: 0 0 16px;
+    border-radius: 14px;
+  }
+
+  .se-page-toolbar-hint {
+    display: none;
+  }
+
+  .se-page-chapter-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .se-page-chapter-head {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .se-page-chapter-range {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+
+  .se-page-row {
+    grid-template-columns: 55px minmax(0, 1fr);
+  }
+
+  .se-page-number {
+    padding: 14px 5px;
+    font-size: 0.88rem;
+  }
+
+  .se-page-excerpt {
+    padding: 14px 13px;
+  }
+
+  .se-page-note {
+    padding: 13px;
   }
 
   .se-template.is-wide {
@@ -1451,7 +1933,8 @@ body:has(.course-main.software-engineering) .chapter-nav button:nth-of-type(16) 
 
 @media (max-width: 450px) {
   .se-stats,
-  .se-score-strip {
+  .se-score-strip,
+  .se-page-coverage {
     grid-template-columns: 1fr;
   }
 }
@@ -1466,6 +1949,11 @@ body:has(.course-main.software-engineering) .chapter-nav button:nth-of-type(16) 
 
   .course-main.software-engineering .course-content {
     width: 100%;
+  }
+
+  .se-page-toolbar,
+  .se-page-chapter-index {
+    display: none !important;
   }
 
   .course-sidebar,
@@ -1549,6 +2037,37 @@ body:has(.course-main.software-engineering) .chapter-nav button:nth-of-type(16) 
     border: 1px solid #174fb8 !important;
     background: #fff !important;
     color: #174fb8 !important;
+  }
+
+  .se-page-row {
+    break-inside: avoid;
+    border-color: #bbb !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .se-page-number {
+    border-color: #bbb !important;
+    background: #fff !important;
+    color: #174fb8 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .se-page-excerpt p {
+    color: #222 !important;
+  }
+
+  .se-page-focus,
+  .se-page-terms {
+    display: flex !important;
+  }
+
+  .se-page-note {
+    display: block !important;
+    border-color: #bbb !important;
+    background: #fff !important;
+    color: #222 !important;
   }
 
   .se-book-page::before {

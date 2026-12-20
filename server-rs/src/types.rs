@@ -38,6 +38,7 @@ pub(crate) struct AppState {
     pub(crate) question_assets: Arc<std::collections::HashMap<String, Value>>,
     pub(crate) auth_rate: std::sync::Mutex<AuthRateEntries>,
     pub(crate) trust_forwarded_ip: bool,
+    pub(crate) oauth: Option<crate::auth::oauth::Settings>,
 }
 
 #[derive(Clone, Serialize)]
@@ -97,6 +98,10 @@ impl From<sqlx::Error> for ApiError {
 pub(crate) struct UserOut {
     pub(crate) id: Uuid,
     pub(crate) username: String,
+    #[serde(rename = "displayName")]
+    pub(crate) display_name: Option<String>,
+    #[serde(rename = "hasPassword")]
+    pub(crate) has_password: bool,
     pub(crate) role: String,
     #[serde(rename = "created_at")]
     pub(crate) created_at: DateTime<Utc>,
@@ -108,6 +113,9 @@ pub(crate) struct UserOut {
 pub(crate) struct UserSession {
     pub(crate) id: Uuid,
     pub(crate) username: String,
+    pub(crate) display_name: Option<String>,
+    pub(crate) must_change_password: bool,
+    pub(crate) has_password: bool,
     pub(crate) role: String,
     pub(crate) created_at: DateTime<Utc>,
     pub(crate) last_login_at: Option<DateTime<Utc>>,
@@ -118,6 +126,8 @@ impl From<UserSession> for UserOut {
         Self {
             id: user.id,
             username: user.username,
+            display_name: user.display_name,
+            has_password: user.has_password,
             role: user.role,
             created_at: user.created_at,
             last_login_at: user.last_login_at,

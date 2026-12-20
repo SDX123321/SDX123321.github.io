@@ -1,0 +1,277 @@
+.community-entry,
+.community-actions,
+.community-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.community-entry {
+  margin: 0 0 1.25rem;
+  gap: .75rem;
+}
+
+.community-entry span,
+.community-meta,
+.community-hint {
+  color: var(--text2);
+  font-size: .85rem;
+}
+
+.community-entry button,
+.community-dialog button,
+.community-selection {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .43rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface, var(--card));
+  color: var(--text);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.community-dialog .community-primary,
+.community-selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.community-dialog button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.community-selection {
+  position: fixed;
+  z-index: 700;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-height: 44px;
+  box-shadow: var(--shadow-lg);
+}
+
+.community-dialog {
+  position: fixed;
+  z-index: 520;
+  inset: 64px 0 0 auto;
+  margin: 0;
+  width: var(--community-width);
+  max-width: 100%;
+  max-height: calc(100dvh - 64px);
+  height: calc(100dvh - 64px);
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+
+:root {
+  --community-width: clamp(20rem, 29vw, 29rem);
+}
+
+.community-dialog[open] {
+  animation: community-enter 220ms ease-out both;
+}
+
+@keyframes community-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.community-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 1.2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.community-header h2,
+.community-form h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.community-header h2:focus {
+  outline: none;
+}
+
+.community-header .community-expand {
+  display: none;
+}
+
+.community-content {
+  display: grid;
+  gap: .9rem;
+  padding: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.community-content p {
+  margin: 0;
+}
+
+.community-list article,
+.community-legacy article {
+  display: grid;
+  gap: .55rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.community-list .community-reply {
+  margin-inline-start: 1rem;
+}
+
+.community-content blockquote {
+  margin: 0;
+  padding: .4rem .75rem;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--text2);
+  background: var(--surface, var(--card));
+}
+
+.community-preview {
+  padding: .55rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+:is(.community-dialog, .course-content, .replay-page) :is(.katex-display, mjx-container[display='true']) {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.community-form,
+.community-field {
+  display: grid;
+  gap: .5rem;
+}
+
+.community-field :is(input, textarea) {
+  min-width: 0;
+  padding: .55rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface, var(--card));
+  color: var(--text);
+  font: inherit;
+}
+
+.community-field textarea {
+  resize: vertical;
+}
+
+.community-checkbox,
+.community-legacy {
+  font-size: .875rem;
+}
+
+::highlight(community-source) {
+  background: #ffe18a;
+  color: #302108;
+}
+
+@media screen and (min-width: 1024px) {
+  html body:has(.community-dialog[open]) .course-main {
+    width: calc(100% - 292px - var(--community-width));
+    padding-inline: clamp(1rem, 2.5vw, 3rem);
+  }
+
+  body:has(.community-dialog[open]) .replay-page {
+    max-width: min(72rem, calc(100% - var(--community-width)));
+    margin-inline: 0 auto;
+  }
+
+  html body:has(.community-dialog[open]) :is(.back-to-top, .wrong-book-button, .wrong-book-panel) {
+    right: calc(var(--community-width) + 1rem);
+  }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1250px) {
+  html body:has(.community-dialog[open]) .course-sidebar {
+    width: 14rem;
+  }
+
+  html body:has(.community-dialog[open]) .course-main {
+    width: calc(100% - 14rem - var(--community-width));
+    margin-inline-start: 14rem;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  body:has(.community-dialog[open]) {
+    --community-height: 43dvh;
+  }
+
+  body:has(.community-expanded[open]) {
+    --community-height: 62dvh;
+  }
+
+  body:has(.community-dialog[open]) :is(.course-shell, .replay-page) {
+    padding-bottom: var(--community-height);
+  }
+
+  html body:has(.community-dialog[open]) :is(.back-to-top, .wrong-book-button) {
+    visibility: hidden;
+  }
+
+  .community-dialog[open] {
+    inset: auto 0 var(--community-keyboard, 0px);
+    width: 100%;
+    height: min(var(--community-height), calc(100dvh - var(--community-keyboard, 0px) - 4rem));
+    max-height: none;
+    border-inline-start: 0;
+    border-radius: .8rem .8rem 0 0;
+    box-shadow: 0 -8px 30px rgb(0 0 0 / 18%);
+  }
+
+  .community-header {
+    padding: .45rem 1rem;
+  }
+
+  .community-header .community-expand {
+    display: inline-flex;
+  }
+
+  .community-dialog button {
+    min-height: 44px;
+  }
+
+  .community-content {
+    padding: .75rem 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .community-field :is(input, textarea) {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-dialog[open] {
+    animation: none;
+  }
+}
+
+@media print {
+  .community-entry,
+  .community-dialog,
+  .community-selection {
+    display: none !important;
+  }
+}

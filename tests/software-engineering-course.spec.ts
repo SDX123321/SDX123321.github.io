@@ -31,9 +31,39 @@ describe('software engineering course', () => {
 
     const content = await loadSoftwareEngineeringContent()
     expect(content.name).toBe('软件工程（双语）')
-    expect(content.nav).toHaveLength(17)
+    expect(content.nav).toHaveLength(18)
+    expect(content.nav.map(({ id }) => id)).toContain('page-notes')
     expect(content.nav.map(({ id }) => id)).toContain('ppt-exercises')
     expect(content.stylesheet).toBeTypeOf('string')
+  })
+
+  it('expands the teaching chapters into a complete page-by-page ledger', async () => {
+    const content = await loadSoftwareEngineeringContent()
+    const document = parseHtml(content.html)
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.se-page-row'))
+    const expectedPages = [
+      ...Array.from({ length: 266 }, (_, index) => index + 3),
+      ...Array.from({ length: 26 }, (_, index) => index + 627),
+    ]
+
+    expect(rows).toHaveLength(292)
+    const pages = rows.map((row) => Number(row.getAttribute('data-book-page')))
+    expect(pages).toEqual(expectedPages)
+    expect(new Set(pages).size).toBe(292)
+
+    for (const row of rows) {
+      const page = Number(row.getAttribute('data-book-page'))
+      expect(row.id).toBe(`se-p${page}`)
+      expect(row.querySelector('.se-page-number')?.textContent?.trim()).toBe(`P${page}`)
+      expect(row.querySelector('.se-page-excerpt p')?.textContent?.trim().length).toBeGreaterThan(
+        30,
+      )
+      expect(row.querySelector('.se-page-note')?.textContent?.trim().length).toBeGreaterThan(20)
+      expect(row.querySelector('.se-page-copy')?.textContent).toContain('抄到书边')
+    }
+
+    expect(document.querySelector('#page-notes')).not.toBeNull()
+    expect(content.html).not.toContain('<!-- COURSE_APPENDIX -->')
   })
 
   it('links every navigation item to an anchor and keeps toggle wiring valid', async () => {
