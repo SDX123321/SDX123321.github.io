@@ -1,0 +1,110 @@
+/* 计算机图形学 · 考试重点版式 */
+.cg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.cg-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.cg-tag--core {
+  color: #eab308;
+  background: rgba(234, 179, 8, 0.16);
+  border-color: rgba(234, 179, 8, 0.42);
+}
+.cg-tag--method {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.38);
+}
+.cg-tag--hot {
+  color: #f472b6;
+  background: rgba(244, 114, 182, 0.14);
+  border-color: rgba(244, 114, 182, 0.4);
+}
+.cg-tag--extra {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.38);
+}
+:root[data-theme='light'] .cg-tag--core {
+  color: #8a5a00;
+}
+:root[data-theme='light'] .cg-tag--method {
+  color: #0f766e;
+}
+:root[data-theme='light'] .cg-tag--hot {
+  color: #be185d;
+}
+:root[data-theme='light'] .cg-tag--extra {
+  color: #075985;
+}
+
+.course-content .cg-entry {
+  margin: 1rem 0 1.35rem;
+  padding: 0.95rem 1.1rem 1.05rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--review-ink);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.course-content .cg-entry > h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.course-content .cg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.85rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+.course-content .cg-meta strong {
+  margin-right: 0.25rem;
+  font-weight: 650;
+  color: var(--text-faint);
+}
+.course-content .cg-points {
+  display: grid;
+  gap: 0.32rem;
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.course-content .cg-points > li {
+  margin: 0;
+  line-height: 1.75;
+}
+.course-content .cg-points > li::marker {
+  color: var(--review-ink);
+}
+.course-content .cg-cheat {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.6rem 0 1.4rem;
+  padding-left: 1.35rem;
+}
+.course-content .cg-cheat > li {
+  margin: 0;
+  line-height: 1.8;
+}
+@media (max-width: 48rem) {
+  .course-content .cg-entry {
+    padding: 0.85rem 0.9rem 0.95rem;
+  }
+  .course-content .cg-meta {
+    font-size: 0.74rem;
+  }
+}
