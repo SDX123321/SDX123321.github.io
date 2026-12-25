@@ -173,7 +173,8 @@ function handleQuizActionCapture(event: MouseEvent) {
   const button = (event.target as HTMLElement).closest<HTMLElement>('.quiz-btn')
   const container = button?.closest<HTMLElement>('.quiz-container')
   if (!button || !container) return
-  if (!['software-engineering', 'image', 'graphics'].includes(course.value?.id ?? '')) return
+  if (!['software-engineering', 'image', 'graphics', 'database'].includes(course.value?.id ?? ''))
+    return
   // Let inline legacy handlers run only if they invoke custom course-specific functions.
   const inline = button.getAttribute('onclick')
   if (inline && !/\b(?:checkQuiz|checkFill|toggleAnswer)\b/.test(inline)) return
