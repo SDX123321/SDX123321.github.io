@@ -128,3 +128,19 @@ html .ember-home .ember-index-panel .study-index-entry { border-bottom-color: va
 html .ember-home .ember-index-panel .study-index-entry strong { color: var(--color-ink) !important; font-family: var(--font-body) !important; }
 html .ember-home .ember-index-panel .study-index-entry small { color: var(--color-muted) !important; }
 html .ember-home .ember-index-panel .study-index-entry > svg { color: var(--color-faint) !important; }
+
+.topbar-locate {
+  max-width: none !important;
+  overflow: visible !important;
+}
+.topbar-locate span {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  line-height: 1.35;
+  display: block;
+}
+.course-drawer-title span {
+  font-size: 0.76rem !important;
+  line-height: 1.6 !important;
+}
