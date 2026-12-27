@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-"期末复习笔记" — 大学期末复习 + 高考题库学习平台。全栈应用，前端 Vue3 + TypeScript (Vite)，后端 Rust API (axum + sqlx)，PostgreSQL 16 (pgvector) + Redis 7.4，含 Prometheus/Grafana 监控。当前在 `refactor/arch-optimization` 分支上从零构建架构。
+"期末复习笔记" — 大学期末复习 + 高考题库学习平台。全栈应用，前端 Vue3 + TypeScript (Vite)，后端 Rust API (axum + sqlx)，PostgreSQL 16 (pgvector) + Redis 7.4，含 Prometheus/Grafana 监控。当前主分支为 `main`，采用 Vue 3 + Vite 构建。
 
-**注意：** 仓库根部保留了一批纯静态学习材料（`courses/`、`files/`、`theme.css`、`sw.js` 等），属于早期版本遗留。主代码是 Vue3 + Rust。
+**注意：** 仓库根部保留了一批纯静态学习材料（`courses/` 中仅保留受保护下载的电子课本 PDF），属于早期版本遗留。主代码是 Vue3 + Rust。
 
 ## 运行命令
 

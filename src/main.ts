@@ -5,6 +5,8 @@ import router from './router'
 import { edgeGlowDirective } from './directives/edgeGlow'
 import './styles/app.css'
 import './styles/ember.css'
+import './styles/course-modern.css'
+import './styles/course-software-modern.css'
 
 let handshakePromise: Promise<string> | null = null
 const apiBase = import.meta.env.VITE_API_BASE_URL || ''

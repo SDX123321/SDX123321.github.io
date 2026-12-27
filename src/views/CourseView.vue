@@ -1,13 +1,23 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import {
+  computed,
+  defineAsyncComponent,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import {
   ArrowLeft,
   ArrowUp,
   BookOpen,
   BookX,
   Check,
+  ChevronDown,
   ChevronRight,
+  ListTree,
   Menu,
   Search,
   Trash2,
@@ -18,25 +28,31 @@ import CommunityPanel from '../features/annotation/CommunityPanel.vue'
 import { useAuth } from '../composables/useAuth'
 import { isAttachmentUrl, openProtectedAttachment } from '../lib/attachmentAccess'
 import { renderLatex } from '../lib/renderLatex'
-import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
+import { buildBankerTable, handleOsAction, mountDspVisuals } from '../lib/courseSimulators'
+import { enhanceCourseDom } from '../lib/enhanceCourseHtml'
 import type { CourseContent } from '../data/course-content'
-import type { NavLink } from '../types/course'
 import '../styles/classroom-concept-visuals.css'
 
 const AlgorithmTrainer = defineAsyncComponent(
   () => import('../features/algorithm/AlgorithmTrainer.vue'),
 )
 const props = defineProps<{ course?: CourseContent; loadFailed?: boolean }>()
+const route = useRoute()
 const router = useRouter()
 const auth = useAuth()
 const contentElement = ref<HTMLElement | null>(null)
 const sidebarOpen = ref(false)
 const searchOpen = ref(false)
 const searchQuery = ref('')
+const navQuery = ref('')
 const progressBar = ref<HTMLElement | null>(null)
 const progressText = ref<HTMLElement | null>(null)
 const showBackTop = ref(false)
 const activeSection = ref('')
+const activeHeading = ref('')
+const expandedNav = ref<Record<string, boolean>>({})
+const appendixReady = ref(false)
+
 interface WrongAnswer {
   page: string
   question: string
@@ -47,6 +63,38 @@ interface WrongAnswer {
 const wrongAnswers = ref<WrongAnswer[]>(loadWrongAnswers())
 const wrongBookOpen = ref(false)
 const course = computed(() => props.course)
+
+let chapterHeadings: HTMLElement[] = []
+let allHeadings: HTMLElement[] = []
+let observer: IntersectionObserver | undefined
+let progressFrame = 0
+let appendixTimer: ReturnType<typeof setTimeout> | undefined
+let cleanupCourseSpecific: (() => void) | undefined
+let styleEl: HTMLStyleElement | undefined
+let revealedElements: HTMLElement[] = []
+let appendixMountPromise: Promise<void> | null = null
+let boundContentElement: HTMLElement | null = null
+let revealObserver: IntersectionObserver | undefined
+
+const filteredNav = computed(() => {
+  const q = navQuery.value.trim().toLowerCase()
+  if (!q) return course.value?.nav ?? []
+  return (course.value?.nav ?? []).filter((link) => {
+    const children = (link.children ?? []).map((c) => c.label).join(' ')
+    const hay = `${link.label} ${link.keywords ?? ''} ${children}`.toLowerCase()
+    return hay.includes(q)
+  })
+})
+
+const activeLabel = computed(() => {
+  const link = course.value?.nav.find((item) => item.id === activeSection.value)
+  const child = link?.children?.find((c) => c.id === activeHeading.value)
+  return child ? cleanLabel(child.label) : link ? cleanLabel(link.label) : ''
+})
+
+let lastProgrammaticScrollAt = 0
+let activeScrollAnimation = 0
+
 const cleanLabel = (label: string) =>
   label
     .replace(/<span\b[^>]*\bclass=["'][^"']*\bicon\b[^"']*["'][^>]*>.*?<\/span>/gis, '')
@@ -55,44 +103,156 @@ const cleanLabel = (label: string) =>
     .replace(/&#x([\da-f]+);/gi, (_, code: string) =>
       String.fromCodePoint(Number.parseInt(code, 16)),
     )
+    .replace(/\s+/g, ' ')
     .trim()
-let chapterHeadings: HTMLElement[] = []
-let scrollSpy: IntersectionObserver | undefined
-let progressFrame = 0
-let revealedElements: HTMLElement[] = []
 
 watch(
   course,
   (next, _, onCleanup) => {
     if (!next) return
-    const style = document.createElement('style')
+    styleEl?.remove()
+    styleEl = undefined
     if (next.stylesheet) {
-      style.textContent = next.stylesheet
-      document.head.prepend(style)
+      styleEl = document.createElement('style')
+      styleEl.dataset.courseStyle = next.id
+      styleEl.textContent = next.stylesheet
+      document.head.prepend(styleEl)
     }
-    onCleanup(() => {
-      style.remove()
-      chapterHeadings = []
-      unobserveReveals(revealedElements)
-      revealedElements = []
-      scrollSpy?.disconnect()
-      scrollSpy = undefined
-      activeSection.value = ''
-      document.getElementById('course-interactions')?.remove()
-    })
+    appendixReady.value = false
+    appendixMountPromise = null
+    activeSection.value = ''
+    activeHeading.value = ''
+    expandedNav.value = {}
+    navQuery.value = ''
     localStorage.setItem('review_recent_course', next.id)
+    onCleanup(() => {
+      styleEl?.remove()
+      styleEl = undefined
+      cleanupEnhancements()
+    })
   },
   { immediate: true },
 )
 
-watch(contentElement, enhanceContent, { flush: 'post' })
+watch(
+  contentElement,
+  (el) => {
+    cleanupEnhancements()
+    if (!el || !course.value) return
+    enhanceCourseDom(el)
+    bindContentEvents(el)
+    restoreQuizSelections()
+    refreshNavTargets()
+    prepareReveals()
+    if (course.value.id === 'dsp') {
+      mountDspVisuals(el)
+    } else if (course.value.id === 'os' && el.querySelector('#bankerTables')) {
+      buildBankerTable(el)
+    }
+    void renderMathFor(el).then(() => {
+      if (contentElement.value !== el) return
+      scheduleAppendixMount()
+      void scrollToRouteHash()
+      updateActiveSection()
+      updateProgress()
+    })
+  },
+  { flush: 'post' },
+)
 
-function scrollToSection(link: NavLink) {
-  const target = document.getElementById(link.id)
-  if (!target) return
-  target.scrollIntoView({ block: 'start' })
-  history.replaceState(history.state, '', `#${encodeURIComponent(link.id)}`)
-  sidebarOpen.value = false
+watch(
+  () => route.hash,
+  () => {
+    if (course.value && route.hash) void scrollToRouteHash()
+  },
+)
+
+function cleanupEnhancements() {
+  if (appendixTimer) clearTimeout(appendixTimer)
+  appendixTimer = undefined
+  revealObserver?.disconnect()
+  revealObserver = undefined
+  if (activeScrollAnimation) cancelAnimationFrame(activeScrollAnimation)
+  activeScrollAnimation = 0
+  cleanupCourseSpecific?.()
+  cleanupCourseSpecific = undefined
+  observer?.disconnect()
+  observer = undefined
+  chapterHeadings = []
+  allHeadings = []
+  unbindContentEvents()
+  revealedElements.forEach((el) => el.classList.remove('reveal-target', 'is-revealed'))
+  revealedElements = []
+}
+
+function refreshNavTargets() {
+  const root = contentElement.value
+  if (!root || !course.value) return
+  const topIds = new Set(course.value.nav.map((link) => link.id))
+  const subIds = new Set<string>()
+  course.value.nav.forEach((link) => (link.children ?? []).forEach((c) => subIds.add(c.id)))
+  chapterHeadings = [...root.querySelectorAll<HTMLElement>('[id]')].filter((el) =>
+    topIds.has(el.id),
+  )
+  allHeadings = [...root.querySelectorAll<HTMLElement>('h2[id], h3[id]')].filter(
+    (el) => topIds.has(el.id) || subIds.has(el.id),
+  )
+  observeHeadings()
+}
+
+function observeHeadings() {
+  observer?.disconnect()
+  observer = undefined
+}
+
+function bindContentEvents(el: HTMLElement) {
+  if (boundContentElement === el) return
+  unbindContentEvents()
+  el.addEventListener('click', handleSimulatorClickDelegate, true)
+  el.addEventListener('click', handleContentClick)
+  el.addEventListener('click', handleQuizActionCapture, true)
+  el.addEventListener('change', handleContentChange)
+  boundContentElement = el
+}
+
+function unbindContentEvents() {
+  if (!boundContentElement) return
+  boundContentElement.removeEventListener('click', handleSimulatorClickDelegate, true)
+  boundContentElement.removeEventListener('click', handleContentClick)
+  boundContentElement.removeEventListener('click', handleQuizActionCapture, true)
+  boundContentElement.removeEventListener('change', handleContentChange)
+  boundContentElement = null
+}
+
+function parentNavForHeading(id: string): string {
+  for (const link of course.value?.nav ?? []) {
+    if (link.id === id) return id
+    if ((link.children ?? []).some((c) => c.id === id)) return link.id
+  }
+  return ''
+}
+
+function updateActiveSection() {
+  if (!contentElement.value) return
+  const line = window.scrollY + (window.innerWidth <= 768 ? 88 : 86)
+  let currentTop = ''
+  let currentAny = ''
+  for (const el of chapterHeadings) {
+    if (el.getClientRects().length && el.getBoundingClientRect().top + window.scrollY <= line)
+      currentTop = el.id
+  }
+  for (const el of allHeadings) {
+    if (el.getClientRects().length && el.getBoundingClientRect().top + window.scrollY <= line + 4)
+      currentAny = el.id
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+    const last = chapterHeadings[chapterHeadings.length - 1]
+    if (last) currentTop = last.id
+    const lastAny = allHeadings[allHeadings.length - 1]
+    if (lastAny) currentAny = lastAny.id
+  }
+  activeSection.value = currentTop || (currentAny ? parentNavForHeading(currentAny) : '')
+  activeHeading.value = currentAny
 }
 
 function updateProgress() {
@@ -104,85 +264,391 @@ function updateProgress() {
     if (progressBar.value) progressBar.value.style.transform = `scaleX(${progress / 100})`
     if (progressText.value) progressText.value.textContent = `${Math.round(progress)}%`
     showBackTop.value = progress > 12
-    if (!scrollSpy) updateActiveSection()
   })
 }
 
-function updateActiveSection() {
-  for (let index = chapterHeadings.length - 1; index >= 0; index -= 1) {
-    const heading = chapterHeadings[index]
-    if (heading?.getClientRects().length && heading.getBoundingClientRect().top <= 131) {
-      activeSection.value = heading.id
-      return
-    }
-  }
-  activeSection.value = ''
+function toggleNavGroup(id: string) {
+  expandedNav.value = { ...expandedNav.value, [id]: !expandedNav.value[id] }
 }
 
-function reloadCourse() {
-  window.location.reload()
+function isNavGroupOpen(id: string) {
+  return Boolean(expandedNav.value[id] || activeSection.value === id || navQuery.value.trim())
+}
+
+function isParentActive(link: { id: string; children?: unknown[] }) {
+  if (activeSection.value !== link.id) return false
+  if (!link.children?.length) return true
+  return activeHeading.value === link.id || !activeHeading.value
+}
+
+function hasActiveChild(link: { id: string; children?: { id: string }[] }) {
+  return Boolean(link.children?.some((child) => child.id === activeHeading.value))
+}
+
+function scrollToAnchor(id: string, closeSidebar = true) {
+  const target = document.getElementById(id)
+  if (!target || !contentElement.value?.contains(target)) {
+    void mountAppendixNow().then(() => {
+      const later = document.getElementById(id)
+      if (later) scrollTargetIntoView(later)
+    })
+  } else {
+    scrollTargetIntoView(target)
+  }
+  if (closeSidebar) sidebarOpen.value = false
+}
+
+function scrollTargetIntoView(target: HTMLElement) {
+  const targetId = target.id
+  const offset = window.innerWidth <= 768 ? 74 : 72
+  lastProgrammaticScrollAt = Date.now()
+  if (target.id) {
+    history.replaceState(history.state, '', `#${encodeURIComponent(target.id)}`)
+  }
+  const topOf = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY - offset
+  if (activeScrollAnimation) cancelAnimationFrame(activeScrollAnimation)
+  if (prefersReducedMotion()) {
+    window.scrollTo({ top: Math.max(0, topOf(target)), behavior: 'instant' })
+  } else {
+    const from = window.scrollY
+    const duration = 480
+    const start = performance.now()
+    const htmlEl = document.documentElement
+    const prevBehavior = htmlEl.style.scrollBehavior
+    htmlEl.style.scrollBehavior = 'auto'
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - t, 3)
+      const current = (targetId && document.getElementById(targetId)) || target
+      window.scrollTo(0, from + (Math.max(0, topOf(current)) - from) * eased)
+      if (t < 1) {
+        activeScrollAnimation = requestAnimationFrame(step)
+      } else {
+        activeScrollAnimation = 0
+        window.scrollTo({ top: Math.max(0, topOf(current)), behavior: 'instant' })
+        htmlEl.style.scrollBehavior = prevBehavior
+        updateActiveSection()
+      }
+    }
+    activeScrollAnimation = requestAnimationFrame(step)
+  }
+  target.classList.remove('anchor-flash')
+  void target.offsetWidth
+  target.classList.add('anchor-flash')
+  window.setTimeout(() => target.classList.remove('anchor-flash'), 1400)
+  activeHeading.value = targetId
+  const parent = targetId ? parentNavForHeading(targetId) : ''
+  activeSection.value = parent || targetId
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+}
+
+async function scrollToRouteHash() {
+  if (Date.now() - lastProgrammaticScrollAt < 1200) return
+  const hash = route.hash ? decodeURIComponent(route.hash.slice(1)) : ''
+  if (!hash) return
+  await nextTick()
+  let el = document.getElementById(hash)
+  if (!el && course.value?.appendixHtml) {
+    await mountAppendixNow()
+    el = document.getElementById(hash)
+  }
+  if (el) {
+    const y = el.getBoundingClientRect().top + window.scrollY - 72
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' })
+  }
+}
+
+function scheduleAppendixMount() {
+  const data = course.value
+  if (!data?.appendixHtml || !data.appendixPlaceholder) return
+  appendixTimer = setTimeout(() => {
+    void mountAppendixNow()
+  }, 260)
+}
+
+async function mountAppendixNow(): Promise<void> {
+  if (appendixReady.value) return
+  if (appendixMountPromise) return appendixMountPromise
+  const data = course.value
+  const root = contentElement.value
+  if (!data?.appendixHtml || !root) return
+
+  appendixMountPromise = new Promise<void>((resolve) => {
+    const run = () => {
+      appendixMountPromise = null
+      const slot = root.querySelector<HTMLElement>('#course-appendix-slot')
+      if (!slot || appendixReady.value || contentElement.value !== root) {
+        resolve()
+        return
+      }
+      slot.removeAttribute('data-appendix-loading')
+      slot.innerHTML = data.appendixHtml!
+      appendixReady.value = true
+      enhanceCourseDom(slot)
+      restoreQuizSelections()
+      refreshNavTargets()
+      void renderLatex(slot, () => slot.isConnected).catch(() => undefined)
+      resolve()
+    }
+    appendixTimer = setTimeout(run, 0)
+  })
+  return appendixMountPromise
+}
+
+function prepareReveals() {
+  const root = contentElement.value
+  if (!root || prefersReducedMotion()) return
+  const targets = [...root.querySelectorAll<HTMLElement>(':scope > .quiz-container')].slice(0, 20)
+  if (!targets.length || typeof IntersectionObserver === 'undefined') return
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('is-revealed')
+        io.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '160px 0px 40px 0px', threshold: 0.01 },
+  )
+  targets.forEach((el) => {
+    el.classList.add('reveal-target')
+    revealedElements.push(el)
+    io.observe(el)
+  })
+  const previous = cleanupCourseSpecific
+  cleanupCourseSpecific = () => {
+    previous?.()
+    io.disconnect()
+  }
+}
+
+async function renderMathFor(el: HTMLElement) {
+  try {
+    await renderLatex(el, () => contentElement.value === el)
+  } catch {
+    // Formula rendering is progressive; course text remains readable.
+  }
+}
+
+function toggleCollapsibleHeader(header: HTMLElement) {
+  if (
+    header.classList.contains('section-header') ||
+    header.dataset.actionHint === 'toggleSection'
+  ) {
+    const section = header.closest('.section')
+    const collapsed = section?.classList.toggle('collapsed') ?? false
+    header.setAttribute('aria-expanded', String(!collapsed))
+    return
+  }
+  if (
+    header.dataset.actionHint === 'toggleCard' ||
+    (header.classList.contains('card-header') && header.closest('.is-collapsible-card'))
+  ) {
+    const card = header.parentElement
+    const isOpen = card?.classList.toggle('open') ?? true
+    header.classList.toggle('open', isOpen)
+    header.setAttribute('aria-expanded', String(isOpen))
+    const icon = header.querySelector('.expand-icon')
+    if (icon) icon.textContent = isOpen ? '▼' : '▶'
+    return
+  }
+  if (header.dataset.actionHint === 'toggleCollapse' || header.classList.contains('collapsible')) {
+    const open = header.classList.toggle('open')
+    header.nextElementSibling?.classList.toggle('show', open)
+    header.setAttribute('aria-expanded', String(open))
+  }
+}
+
+const OS_BUTTON_PATTERNS: [RegExp, string][] = [
+  [/调度算法.*(?:计算|对比)|计算.*调度|^计算$/i, 'calcScheduling'],
+  [/^(?:模拟|开始|运行).*置换/i, 'runPageReplace'],
+  [/^(?:运行|检查|执行).*银行家/i, 'runBanker'],
+  [/^(?:模拟|计算).*磁盘|开始.*调度/i, 'runDiskSched'],
+  [/^载入教材例题$/, '__context_example'],
+  [/^(?:添加|新增).*作业|^添加一行$/i, 'addSchedRow'],
+]
+
+function handleOsSimulatorButton(button: HTMLButtonElement): boolean {
+  const root = contentElement.value
+  if (!root || course.value?.id !== 'os') return false
+  const text = (button.textContent ?? '').replace(/\s+/g, '')
+  for (const [pattern, action] of OS_BUTTON_PATTERNS) {
+    if (!pattern.test(text)) continue
+    let resolved = action
+    if (action === '__context_example') {
+      if (button.parentElement?.querySelector('#bkResCount')) resolved = 'loadBankerExample'
+      else if (button.parentElement?.querySelector('#pgSeq')) resolved = 'loadPageExample'
+      else if (button.parentElement?.querySelector('#dkQueue')) resolved = 'loadDiskExample'
+      else resolved = 'loadSchedExample'
+    }
+    handleOsAction(root, resolved)
+    return true
+  }
+  return false
+}
+
+function handleSimulatorClickDelegate(event: MouseEvent) {
+  const root = contentElement.value
+  if (!root || course.value?.id !== 'os') return
+  const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('button')
+  if (!btn || !root.contains(btn)) return
+  if (btn.classList.contains('quiz-btn') || btn.hasAttribute('data-os-remove-row')) return
+  if (handleOsSimulatorButton(btn)) {
+    event.preventDefault()
+    event.stopPropagation()
+  }
 }
 
 function handleContentClick(event: MouseEvent) {
+  const root = contentElement.value
+  if (!root) return
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
   const target = event.target as HTMLElement
+
   const anchor = target.closest<HTMLAnchorElement>('a[href]')
   if (anchor) {
     const rawHref = anchor.getAttribute('href') || ''
     if (anchor.hasAttribute('download') || isAttachmentUrl(rawHref)) {
       if (!auth.user) {
         event.preventDefault()
-        const downloadAttr = anchor.getAttribute('download')
         void openProtectedAttachment(auth, rawHref, {
-          fileName: downloadAttr || anchor.textContent?.trim() || undefined,
+          fileName: anchor.getAttribute('download') || anchor.textContent?.trim() || undefined,
           download: anchor.hasAttribute('download'),
           reason: '请先登录账号后再查看或下载课程附件。',
         })
-        return
+      }
+      return
+    }
+    if (rawHref.startsWith('#') && rawHref.length > 1) {
+      const id = decodeURIComponent(rawHref.slice(1))
+      if (document.getElementById(id)) {
+        event.preventDefault()
+        scrollToAnchor(id)
       }
     }
+    return
   }
-  const fillButton = target.closest<HTMLElement>('[onclick*="checkFill"]')
+
+  const copyBtn = target.closest<HTMLElement>('.code-copy-btn')
+  if (copyBtn) {
+    event.preventDefault()
+    const block = copyBtn.closest('.code-block') ?? copyBtn.parentElement?.parentElement
+    const pre = block?.querySelector('pre')
+    if (pre) {
+      void copyText(pre.innerText).then((ok) => {
+        if (!ok) return
+        const prev = copyBtn.textContent
+        copyBtn.textContent = '已复制'
+        copyBtn.classList.add('is-copied')
+        window.setTimeout(() => {
+          copyBtn.textContent = prev
+          copyBtn.classList.remove('is-copied')
+        }, 1400)
+      })
+    }
+    return
+  }
+
+  const removeRow = target.closest<HTMLElement>('[data-os-remove-row]')
+  if (removeRow) {
+    event.preventDefault()
+    removeRow.closest('tr')?.remove()
+    return
+  }
+
+  const fillButton = target.closest<HTMLElement>('[data-action-hint="checkFill"]')
   if (fillButton) {
     event.preventDefault()
     checkFill(fillButton)
     return
   }
-  const answerButton = target.closest<HTMLElement>('[onclick*="toggleAnswer"]')
+  const answerButton = target.closest<HTMLElement>('[data-action-hint="toggleAnswer"]')
   if (answerButton) {
     event.preventDefault()
     toggleEssayAnswer(answerButton)
     return
   }
-  const quizButton = target.closest<HTMLElement>('[onclick*="checkQuiz"]')
+  const quizButton = target.closest<HTMLElement>('[data-action-hint="checkQuiz"]')
   if (quizButton) {
     event.preventDefault()
     checkQuiz(quizButton)
     return
   }
+
   const header = target.closest<HTMLElement>(
-    '.section-header, h3.collapsible, h4.collapsible, .chapter-header, .card-header',
+    '.section-header, h3.collapsible, h4.collapsible, .chapter-header, .card-header, [data-action-hint="toggleSection"], [data-action-hint="toggleCollapse"], [data-action-hint="toggleCard"]',
   )
-  if (!header) return
-  const container = header.closest<HTMLElement>('.section, .chapter, .card')
-  if (container) container.classList.toggle('open')
-  header.classList.toggle('open')
-  header.nextElementSibling?.classList.toggle('show')
+  if (header && root.contains(header)) {
+    const selection = window.getSelection()
+    if (selection && !selection.isCollapsed && selection.toString().length > 2) return
+    event.preventDefault()
+    toggleCollapsibleHeader(header)
+  }
+}
+
+function handleContentChange(event: Event) {
+  const target = event.target as HTMLElement
+  if (!(target instanceof HTMLInputElement)) return
+  if (target.closest('.quiz-options')) {
+    saveQuizSelections()
+    return
+  }
+  const root = contentElement.value
+  if (!root || course.value?.id !== 'os') return
+  if (target.id === 'bkResCount' || target.id === 'bkProcCount') {
+    buildBankerTable(root)
+  } else if (/^[pe]_\d+_\d+$/.test(target.id)) {
+    root.querySelectorAll<HTMLElement>('[data-banker-n]').forEach((cell) => {
+      const [i, j] = (cell.dataset.bankerN ?? '').split('_')
+      const p = Number(root.querySelector<HTMLInputElement>(`#p_${i}_${j}`)?.value) || 0
+      const e = Number(root.querySelector<HTMLInputElement>(`#e_${i}_${j}`)?.value) || 0
+      cell.textContent = String(Math.max(0, e - p))
+    })
+  }
 }
 
 function handleQuizActionCapture(event: MouseEvent) {
   const button = (event.target as HTMLElement).closest<HTMLElement>('.quiz-btn')
   const container = button?.closest<HTMLElement>('.quiz-container')
   if (!button || !container) return
-  if (!['software-engineering', 'image', 'graphics', 'database'].includes(course.value?.id ?? ''))
+  if (
+    !['software-engineering', 'image', 'graphics', 'database', 'marxism'].includes(
+      course.value?.id ?? '',
+    )
+  )
     return
-  // Let inline legacy handlers run only if they invoke custom course-specific functions.
-  const inline = button.getAttribute('onclick')
-  if (inline && !/\b(?:checkQuiz|checkFill|toggleAnswer)\b/.test(inline)) return
+  const inline = button.getAttribute('data-action-hint')
+  if (inline && !/^(?:checkQuiz|checkFill|toggleAnswer)$/.test(inline)) return
   event.preventDefault()
   event.stopPropagation()
-  if (container.dataset.type === 'fill') checkFill(button)
-  else if (container.dataset.type === 'essay') toggleEssayAnswer(button)
+  if (container.dataset.type === 'fill' || inline === 'checkFill') checkFill(button)
+  else if (container.dataset.type === 'essay' || inline === 'toggleAnswer')
+    toggleEssayAnswer(button)
   else if (container.dataset.correct !== undefined) checkQuiz(button)
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    try {
+      const area = document.createElement('textarea')
+      area.value = text
+      area.style.position = 'fixed'
+      area.style.opacity = '0'
+      document.body.appendChild(area)
+      area.select()
+      const ok = document.execCommand('copy')
+      area.remove()
+      return ok
+    } catch {
+      return false
+    }
+  }
 }
 
 function checkFill(button: HTMLElement) {
@@ -234,6 +700,7 @@ function checkQuiz(button: HTMLElement) {
   result.textContent = explain ? `${verdict}。解析：${explain}` : verdict
   result.className = `quiz-result ${isCorrect ? 'quiz-correct' : 'quiz-wrong'}`
   result.style.display = 'block'
+  saveQuizSelections()
   if (!isCorrect) {
     const question =
       container.querySelector<HTMLElement>('.quiz-q')?.textContent?.trim() ?? '课程自测题'
@@ -249,6 +716,39 @@ function checkQuiz(button: HTMLElement) {
   }
 }
 
+function saveQuizSelections() {
+  const root = contentElement.value
+  if (!root || !course.value) return
+  const answers: Record<number, string> = {}
+  root.querySelectorAll<HTMLElement>('.quiz-container').forEach((box, index) => {
+    const sel = box.querySelector<HTMLInputElement>('input:checked')
+    if (sel) answers[index] = sel.value
+  })
+  try {
+    localStorage.setItem(`quiz_progress_${course.value.id}`, JSON.stringify(answers))
+  } catch {
+    // Ignore storage quota errors.
+  }
+}
+
+function restoreQuizSelections() {
+  const root = contentElement.value
+  if (!root || !course.value) return
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(`quiz_progress_${course.value.id}`) || '{}',
+    ) as Record<number, string>
+    root.querySelectorAll<HTMLElement>('.quiz-container').forEach((box, index) => {
+      const value = saved[index]
+      if (value === undefined) return
+      const radio = box.querySelector<HTMLInputElement>(`input[value="${value}"]`)
+      if (radio) radio.checked = true
+    })
+  } catch {
+    // Ignore malformed state.
+  }
+}
+
 function loadWrongAnswers(): WrongAnswer[] {
   try {
     const value = JSON.parse(localStorage.getItem('wrong_answers') || '[]')
@@ -257,178 +757,78 @@ function loadWrongAnswers(): WrongAnswer[] {
     return []
   }
 }
+function reloadPage() {
+  window.location.reload()
+}
+
 function clearWrongAnswers() {
   wrongAnswers.value = []
   localStorage.setItem('wrong_answers', '[]')
-}
-
-function observeSections() {
-  scrollSpy?.disconnect()
-  scrollSpy = undefined
-  if (typeof IntersectionObserver !== 'undefined') {
-    scrollSpy = new IntersectionObserver(
-      () => {
-        updateActiveSection()
-        updateProgress()
-      },
-      { rootMargin: `0px 0px -${Math.max(0, window.innerHeight - 130)}px 0px` },
-    )
-    chapterHeadings.forEach((heading) => scrollSpy?.observe(heading))
-  }
-  updateActiveSection()
-  updateProgress()
-}
-
-function enhanceContent() {
-  if (!contentElement.value) return
-  const sectionIds = new Set(course.value?.nav.map((link) => link.id))
-  chapterHeadings = [...contentElement.value.querySelectorAll<HTMLElement>('[id]')].filter(
-    (element) => sectionIds.has(element.id),
-  )
-  prepareContentReveals(contentElement.value)
-  observeSections()
-  loadCourseInteractions()
-  void renderMath().then(updateProgress, () => undefined)
-}
-
-function prepareContentReveals(content: HTMLElement) {
-  unobserveReveals(revealedElements)
-  const targets = [
-    ...content.querySelectorAll<HTMLElement>(
-      ':scope > .chapter, :scope > section, :scope > .section, :scope > .se-hero, .se-book-card, .se-template',
-    ),
-  ].filter(
-    (element) =>
-      !element.parentElement?.closest('.se-book-card, .se-template') &&
-      element.getClientRects().length > 0,
-  )
-  targets.forEach((element, index) => {
-    element.dataset.reveal = ''
-    element.dataset.revealDelay = String(Math.min(index * 34, 204))
-  })
-  revealedElements = observeReveals(content)
-}
-
-function loadCourseInteractions() {
-  document.getElementById('course-interactions')?.remove()
-  if (!course.value?.interactionScript) return
-  for (const id of ['subGuide', 'progressFill', 'sidebarOverlay']) {
-    if (!document.getElementById(id)) {
-      const helper = document.createElement('div')
-      helper.id = id
-      helper.hidden = true
-      document.body.appendChild(helper)
-    }
-  }
-  const script = document.createElement('script')
-  script.id = 'course-interactions'
-  script.textContent = `${course.value.interactionScript}\n;try { if (typeof renderDiagrams === 'function') renderDiagrams() } catch (_) {}`
-  document.body.appendChild(script)
-}
-
-async function renderMath() {
-  const renderer = course.value?.renderer
-  const content = contentElement.value
-  if (!content) return
-  const isCurrent = () => content === contentElement.value
-  if (renderer !== 'mathjax') {
-    await renderLatex(content, isCurrent)
-    return
-  }
-  try {
-    window.MathJax ??= {
-      startup: { typeset: false },
-      tex: {
-        inlineMath: [
-          ['$', '$'],
-          ['\\(', '\\)'],
-        ],
-      },
-    }
-    await loadMathAsset('https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', 'script')
-    await window.MathJax.startup?.promise
-    if (isCurrent() && window.MathJax.typesetPromise) {
-      await window.MathJax.typesetPromise([content])
-    }
-  } catch {
-    await renderLatex(content, isCurrent)
-  }
-}
-
-function loadMathAsset(url: string, kind: 'style' | 'script') {
-  const existing = document.querySelector<HTMLElement>(`[data-course-math="${url}"]`)
-  if (existing?.dataset.ready) return Promise.resolve()
-  const asset =
-    existing ??
-    (kind === 'style'
-      ? Object.assign(document.createElement('link'), { rel: 'stylesheet', href: url })
-      : Object.assign(document.createElement('script'), { src: url }))
-  asset.dataset.courseMath = url
-  return new Promise<void>((resolve, reject) => {
-    asset.addEventListener(
-      'load',
-      () => {
-        asset.dataset.ready = 'true'
-        resolve()
-      },
-      { once: true },
-    )
-    asset.addEventListener(
-      'error',
-      () => {
-        asset.remove()
-        reject(new Error(`无法加载 ${url}`))
-      },
-      { once: true },
-    )
-    if (!existing) document.head.appendChild(asset)
-  })
 }
 
 function findInPage() {
   const keyword = searchQuery.value.trim().toLocaleLowerCase('zh-CN')
   if (!keyword || !contentElement.value) return
   const candidates = contentElement.value.querySelectorAll<HTMLElement>('h1, h2, h3, h4, p, li, td')
-  const match = [...candidates].find((element) =>
-    element.textContent?.toLocaleLowerCase('zh-CN').includes(keyword),
+  const match = [...candidates].find((el) =>
+    (el.textContent?.toLocaleLowerCase('zh-CN') ?? '').includes(keyword),
   )
-  match?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  match?.classList.add('search-pulse')
-  window.setTimeout(() => match?.classList.remove('search-pulse'), 1600)
+  if (match) {
+    match.closest('.section.collapsed')?.classList.remove('collapsed')
+    match.closest('.is-collapsible-card:not(.open)')?.classList.add('open')
+    match.closest('.collapsible-content:not(.show)')?.classList.add('show')
+    match.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' })
+    match.classList.add('anchor-flash')
+    window.setTimeout(() => match.classList.remove('anchor-flash'), 1600)
+  }
+  searchOpen.value = false
 }
 
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
-
-onMounted(() => {
-  window.addEventListener('scroll', updateProgress, { passive: true })
-  window.addEventListener('resize', observeSections)
-  window.addEventListener('keydown', handleKeydown)
-  updateProgress()
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('scroll', updateProgress)
-  window.removeEventListener('resize', observeSections)
-  window.removeEventListener('keydown', handleKeydown)
-  cancelAnimationFrame(progressFrame)
-  unobserveReveals(revealedElements)
-  document.getElementById('course-interactions')?.remove()
-  for (const id of ['subGuide', 'progressFill', 'sidebarOverlay'])
-    document.getElementById(id)?.remove()
-})
 
 function handleKeydown(event: KeyboardEvent) {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'f') {
     event.preventDefault()
     searchOpen.value = true
+    return
   }
   if (event.key === 'Escape') {
     searchOpen.value = false
     sidebarOpen.value = false
+    return
+  }
+  if ((event.key === 'Enter' || event.key === ' ') && event.target instanceof HTMLElement) {
+    const header = event.target.closest<HTMLElement>('.section-header, .collapsible, .card-header')
+    if (header && contentElement.value?.contains(header)) {
+      event.preventDefault()
+      toggleCollapsibleHeader(header)
+    }
   }
 }
+
+function handleWindowScroll() {
+  updateProgress()
+  updateActiveSection()
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', handleWindowScroll, { passive: true })
+  window.addEventListener('resize', refreshNavTargets)
+  window.addEventListener('keydown', handleKeydown)
+  updateProgress()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', handleWindowScroll)
+  window.removeEventListener('resize', refreshNavTargets)
+  window.removeEventListener('keydown', handleKeydown)
+  unbindContentEvents()
+  cancelAnimationFrame(progressFrame)
+  cleanupEnhancements()
+  styleEl?.remove()
+})
 </script>
 
 <template>
@@ -462,16 +862,62 @@ function handleKeydown(event: KeyboardEvent) {
         </button>
       </div>
       <nav class="chapter-nav" aria-label="章节目录">
-        <p>课程目录</p>
-        <button
-          v-for="link in course.nav"
-          :key="link.id"
-          type="button"
-          :class="{ active: activeSection === link.id }"
-          @click="scrollToSection(link)"
-        >
-          <span>{{ cleanLabel(link.label) }}</span><ChevronRight :size="15" />
-        </button>
+        <div class="chapter-nav-heading">
+          <p>课程目录</p>
+          <span>{{ course.nav.length }} 节</span>
+        </div>
+        <div v-if="course.nav.length > 12" class="nav-filter">
+          <ListTree :size="14" aria-hidden="true" />
+          <input v-model="navQuery" type="search" placeholder="筛选章节…" aria-label="筛选目录" />
+        </div>
+        <div class="chapter-nav-list">
+          <div
+            v-for="link in filteredNav"
+            :key="link.id"
+            class="nav-item"
+            :class="{
+              'has-children': link.children?.length,
+              expanded: isNavGroupOpen(link.id),
+            }"
+          >
+            <div class="nav-row">
+              <button
+                type="button"
+                class="nav-link"
+                :class="{
+                  active: isParentActive(link),
+                  'has-active-child': hasActiveChild(link),
+                }"
+                @click="scrollToAnchor(link.id)"
+              >
+                <span>{{ cleanLabel(link.label) }}</span>
+              </button>
+              <button
+                v-if="link.children?.length"
+                type="button"
+                class="nav-toggle"
+                :aria-expanded="isNavGroupOpen(link.id)"
+                :aria-label="`展开或收起 ${cleanLabel(link.label)}`"
+                @click="toggleNavGroup(link.id)"
+              >
+                <ChevronDown :size="15" />
+              </button>
+              <ChevronRight v-else class="nav-leaf-icon" :size="14" aria-hidden="true" />
+            </div>
+            <div v-if="link.children?.length && isNavGroupOpen(link.id)" class="nav-children">
+              <button
+                v-for="child in link.children"
+                :key="child.id"
+                type="button"
+                class="nav-sublink"
+                :class="{ active: activeHeading === child.id }"
+                @click="scrollToAnchor(child.id)"
+              >
+                {{ cleanLabel(child.label) }}
+              </button>
+            </div>
+          </div>
+        </div>
       </nav>
       <div class="sidebar-foot">
         <BookOpen :size="16" /><span>阅读进度</span><strong ref="progressText">0%</strong>
@@ -486,15 +932,28 @@ function handleKeydown(event: KeyboardEvent) {
     />
 
     <main id="main-content" class="course-main" :class="course.id">
-      <CommunityPanel :resource="`course/${course.id}`" :source="contentElement" />
+      <div class="course-topbar-bar">
+        <div class="course-topbar-inner">
+          <button
+            type="button"
+            class="topbar-locate"
+            @click="scrollToAnchor(activeSection || course.nav[0]?.id || '')"
+          >
+            <BookOpen :size="14" aria-hidden="true" />
+            <span>{{ activeLabel || course.shortName }}</span>
+          </button>
+          <div class="topbar-actions">
+            <CommunityPanel :resource="`course/${course.id}`" :source="contentElement" />
+          </div>
+        </div>
+      </div>
+      <div class="course-topbar-spacer" aria-hidden="true"></div>
       <template v-if="course.html">
         <div
           :key="course.id"
           ref="contentElement"
           class="course-content"
-          @click.capture="handleQuizActionCapture"
-          @click="handleContentClick"
-          v-html="course.html"
+          v-html="course.initialHtml || course.html"
         />
         <AlgorithmTrainer v-if="course.id === 'algorithm'" />
       </template>
@@ -584,7 +1043,7 @@ function handleKeydown(event: KeyboardEvent) {
   <main v-else id="main-content" class="empty-state">
     <BookOpen :size="34" />
     <h1>{{ loadFailed ? '课程加载失败' : '课程未找到' }}</h1>
-    <button v-if="loadFailed" class="secondary-button" type="button" @click="reloadCourse">
+    <button v-if="loadFailed" class="secondary-button" type="button" @click="reloadPage">
       重新加载
     </button>
     <RouterLink class="primary-button" to="/"><ArrowLeft :size="18" />返回课程库</RouterLink>

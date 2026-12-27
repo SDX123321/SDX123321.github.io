@@ -4,6 +4,7 @@ declare module 'katex/contrib/auto-render' {
   type AutoRenderOptions = KatexOptions & {
     delimiters: { left: string; right: string; display: boolean }[]
     ignoredClasses?: string[]
+    ignoredTags?: string[]
   }
 
   export default function renderMathInElement(

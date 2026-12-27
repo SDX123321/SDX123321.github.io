@@ -49,7 +49,8 @@ function contentHash(buffer) {
 }
 
 async function readJson(filename) {
-  const raw = await fs.readFile(path.join(DATA_DIR, filename), 'utf8')
+  const dir = filename === 'gaokao-question-assets.json' ? DATA_DIR : path.join(ROOT_DIR, 'datasets/gaokao')
+  const raw = await fs.readFile(path.join(dir, filename), 'utf8')
   return JSON.parse(raw)
 }
 

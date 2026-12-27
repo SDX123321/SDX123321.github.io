@@ -1,9 +1,67 @@
-import generatedNotes from './classroom-replay-notes.json'
 import { replayLessonId, reviewCourseIds } from './classroom-replay-links'
 import { reviewRules } from './classroom-review-emphasis'
 import { reviewFigures } from './classroom-review-figures'
-import { conceptFigures } from './classroom-concept-figures'
+import type { ConceptFigure } from './classroom-concept-diagram'
 import { escapeText, renderConceptFigure } from './classroom-concept-visuals'
+
+type CourseReplayNotes = {
+  id: string
+  lessons: {
+    title: string
+    chapter: string | null
+    date: string
+    start: string
+    concepts: ReplayConcept[]
+  }[]
+}
+
+type ReplayNotesFile = {
+  courses: CourseReplayNotes[]
+}
+
+const REPLAY_MODULES: Record<string, () => Promise<{ default: ReplayNotesFile }>> = {
+  graphics: () => import('./replay-notes/graphics.json'),
+  database: () => import('./replay-notes/database.json'),
+  software: () => import('./replay-notes/software.json'),
+  image: () => import('./replay-notes/image.json'),
+  'machine-learning': () => import('./replay-notes/machine-learning.json'),
+}
+
+const FIGURE_MODULES: Record<string, () => Promise<Record<string, Record<string, ConceptFigure>>>> =
+  {
+    graphics: () =>
+      import('./replay-figures/graphics').then((m) => ({ graphics: m.graphicsFigures })),
+    database: () =>
+      import('./replay-figures/database').then((m) => ({ database: m.databaseFigures })),
+    software: () =>
+      import('./replay-figures/software').then((m) => ({ software: m.softwareFigures })),
+    image: () => import('./replay-figures/image').then((m) => ({ image: m.imageFigures })),
+    'machine-learning': () =>
+      import('./replay-figures/machine-learning').then((m) => ({
+        'machine-learning': m.mlFigures,
+      })),
+  }
+
+const replayCache = new Map<string, ReplayNotesFile>()
+
+export async function loadReplayNotesForCourse(
+  courseId: string,
+): Promise<ReplayNotesFile | undefined> {
+  const replayId = Object.keys(reviewCourseIds).find(
+    (key) => reviewCourseIds[key as keyof typeof reviewCourseIds] === courseId,
+  )
+  if (!replayId || !REPLAY_MODULES[replayId]) return undefined
+  if (replayCache.has(replayId)) return replayCache.get(replayId)
+  const [notes, figures] = await Promise.all([
+    REPLAY_MODULES[replayId](),
+    FIGURE_MODULES[replayId]?.() ?? Promise.resolve({}),
+  ])
+  figureCache.set(replayId, Object.values(figures)[0] ?? {})
+  replayCache.set(replayId, notes.default)
+  return notes.default
+}
+
+const figureCache = new Map<string, Record<string, ConceptFigure>>()
 
 export type ReplayConcept = {
   name: string
@@ -41,10 +99,10 @@ function renderFigure(id: string) {
   </figure>`
 }
 
-export function insertReplayTopics(courseId: string, html: string) {
-  const course = generatedNotes.courses.find(
-    ({ id }) => reviewCourseIds[id as keyof typeof reviewCourseIds] === courseId,
-  )
+export async function insertReplayTopics(courseId: string, html: string): Promise<string> {
+  const notes = await loadReplayNotesForCourse(courseId)
+  if (!notes) return html.replace('<!-- REPLAY_LINK -->', '')
+  const course = notes.courses[0]
   if (!course) return html
 
   const replayUrl = `${import.meta.env.BASE_URL}classroom-replays?course=${course.id}`
@@ -59,7 +117,7 @@ export function insertReplayTopics(courseId: string, html: string) {
           const lessonId = replayLessonId(lesson)
           const concepts = lesson.concepts
             .map(({ name, summary, detail, english }: ReplayConcept, index) => {
-              const figure = conceptFigures[course.id]?.[name]
+              const figure = figureCache.get(course.id)?.[name]
               return `
                 <details class="course-replay-concept">
                   <summary>

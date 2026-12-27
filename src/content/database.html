@@ -17,6 +17,7 @@
     <a href="#theory">第 6 章 关系数据理论</a>
     <a href="#design">第 7 章 数据库设计</a>
     <a href="#programming">第 8 章 数据库编程</a>
+    <a href="#templates">题型与答题模板</a>
   </nav>
   <!-- REPLAY_LINK -->
 </header>
@@ -57,7 +58,7 @@
   </table>
 </div>
 
-<h3>考前速记清单</h3>
+<h3 id="cheat-sheet">考前速记清单</h3>
 <ol class="db-cheat">
   <li><strong>绪论：</strong>数据模型三要素 = 数据结构（静态）+ 数据操纵（动态）+ 完整性约束；模式唯一、外模式多个、内模式唯一；外模式/模式映像保<strong>逻辑</strong>独立性，模式/内模式映像保<strong>物理</strong>独立性。</li>
   <li><strong>关系代数：</strong>5 种基本运算 = 并、差、笛卡儿积、选择、投影；自然连接 = 同名属性等值 + 去重列；<strong>除法</strong>用于「全部」，手算要写象集。</li>
@@ -86,14 +87,14 @@
   <strong>录音 00:17：</strong>「重点就在 1.2 数据模型这里」「第一章就是……需要审核的话」——第 1 章以<strong>概念性 / 识记性</strong>内容为主，考点集中在 1.2 节数据模型与 1.3 节三级模式结构。
 </p>
 
-<h3>数据模型三要素与数据建模两步</h3>
+<h3 id="data-model-elements">数据模型三要素与数据建模两步</h3>
 <ul>
   <li><strong>数据建模两步</strong>（P12–13）：现实世界 →（抽象）→ 信息世界 / 概念模型 →（转换）→ 机器世界 / DBMS 支持的数据模型。概念模型按<strong>用户观点</strong>建模，数据模型按<strong>计算机系统观点</strong>建模。</li>
   <li><strong>信息世界基本概念</strong>（P13–14）：实体、属性、码、实体型、实体集、联系；联系分 1:1、1:n、m:n。</li>
   <li><strong>数据模型三要素</strong>（P14–15）：<mark class="review-highlight">数据结构</mark>（静态特性，最基本）、<mark class="review-highlight">数据操纵</mark>（动态特性：查询 + 更新）、<mark class="review-highlight">完整性约束</mark>。</li>
 </ul>
 
-<h3>三级模式结构与两级数据独立性</h3>
+<h3 id="three-schema-independence">三级模式结构与两级数据独立性</h3>
 <figure class="review-figure" aria-labelledby="db-schema-fig-caption">
   <figcaption id="db-schema-fig-caption">数据库三级模式结构与两级映像（逻辑独立性 vs 物理独立性）</figcaption>
   <svg viewBox="0 0 560 215" role="img" aria-label="数据库三级模式架构图：外模式经外模式/模式映像对应模式提供逻辑独立性，模式经模式/内模式映像对应内模式提供物理独立性">
@@ -184,7 +185,7 @@
   <strong>录音 01:33 / 02:35 / 04:10：</strong>「主要讨论我们的这个关于代数为 2.4」「会有计算题，就是用关系代数这种方式去表达一些查询」「这个习题类似于这个习第六题」「还有一个是自然连接……不是直接考这个概念，你要知道自然连接他的这个连接条件」。本章是<strong>计算题</strong>主战场。
 </p>
 
-<h3>码的层次与三类完整性</h3>
+<h3 id="keys-integrity">码的层次与三类完整性</h3>
 <ul>
   <li><strong>候选码</strong>：能唯一标识元组的<mark class="review-highlight">极小</mark>属性组；<strong>主码</strong>：从候选码中选定一个；<strong>超码</strong>：候选码的超集。</li>
   <li><strong>主属性</strong>：包含在任一候选码中的属性；<strong>非主属性</strong>：不包含在任何候选码中；<strong>全码</strong>：整个属性组是候选码（P38–39、P176）。</li>
@@ -192,7 +193,7 @@
   <li><strong>实体完整性</strong>（规则 2.1）：主属性<strong>不能取空值</strong>；<strong>参照完整性</strong>（规则 2.2）：外码的值<u class="review-rule">或者取空值，或者等于被参照关系中某个元组的主码值</u>；<strong>用户定义的完整性</strong>：应用语义约束。</li>
 </ul>
 
-<h3>关系代数 8 种运算与自然连接</h3>
+<h3 id="relational-ops">关系代数 8 种运算与自然连接</h3>
 <table class="review-figure-table">
   <thead>
     <tr><th>运算</th><th>符号</th><th>角度</th><th>功能与易错点</th></tr>
@@ -814,7 +815,7 @@ GRANT R1 TO U1 WITH ADMIN OPTION;</code></pre>
   </tbody>
 </table>
 
-<h3>参照完整性：4 种可能破坏的情况与违约处理</h3>
+<h3 id="referential-actions">参照完整性：4 种可能破坏的情况与违约处理</h3>
 <div class="review-table-scroll" role="region" aria-label="参照完整性违约处理表" tabindex="0">
   <table class="review-figure-table">
     <thead>
@@ -1068,7 +1069,7 @@ END;</code></pre>
   <strong>录音 11:16 / 11:33 / 11:43 / 12:35 / 13:13：</strong>「第六章是我们考察一个……不光有大题，也有小题」「给了你一组约束，让你求它的候选码，你要推导」「还有就是要求一个依赖的最小依赖集」「在这个 4 88 页，这个例 6.05……左边必须要是单一属性，右边是单一属性，左边也不能有它的子集可以推导出来的」——本章是<strong>大题</strong>主战场：<mark class="review-highlight">求候选码</mark>、<mark class="review-highlight">求最小依赖集</mark>、<mark class="review-highlight">范式判断</mark>。
 </p>
 
-<h3>范式层次与判定标准</h3>
+<h3 id="normal-forms">范式层次与判定标准</h3>
 <table class="review-figure-table">
   <thead>
     <tr><th>范式</th><th>定义</th><th>消除的问题</th></tr>
@@ -1086,7 +1087,7 @@ END;</code></pre>
   <strong>函数依赖类型</strong>（P174–175）：非平凡（<code>Y⊄X</code>）/ 平凡（<code>Y⊆X</code>）；完全函数依赖（<code>X —F→ Y</code>）/ 部分函数依赖（<code>X —P→ Y</code>）；传递函数依赖（<code>X→Y</code>、<code>Y→Z</code>、<code>Y⊄X</code>、<code>Z⊄Y</code>）。
 </p>
 
-<h3>Armstrong 公理系统与属性闭包</h3>
+<h3 id="armstrong-closure">Armstrong 公理系统与属性闭包</h3>
 <ul>
   <li><strong>A1 自反律</strong>：<code>Y ⊆ X ⊆ U</code> ⟹ <code>X → Y</code>。</li>
   <li><strong>A2 增广律</strong>：<code>X → Y</code> 且 <code>Z ⊆ U</code> ⟹ <code>XZ → YZ</code>。</li>
@@ -1121,7 +1122,7 @@ END;</code></pre>
   <p><strong>注意</strong>：最小依赖集<strong>不唯一</strong>，与对各函数依赖及 X 各属性的处置顺序有关（P189）。</p>
 </div>
 
-<h3>模式分解的三种等价准则</h3>
+<h3 id="schema-decomposition">模式分解的三种等价准则</h3>
 <ul>
   <li><strong>算法 6.2（合成法）</strong>：保持函数依赖的分解，各模式达到 <strong>3NF</strong>。</li>
   <li><strong>算法 6.4</strong>：既无损连接又保持函数依赖的分解，各模式达到 <strong>3NF</strong>。</li>
@@ -1343,7 +1344,7 @@ END;</code></pre>
   <strong>录音 14:27：</strong>「第七章的话首先就是有个小题……我们把这些分 E-R 图都合并成……都会有哪几个冲突，224、229，记住就行了。其实这一章都是送分题」「然后就是我们根据这个有一个大题，就是根据一些条件、需求分析的结果，画出 E-R 图，把这个 E-R 图转换成我们的这个关系模型」——小题考<strong>三类冲突</strong>，大题考<mark class="review-highlight">画 E-R 图 + 转关系模型</mark>。
 </p>
 
-<h3>数据库设计六阶段与各级模式</h3>
+<h3 id="design-phases">数据库设计六阶段与各级模式</h3>
 <table class="review-figure-table">
   <thead>
     <tr><th>阶段</th><th>任务</th><th>产物 / 对应模式</th></tr>
@@ -1555,7 +1556,7 @@ END;</code></pre>
   <strong>录音 15:26 / 16:03 / 16:47：</strong>「编程题就是有一个考察题，就是 JDBC 的一些类……1 个小时」「还有就是这个游标，声明游标、打开游标、推进游标以及关闭游标」「然后还有两个稍微复杂一点的，就是编写的函数、存储过程」「就这些复合的过程是两个大题」——本章有<strong>编程题</strong>（JDBC 常用类）与<strong>两道大题</strong>（存储过程 / 函数、游标查询）。
 </p>
 
-<h3>过程化 SQL 块结构与流程控制</h3>
+<h3 id="plsql-blocks">过程化 SQL 块结构与流程控制</h3>
 <pre><code>DECLARE          -- 定义部分：变量、常量、游标、异常
   变量、常量、游标、异常等
 BEGIN
@@ -1889,7 +1890,7 @@ END;</code></pre>
 
 <h2 id="templates">题型与答题模板</h2>
 
-<h3>关系代数计算题</h3>
+<h3 id="tpl-algebra">关系代数计算题</h3>
 <ol class="db-points">
   <li><strong>判断题型</strong>：含「全部」「至少…全部」→ 除法；含「没有」「不」→ 差；含「且」→ 选择或连接。</li>
   <li><strong>写中间关系</strong>（如需要）：<code>K = π_列(σ_条件(R))</code>。</li>
@@ -1897,7 +1898,7 @@ END;</code></pre>
   <li><strong>除法手算必写四步</strong>：① 写出被除关系 \(R(X,Y)\) 与除数 \(S(Y)\)；② 求 \(\pi_Y(S)\)；③ 逐个求 X 各取值的<strong>象集</strong>；④ 象集<strong>包含</strong> \(\pi_Y(S)\) 的 x 即为结果。</li>
 </ol>
 
-<h3>求候选码</h3>
+<h3 id="tpl-keys">求候选码</h3>
 <ol class="db-points">
   <li><strong>看属性分布</strong>：不出现在任何依赖右部的属性 → <strong>一定属于每个候选码</strong>；只出现在右部、从不出现的左部的属性 → <strong>一定不属于任何候选码</strong>。</li>
   <li><strong>求属性闭包</strong> \(X^+\)（算法 6.1），判断是否等于 U。</li>
@@ -1905,7 +1906,7 @@ END;</code></pre>
   <li><strong>写出主属性 / 非主属性</strong>。</li>
 </ol>
 
-<h3>求最小依赖集</h3>
+<h3 id="tpl-mincover">求最小依赖集</h3>
 <ol class="db-points">
   <li><strong>右部拆单</strong>：<code>X → A₁A₂…A_k</code> 拆成 <code>X → A₁</code>、…、<code>X → A_k</code>。</li>
   <li><strong>去掉多余依赖</strong>：对每个 <code>X → A</code>，令 <code>G = F − {X → A}</code>，求 \(X_G^+\)；若 \(A\in X_G^+\) 则删掉。</li>
@@ -1913,7 +1914,7 @@ END;</code></pre>
   <li><strong>结论</strong>：最小依赖集<strong>不唯一</strong>；每次改造都保证等价。</li>
 </ol>
 
-<h3>范式判断</h3>
+<h3 id="tpl-normalform">范式判断</h3>
 <ol class="db-points">
   <li>求候选码 → 写出主属性、非主属性。</li>
   <li><strong>1NF</strong>：每个分量是否不可分。</li>
@@ -1924,10 +1925,10 @@ END;</code></pre>
   <li><strong>结论</strong>：写「R 最高属于 X NF」。</li>
 </ol>
 
-<h3>E-R 图 → 关系模型</h3>
+<h3 id="tpl-er">E-R 图 → 关系模型</h3>
 <p>见<a href="#db-er-mapping">上文转换规则表</a>。答题步骤：① 逐个实体型写关系模式；② 逐个联系按类型处理；③ 标出每个模式的<strong>主码（下划线）</strong>和<strong>外码（说明参照谁）</strong>。</p>
 
-<h3>游标编程</h3>
+<h3 id="tpl-cursor">游标编程</h3>
 <pre><code>DECLARE
   变量1 类型; 变量2 类型;
   游标名 CURSOR FOR SELECT 列1, 列2 FROM 表 WHERE 条件;
@@ -1942,7 +1943,7 @@ BEGIN
 END;</code></pre>
 <p><strong>四步口诀</strong>：声明 → 打开 → 推进 → 关闭。</p>
 
-<h3>授权语句</h3>
+<h3 id="tpl-grant">授权语句</h3>
 <pre><code>-- 授权
 GRANT &lt;权限&gt;[, &lt;权限&gt;]… ON TABLE &lt;表名&gt;[, &lt;表名&gt;]… TO &lt;用户&gt;[, &lt;用户&gt;]… [WITH GRANT OPTION];
 -- 收回

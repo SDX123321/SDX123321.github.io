@@ -1,4 +1,5 @@
 import type { Course } from '../types/course'
+import { COURSE_NAV } from './course-nav'
 
 export const courses: Course[] = [
   {
@@ -49,7 +50,7 @@ export const courses: Course[] = [
     icon: 'wave',
     tags: ['4 章笔记', 'FFT 图解', '交互练习'],
     nav: [],
-    renderer: 'mathjax',
+    renderer: 'katex',
     featured: true,
   },
   {
@@ -97,7 +98,7 @@ export const courses: Course[] = [
     icon: 'signal',
     tags: ['6 章笔记', '变换速查', '典型例题'],
     nav: [],
-    renderer: 'mathjax',
+    renderer: 'katex',
   },
   {
     id: 'software-engineering',
@@ -121,83 +122,20 @@ export const courses: Course[] = [
     icon: 'network',
     tags: ['74 条录音重点', '第 3 版页码', 'Bresenham 与反走样', '计算题步骤'],
     renderer: 'katex',
-    nav: [
-      { id: 'exam-scope', label: '重点分布与考前速记', keywords: '74 条 页码 荧光 速记清单 公式' },
-      {
-        id: 'intro',
-        label: '第 1 章 导论',
-        keywords: 'CG 定义 VR 3I AR MR CRT LCD 双目 视差 GKS OpenGL',
-      },
-      {
-        id: 'raster',
-        label: '第 3 章 基本图元的扫描转换',
-        keywords: '光栅化 DDA Bresenham 误差项 中点算法 隐函数 八分法画圆',
-      },
-      { id: 'antialias', label: '第 3 章 反走样与 Wu 算法', keywords: '走样 超采样 空间混色 Wu' },
-      {
-        id: 'filling',
-        label: '第 4 章 多边形填充',
-        keywords: '顶点表示法 点阵表示法 平面着色 双线性插值 马赫带 边填充 四邻接 八邻接 种子填充',
-      },
-      {
-        id: 'transform',
-        label: '第 5 章 二维变换与裁剪',
-        keywords: '齐次坐标 T1 T2 T3 T4 反射 例5-1 例5-2 坐标系 Cohen-Sutherland 区域编码',
-      },
-      {
-        id: 'projection',
-        label: '第 6 章 三维变换与投影',
-        keywords: '投影 正投影 斜投影 三视图 透视 灭点',
-      },
-      {
-        id: 'curves',
-        label: '第 7 章 自由曲线曲面',
-        keywords: '显式 隐式 参数 C 连续 G 连续 Bezier de Casteljau 七条性质 拼接 B 样条',
-      },
-      {
-        id: 'modeling',
-        label: '第 8 章 建模与消隐',
-        keywords: '几何信息 拓扑信息 三表结构 欧拉公式 线框 表面 实体 有向棱边 右手螺旋 消隐分类',
-      },
-      {
-        id: 'rendering',
-        label: '第 9 章 光照模型',
-        keywords: '视锥细胞 视杆细胞 RGB 环境光 漫反射 镜面反射 Lambert 阴影 本影 半影',
-      },
-      {
-        id: 'texture',
-        label: '第 10 章 纹理映射',
-        keywords: '纹理 三个空间 环境映射 镀铬 球映射 立方体映射',
-      },
-      {
-        id: 'calibration',
-        label: '录音转写校正',
-        keywords: 'GKS DDA 例5-2 隐函数 光强项 灭点 Khronos',
-      },
-      { id: 'figures', label: '教材图形与跨页提示', keywords: '图3-7 图3-15 图4-47 图6-27 图9-45' },
-    ],
+    nav: COURSE_NAV.graphics,
   },
   {
     id: 'database',
     name: '数据库应用',
     shortName: '数据库',
-    description: '从三级模式与 E–R 落表、关系代数除法、高频 SQL 模板，梳理到安全性与完整性触发器。',
+    description:
+      '依据 2026-12-25 课堂复习录音与王珊《数据库系统概论》第 6 版整理：8 章 24 个考点、50 道例题，覆盖关系代数、SQL、授权、完整性、范式、E–R 落表与数据库编程。',
     accent: '#0e7490',
     softAccent: 'rgba(14,116,144,.14)',
     icon: 'library',
-    tags: ['期末复习', 'SQL 实战', '关系代数', '自测解析'],
+    tags: ['录音重点', '8 章 50 题', 'SPJ 原题', '答题模板'],
     renderer: 'katex',
-    nav: [
-      { id: 'intro', label: '绪论与数据模型', keywords: '三层模式 数据独立性 E–R 落表' },
-      { id: 'relational', label: '关系模型与关系查询', keywords: '候选码 外码 关系代数 除法 演算' },
-      {
-        id: 'sql',
-        label: '关系数据库标准语言 SQL',
-        keywords: '索引 外连接 HAVING 嵌套查询 NOT EXISTS',
-      },
-      { id: 'security', label: '数据库安全性', keywords: 'DAC MAC 角色 GRANT 审计' },
-      { id: 'integrity', label: '数据库完整性', keywords: '主码 外码 CASCADE 触发器' },
-    ],
+    nav: COURSE_NAV.database,
   },
   {
     id: 'image',

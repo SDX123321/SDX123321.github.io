@@ -1,0 +1,373 @@
+/* Software Engineering — unified paper-based studio theme (loaded after course-modern.css). */
+
+html .course-main.software-engineering,
+html[data-theme='dark'] .course-main.software-engineering {
+  --se-paper: #fbfaf6;
+  --se-paper-2: #f4f1e9;
+  --se-card: #fffdf8;
+  --se-ink: #1c2530;
+  --se-ink-2: #3f4a58;
+  --se-muted: #6c747f;
+  --se-line: #e2ddd1;
+  --se-blue: #1f5f9f;
+  --se-blue-soft: #ebf3fc;
+  --se-teal: #177566;
+  --se-teal-soft: #e7f5f1;
+  --se-amber: #a85b14;
+  background: var(--color-paper);
+  color: var(--se-ink);
+  background-image: none;
+}
+
+.course-main.software-engineering .course-content {
+  width: min(1100px, 100%);
+}
+
+.course-main.software-engineering .course-topbar {
+  margin-bottom: 18px;
+}
+
+.course-main.software-engineering .se-hero {
+  padding: 1.4rem 0 1.8rem;
+  border-bottom: 1px solid var(--se-line);
+}
+
+.course-main.software-engineering .se-hero h1,
+html .course-main.software-engineering .se-hero h1 {
+  font-size: clamp(1.95rem, 4vw, 2.9rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  color: var(--color-ink) !important;
+  -webkit-text-fill-color: var(--color-ink) !important;
+}
+
+.course-main.software-engineering .se-eyebrow {
+  color: var(--se-teal) !important;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.course-main.software-engineering .se-hero-lead {
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--se-ink-2);
+}
+
+.course-main.software-engineering .se-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-main.software-engineering .se-hero-meta span {
+  padding: 4px 11px;
+  border: 1px solid var(--se-line);
+  border-radius: 999px;
+  background: var(--se-paper-2);
+  color: var(--se-ink-2);
+  font-size: 0.75rem;
+}
+
+html .course-main.software-engineering h2 {
+  margin-top: 3rem;
+  border-bottom: 1px solid var(--se-line) !important;
+  color: var(--color-ink) !important;
+}
+
+/* Cards: consistent light paper with blue/teal accent, never glowing or dark-on-dark */
+.course-main.software-engineering .se-book-card,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 1px solid var(--se-line);
+  border-radius: 12px;
+  background: var(--se-card);
+  color: #1c2530;
+  box-shadow: 0 2px 8px rgb(25 30 38 / 0.035);
+  overflow: hidden;
+}
+
+.course-main.software-engineering .se-book-card::before {
+  content: none !important;
+}
+
+.course-main.software-engineering .se-book-card.se-exam-card {
+  border-top: 3px solid var(--se-blue);
+  background: var(--se-card);
+}
+
+.course-main.software-engineering .se-book-card.se-ppt-card {
+  border-top: 3px solid var(--se-teal);
+  background: var(--se-card);
+}
+
+.course-main.software-engineering .se-page-strip {
+  padding: 11px 18px;
+  background: #f6f3eb;
+  border-bottom: 1px solid var(--se-line);
+}
+
+.course-main.software-engineering .se-book-page,
+html[data-theme='dark'] .course-main.software-engineering .se-book-page {
+  background: #e6f0fb;
+  border: 1px solid #c6daf2;
+  color: #164e86 !important;
+  font-weight: 800;
+  border-radius: 6px;
+}
+
+.course-main.software-engineering .se-book-page::before {
+  content: none !important;
+}
+
+.course-main.software-engineering .se-card-title,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-card-title {
+  color: #1c2530 !important;
+}
+
+.course-main.software-engineering .se-source-chip,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-source-chip {
+  background: #eee9dd !important;
+  color: #4f5965 !important;
+  border-color: #ddd6c8 !important;
+}
+
+.course-main.software-engineering .se-toggle {
+  border-color: #c8d3e0;
+  background: #ffffff;
+}
+
+.course-main.software-engineering .se-book-body {
+  display: block;
+  padding: 16px 18px 12px;
+}
+
+.course-main.software-engineering .se-book-text,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-book-text,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-book-text p {
+  color: #25303c !important;
+  line-height: 1.82;
+}
+
+.course-main.software-engineering .se-book-card .se-copy-line,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-copy-line {
+  padding: 10px 16px;
+  border-top: 1px dashed var(--se-line);
+  background: #faf8f2;
+  color: #334155 !important;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+html[data-theme='dark'] .course-main.software-engineering .se-copy-line strong,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-page-inline {
+  color: #164e86 !important;
+}
+
+.course-main.software-engineering .se-margin-note,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-margin-note {
+  color: #2b3644 !important;
+  background: #f5f8fc;
+  border-left: 3px solid #1f5f9f;
+  border-radius: 0 8px 8px 0;
+}
+
+.course-main.software-engineering .se-margin-note::before {
+  display: none !important;
+}
+
+.course-main.software-engineering .se-ppt-focus,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-ppt-focus {
+  background: #eef7f4 !important;
+  color: #14594d !important;
+  border-color: #d2ebe3 !important;
+}
+
+.course-main.software-engineering .se-exam-question,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-exam-question {
+  background: #eef4fc !important;
+  color: #172b4d !important;
+  border-color: #d2e2f6 !important;
+}
+
+.course-main.software-engineering .se-ink-mark,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-ink-mark {
+  background: linear-gradient(transparent 55%, #ffe89a 55%) !important;
+  color: #172b4d !important;
+}
+
+/* Wide-screen split: textbook stem on the left, explanation / margin notes on the right. */
+@media (min-width: 1100px) {
+  .course-main.software-engineering .se-book-body.se-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .course-main.software-engineering .se-stem-pane {
+    min-width: 0;
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+
+  .course-main.software-engineering .se-book-body.se-split-layout .se-margin-note {
+    margin: 0;
+  }
+
+  .course-main.software-engineering .se-exam-card .se-exam-answer {
+    margin-top: 12px;
+  }
+}
+
+.course-main.software-engineering .se-exam-answer {
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--se-line);
+  background: #fdfcf8;
+  color: #25303c;
+}
+
+.course-main.software-engineering .se-template,
+.course-main.software-engineering .se-mini-card,
+.course-main.software-engineering .se-callout,
+.course-main.software-engineering .se-page-callout {
+  border-radius: 12px;
+  border-color: var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.course-main.software-engineering .se-page-row,
+html[data-theme='dark'] .course-main.software-engineering .se-page-row {
+  border-radius: 10px;
+  border-color: var(--color-rule);
+  background: var(--color-paper-2);
+}
+
+.course-main.software-engineering .se-page-number {
+  border-radius: 6px;
+}
+
+/* Dense, readable page-notes ledger */
+.course-main.software-engineering .se-page-chapter-index {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 8px;
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-paper-2) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.course-main.software-engineering .se-ann-toggle:checked + .se-book-card .se-book-text > :not(.se-exam-question) {
+  opacity: 1;
+}
+
+html .course-main.software-engineering .se-book-page,
+html .course-main.software-engineering .se-book-page a,
+html[data-theme='dark'] .course-main.software-engineering .se-book-page {
+  color: #164e86 !important;
+  -webkit-text-fill-color: #164e86 !important;
+}
+
+html .course-main.software-engineering .se-page-number {
+  color: var(--color-study-blue) !important;
+  -webkit-text-fill-color: var(--color-study-blue) !important;
+}
+
+.course-main.software-engineering .se-toggle {
+  position: relative;
+  width: 28px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #c7d2de;
+  background: #ffffff;
+}
+
+.course-main.software-engineering .se-toggle::after {
+  content: '批';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #1f5f9f;
+  line-height: 1;
+}
+
+.course-main.software-engineering .se-ann-toggle:checked + .se-book-card .se-toggle {
+  background: #1f5f9f;
+  border-color: #1f5f9f;
+}
+
+.course-main.software-engineering .se-ann-toggle:checked + .se-book-card .se-toggle::after {
+  color: #ffffff;
+}
+
+.course-main.software-engineering .se-copy-line {
+  background: #f4f6f8 !important;
+  border: 1px solid var(--se-line) !important;
+  border-radius: 8px !important;
+  margin: 10px 16px 14px !important;
+  padding: 8px 12px !important;
+  font-size: 0.84rem !important;
+  font-style: normal !important;
+}
+
+.course-main.software-engineering .se-copy-line strong {
+  display: inline;
+  padding: 2px 7px;
+  margin-right: 6px;
+  border-radius: 4px;
+  background: #e3eefb !important;
+  color: #164e86 !important;
+  -webkit-text-fill-color: #164e86 !important;
+  font-weight: 700;
+}
+.course-main.software-engineering .se-page-strip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px;
+  flex-wrap: nowrap !important;
+}
+
+.course-main.software-engineering .se-page-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.course-main.software-engineering label.se-toggle {
+  flex: 0 0 auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px !important;
+  height: 26px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0 !important;
+  cursor: pointer;
+}
+
+.course-main.software-engineering label.se-toggle .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+}

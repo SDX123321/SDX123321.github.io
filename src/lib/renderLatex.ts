@@ -27,9 +27,12 @@ export async function renderLatex(element: HTMLElement, isCurrent = () => true) 
   if (!isCurrent()) return
   render(element, {
     delimiters,
-    ignoredClasses: ['katex', 'katex-display', 'MathJax'],
+    ignoredClasses: ['katex', 'katex-display', 'MathJax', 'code-block', 'lucide'],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'svg'],
     throwOnError: false,
     trust: false,
+    strict: 'ignore',
     maxSize: 20,
   })
+  element.dataset.mathRendered = 'true'
 }

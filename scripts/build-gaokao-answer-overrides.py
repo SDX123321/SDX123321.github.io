@@ -10,7 +10,7 @@ from pypdf import PdfReader
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = REPO_ROOT / "src/data"
+DATA_DIR = REPO_ROOT / "datasets/gaokao"
 AUDIT_PATH = DATA_DIR / "gaokao-processing-audit.json"
 OUT_PATH = DATA_DIR / "gaokao-2026-answer-overrides.json"
 WEB_ANSWER_SOURCES_PATH = DATA_DIR / "gaokao-2026-web-answer-sources.json"

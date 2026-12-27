@@ -9,7 +9,7 @@
 - Vue Router 4
 - Vite 6
 - Lucide 图标
-- KaTeX / MathJax 数学公式渲染
+- KaTeX 数学公式渲染（本地按需加载，含 SQL / Java 代码高亮）
 - 原生 CSS 设计系统，支持深色与浅色主题
 
 ## 主要功能
@@ -25,11 +25,11 @@
 
 学习状态继续使用原有 `localStorage` 键，升级后不会主动清除主题、错题或测验进度。
 
-## 本地开发
+## 本地开发（使用 npm）
 
 ```bash
-pnpm install
-pnpm dev
+npm ci --legacy-peer-deps
+npm run dev
 ```
 
 开发服务器默认运行在 `http://localhost:5173`。
@@ -37,13 +37,13 @@ pnpm dev
 ## 质量检查与构建
 
 ```bash
-pnpm typecheck
-pnpm lint
-pnpm build
-pnpm preview
+npm run typecheck
+npm run lint
+npm test
+npm run build
 ```
 
-生产文件输出至 `dist/`。项目部署到 GitHub Pages，路由回退由 `public/404.html` 处理。
+生产文件输出至 `dist/`，主站部署于 Oracle VPS（`https://stu.zzzzcx.com`），同时保留 `public/404.html` 的 SPA 回退兼容。
 
 ## 目录说明
 
@@ -52,14 +52,14 @@ src/
 ├─ components/       通用展示组件
 ├─ composables/      Vue 组合式状态
 ├─ content/          从旧站迁移的课程正文 HTML
-├─ data/             课程、资料与高考题库数据
+├─ data/             课程注册、导航与运行时数据（离线高考抽取集在 datasets/gaokao/）
 ├─ features/         测验、资料库等业务功能
 ├─ router/           Vue Router 配置
 ├─ styles/           设计系统与课程样式
 └─ views/            首页、课程与高考题库页面
 ```
 
-`courses/` 中保留课程正文的历史交互脚本和原始页面，供内容兼容及迁移校对使用；线上应用入口为 `src/main.ts`。
+课程交互统一由 `src/views/CourseView.vue` 事件委托与 `src/lib/courseSimulators.ts` 处理；`courses/` 仅保留受后端保护下载的电子课本原文件。线上应用入口为 `src/main.ts`。
 
 ## 开发约定
 
@@ -67,7 +67,7 @@ src/
 - 新组件使用 `.vue`，业务逻辑优先使用 TypeScript。
 - 图标统一使用 Lucide，不使用 emoji 作为界面图标。
 - 可点击元素必须具备 hover、键盘焦点和明确的可访问名称。
-- 修改后至少运行 `pnpm typecheck && pnpm lint && pnpm build`。
+- 修改后至少运行 `npm run typecheck && npm run lint && npm test && npm run build`。
 - 默认只在本地提交，不主动推送远端。
 
 # Exam Review Knowledge Workspace

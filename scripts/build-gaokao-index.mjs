@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..')
 const defaultSourceRoot = 'C:\\Users\\zzz\\Desktop\\参考资料\\2026高考试卷（更新中）'
 const sourceRoot = process.env.GAOKAO_SOURCE_DIR || defaultSourceRoot
-const outFile = path.join(repoRoot, 'src', 'data', 'jiangsu-gaokao-index.json')
+const outFile = path.join(repoRoot, 'datasets', 'gaokao', 'jiangsu-gaokao-index.json')
 
 const YEARS = Array.from({ length: 10 }, (_, index) => 2017 + index)
 

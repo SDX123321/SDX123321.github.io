@@ -21,7 +21,7 @@ DEFAULT_SOURCE_ROOT = (
     / "\u53c2\u8003\u8d44\u6599"
     / "2026\u9ad8\u8003\u8bd5\u5377\uff08\u66f4\u65b0\u4e2d\uff09"
 )
-DEFAULT_OUT = Path("src/data/jiangsu-gaokao-ocr.json")
+DEFAULT_OUT = Path("datasets/gaokao/jiangsu-gaokao-ocr.json")
 DEFAULT_RENDER_DIR = Path("tmp/pdfs")
 DEFAULT_PDFTOPPM = (
     Path.home()

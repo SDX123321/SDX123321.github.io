@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..')
 const defaultSourceRoot = 'C:\\Users\\zzz\\Desktop\\参考资料\\2026高考试卷（更新中）'
 const sourceRoot = process.env.GAOKAO_SOURCE_DIR || defaultSourceRoot
-const outFile = path.join(repoRoot, 'src', 'data', 'gaokao-processing-audit.json')
+const outFile = path.join(repoRoot, 'datasets', 'gaokao', 'gaokao-processing-audit.json')
 
 const SUBJECTS = [
   { key: 'chinese', name: '语文', terms: ['语文'] },
@@ -72,20 +72,20 @@ function increment(object, key) {
   object[key] = (object[key] || 0) + 1
 }
 
-const extracted = JSON.parse(fs.readFileSync(path.join(repoRoot, 'src', 'data', 'jiangsu-gaokao-extracted.json'), 'utf8'))
-const extracted2026Path = path.join(repoRoot, 'src', 'data', 'gaokao-2026-docx-extracted.json')
+const extracted = JSON.parse(fs.readFileSync(path.join(repoRoot, 'datasets', 'gaokao', 'jiangsu-gaokao-extracted.json'), 'utf8'))
+const extracted2026Path = path.join(repoRoot, 'datasets', 'gaokao', 'gaokao-2026-docx-extracted.json')
 const extracted2026 = fs.existsSync(extracted2026Path)
   ? JSON.parse(fs.readFileSync(extracted2026Path, 'utf8'))
   : { files: [] }
-const extractedPdfPath = path.join(repoRoot, 'src', 'data', 'gaokao-2026-pdf-text-extracted.json')
+const extractedPdfPath = path.join(repoRoot, 'datasets', 'gaokao', 'gaokao-2026-pdf-text-extracted.json')
 const extractedPdf = fs.existsSync(extractedPdfPath)
   ? JSON.parse(fs.readFileSync(extractedPdfPath, 'utf8'))
   : { files: [] }
-const extractedOcrPath = path.join(repoRoot, 'src', 'data', 'gaokao-2026-ocr-extracted.json')
+const extractedOcrPath = path.join(repoRoot, 'datasets', 'gaokao', 'gaokao-2026-ocr-extracted.json')
 const extractedOcr = fs.existsSync(extractedOcrPath)
   ? JSON.parse(fs.readFileSync(extractedOcrPath, 'utf8'))
   : { files: [] }
-const extractedResidualPath = path.join(repoRoot, 'src', 'data', 'gaokao-2026-residual-extracted.json')
+const extractedResidualPath = path.join(repoRoot, 'datasets', 'gaokao', 'gaokao-2026-residual-extracted.json')
 const extractedResidual = fs.existsSync(extractedResidualPath)
   ? JSON.parse(fs.readFileSync(extractedResidualPath, 'utf8'))
   : { files: [], skipped: [] }

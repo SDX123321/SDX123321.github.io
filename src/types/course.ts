@@ -2,6 +2,7 @@ export interface NavLink {
   id: string
   label: string
   keywords?: string
+  children?: NavLink[]
 }
 
 export interface Course {

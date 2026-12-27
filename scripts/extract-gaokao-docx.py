@@ -13,8 +13,8 @@ DEFAULT_SOURCE_ROOT = (
     / "2026\u9ad8\u8003\u8bd5\u5377\uff08\u66f4\u65b0\u4e2d\uff09"
 )
 
-DEFAULT_INDEX = Path("src/data/jiangsu-gaokao-index.json")
-DEFAULT_OUT = Path("src/data/jiangsu-gaokao-extracted.json")
+DEFAULT_INDEX = Path("datasets/gaokao/jiangsu-gaokao-index.json")
+DEFAULT_OUT = Path("datasets/gaokao/jiangsu-gaokao-extracted.json")
 
 TEXT_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MATH_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"

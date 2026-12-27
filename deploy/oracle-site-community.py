@@ -69,7 +69,6 @@ if not native_community:
 
 for view, anchor, tag in (
     ("CourseView", "    </main>\n\n    <button", '<CommentSection :page-path="$route.path" heading="课程讨论" />'),
-    ("GaokaoView", "    </main>\n", '<CommentSection :page-path="route.path" heading="真题讨论" />'),
     ("HomeView", "    </main>\n", '<CommentSection page-path="/" heading="留言与反馈" />'),
 ):
     path = f"src/views/{view}.vue"

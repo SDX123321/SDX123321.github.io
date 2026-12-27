@@ -14,8 +14,8 @@ from rapidocr_onnxruntime import RapidOCR
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_AUDIT = REPO_ROOT / "src/data/gaokao-processing-audit.json"
-DEFAULT_OUT = REPO_ROOT / "src/data/gaokao-2026-ocr-extracted.json"
+DEFAULT_AUDIT = REPO_ROOT / "datasets/gaokao/gaokao-processing-audit.json"
+DEFAULT_OUT = REPO_ROOT / "datasets/gaokao/gaokao-2026-ocr-extracted.json"
 DEFAULT_RENDER_DIR = REPO_ROOT / "tmp/gaokao-audit-ocr"
 DEFAULT_PDFTOPPM = (
     Path.home()

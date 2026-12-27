@@ -1,79 +1,42 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
-
 ## Project Overview
 
-"期末复习笔记" — a zero-build static study site for university exam review. Pure vanilla HTML/CSS/JS, no frameworks, no bundler, no package manager. Deployed to GitHub Pages at `web.zzzzcx.com`.
+"期末复习笔记" is a Vue 3 + TypeScript + Vite study platform backed by a Rust (axum + sqlx) API. The production frontend runs at `https://stu.zzzzcx.com` (deployed on Oracle VPS from `main`). Course pages are SPA routes such as `/courses/database`, `/courses/software-engineering`, etc.
 
-**To run:** Open `index.html` directly in a browser. No build step or server required.
+## Commands
 
-## Architecture
+- Install: `npm ci --legacy-peer-deps` (project uses npm and commits `package-lock.json`)
+- Dev: `npm run dev` (Vite dev server, proxies `/api` to `127.0.0.1:8787`)
+- Quality gates: `npm run typecheck && npm run lint && npm test && npm run build`
+- API server: `npm run api` (runs Rust `exam-review-api` on port 8787)
 
-**Module pattern:** Every `.js` file uses `(function(){ 'use strict'; ... })();`. Features expose globals via `window.*` when needed (e.g. `window.checkQuiz`, `window.toggleTheme`).
+## Frontend Architecture
 
-**Course pages:** Each subject under `courses/<name>/` has:
-- `index.html` — monolithic, hand-authored page (20–127KB) with all chapter content inline, sidebar nav, quizzes
-- `style.css` — course-specific styles (imports `theme.css` from root)
-- `main.js` — course-specific interactive logic (simulators, visualizations, calculators)
+- Entry: `src/main.ts` mounts `src/App.vue` with Pinia and Vue Router (`src/router/index.ts`).
+- Global styles: `src/styles/app.css`, `src/styles/ember.css`, plus the ordered course override layers `course-modern.css` and `course-software-modern.css` (loaded last so legacy per-course rules cannot override shared UI).
+- Course shell: `src/views/CourseView.vue` renders:
+  - Sidebar navigation from `course.nav` (supports two-level `children`, keyword filter, active-section tracking and fast programmatic anchor scrolling).
+  - Top frosted bar holding breadcrumbs, annotation (`CommunityPanel`) and aligned login/theme controls.
+  - Course content from `loadCourseContent(courseId)` in `src/data/course-content.ts`, enhanced on mount by `src/lib/enhanceCourseHtml.ts`:
+    - Strips legacy inline `onclick`/`onchange` attributes (delegated handlers live in `CourseView.vue`).
+    - Adds anchor IDs to headings and builds `code-block` wrappers with syntax highlighting via `src/lib/codeHighlight.ts` (SQL, Java, relational algebra).
+    - Structures worked examples into wide-screen two-column stem / solution panes (`.db-entry-grid`, `.example-split`, `.se-split-layout`).
+  - Math: rendered locally with KaTeX (`src/lib/renderLatex.ts`); avoid external MathJax scripts.
+  - OS simulator buttons and DSP flow graphs: handled by `src/lib/courseSimulators.ts` (no dynamic `<script>` injection).
+- Course loading & caching: `course-content.ts` caches course data in memory, injects per-course CSS into `<head>` before global overrides, and supports lazy mounting of heavy appendices (`initialHtml` + `appendixHtml` for software-engineering's 292-page ledger).
 
-**Shared feature modules** (root-level `.js` files): `wrong-book.js`, `formula-ref.js`, `mastery.js`, `random-quiz.js`, `cross-links.js`, `print-mode.js`, `stats.js`, `ux.js`, `remember.js`, `search.js`, `preview.js`. These dynamically inject their own CSS and DOM — they don't rely on pre-existing markup.
+## Content and Data Conventions
 
-**Theme system:** `theme.css` defines CSS custom properties for dark (`:root`) and light (`.light` on `<html>`). `theme.js` toggles and persists to `localStorage` key `site_theme`.
+- Course HTML sources live in `src/content/<id>.html` (`?raw` imported). Preserve `<!-- REPLAY_LINK -->`, `<!-- REPLAY_TOPICS:<chapter> -->` and `<!-- REPLAY_FIGURE:<id> -->` markers.
+- Navigation data lives in `src/data/course-nav.ts` (`COURSE_NAV`); `src/data/courses.ts` holds course cards and descriptions.
+- Classroom replay notes are split per course in `src/data/replay-notes/*.json` and per-course concept figures in `src/data/replay-figures/*.ts`, loaded lazily by `src/data/classroom-replay-content.ts`.
+- Quizzes use `.quiz-container` (`data-correct`, `data-explain`), `.quiz-q`, `.quiz-options label input[type="radio"]`, `.quiz-btn` and `.quiz-result`. Add quiz-enabled course IDs to `handleQuizActionCapture` in `CourseView.vue`.
+- Protected textbook PDFs are served via `/courses/...pdf` and must be accessed with `openProtectedAttachment` (`src/lib/attachmentAccess.ts`); do not delete or link the PDFs in `courses/` directly.
+- Offline gaokao extraction datasets live in `datasets/gaokao/` (scripts in `scripts/` read/write them there). `src/data/` holds runtime data only.
 
-**State persistence:** All client state uses `localStorage` — key prefixes: `site_theme`, `scroll_*`, `visits_*`, `dwell_*`, `ux_chapter_*`, `wrong_answers`, `mastery_data`, `exam_class_id`.
+## Deployment and Git
 
-**Homepage:** `index.js` contains a `var FILES = [...]` array with metadata for all study materials — drives the file browser and search. `index.html` includes a changelog section auto-updated by CI on push.
-
-**PWA:** `manifest.json` + `sw.js` + `pwa.js`. Service worker uses static pre-cache + stale-while-revalidate for HTML.
-
-## Conventions
-
-- **Language:** All UI text and content is Chinese (zh-CN)
-- **Naming:** kebab-case for JS and CSS files; lowercase English for course directories
-- **CDN dependencies:** KaTeX (math rendering), pptxjs (PPTX preview), mammoth.js (DOCX preview) — all loaded from jsDelivr
-- **Images:** Hosted on Cloudflare R2 CDN, not in the repo
-- **R2 credentials:** Stored in `.env` (gitignored). Endpoint, keys, bucket, and public URL are all in that file.
-- **No tests or linting** — no test framework, no eslint/prettier config exists
-- **Git workflow:** All changes are committed locally by default (`git add -A && git commit`). Do NOT push to remote (`git push`) unless explicitly asked by the user.
-
-## Adding Images
-
-Images are hosted on Cloudflare R2 and referenced by absolute URL. Workflow:
-
-1. Place source image in `courses/<name>/images/` (local working copy, not deployed)
-2. Upload to R2 via Node.js (Python/boto3 not available in this environment):
-   ```js
-   const { S3Client, PutObjectCommand } = require('@aws-sdk/client-s3');
-   const s3 = new S3Client({
-     region: 'auto',
-     endpoint: '<R2_ENDPOINT from .env>',
-     credentials: { accessKeyId: '<R2_ACCESS_KEY_ID>', secretAccessKey: '<R2_SECRET_ACCESS_KEY>' }
-   });
-   await s3.send(new PutObjectCommand({
-     Bucket: 'web', Key: 'images/<subdir>/<filename>',
-     Body: fs.readFileSync('<local path>'), ContentType: 'image/png'
-   }));
-   ```
-3. Reference in HTML by R2 public URL: `https://r2.zzzzcx.cn/images/<subdir>/<filename>`
-4. R2 URL base: `https://r2.zzzzcx.cn` (bucket: `web`)
-
-For images from course PPTX files: extract PNGs with `unzip -o <file>.pptx "ppt/media/*.png" -d <dest>`, then upload the relevant ones. WMF/EMF files in PPTX are not web-compatible — only PNG/JPEG work.
-
-## Key Files
-
-- `index.js` — homepage logic + `FILES` registry array (update when adding study materials)
-- `index.css` — homepage styles
-- `theme.css` / `theme.js` — shared theming (dark/light)
-- `sw.js` — service worker (update cache version when deploying changes)
-- `scripts/build-exam-json.mjs` — regenerates `files/exam-schedule.json` from XLSX (requires `xlsx` npm package)
-- `scripts/upload-r2.py` — uploads images to Cloudflare R2 (requires `boto3`)
-
-## Adding a New Course
-
-1. Create `courses/<name>/` with `index.html`, `style.css`, `main.js`
-2. Import `theme.css` from root: `<link rel="stylesheet" href="../../theme.css">`
-3. Include shared modules as needed via `<script>` tags (e.g. `theme.js`, `ux.js`)
-4. Add course card to `index.html` homepage
-5. Add any study files to `files/<name>/`
-6. Update `FILES` array in `index.js` with new file metadata
+- Oracle deployment: push to `origin/main`, then `oracle-vps` runs `deploy/oracle-site-deploy.sh` via the post-merge hook. The host also applies `~/site-deploy/workspace.patch` and `deploy/oracle-site-community.py` (keep the `CourseView.vue` anchors `import` block start and `    </main>\n` intact for that script).
+- Public verification: `/deployment-revision.txt` and `/api/health` (not `/health`).
+- Commit changes locally by default; do not push unless explicitly requested.

@@ -2,8 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { ArrowLeft, BookOpen, Download } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
-import generatedNotes from '../data/classroom-replay-notes.json'
 import type { ReplayConcept } from '../data/classroom-replay-content'
+import { loadReplayNotesForCourse } from '../data/classroom-replay-content'
 import { replayLessonId, reviewCourseIds } from '../data/classroom-replay-links'
 import CommunityPanel from '../features/annotation/CommunityPanel.vue'
 import { renderLatex } from '../lib/renderLatex'
@@ -27,17 +27,67 @@ type CourseNotes = {
   pending: (LessonTime & { status: string })[]
 }
 
-const notes: { semester: string; through: string; courses: CourseNotes[] } = generatedNotes
+const COURSE_INDEX = [
+  { id: 'graphics', courseId: 'graphics', name: '计算机图形学', total: 24, lessons: 18 },
+  { id: 'database', courseId: 'database', name: '数据库应用', total: 20, lessons: 10 },
+  {
+    id: 'software',
+    courseId: 'software-engineering',
+    name: '软件工程（双语）',
+    total: 36,
+    lessons: 28,
+  },
+  { id: 'image', courseId: 'image', name: '数字图像处理', total: 24, lessons: 20 },
+  {
+    id: 'machine-learning',
+    courseId: 'machine-learning',
+    name: '机器学习',
+    total: 26,
+    lessons: 14,
+  },
+]
+const notes = { semester: '2026–2027 学年第一学期', through: '2026-12-03' }
 const route = useRoute()
 const lessonContent = ref<HTMLElement | null>(null)
-const course = computed(
-  () => notes.courses.find((entry) => entry.id === route.query.course) ?? notes.courses[0],
+const activeReplay = ref<CourseNotes | null>(null)
+const selectedId = computed(() =>
+  typeof route.query.course === 'string' && COURSE_INDEX.some((c) => c.id === route.query.course)
+    ? route.query.course
+    : COURSE_INDEX[0].id,
+)
+const course = computed<CourseNotes>(
+  () =>
+    activeReplay.value ??
+    ({
+      id: selectedId.value,
+      name: COURSE_INDEX.find((c) => c.id === selectedId.value)?.name ?? '',
+      total: COURSE_INDEX.find((c) => c.id === selectedId.value)?.total ?? 0,
+      extracted: 0,
+      transcribed: 0,
+      lessons: [],
+      pending: [],
+    } satisfies CourseNotes),
 )
 const documentPath = computed(
   () => `${import.meta.env.BASE_URL}classroom-replay-notes/${course.value.id}.md`,
 )
 const reviewCourseId = computed(
   () => reviewCourseIds[course.value.id as keyof typeof reviewCourseIds],
+)
+
+watch(
+  selectedId,
+  async (replayId, _, onCleanup) => {
+    let cancelled = false
+    onCleanup(() => {
+      cancelled = true
+    })
+    const entry = COURSE_INDEX.find((c) => c.id === replayId) ?? COURSE_INDEX[0]
+    const loaded = (await loadReplayNotesForCourse(entry.courseId))?.courses[0] as
+      CourseNotes | undefined
+    if (!cancelled && loaded) activeReplay.value = loaded
+  },
+  { immediate: true },
 )
 
 watch(
@@ -63,14 +113,14 @@ watch(
       <div class="replay-layout">
         <nav class="replay-courses" aria-label="选择录播课程">
           <RouterLink
-            v-for="entry in notes.courses"
+            v-for="entry in COURSE_INDEX"
             :key="entry.id"
             :to="{ name: 'classroom-replays', query: { course: entry.id } }"
             :aria-current="entry.id === course.id ? 'page' : undefined"
             :class="{ 'replay-course-active': entry.id === course.id }"
           >
             <span>{{ entry.name }}</span>
-            <small>{{ entry.lessons.length }} / {{ entry.total }} 节</small>
+            <small>{{ entry.lessons }} / {{ entry.total }} 节</small>
           </RouterLink>
         </nav>
 
