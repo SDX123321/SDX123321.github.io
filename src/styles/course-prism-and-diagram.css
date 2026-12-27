@@ -1,0 +1,138 @@
+
+
+/* Prism.js tokens: VS Code Dark+ and Light+ themes */
+.code-block .token.comment,
+.code-block .token.prolog,
+.code-block .token.doctype,
+.code-block .token.cdata { color: #6a9955; font-style: italic; }
+
+.code-block .token.punctuation { color: #d4d4d4; }
+
+.code-block .token.property,
+.code-block .token.tag,
+.code-block .token.boolean,
+.code-block .token.number,
+.code-block .token.constant,
+.code-block .token.symbol,
+.code-block .token.deleted { color: #b5cea8; }
+
+.code-block .token.selector,
+.code-block .token.attr-name,
+.code-block .token.string,
+.code-block .token.char,
+.code-block .token.builtin,
+.code-block .token.inserted { color: #ce9178; }
+
+.code-block .token.operator,
+.code-block .token.entity,
+.code-block .token.url { color: #d4d4d4; background: transparent; }
+
+.code-block .token.atrule,
+.code-block .token.attr-value,
+.code-block .token.function,
+.code-block .token.class-name { color: #dcdcaa; }
+
+.code-block .token.keyword {
+  color: #569cd6;
+  font-weight: 500;
+}
+
+.code-block .token.regex,
+.code-block .token.important,
+.code-block .token.variable { color: #c586c0; }
+
+html[data-theme='light'] .code-block .token.punctuation { color: #1f2328; }
+html[data-theme='light'] .code-block .token.comment,
+html[data-theme='light'] .code-block .token.prolog,
+html[data-theme='light'] .code-block .token.cdata { color: #008000; }
+html[data-theme='light'] .code-block .token.keyword { color: #0000ff; }
+html[data-theme='light'] .code-block .token.string,
+html[data-theme='light'] .code-block .token.char { color: #a31515; }
+html[data-theme='light'] .code-block .token.number,
+html[data-theme='light'] .code-block .token.boolean,
+html[data-theme='light'] .code-block .token.constant { color: #098658; }
+html[data-theme='light'] .code-block .token.function { color: #795e26; }
+html[data-theme='light'] .code-block .token.operator { color: #1f2328; background: transparent; }
+html[data-theme='light'] .code-block .token.variable { color: #001080; }
+
+/* Diagram & colored concept boxes: remove outer borders globally, clean figure layout */
+.course-content figure.review-figure {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.6rem 0 !important;
+  margin: 1.4rem 0 !important;
+  border-radius: 0 !important;
+}
+
+.course-content figure.review-figure > figcaption {
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+  margin-bottom: 0.7rem;
+  background: transparent !important;
+}
+
+.course-content svg {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* All colored boxes inside SVG diagrams get fill-only (no stroke outlines) */
+.course-content svg rect {
+  stroke: none !important;
+  stroke-width: 0 !important;
+}
+
+.course-content svg line[stroke]:not([stroke-dasharray]),
+.course-content svg path[stroke]:not([stroke-dasharray]) {
+  /* keep connector arrows visible; only rect outlines removed */
+}
+
+/* review-figure-items (concept figures / replay figures) also borderless cards -> plain list */
+.course-content .review-figure .review-figure-items > li > div,
+.course-content .concept-figure .review-figure-items li {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.course-content .review-figure {
+  border: 0 !important;
+}
+
+/* Hide topbar toggle label on narrow screens */
+@media (max-width: 1023px) {
+  html .course-topbar-bar { left: 0 !important; }
+}
+
+html .course-main .course-content .review-figure,
+html .course-main .course-content figure.review-figure {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+  padding: 0.5rem 0 !important;
+  border-radius: 0 !important;
+}
+
+html .course-main .course-content .review-figure svg rect {
+  stroke: none !important;
+}
+
+/* Sidebar persistent open on desktop: hide duplicate topbar menu button (sidebar already visible) */
+@media (min-width: 1024px) {
+  html .course-shell.sidebar-pinned .topbar-nav-btn {
+    display: none;
+  }
+}
+
+.course-content svg text {
+  paint-order: stroke fill;
+  stroke: var(--color-paper-2, #fff);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}

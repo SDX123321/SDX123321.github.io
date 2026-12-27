@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { ArrowUpRight, Search, X } from 'lucide-vue-next'
 import { countdown, examDetails, findExams } from './schedule'
+import { buildCoursePlan, publishCoursePlan } from './coursePlan'
 
 const classKey = 'exam_class_id'
 const input = ref('')
@@ -85,6 +86,13 @@ async function search(value: string) {
       }
     }
     showPast.value = !upcoming.value.length
+    const baseLabel = classId.value || term
+    publishCoursePlan(
+      buildCoursePlan(
+        result.rows as { course: string; date: string; start: string; end: string }[],
+      ),
+      baseLabel,
+    )
   } catch {
     error.value = '考试安排加载失败，请检查网络后重试。'
   } finally {
@@ -97,6 +105,7 @@ function clearQuery() {
   rows.value = []
   choices.value = []
   hidden.value = []
+  publishCoursePlan([], '')
   try {
     localStorage.removeItem(classKey)
   } catch {

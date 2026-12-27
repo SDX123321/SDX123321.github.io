@@ -29,11 +29,6 @@ git -C "$checkout" checkout --quiet --detach "$revision"
 if [[ -s "$state/workspace.patch" ]]; then
   git -C "$checkout" apply --3way "$state/workspace.patch"
 fi
-community_script="$checkout/deploy/oracle-site-community.py"
-if [[ ! -f "$community_script" ]]; then
-  community_script="$state/bin/community.py"
-fi
-python3 "$community_script" "$legacy_repo" "$checkout"
 
 (
   cd -- "$checkout"

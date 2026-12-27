@@ -1,29 +1,48 @@
 <script setup lang="ts">
 import {
-  BarChart3,
-  BookOpen,
+  AudioLines,
+  AudioWaveform,
+  BookMarked,
+  Boxes,
+  ChartSpline,
+  Code2,
   Cpu,
+  Database,
+  Flag,
+  Image as ImageIcon,
   Landmark,
-  LibraryBig,
   Network,
-  Radio,
-  Sigma,
+  Radical,
   Waves,
 } from 'lucide-vue-next'
+import type { Component } from 'vue'
 import type { Course } from '../types/course'
 
 defineProps<{ name: Course['icon']; size?: number }>()
-const icons = {
-  chart: BarChart3,
+const icons: Record<string, Component> = {
+  chart: ChartSpline,
   cpu: Cpu,
   network: Network,
   wave: Waves,
-  book: BookOpen,
-  sigma: Sigma,
+  book: BookMarked,
+  sigma: Radical,
   landmark: Landmark,
-  signal: Radio,
-  library: LibraryBig,
+  signal: AudioLines,
+  library: Database,
+  database: Database,
+  code: Code2,
+  graph: Network,
+  cube: Boxes,
+  formula: Radical,
+  waveform: AudioWaveform,
+  sine: AudioLines,
+  brain: Boxes,
+  image: ImageIcon,
+  classics: Landmark,
+  flag: Flag,
 }
 </script>
 
-<template><component :is="icons[name]" :size="size ?? 22" aria-hidden="true" /></template>
+<template>
+  <component :is="icons[name] || Database" :size="size ?? 22" aria-hidden="true" />
+</template>

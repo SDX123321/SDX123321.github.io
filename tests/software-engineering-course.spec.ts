@@ -26,7 +26,7 @@ describe('software engineering course', () => {
       id: COURSE_ID,
       name: '软件工程（双语）',
       shortName: '软工',
-      icon: 'book',
+      icon: 'code',
     })
 
     const content = await loadSoftwareEngineeringContent()
@@ -59,7 +59,7 @@ describe('software engineering course', () => {
         30,
       )
       expect(row.querySelector('.se-page-note')?.textContent?.trim().length).toBeGreaterThan(20)
-      expect(row.querySelector('.se-page-copy')?.textContent).toContain('抄到书边')
+      expect(row.querySelector('.se-page-copy')?.textContent).toContain('核心术语链')
     }
 
     expect(document.querySelector('#page-notes')).not.toBeNull()
@@ -158,7 +158,7 @@ describe('software engineering course', () => {
       expect(card.querySelector('.se-book-text p')?.textContent?.trim().length).toBeGreaterThan(20)
       expect(card.querySelector('.se-margin-note')?.textContent?.trim().length).toBeGreaterThan(20)
       expect(card.querySelector('.se-exam-answer')?.textContent?.trim().length).toBeGreaterThan(20)
-      expect(card.querySelector('.se-copy-line')?.textContent).toContain('抄到书边')
+      expect(card.querySelector('.se-copy-line')?.textContent).toContain('核心术语链')
     }
 
     expect(ranges).toEqual(
@@ -186,7 +186,7 @@ describe('software engineering course', () => {
       expect(focus).toContain(chapter === 4 ? '教材' : 'PPT')
       expect(card.querySelector('.se-book-text p')?.textContent?.trim().length).toBeGreaterThan(30)
       expect(card.querySelector('.se-margin-note')?.textContent?.trim().length).toBeGreaterThan(20)
-      expect(card.querySelector('.se-copy-line')?.textContent).toContain('抄到书边')
+      expect(card.querySelector('.se-copy-line')?.textContent).toContain('核心术语链')
     }
 
     expect([...chapters].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 22])

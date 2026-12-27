@@ -204,29 +204,54 @@
 </article>
 <figure class="review-figure" aria-labelledby="cg-pipeline-caption">
   <figcaption id="cg-pipeline-caption">由三维场景生成画面：建模、变换与投影、光栅化与着色、帧缓冲（对应 P7 图 1-12）</figcaption>
-  <svg width="720" height="150" viewBox="0 0 720 150" role="img" aria-label="渲染管线：直线、三角形、网格、光照、纹理五个阶段的示意图">
-    <g font-size="12" fill="currentColor" text-anchor="middle">
-      <rect x="8" y="40" width="120" height="52" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
-      <text x="68" y="62" font-weight="700">① 直线</text>
-      <text x="68" y="80" font-size="11">扫描转换</text>
-      <path d="M 16 84 L 56 50 L 96 66" fill="none" stroke="#8b5cf6" stroke-width="2" />
-      <rect x="152" y="40" width="120" height="52" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
-      <text x="212" y="62" font-weight="700">② 三角形</text>
-      <text x="212" y="80" font-size="11">图元装配</text>
-      <polygon points="182,84 212,52 246,84" fill="#8b5cf6" fill-opacity="0.35" stroke="#8b5cf6" stroke-width="1.6" />
-      <rect x="296" y="40" width="120" height="52" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" />
-      <text x="356" y="62" font-weight="700">③ 网格</text>
-      <text x="356" y="80" font-size="11">曲面离散</text>
-      <rect x="440" y="40" width="120" height="52" rx="8" fill="#d97706" fill-opacity="0.14" stroke="#d97706" />
-      <text x="500" y="62" font-weight="700">④ 光照</text>
-      <text x="500" y="80" font-size="11">顶点光强+插值</text>
-      <rect x="584" y="40" width="128" height="52" rx="8" fill="#059669" fill-opacity="0.14" stroke="#059669" />
-      <text x="648" y="62" font-weight="700">⑤ 纹理</text>
-      <text x="648" y="80" font-size="11">查表 × 漫反射率</text>
-      <path d="M 132 66 h 16 M 276 66 h 16 M 420 66 h 16 M 564 66 h 16" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.6" />
-      <text x="360" y="122" font-size="11.5" fill="currentColor" fill-opacity="0.75">几何阶段：变换、投影、裁剪　→　光栅阶段：片元、深度测试、着色　→　帧缓冲</text>
+  <svg width="960" height="220" viewBox="0 0 960 220" role="img" aria-label="渲染管线：直线、三角形、网格、光照、纹理五个阶段示意图（图标在上，文字在下，互不重叠）">
+  <g font-family="'Segoe UI','Microsoft YaHei',sans-serif" fill="currentColor" text-anchor="middle">
+    <!-- Five colored borderless cards -->
+    <g>
+      <rect x="10" y="24" width="172" height="126" rx="10" fill="#f0ebff"/>
+      <line x1="58" y1="66" x2="134" y2="44" stroke="#7c3aed" stroke-width="3"/>
+      <text x="96" y="108" font-size="14" font-weight="700">① 直线</text>
+      <text x="96" y="130" font-size="12" opacity="0.8">扫描转换</text>
+
+      <rect x="196" y="24" width="172" height="126" rx="10" fill="#f0ebff"/>
+      <polygon points="258,68 282,40 308,68" fill="#c4b5fd"/>
+      <text x="282" y="108" font-size="14" font-weight="700">② 三角形</text>
+      <text x="282" y="130" font-size="12" opacity="0.8">图元装配</text>
+
+      <rect x="382" y="24" width="172" height="126" rx="10" fill="#f0ebff"/>
+      <rect x="452" y="38" width="32" height="32" rx="3" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <line x1="468" y1="38" x2="468" y2="70" stroke="#7c3aed" stroke-width="1.5"/>
+      <line x1="452" y1="54" x2="484" y2="54" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="468" y="108" font-size="14" font-weight="700">③ 网格</text>
+      <text x="468" y="130" font-size="12" opacity="0.8">曲面离散</text>
+
+      <rect x="568" y="24" width="172" height="126" rx="10" fill="#fef3dc"/>
+      <circle cx="654" cy="54" r="15" fill="#f59e0b" fill-opacity="0.4"/>
+      <circle cx="654" cy="54" r="8" fill="#d97706"/>
+      <text x="654" y="108" font-size="14" font-weight="700">④ 光照</text>
+      <text x="654" y="130" font-size="12" opacity="0.8">顶点光强 + 插值</text>
+
+      <rect x="754" y="24" width="192" height="126" rx="10" fill="#e6f7f0"/>
+      <rect x="836" y="38" width="28" height="32" rx="3" fill="#a7f3d0"/>
+      <line x1="836" y1="46" x2="864" y2="46" stroke="#059669" stroke-width="1.5"/>
+      <line x1="836" y1="54" x2="864" y2="54" stroke="#059669" stroke-width="1.5"/>
+      <line x1="836" y1="62" x2="864" y2="62" stroke="#059669" stroke-width="1.5"/>
+      <text x="850" y="108" font-size="14" font-weight="700">⑤ 纹理</text>
+      <text x="850" y="130" font-size="12" opacity="0.8">查表 × 漫反射率</text>
     </g>
-  </svg>
+
+    <!-- Clear horizontal flow arrows in dedicated gaps between cards -->
+    <g stroke="currentColor" stroke-width="2" fill="none" opacity="0.6">
+      <line x1="182" y1="86" x2="194" y2="86"/>
+      <line x1="368" y1="86" x2="380" y2="86"/>
+      <line x1="554" y1="86" x2="566" y2="86"/>
+      <line x1="740" y1="86" x2="752" y2="86"/>
+    </g>
+
+    <text x="480" y="182" font-size="12.5" font-weight="600">几何阶段（顶点坐标变换、投影、裁剪）　→　光栅阶段（片元生成、深度测试、像素着色）　→　帧缓冲</text>
+    <text x="480" y="204" font-size="11.5" opacity="0.72">每一步的输出是下一步的输入：上排小图标对应各阶段的处理对象，下方为该阶段核心任务</text>
+  </g>
+</svg>
   <p>
     考点映射：<strong>光栅化</strong>对应第 ③→④ 步之间的“把几何形状转换成像素（片元）并执行屏幕空间坐标变换”；<strong>GPU</strong>
     是显卡核心，在管线中负责几何变换（顶点处理）与光栅化渲染（片元绘制）。
@@ -330,7 +355,7 @@
   <figcaption id="cg-bresenham-fig-caption">
     Bresenham 扫描转换 (0,0) → (8,7) 的像素点阵与理想直线对照
   </figcaption>
-  <svg width="420" height="270" viewBox="0 0 420 270" role="img" aria-label="从 (0,0) 到 (8,7) 的 Bresenham 像素点阵图，共选中 9 个像素">
+  <svg width="640" height="270" viewBox="0 0 640 270" role="img" aria-label="从 (0,0) 到 (8,7) 的 Bresenham 像素点阵图，共选中 9 个像素">
     <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1">
       <line x1="60" y1="220" x2="380" y2="220" />
       <line x1="60" y1="194" x2="380" y2="194" />
@@ -382,7 +407,12 @@
       <text x="46" y="42">7</text>
     </g>
     <g font-size="11" font-weight="700">
-      <text x="236" y="150" fill="#d97706">(4,3)：e+2Δy = 0，走正右</text>
+      <text x="404" y="90" fill="#d97706" text-anchor="start" style="font-size:11.5px;">标注点 (4,3)</text>
+      <text x="404" y="114" fill="currentColor" text-anchor="start" style="font-size:11px;">判定值 e+2Δy = 0</text>
+      <text x="404" y="134" fill="#1d6fb8" text-anchor="start" style="font-size:11px;">→ 下一步走正右方向</text>
+      <text x="404" y="170" fill="currentColor" opacity="0.75" text-anchor="start" style="font-size:10.5px;">紫虚线：理想直线 y=(7/8)x</text>
+      <text x="404" y="190" fill="currentColor" opacity="0.75" text-anchor="start" style="font-size:10.5px;">紫圆点：算法选中的像素</text>
+      <text x="404" y="210" fill="#d97706" text-anchor="start" style="font-size:10.5px;">橙圈：(4,3) 决策点</text>
     </g>
   </svg>
   <p>
@@ -539,10 +569,10 @@
       <circle cx="250" cy="107" r="5" fill="#8b5cf6" stroke="none" />
     </g>
     <g font-size="12" fill="currentColor">
-      <text x="142" y="104">e</text>
-      <text x="142" y="128" fill="#d97706">1−e</text>
-      <text x="90" y="186" font-size="11">下方像素亮度 = e</text>
-      <text x="216" y="186" font-size="11">上方像素亮度 = 1 − e</text>
+      <text x="138" y="48" fill="#7c3aed" font-weight="700">亮度权重 e</text>
+      <text x="138" y="196" fill="#b45309" font-weight="700">1 − e</text>
+      <text x="40" y="200" font-size="10.5">下像素暗（远离线）</text>
+      <text x="220" y="200" font-size="10.5">上像素亮（靠近线）</text>
       <text x="332" y="66" font-size="11" fill="#8b5cf6">理想直线</text>
     </g>
   </svg>
@@ -1191,7 +1221,7 @@
       <text x="44" y="58" fill="#d97706">L（指向光源）</text>
       <text x="306" y="58" fill="#059669">R（反射方向）</text>
       <text x="336" y="152" fill="#2563eb">V（指向视点）</text>
-      <text x="96" y="110" fill="#db2777">H（中分向量）</text>
+      <text x="248" y="112" fill="#db2777" font-weight="700">H（中分向量）</text>
     </g>
     <g font-size="11" fill="currentColor">
       <text x="210" y="196" text-anchor="middle">N、L 决定入射角 θ；R、V 决定镜面角 α；H 平分 L 与 V</text>

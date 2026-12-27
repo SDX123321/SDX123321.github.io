@@ -5,21 +5,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpenCheck,
-  CalendarDays,
   Clock3,
-  GraduationCap,
-  LibraryBig,
-  PlayCircle,
   Search,
   Target,
   TrendingUp,
 } from 'lucide-vue-next'
-import CourseIcon from '../components/CourseIcon.vue'
 import LoadingIndicator from '../components/LoadingIndicator.vue'
 import ExamQuery from '../features/exam/ExamQuery.vue'
+import CommentSection from '../features/comments/CommentSection.vue'
 import { prefersReducedMotion, waitForIntroReady } from '../composables/useBootIntro'
 import { observeReveals, unobserveReveals } from '../composables/useScrollReveal'
 import { courses } from '../data/courses'
+import { getCoursePlan, subscribeCoursePlan, type ExamPlanItem } from '../features/exam/coursePlan'
 import '../styles/home.css'
 
 const root = ref<HTMLElement | null>(null)
@@ -34,6 +31,11 @@ const searchableCourses = universityCourses.map((course) => ({
 const query = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
 const resultsHeading = ref<HTMLElement | null>(null)
+const examPlan = ref<ExamPlanItem[]>(getCoursePlan().plan)
+const examPlanLabel = ref(getCoursePlan().label)
+const hideFinished = ref(false)
+let unsubscribePlan: (() => void) | undefined
+let planClock = 0
 const recentCourse = ref<(typeof courses)[number]>()
 const resourcesSection = ref<HTMLElement | null>(null)
 const resources = shallowRef<typeof import('../features/resources/ResourceShelf.vue').default>()
@@ -44,12 +46,53 @@ let introCleanup: (() => void) | undefined
 let heroCleanup: (() => void) | undefined
 let revealedElements: HTMLElement[] = []
 
+const coursePlanMap = computed(() => {
+  const map = new Map<string, ExamPlanItem>()
+  for (const item of examPlan.value) map.set(item.courseId, item)
+  return map
+})
+
 const filteredCourses = computed(() => {
   const keyword = query.value.trim().toLocaleLowerCase('zh-CN')
-  return keyword
+  const base = keyword
     ? searchableCourses.filter((item) => item.keywords.includes(keyword)).map((item) => item.course)
     : universityCourses
+
+  if (!examPlan.value.length) return base
+  const now = Date.now()
+  const rank = (id: string) => {
+    const exam = coursePlanMap.value.get(id)
+    if (!exam) return { group: 2, time: Infinity }
+    return { group: exam.endTime < now ? 1 : 0, time: exam.startTime }
+  }
+  return [...base].sort((a, b) => {
+    const ra = rank(a.id)
+    const rb = rank(b.id)
+    return ra.group - rb.group || ra.time - rb.time
+  })
 })
+
+const visibleCourses = computed(() => {
+  if (!examPlan.value.length || !hideFinished.value) return filteredCourses.value
+  const now = Date.now()
+  return filteredCourses.value.filter((c) => {
+    const exam = coursePlanMap.value.get(c.id)
+    return !exam || exam.endTime >= now
+  })
+})
+
+function examBadgeFor(courseId: string) {
+  const exam = coursePlanMap.value.get(courseId)
+  if (!exam) return null
+  const now = Date.now()
+  const finished = exam.endTime < now
+  const dateParts = exam.date.slice(5).split('-')
+  return {
+    label: `${Number(dateParts[0])}月${Number(dateParts[1])}日 ${exam.start}`,
+    finished,
+    sub: finished ? '已结束' : '待考',
+  }
+}
 
 async function loadResources() {
   if (resources.value || resourcesLoading.value) return
@@ -113,6 +156,14 @@ onMounted(() => {
     recentCourse.value = undefined
   }
   window.addEventListener('keydown', handleShortcut)
+  unsubscribePlan = subscribeCoursePlan((plan, label) => {
+    examPlan.value = plan
+    examPlanLabel.value = label
+    void nextTick(observePageReveals)
+  })
+  planClock = window.setInterval(() => {
+    if (examPlan.value.length) examPlan.value = [...examPlan.value]
+  }, 60_000)
   if (!resourcesSection.value) return
   observePageReveals()
   introCleanup = waitForIntroReady(() => {
@@ -133,6 +184,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleShortcut)
+  unsubscribePlan?.()
+  clearInterval(planClock)
   resourceObserver?.disconnect()
   introCleanup?.()
   heroCleanup?.()
@@ -175,7 +228,6 @@ function selectHighSchool() {
     <header class="home-header">
       <div class="page-container home-header-inner">
         <RouterLink class="home-brand" to="/" aria-label="期末复习笔记首页">
-          <span class="home-brand-mark"><BookOpenCheck :size="20" aria-hidden="true" /></span>
           期末复习笔记
         </RouterLink>
         <nav class="home-navigation" aria-label="主导航">
@@ -242,10 +294,9 @@ function selectHighSchool() {
           data-reveal-delay="120"
         >
           <div class="ember-index-head">
-            <p class="study-index-title"><LibraryBig :size="17" aria-hidden="true" />复习索引</p>
+            <p class="study-index-title">复习入口</p>
           </div>
           <a class="study-index-entry study-index-university" href="#courses">
-            <span class="study-index-icon"><BookOpenCheck :size="23" aria-hidden="true" /></span>
             <span>
               <strong>大学期末</strong>
               <small>{{ universityCourses.length }} 门课程 · 笔记、公式与自测</small>
@@ -253,7 +304,6 @@ function selectHighSchool() {
             <ArrowDown :size="19" aria-hidden="true" />
           </a>
           <a class="study-index-entry" href="#exams">
-            <span class="study-index-icon"><CalendarDays :size="21" aria-hidden="true" /></span>
             <span>
               <strong>期末考试安排</strong>
               <small>按班级或课程查时间、考场</small>
@@ -261,7 +311,6 @@ function selectHighSchool() {
             <ArrowDown :size="19" aria-hidden="true" />
           </a>
           <RouterLink class="study-index-entry" to="/classroom-replays">
-            <span class="study-index-icon"><PlayCircle :size="20" aria-hidden="true" /></span>
             <span>
               <strong>课堂录播</strong>
               <small>逐课知识点 · 回看时间戳</small>
@@ -273,7 +322,6 @@ function selectHighSchool() {
             to="/high-school"
             @click="selectHighSchool"
           >
-            <span class="study-index-icon"><GraduationCap :size="23" aria-hidden="true" /></span>
             <span>
               <strong>高中备考</strong>
               <small>江苏高考真题 · 学科资料与练习</small>
@@ -292,18 +340,31 @@ function selectHighSchool() {
       >
         <div class="section-heading ember-section-heading" data-reveal>
           <h2 id="courses-title" ref="resultsHeading" tabindex="-1">大学课程</h2>
-          <p role="status">{{ query.trim() ? '找到 ' : '' }}{{ filteredCourses.length }} 门课程</p>
+          <div class="courses-heading-meta">
+            <p role="status">{{ query.trim() ? '找到 ' : '' }}{{ visibleCourses.length }} 门课程</p>
+            <div v-if="examPlan.length && !query.trim()" class="exam-sort-bar">
+              <span class="exam-sort-badge">{{ examPlanLabel }} · 按考试顺序排列</span>
+              <label class="exam-hide-finished">
+                <input v-model="hideFinished" type="checkbox" />
+                隐藏已考科目
+              </label>
+            </div>
+          </div>
         </div>
-        <div v-if="filteredCourses.length" class="home-course-grid ember-course-list">
+        <div v-if="visibleCourses.length" class="home-course-grid ember-course-list">
           <RouterLink
-            v-for="course in filteredCourses"
+            v-for="course in visibleCourses"
             :key="course.id"
             v-edge-glow
             class="home-course-card ember-course-row"
+            :class="{
+              'is-exam-finished': examBadgeFor(course.id)?.finished && examPlan.length,
+              'is-exam-priority':
+                examPlan.length && examBadgeFor(course.id) && !examBadgeFor(course.id)?.finished,
+            }"
             :style="{ '--course-accent': course.accent, '--course-soft': course.softAccent }"
             :to="`/courses/${course.id}`"
           >
-            <span class="home-course-icon"><CourseIcon :name="course.icon" :size="20" /></span>
             <div class="home-course-copy">
               <h3>{{ course.name }}</h3>
               <p>{{ course.description }}</p>
@@ -311,7 +372,16 @@ function selectHighSchool() {
                 <li v-for="tag in course.tags" :key="tag">{{ tag }}</li>
               </ul>
             </div>
-            <span class="home-course-arrow"><ArrowUpRight :size="17" aria-hidden="true" /></span>
+            <div class="home-course-side">
+              <span
+                v-if="examBadgeFor(course.id) && examPlan.length"
+                class="exam-date-chip"
+                :class="{ 'is-done': examBadgeFor(course.id)?.finished }"
+              >
+                {{ examBadgeFor(course.id)?.label }}
+              </span>
+              <span class="home-course-arrow"><ArrowUpRight :size="17" aria-hidden="true" /></span>
+            </div>
           </RouterLink>
         </div>
         <div v-else class="no-results">
@@ -359,7 +429,6 @@ function selectHighSchool() {
         </div>
         <ol class="home-method-grid">
           <li data-reveal>
-            <span class="home-method-no">01</span>
             <BookOpenCheck :size="20" aria-hidden="true" />
             <div>
               <h3>读笔记</h3>
@@ -367,7 +436,6 @@ function selectHighSchool() {
             </div>
           </li>
           <li data-reveal data-reveal-delay="70">
-            <span class="home-method-no">02</span>
             <Target :size="20" aria-hidden="true" />
             <div>
               <h3>做练习</h3>
@@ -375,7 +443,6 @@ function selectHighSchool() {
             </div>
           </li>
           <li data-reveal data-reveal-delay="140">
-            <span class="home-method-no">03</span>
             <TrendingUp :size="20" aria-hidden="true" />
             <div>
               <h3>回看错题</h3>
@@ -384,6 +451,9 @@ function selectHighSchool() {
           </li>
         </ol>
       </section>
+      <div class="page-container home-comments-wrap">
+        <CommentSection page-path="/" heading="留言与反馈" />
+      </div>
     </main>
 
     <footer id="about" class="home-footer page-container">

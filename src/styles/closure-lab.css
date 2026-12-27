@@ -1,0 +1,250 @@
+
+
+/* Closure lab: two-column exam-proof workspace */
+.closure-lab-wrapper {
+  margin: 2rem 0;
+  padding: 1.4rem 0 0.5rem;
+  border-top: 1px solid var(--color-rule) !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  background: transparent !important;
+}
+
+.closure-lab-title {
+  font-size: 1.08rem;
+  font-weight: 750;
+  color: var(--color-ink);
+}
+
+.closure-lab-sub {
+  margin: 0.35rem 0 0.85rem;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+
+.closure-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 30fr) minmax(0, 70fr);
+  gap: 2rem;
+  align-items: start;
+  margin: 1rem 0;
+}
+
+@media (max-width: 1100px) {
+  .closure-split { grid-template-columns: 1fr; }
+}
+
+.closure-control-block {
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-rule-2);
+}
+
+.closure-block-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 0.45rem;
+}
+
+.closure-fd-list {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--color-accent-soft-ink);
+  word-break: break-word;
+  margin-bottom: 0.5rem;
+}
+
+.closure-custom-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.closure-custom-field input {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--color-rule);
+  border-radius: 7px;
+  background: var(--color-paper-2);
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--color-ink);
+}
+
+.closure-attr-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0.5rem 0;
+}
+
+.closure-attr-grid .closure-attr-btn {
+  width: 38px;
+  height: 38px;
+}
+
+.closure-quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--color-muted);
+  margin: 0.45rem 0;
+}
+
+.closure-quick-btn {
+  padding: 3px 9px;
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.closure-quick-btn.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+}
+
+.closure-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+
+.closure-x-chip {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--color-ink);
+}
+
+.closure-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+  cursor: pointer;
+}
+
+.closure-toggle-row input { margin-top: 3px; accent-color: var(--color-accent); }
+
+.closure-proof-pane {
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.closure-proof-section {
+  margin-bottom: 1rem;
+}
+
+.closure-proof-section h4,
+.closure-allkeys-box h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.closure-known-line {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.closure-proof-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 10px;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--color-rule-2);
+}
+
+.closure-step-no {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-accent-soft-ink);
+}
+
+.closure-rule-explain {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  margin-bottom: 2px;
+  line-height: 1.6;
+}
+
+.closure-rule-explain .is-muted { opacity: 0.62; }
+
+.closure-step-note {
+  font-size: 0.77rem;
+  color: var(--color-accent-soft-ink);
+  margin-top: 2px;
+}
+
+.closure-conclusion {
+  margin: 0.6rem 0;
+  padding: 0.55rem 0;
+  border-top: 2px solid var(--color-accent);
+  font-weight: 500;
+}
+
+.closure-conclusion.is-pass { border-top-color: var(--color-accent); color: var(--color-ink); }
+.closure-conclusion.is-fail { border-top-color: #d97706; color: #9a3412; }
+html[data-theme='dark'] .closure-conclusion.is-fail { color: #fbbf24; }
+
+.closure-min-list {
+  margin: 0.35rem 0;
+  padding-left: 1.2rem;
+  font-size: 0.83rem;
+  display: grid;
+  gap: 3px;
+}
+
+.closure-allkeys-box {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--color-rule-strong);
+  font-size: 0.85rem;
+}
+
+.closure-allkeys-box ol {
+  margin: 0.4rem 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+  line-height: 1.75;
+}
+
+.closure-inline-pick {
+  margin: 0 4px;
+  padding: 2px 9px;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.closure-template {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0;
+  border-top: 1px dashed var(--color-rule);
+  font-size: 0.83rem;
+  color: var(--color-muted);
+}
+
+.closure-template ol { margin: 0.4rem 0 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+.closure-template strong { color: var(--color-ink); }

@@ -97,32 +97,48 @@
 <h3 id="three-schema-independence">三级模式结构与两级数据独立性</h3>
 <figure class="review-figure" aria-labelledby="db-schema-fig-caption">
   <figcaption id="db-schema-fig-caption">数据库三级模式结构与两级映像（逻辑独立性 vs 物理独立性）</figcaption>
-  <svg viewBox="0 0 560 215" role="img" aria-label="数据库三级模式架构图：外模式经外模式/模式映像对应模式提供逻辑独立性，模式经模式/内模式映像对应内模式提供物理独立性">
-    <g font-family="Segoe UI, sans-serif" font-size="11.5" text-anchor="middle" fill="currentColor">
-      <rect x="28" y="16" width="128" height="36" rx="6" fill="#0e7490" fill-opacity="0.14" stroke="#0e7490" />
-      <text x="92" y="38" font-weight="700">外模式 1（视图 A）</text>
-      <rect x="216" y="16" width="128" height="36" rx="6" fill="#0e7490" fill-opacity="0.14" stroke="#0e7490" />
-      <text x="280" y="38" font-weight="700">外模式 2（视图 B）</text>
-      <rect x="404" y="16" width="128" height="36" rx="6" fill="#0e7490" fill-opacity="0.14" stroke="#0e7490" />
-      <text x="468" y="38" font-weight="700">外模式 n（应用视角）</text>
+  <svg viewBox="0 0 920 410" role="img" aria-label="数据库三级模式纵向架构图：上排三个外模式经外模式/模式映像连接到中间唯一概念模式，再经模式/内模式映像连接到底部内模式" style="max-width:100%;height:auto;display:block;margin:0 auto;font-family:'Segoe UI','Microsoft YaHei',sans-serif;">
+  <g font-size="13" fill="currentColor">
+    <text x="460" y="24" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">用户与应用程序视角（外模式可以有很多个）</text>
 
-      <line x1="92" y1="52" x2="245" y2="88" stroke="#0e7490" stroke-width="1.4" />
-      <line x1="280" y1="52" x2="280" y2="88" stroke="#0e7490" stroke-width="1.4" />
-      <line x1="468" y1="52" x2="315" y2="88" stroke="#0e7490" stroke-width="1.4" />
-      <text x="112" y="77" font-size="10.5" fill="#0e7490" font-weight="700">外模式/模式映像</text>
-      <text x="448" y="77" font-size="10.5" fill="#0e7490" font-weight="700">→ 保证【逻辑独立性】</text>
+    <rect x="80" y="40" width="210" height="54" rx="8" fill="#e3f0fc"/>
+    <text x="185" y="72" text-anchor="middle" font-weight="700" font-size="14">外模式 1（视图 A）</text>
 
-      <rect x="148" y="90" width="264" height="40" rx="6" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="1.6" />
-      <text x="280" y="114" font-weight="700">模式 / 概念模式（全局逻辑结构，唯一）</text>
+    <rect x="355" y="40" width="210" height="54" rx="8" fill="#e3f0fc"/>
+    <text x="460" y="72" text-anchor="middle" font-weight="700" font-size="14">外模式 2（视图 B）</text>
 
-      <line x1="280" y1="130" x2="280" y2="164" stroke="#d97706" stroke-width="1.6" />
-      <text x="164" y="152" font-size="10.5" fill="#d97706" font-weight="700">模式/内模式映像（唯一）</text>
-      <text x="415" y="152" font-size="10.5" fill="#d97706" font-weight="700">→ 保证【物理独立性】</text>
+    <rect x="630" y="40" width="210" height="54" rx="8" fill="#e3f0fc"/>
+    <text x="735" y="72" text-anchor="middle" font-weight="700" font-size="14">外模式 n（应用视角）</text>
 
-      <rect x="148" y="166" width="264" height="38" rx="6" fill="#d97706" fill-opacity="0.14" stroke="#d97706" />
-      <text x="280" y="189" font-weight="700">内模式 / 存储模式（索引、聚簇、物理存储，唯一）</text>
-    </g>
-  </svg>
+    <!-- Orthogonal merge bus from 3 external schemas to central schema (y=94..142) -->
+    <path d="M185 94 L185 128 L460 128" fill="none" stroke="#0e7490" stroke-width="2"/>
+    <line x1="460" y1="94" x2="460" y2="128" stroke="#0e7490" stroke-width="2"/>
+    <path d="M735 94 L735 128 L460 128" fill="none" stroke="#0e7490" stroke-width="2"/>
+    <line x1="460" y1="128" x2="460" y2="164" stroke="#0e7490" stroke-width="2"/>
+    <polygon points="460,168 454,159 466,159" fill="#0e7490"/>
+
+    <!-- Labels on clear left/right flanks, never touching lines -->
+    <text x="328" y="152" font-size="11.5" fill="#0e7490" font-weight="600">外模式 / 模式映像</text>
+    <text x="668" y="154" font-size="12" fill="#0e7490" font-weight="700">→ 保证【逻辑独立性】</text>
+    <text x="668" y="174" font-size="11.5" fill="currentColor" opacity="0.72">增删字段/视图时改映像，应用不用改</text>
+
+    <rect x="270" y="170" width="380" height="56" rx="8" fill="#e2f4ec"/>
+    <text x="460" y="204" text-anchor="middle" font-weight="700" font-size="14">模式 / 概念模式（全局逻辑结构，唯一）</text>
+
+    <!-- Direct vertical arrow to internal schema -->
+    <line x1="460" y1="226" x2="460" y2="288" stroke="#b4700f" stroke-width="2"/>
+    <polygon points="460,292 454,283 466,283" fill="#b4700f"/>
+
+    <text x="224" y="262" text-anchor="end" font-size="11.5" fill="#b4700f" font-weight="600">模式 / 内模式映像（唯一）</text>
+    <text x="484" y="260" font-size="12" fill="#b4700f" font-weight="700">→ 保证【物理独立性】</text>
+    <text x="484" y="280" font-size="11.5" fill="currentColor" opacity="0.72">换存储引擎/加索引时改物理结构即可</text>
+
+    <rect x="270" y="296" width="380" height="56" rx="8" fill="#fbf0d9"/>
+    <text x="460" y="330" text-anchor="middle" font-weight="700" font-size="14">内模式 / 存储模式（存储结构与索引，唯一）</text>
+
+    <text x="460" y="386" text-anchor="middle" font-size="12.5" font-weight="600">速记：外对模式保逻辑（逻辑独立性），模式对内保物理（物理独立性）。</text>
+  </g>
+</svg>
   <p>记忆口诀：<strong>外对模式保逻辑，模式对内保物理</strong>。表新增列或改数据类型（模式变更）时只需改外模式/模式映像；增加索引或换存储方式（内模式变更）时只需改模式/内模式映像。</p>
 </figure>
 
@@ -1066,278 +1082,425 @@ END;</code></pre>
 
 <h2 id="theory">第 6 章 · 关系数据理论</h2>
 <p>
-  <strong>录音 11:16 / 11:33 / 11:43 / 12:35 / 13:13：</strong>「第六章是我们考察一个……不光有大题，也有小题」「给了你一组约束，让你求它的候选码，你要推导」「还有就是要求一个依赖的最小依赖集」「在这个 4 88 页，这个例 6.05……左边必须要是单一属性，右边是单一属性，左边也不能有它的子集可以推导出来的」——本章是<strong>大题</strong>主战场：<mark class="review-highlight">求候选码</mark>、<mark class="review-highlight">求最小依赖集</mark>、<mark class="review-highlight">范式判断</mark>。
+  <strong>复习课重点（11:16–13:13）：</strong>老师说本章<strong>大题和小题都有</strong>，大题明确考两类手算：
+  ① 给一组函数依赖，<mark class="review-highlight">求候选码并写出推导过程</mark>（习题 6 第 4、5、6 题方向）；
+  ② <mark class="review-highlight">求最小依赖集</mark>（教材第 188–189 页，定义 6.15、定理 6.3 与例 6.12/6.13）。另外点名「证明 BCNF⊂3NF⊂2NF」类证明题（习题 6 第 8 题）。
+</p>
+<p class="db-intro-lead">
+  <strong>本章主线一句话：</strong>为什么要把一张大表拆小？因为单张大表会<strong>冗余和增删改异常</strong>。函数依赖（X→Y）用来描述表内的约束；属性闭包（X⁺）是用来<strong>找候选码</strong>的手算工具；范式是拆表后「合不合格」的等级标尺；最小依赖集则是拆表前把冗余约束清理干净的步骤。
 </p>
 
-<h3 id="normal-forms">范式层次与判定标准</h3>
-<table class="review-figure-table">
-  <thead>
-    <tr><th>范式</th><th>定义</th><th>消除的问题</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong>1NF</strong></td><td>每个分量是不可分的数据项</td><td>—</td></tr>
-    <tr><td><strong>2NF</strong></td><td><code>R∈1NF</code>，且每个<strong>非主属性完全函数依赖</strong>于任何一个候选码</td><td>非主属性对码的<strong>部分</strong>函数依赖</td></tr>
-    <tr><td><strong>3NF</strong></td><td><code>R∈1NF</code>，不存在码 X、属性组 Y、非主属性 Z 使 <code>X→Y</code>、<code>Y→Z</code> 成立</td><td>非主属性对码的<strong>传递</strong>函数依赖</td></tr>
-    <tr><td><strong>BCNF</strong></td><td><code>R∈1NF</code>，若 <code>X→Y</code> 且 <code>Y⊄X</code>，则 <strong>X 必含有码</strong>（每个决定因素都含码）</td><td>决定因素非码的非平凡函数依赖</td></tr>
-    <tr><td><strong>4NF</strong></td><td><code>R∈1NF</code>，对每个非平凡多值依赖 <code>X→→Y</code>（<code>Y⊄X</code>），X 都含有码</td><td>非平凡且非函数依赖的多值依赖</td></tr>
-  </tbody>
-</table>
-<p>
-  <strong>包含关系</strong>（P177 图 6.2）：<mark class="review-highlight">4NF ⊂ BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF</mark>。
-  <strong>函数依赖类型</strong>（P174–175）：非平凡（<code>Y⊄X</code>）/ 平凡（<code>Y⊆X</code>）；完全函数依赖（<code>X —F→ Y</code>）/ 部分函数依赖（<code>X —P→ Y</code>）；传递函数依赖（<code>X→Y</code>、<code>Y→Z</code>、<code>Y⊄X</code>、<code>Z⊄Y</code>）。
-</p>
+<h3 id="why-normalization">从异常现象理解：为什么不能一张大表装到底</h3>
+<p>把「学生、所在系、系主任、选修课程、成绩」全塞进一张关系 <code>SLC(Sno, School, Mname, Cno, Grade)</code>（教材 P171–174 的例子），真实情况会长成这样：</p>
+<div class="review-table-scroll" role="region" aria-label="SLC 数据异常示例">
+  <table class="review-figure-table">
+    <thead><tr><th>Sno（学号）</th><th>School（系）</th><th>Mname（系主任）</th><th>Cno（课程）</th><th>Grade（成绩）</th><th>暴露的问题</th></tr></thead>
+    <tbody>
+      <tr><td>S1</td><td>计算机</td><td>张明</td><td>C1</td><td>90</td><td rowspan="3" style="vertical-align:middle;">同一个系和系主任重复存了多次 → <strong>数据冗余</strong></td></tr>
+      <tr><td>S1</td><td>计算机</td><td>张明</td><td>C2</td><td>85</td></tr>
+      <tr><td>S2</td><td>计算机</td><td>张明</td><td>C1</td><td>78</td></tr>
+      <tr><td>S1</td><td>计算机</td><td><mark class="review-highlight">王强（系刚换主任）</mark></td><td>C2</td><td>85</td><td><strong>修改异常</strong>：第 1 行忘了同步改，同一学号出现两个系主任</td></tr>
+      <tr><td>S9（新生未选课）</td><td>数学</td><td>李华</td><td><u>NULL</u></td><td><u>NULL</u></td><td><strong>插入异常</strong>：主码 Cno 为空，新生根本插不进去</td></tr>
+      <tr><td colspan="5" style="text-align:center;">若把 S1 的最后一门课退掉，直接删除该行…</td><td><strong>删除异常</strong>：把「S1 属于计算机系」这个事实也一起删没了</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>根因在于：<code>Grade</code> 由 <code>(Sno, Cno)</code> 共同决定，而 <code>School</code>、<code>Mname</code> 只由 <code>Sno</code> 决定。规范化就是用函数依赖把这种「谁决定谁」说清楚，再把不同粒度的数据拆开。</p>
 
-<h3 id="armstrong-closure">Armstrong 公理系统与属性闭包</h3>
-<ul>
-  <li><strong>A1 自反律</strong>：<code>Y ⊆ X ⊆ U</code> ⟹ <code>X → Y</code>。</li>
-  <li><strong>A2 增广律</strong>：<code>X → Y</code> 且 <code>Z ⊆ U</code> ⟹ <code>XZ → YZ</code>。</li>
-  <li><strong>A3 传递律</strong>：<code>X → Y</code>，<code>Y → Z</code> ⟹ <code>X → Z</code>。</li>
-  <li><strong>导出规则</strong>：<strong>合并</strong>（<code>X→Y</code>，<code>X→Z</code> ⟹ <code>X→YZ</code>）、<strong>伪传递</strong>（<code>X→Y</code>，<code>WY→Z</code> ⟹ <code>XW→Z</code>）、<strong>分解</strong>（<code>X→Y</code>，<code>Z⊆Y</code> ⟹ <code>X→Z</code>）。公理系统<strong>有效且完备</strong>。</li>
-</ul>
-<div class="db-answer">
-  <p><strong>属性闭包算法（算法 6.1，P186–187）——求候选码必写：</strong></p>
-  <ol>
-    <li>令 \(X^{(0)}=X\)，\(i=0\)；</li>
-    <li>求 \(B=\{A\mid (\exists V)(\exists W)(V\to W\in F \wedge V\subseteq X^{(i)}\wedge A\in W)\}\)；</li>
-    <li>\(X^{(i+1)}=B\cup X^{(i)}\)；</li>
-    <li>若 \(X^{(i+1)}=X^{(i)}\) 或 \(X^{(i+1)}=U\) 则算法终止，\(X^+=X^{(i+1)}\)；否则 \(i=i+1\) 回到第 2 步。</li>
-  </ol>
-  <p><strong>判候选码</strong>：若 \(X^+=U\)，则 X 是超码；再验证<strong>去掉任一属性后闭包是否仍为 U</strong>，都不是才是候选码。</p>
+<h3 id="functional-dependency">函数依赖与码：把公式翻译成一句日常话</h3>
+<p><strong>函数依赖 X → Y（定义 6.1）</strong>：只要两条记录的 <strong>X 值一样</strong>，它们的 <strong>Y 值就必须一样</strong>。注意这是由<strong>业务语义</strong>决定的规则，不是看一眼当前几条数据碰巧相等就算数。</p>
+<div class="review-table-scroll" role="region" aria-label="函数依赖术语对照">
+  <table class="review-figure-table">
+    <thead><tr><th>术语</th><th>符号 / 定义</th><th>直观说法</th><th>易错点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>平凡依赖</strong></td><td><code>Y ⊆ X</code> 时的 <code>X → Y</code></td><td>知道学号 Sno，当然知道学号 Sno</td><td>必然成立，不提供新约束（最小依赖集要剔除）</td></tr>
+      <tr><td><strong>非平凡依赖</strong></td><td><code>Y ⊄ X</code></td><td>Y 里至少有一个属性不是 X 的成员</td><td>判断范式时只看非平凡依赖</td></tr>
+      <tr><td><strong>完全函数依赖</strong></td><td><code>X —F→ Y</code>：X 的任何真子集都推不出 Y</td><td>「成绩」必须由<strong>学号 + 课程号</strong>一起决定，少了任何一个都不行</td><td>只要去掉一个属性还能推出 Y，就是部分依赖</td></tr>
+      <tr><td><strong>部分函数依赖</strong></td><td><code>X —P→ Y</code></td><td>「系名」只靠组合键里的「学号」就决定了，课程号是多余的</td><td><strong>2NF 要消除的正是非主属性对码的部分依赖</strong></td></tr>
+      <tr><td><strong>传递函数依赖</strong></td><td><code>X → Y</code>，<code>Y → Z</code>，且 <code>Y ↛ X</code>、<code>Z ⊄ Y</code></td><td>学号 → 系 → 系主任：系主任跟着学号走，中间隔着「系」</td><td>要求 <code>Y ↛ X</code>（若 Y 与 X 等价，则 Z 是直接依赖，不算传递）</td></tr>
+      <tr><td><strong>超码 / 候选码 / 主码</strong></td><td><code>K⁺ = U</code>（超码）；去掉任一属性后闭包就不再是 U（候选码）</td><td>超码像「学号 + 姓名」（够用但多余）；候选码是<strong>不能再瘦身的超码</strong>；主码是选定的一个候选码</td><td>候选码可能不止一个！所有候选码属性的并集叫<strong>主属性</strong></td></tr>
+    </tbody>
+  </table>
 </div>
 
-<h3 id="db-mincover">最小依赖集三条件与极小化过程</h3>
-<p><strong>定义 6.15（P188）</strong>：F 满足下列三条即为极小函数依赖集（最小覆盖）：</p>
-<ol class="db-points">
-  <li>F 中任一函数依赖的<strong>右部仅含一个属性</strong>。</li>
-  <li>F 中<strong>不存在</strong>这样的 <code>X → A</code>，使得 F 与 <code>F − {X → A}</code> <strong>等价</strong>（即没有多余的依赖）。</li>
-  <li>F 中<strong>不存在</strong>这样的 <code>X → A</code>，X 有真子集 Z 使 <code>F − {X → A} ∪ {Z → A}</code> 与 F 等价（即左部不含多余属性）。</li>
+<figure class="review-figure" aria-labelledby="db-auto-fig-1"><figcaption id="db-auto-fig-1">图 6-1　函数依赖关系图：区分完全依赖、部分依赖与传递依赖</figcaption>
+  <svg viewBox="0 0 960 430" role="img" aria-label="左图：学号到系名再到系主任的纵向传递依赖链与部分依赖；右图：学号和课程号共同汇聚决定成绩的完全依赖" style="max-width:100%;height:auto;display:block;margin:0 auto;font-family:'Segoe UI','Microsoft YaHei',sans-serif;">
+  <!-- Left panel background tint (borderless) -->
+  <rect x="10" y="8" width="452" height="412" rx="12" fill="currentColor" fill-opacity="0.025"/>
+  <rect x="498" y="8" width="452" height="412" rx="12" fill="currentColor" fill-opacity="0.025"/>
+
+  <g font-size="12" fill="currentColor">
+    <!-- LEFT PANEL: linear chain -->
+    <text x="236" y="38" text-anchor="middle" font-size="14" font-weight="700">A 组：链式依赖（部分依赖与传递依赖）</text>
+
+    <rect x="112" y="58" width="150" height="52" rx="8" fill="#e3f0fc"/>
+    <text x="187" y="89" text-anchor="middle" font-size="14" font-weight="700">Sno 学号</text>
+
+    <!-- vertical arrow Sno -> School -->
+    <line x1="187" y1="110" x2="187" y2="156" stroke="#1d6fb8" stroke-width="2"/>
+    <polygon points="187,160 182,151 192,151" fill="#1d6fb8"/>
+    <text x="196" y="138" font-size="12" fill="#1d6fb8" font-weight="600">Sno → School</text>
+
+    <rect x="112" y="164" width="150" height="52" rx="8" fill="#e2f4ec"/>
+    <text x="187" y="195" text-anchor="middle" font-size="14" font-weight="700">School 系名</text>
+
+    <!-- vertical arrow School -> Mname -->
+    <line x1="187" y1="216" x2="187" y2="262" stroke="#1d6fb8" stroke-width="2"/>
+    <polygon points="187,266 182,257 192,257" fill="#1d6fb8"/>
+    <text x="196" y="244" font-size="12" fill="#1d6fb8" font-weight="600">School → Mname</text>
+
+    <rect x="112" y="270" width="150" height="52" rx="8" fill="#fbf0d9"/>
+    <text x="187" y="301" text-anchor="middle" font-size="14" font-weight="700">Mname 系主任</text>
+
+    <!-- Right side of left panel: clean callout notes (no lines near them) -->
+    <text x="292" y="90" font-size="11.5" fill="currentColor" opacity="0.8">主码属性</text>
+    <text x="292" y="196" font-size="11.5" fill="#0f766e" font-weight="600">非主属性</text>
+    <text x="292" y="302" font-size="11.5" fill="#96600b" font-weight="600">非主属性</text>
+
+    <text x="32" y="352" font-size="12" fill="#0f766e" font-weight="600">部分依赖：Sno 一个属性就能推出 School</text>
+    <text x="32" y="374" font-size="12" fill="#b52b2b" font-weight="600">传递依赖：Sno→School，再由 School 推出 Mname</text>
+    <text x="32" y="400" font-size="11.5" opacity="0.75">违反 2NF / 3NF → 拆成 S(Sno,School) 与 SL(School,Mname)</text>
+
+    <!-- RIGHT PANEL: binary join convergence -->
+    <text x="724" y="38" text-anchor="middle" font-size="14" font-weight="700">B 组：组合决定（完全函数依赖）</text>
+
+    <rect x="544" y="58" width="150" height="52" rx="8" fill="#e3f0fc"/>
+    <text x="619" y="89" text-anchor="middle" font-size="14" font-weight="700">Sno 学号</text>
+
+    <rect x="754" y="58" width="150" height="52" rx="8" fill="#e3f0fc"/>
+    <text x="829" y="89" text-anchor="middle" font-size="14" font-weight="700">Cno 课程号</text>
+
+    <!-- Orthogonal convergence tree (no crossings, no text on lines) -->
+    <path d="M619 110 L619 150 L724 150" fill="none" stroke="#18805e" stroke-width="2"/>
+    <path d="M829 110 L829 150 L724 150" fill="none" stroke="#18805e" stroke-width="2"/>
+    <circle cx="724" cy="150" r="3.5" fill="#18805e"/>
+    <line x1="724" y1="150" x2="724" y2="210" stroke="#18805e" stroke-width="2.2"/>
+    <polygon points="724,214 719,205 729,205" fill="#18805e"/>
+
+    <!-- Label placed in clear right margin of vertical arrow (x 736..940, y 175) -->
+    <text x="736" y="178" font-size="11.5" fill="#146e50" font-weight="700">组合键共同决定</text>
+
+    <rect x="649" y="218" width="150" height="52" rx="8" fill="#e2f4ec"/>
+    <text x="724" y="249" text-anchor="middle" font-size="14" font-weight="700">Grade 成绩</text>
+
+    <text x="520" y="352" font-size="12" fill="#146e50" font-weight="600">完全依赖：去掉 Cno 只剩 Sno 推不出成绩</text>
+    <text x="520" y="374" font-size="12" fill="#146e50" font-weight="600">去掉 Sno 只剩 Cno 也推不出成绩</text>
+    <text x="520" y="400" font-size="11.5" opacity="0.75">符合 2NF → 成绩独立放在 SC(Sno, Cno, Grade)</text>
+  </g>
+</svg>
+</figure>
+
+<h3 id="normal-forms">范式阶梯：一层一层淘汰不合格的依赖</h3>
+<p>把候选码想象成「开门钥匙」，<strong>非主属性</strong>是不在钥匙里的普通信息。四级范式的核心区别，就是它对「普通信息该由谁决定」的要求越来越严格：</p>
+
+<figure class="review-figure" aria-labelledby="db-auto-fig-2"><figcaption id="db-auto-fig-2">图 6-2　范式包含阶梯与逐级消除的问题</figcaption>
+  <svg viewBox="0 0 980 168" role="img" aria-label="范式阶梯 4NF 包含于 BCNF 包含于 3NF 包含于 2NF 包含于 1NF" style="max-width:100%;height:auto;">
+    <g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="currentColor">
+      <rect x="8" y="34" width="180" height="68" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="98" y="62" text-anchor="middle" font-size="19" font-weight="800">1NF</text>
+      <text x="98" y="86" text-anchor="middle" font-size="11.5">每格是不可分的原子值</text>
+
+      <rect x="206" y="34" width="180" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="296" y="62" text-anchor="middle" font-size="19" font-weight="800">2NF</text>
+      <text x="296" y="86" text-anchor="middle" font-size="11.5">消非主属性的部分依赖</text>
+
+      <rect x="404" y="34" width="180" height="68" rx="8" fill="#ecfdf5" stroke="#059669"/>
+      <text x="494" y="62" text-anchor="middle" font-size="19" font-weight="800">3NF</text>
+      <text x="494" y="86" text-anchor="middle" font-size="11.5">消非主属性的传递依赖</text>
+
+      <rect x="602" y="34" width="180" height="68" rx="8" fill="#fef3c7" stroke="#d97706"/>
+      <text x="692" y="62" text-anchor="middle" font-size="19" font-weight="800">BCNF</text>
+      <text x="692" y="86" text-anchor="middle" font-size="11.5">每个决定因素都含码</text>
+
+      <rect x="800" y="34" width="172" height="68" rx="8" fill="#fce7f3" stroke="#db2777"/>
+      <text x="886" y="62" text-anchor="middle" font-size="19" font-weight="800">4NF</text>
+      <text x="886" y="86" text-anchor="middle" font-size="11.5">消非平凡多值依赖</text>
+
+      <g font-size="15" font-weight="800">
+        <text x="197" y="74" text-anchor="middle">⊃</text>
+        <text x="395" y="74" text-anchor="middle">⊃</text>
+        <text x="593" y="74" text-anchor="middle">⊃</text>
+        <text x="791" y="74" text-anchor="middle">⊃</text>
+      </g>
+      <text x="490" y="20" text-anchor="middle" font-size="12.5" font-weight="700">右面一级一定满足左面一级：4NF ⊂ BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF</text>
+      <text x="12" y="132" font-size="12.5" font-weight="600">快速自检口诀：</text>
+      <text x="12" y="154" font-size="12">1NF 看格子能否再拆 → 2NF 看非主属性是否「只靠组合码的一半」→ 3NF 看非主属性是否「被另一个非主属性决定」→ BCNF 检查所有箭头左边是不是都能独立推出全表。</text>
+    </g>
+  </svg>
+</figure>
+
+<div class="review-table-scroll" role="region" aria-label="范式精确定义对照">
+  <table class="review-figure-table">
+    <thead><tr><th>范式</th><th>严格判定标准</th><th>它到底防什么</th><th>最常见考点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1NF</strong></td><td>每个属性值都是原子值（不可再分）</td><td>一个格里塞「张三、李四」两个值</td><td>课本关系默认都满足 1NF</td></tr>
+      <tr><td><strong>2NF</strong></td><td>属于 1NF，且每个<strong>非主属性完全函数依赖</strong>于每一个候选码</td><td>非主属性对码的<strong>部分函数依赖</strong></td><td>码是单属性时 2NF 自动满足；没有非主属性时自动满足</td></tr>
+      <tr><td><strong>3NF</strong></td><td>属于 1NF，且不存在码 X、非超码属性组 Y、非主属性 Z（Z ⊄ Y）使 X→Y、Y→Z 成立。等价判定：每条非平凡依赖 <code>α→β</code> 满足「α 含码」或「β ⊆ 主属性」</td><td>非主属性对码的<strong>传递依赖</strong></td><td>没有非主属性 ⇒ 直接满足 3NF；判题用右边等价式最快</td></tr>
+      <tr><td><strong>BCNF</strong></td><td>属于 1NF，且对每个非平凡依赖 <code>X → Y</code>（Y ⊄ X），都有 <strong>X 包含候选码</strong>（X⁺ = U，即 X 是超码）</td><td>主属性之间或非码属性之间的违规决定关系</td><td>口诀：<strong>所有箭头左边，是不是都能独立推出全表？</strong></td></tr>
+      <tr><td><strong>4NF</strong></td><td>属于 1NF，且对每个非平凡多值依赖 <code>X ↠ Y</code>，X 都是超码</td><td>两个相互独立的「一对多」塞进同一张表造成组合爆炸</td><td>全码关系若有多值依赖，常属于 BCNF 但不属于 4NF</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="closure-lab-slot" class="closure-lab-wrapper" data-closure-lab="true"></div>
+
+<h3 id="armstrong-closure">手算两大基本功：属性闭包与 Armstrong 公理</h3>
+<p><strong>为什么要算属性闭包 X⁺？</strong>因为判断候选码和判断范式，最终都要回答「一组属性 X 到底能推出哪些列」。闭包就是把所有能从 X 推出来的属性全部收进来的集合。</p>
+<p><strong>闭包算法（算法 6.1，P186）</strong>：把 <code>X</code> 放进篮子；每一轮把<strong>左部全部在篮子里</strong>的函数依赖的右部也倒进篮子；重复直到篮子不再变大或已经装满全部属性 U。</p>
+<p><strong>Armstrong 公理（P185）</strong>是从 X→Y 推出其它依赖的三条基本规则，闭包算法本质上是把这三条规则自动跑完：</p>
+<ul class="db-points">
+  <li><strong>A1 自反律</strong>：若 <code>Y ⊆ X</code>，则 <code>X → Y</code>。（由 AB 显然能推出 A 或 AB 本身）</li>
+  <li><strong>A2 增广律</strong>：若 <code>X → Y</code> 且 <code>Z ⊆ U</code>，则 <code>XZ → YZ</code>。（两边同时多加同一组属性 C，依然成立）</li>
+  <li><strong>A3 传递律</strong>：若 <code>X → Y</code>，<code>Y → Z</code>，则 <code>X → Z</code>。</li>
+  <li><strong>导出规则</strong>：合并律（X→Y、X→Z ⟹ X→YZ）、伪传递律（X→Y、WY→Z ⟹ XW→Z）、分解律（X→Y、Z⊆Y ⟹ X→Z）。公理系统<strong>有效且完备</strong>。</li>
+  <li><strong>减少枚举的三个小窍门</strong>：① 从未在 F 的右部出现过的属性，<strong>必定属于每一个候选码</strong>；② 只在左部出现的属性是候选码的核心拼图；③ 先算单属性闭包，再看哪几个组合能补齐全属性 U。</li>
+</ul>
+
+<h3 id="nf-decision-guide">范式判断四步实操法（考试按这个顺序写过程拿分）</h3>
+<div class="review-table-scroll" role="region" aria-label="范式判断四步法">
+  <table class="review-figure-table">
+    <thead><tr><th>步骤</th><th>具体操作</th><th>一旦不符合，怎么写结论</th></tr></thead>
+    <tbody>
+      <tr><td><strong>第 1 步：求全部候选码</strong></td><td>用闭包法求所有候选码，标出<strong>主属性</strong>（候选码并集）与<strong>非主属性</strong></td><td>候选码找错后面全错；至少写出 2~3 组闭包推演</td></tr>
+      <tr><td><strong>第 2 步：查 2NF</strong></td><td>找有没有非主属性 Y 被某候选码的<strong>真子集</strong> X' 推出（X'→Y）</td><td>有 ⇒ 最高只到 1NF，并指出是哪条部分依赖</td></tr>
+      <tr><td><strong>第 3 步：查 3NF</strong></td><td>对每条非平凡 <code>α→β</code> 检查：「α 含码」或「β 里的属性都是主属性」</td><td>存在一条左部非超码且右部含非主属性的依赖 ⇒ 最高只到 2NF</td></tr>
+      <tr><td><strong>第 4 步：查 BCNF</strong></td><td>逐条检查非平凡 <code>α→β</code>：<strong>不看右部是不是主属性</strong>，只看左部 α⁺ 是否等于 U</td><td>存在左部不是超码的非平凡依赖 ⇒ 是 3NF（若第 3 步过）但<strong>不是 BCNF</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>3NF 与 BCNF 的唯一差别</strong>：3NF 给「右边是主属性」开了后门，BCNF 不开。所以下面习题 6 第 6 题会出现「全是主属性 ⇒ 轻松过 3NF，但左边 A 推不全表 ⇒ 过不了 BCNF」。</p>
+
+<h3 id="lossless-decomposition">模式分解：不能只看「拆开了」，还要问「拼得回去吗、约束丢了吗」</h3>
+<p>把关系 R 拆成两张小表 R₁ 和 R₂，评价拆得好不好有两条<strong>互相独立</strong>的标准（P191–196）：</p>
+<ul class="db-points">
+  <li><strong>无损连接性（Lossless Join）</strong>：把拆开的表用自然连接拼回去，元组和原来<strong>一模一样</strong>，既没有凭空多出「假的元组」，也没丢原来的元组。</li>
+  <li><strong>保持函数依赖（Dependency Preservation）</strong>：原来 F 里的依赖，在拆后各小表的依赖上依然能推出来（不需要先把数据拼回大表才能检查约束）。</li>
+</ul>
+<div class="review-table-scroll" role="region" aria-label="无损连接判定规则">
+  <table class="review-figure-table">
+    <thead><tr><th>要点</th><th>判定方法与例子</th></tr></thead>
+    <tbody>
+      <tr><td><strong>两表分解无损判定公式</strong></td><td>把 R 拆成 R₁ 和 R₂，当且仅当下面两条之一成立时<strong>无损连接</strong>：<br>① <code>(R₁ ∩ R₂) → R₁</code> 在 F⁺ 中成立（交集的闭包含 R₁）；或 ② <code>(R₁ ∩ R₂) → R₂</code> 在 F⁺ 中成立（交集的闭包含 R₂）。</td></tr>
+      <tr><td><strong>无损实例</strong></td><td>拆成 <code>SC(Sno,Cno,Grade)</code> 与 <code>SL(Sno,School,Mname)</code>：交集为 <code>Sno</code>，由 <code>Sno→School</code>、<code>School→Mname</code> 得交集闭包含 SL ⇒ <strong>无损</strong>。</td></tr>
+      <tr><td><strong>有损实例（最常见扣分点）</strong></td><td>把 <code>Sno→School, School→Sloc</code> 拆成 <code>R₁(Sno, School)</code> 与 <code>R₂(School, Sloc)</code> 是无损的（交集 School → Sloc）；但如果拆成 <code>R₁(Sno, Sloc)</code> 与 <code>R₂(School, Sloc)</code>：交集 Sloc 推不出 Sno 也推不出 School，自然连接会让不同系的学生交叉配对，<strong>产生多余假元组</strong>。</td></tr>
+      <tr><td><strong>保持依赖与范式的可达性</strong></td><td>达到 <strong>3NF 且保持函数依赖</strong>：一定能做到（合成法）；达到 <strong>3NF 同时无损且保持依赖</strong>：一定能做到；达到 <strong>BCNF</strong>：一般只能保证无损连接，<strong>不一定能保持所有函数依赖</strong>（如 STJ）。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="db-mincover">最小依赖集（最小覆盖）：复习课点名的手算大题</h3>
+<p><strong>为什么要清理冗余依赖？</strong>有些函数依赖能被其它依赖直接推出来，属于「废话」。删干净之后，求候选码和做 3NF 分解都更快。一组依赖 F 要成为最小依赖集（极小函数依赖集），必须<strong>同时</strong>满足定义 6.15 的三个条件（也就是检查清单）：</p>
+<ol class="db-cheat">
+  <li><strong>右部单属性化</strong>：每条依赖右部只含<strong>一个</strong>属性（把 <code>X → YZ</code> 拆成 <code>X → Y</code> 和 <code>X → Z</code>）。</li>
+  <li><strong>无多余函数依赖</strong>：没有任何一条 X→A 能被剩下其它依赖推出来（拿掉它后集合等价）。</li>
+  <li><strong>左部无多余属性</strong>：左部是属性组时（如 AB→C），不能去掉其中任何一个属性而不改变等价性。</li>
 </ol>
-<div class="db-answer">
-  <p><strong>极小化过程（定理 6.3 的证明，P188–189）——三步：</strong></p>
-  <ol>
-    <li><strong>右部拆单</strong>：<code>X → A₁A₂…A_k</code> 拆成 <code>X → A₁</code>、<code>X → A₂</code>、…、<code>X → A_k</code>；</li>
-    <li><strong>去掉多余依赖</strong>：对每个 <code>X → A</code>，令 <code>G = F − {X → A}</code>，若 <code>A ∈ X_G⁺</code> 则删掉；</li>
-    <li><strong>去掉左部多余属性</strong>：对每个 <code>X → A</code>，逐个考查 <code>B_i ∈ X</code>，若 <code>A ∈ (X − B_i)_F⁺</code> 则用 <code>X − B_i</code> 取代 X。</li>
-  </ol>
-  <p><strong>注意</strong>：最小依赖集<strong>不唯一</strong>，与对各函数依赖及 X 各属性的处置顺序有关（P189）。</p>
+<p><strong>定理 6.3 的三步极小化算法（严格按这个顺序手算）</strong>：</p>
+<div class="review-table-scroll" role="region" aria-label="最小依赖集三步算法">
+  <table class="review-figure-table">
+    <thead><tr><th>步骤</th><th>做法</th><th>判据（怎么算「多余」）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>第 1 步：右部拆单</strong></td><td>把每个多属性右部拆成单属性依赖，去重</td><td><code>A→BC</code> 拆成 <code>A→B</code>、<code>A→C</code></td></tr>
+      <tr><td><strong>第 2 步：去多余依赖</strong></td><td>逐条拿出 <code>X→A</code>，把它从当前集合中<strong>暂时移除</strong>，在剩下的集合下算 X 的闭包</td><td>若闭包含 A，说明没有它也能推出 A，<strong>删掉</strong>，再用更新后的集合检查下一条</td></tr>
+      <tr><td><strong>第 3 步：去左部多余属性</strong></td><td>对左部多属性的 <code>XY→A</code>，尝试把左部换成 <code>X</code>，在当前集合下算 X 的闭包</td><td>若闭包含 A，说明 Y 多余，用 <code>X→A</code> 替换原依赖</td></tr>
+    </tbody>
+  </table>
 </div>
 
-<h3 id="schema-decomposition">模式分解的三种等价准则</h3>
-<ul>
-  <li><strong>算法 6.2（合成法）</strong>：保持函数依赖的分解，各模式达到 <strong>3NF</strong>。</li>
-  <li><strong>算法 6.4</strong>：既无损连接又保持函数依赖的分解，各模式达到 <strong>3NF</strong>。</li>
-  <li><strong>算法 6.5（分解法）</strong>：无损连接的分解，各模式达到 <strong>BCNF</strong>。</li>
-  <li><strong>算法 6.6</strong>：含多值依赖时无损连接的分解，各模式达到 <strong>4NF</strong>（P196 图 6.11）。</li>
-</ul>
-
-<article class="db-entry">
-  <h3>例 6-1　求属性闭包判断候选码</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.11 · P187</span></p>
-  <p>已知 <code>R(U, F)</code>，<code>U = {A, B, C, D, E}</code>，<code>F = {AB → C, B → D, C → E, EC → B, AC → B}</code>。求 \((AB)_F^+\)，判断 AB 是否为候选码。</p>
-  <div class="db-answer">
-    <p><strong>解</strong>（用算法 6.1）：</p>
-    <ol>
-      <li>令 \(X^{(0)}=\{A,B\}\)。</li>
-      <li>扫描 F，左部为 {A,B} 子集的依赖有 <code>AB → C</code>、<code>B → D</code>。<br>\(X^{(1)}=\{A,B\}\cup\{C,D\}=\{A,B,C,D\}\)。</li>
-      <li>\(X^{(1)}\ne X^{(0)}\)，继续。左部为 {A,B,C,D} 子集的依赖又得到 <code>C → E</code>、<code>AC → B</code>。<br>\(X^{(2)}=\{A,B,C,D\}\cup\{E\}=\{A,B,C,D,E\}\)。</li>
-      <li>\(X^{(2)}=U\)，算法终止，\((AB)_F^+=ABCDE\)。</li>
-    </ol>
-    <p><strong>结论</strong>：\(AB^+=U\)，AB 是超码；验证极小性——去掉 A 得 \(B^+=\{B,D\}\ne U\)，去掉 B 得 \(A^+=\{A\}\ne U\)，故 <strong>AB 是候选码</strong>。</p>
-    <p><strong>补充</strong>：本题中 <strong>AC 也是候选码</strong>（<code>AC → B</code> 得 B，<code>C → E</code> 得 E，<code>B → D</code> 得 D）。故 R 的候选码为 AB、AC，主属性 A、B、C，非主属性 D、E。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-2　给函数依赖求所有候选码、主属性、非主属性</h3>
-  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 12:35</span><span><strong>出处</strong> 习题 6 第 4 题 · P197</span></p>
-  <p>给定 <code>R(U, F)</code>，<code>U = (A, B, C, D, E)</code>，<code>F = {B → D, DE → C, EC → B}</code>，列出 R 中所有的码，并给出主属性、非主属性。</p>
-  <div class="db-answer">
-    <p><strong>解</strong>：</p>
-    <ol>
-      <li><strong>看属性分布</strong>：<code>A</code> 不出现在任何依赖的左部也不出现在右部，因此 <strong>A 必须属于每一个候选码</strong>。</li>
-      <li><strong>求单属性闭包</strong>：\(B^+=\{B,D\}\)，\(C^+=\{C\}\)，\(D^+=\{D\}\)，\(E^+=\{E\}\)，\(A^+=\{A\}\)——都不是码。</li>
-      <li><strong>尝试含 A 的三属性组合</strong>：
-        <ul>
-          <li>\(\{A,B,E\}\)：<code>B → D</code> 得 D；<code>DE → C</code> 得 C。<br>极小性：去 A → \(BE^+=\{B,E,D,C\}\ne U\)；去 B → \(AE^+=\{A,E\}\ne U\)；去 E → \(AB^+=\{A,B,D\}\ne U\)。✓ <strong>候选码</strong></li>
-          <li>\(\{A,C,E\}\)：<code>EC → B</code> 得 B；<code>B → D</code> 得 D。<br>极小性：去 A → \(CE^+=\{C,E,B,D\}\ne U\)；去 C → \(AE^+=\{A,E\}\ne U\)；去 E → \(AC^+=\{A,C\}\ne U\)。✓ <strong>候选码</strong></li>
-          <li>\(\{A,D,E\}\)：<code>DE → C</code> 得 C；<code>EC → B</code> 得 B。<br>极小性：去 A → \(DE^+=\{D,E,C,B\}\ne U\)；去 D → \(AE^+=\{A,E\}\ne U\)；去 E → \(AD^+=\{A,D\}\ne U\)。✓ <strong>候选码</strong></li>
-        </ul>
-      </li>
-      <li><strong>排除超集</strong>：其他能推出 U 的组合（如 ABCE、ABDE、ACDE）都是上述候选码的超集，不是候选码。</li>
-    </ol>
-    <p><strong>结论</strong>：R 的<strong>所有候选码</strong>为 <mark class="review-highlight">{A, B, E}</mark>、<mark class="review-highlight">{A, C, E}</mark>、<mark class="review-highlight">{A, D, E}</mark>。</p>
-    <p><strong>主属性</strong>：A、B、C、D、E（全部属性都出现在某个候选码中）；<strong>非主属性</strong>：<strong>无</strong>。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-3　求最小依赖集</h3>
-  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 12:35–13:13</span><span><strong>出处</strong> 例 6.13 · P189</span></p>
-  <p>求 <code>F = {A → B, B → A, B → C, A → C, C → A}</code> 的最小依赖集。</p>
-  <div class="db-answer">
-    <p><strong>解</strong>（按定理 6.3 的三步）：</p>
-    <ol>
-      <li><strong>右部拆单</strong>：F 中每个依赖的右部已是单属性，无需处理。</li>
-      <li><strong>去掉多余依赖</strong>：逐个检查
-        <ul>
-          <li><code>A → B</code>：<code>F' = {B→A, B→C, A→C, C→A}</code>，\(A^+=\{A,C\}\) 不含 B → <strong>不能删</strong>。</li>
-          <li><code>B → A</code>：<code>F' = {A→B, B→C, A→C, C→A}</code>，\(B^+=\{B,C,A\}\) 含 A → <strong>可删</strong>。</li>
-          <li><code>B → C</code>：<code>F' = {A→B, B→A, A→C, C→A}</code>，\(B^+=\{B,A,C\}\) 含 C → <strong>可删</strong>。</li>
-          <li><code>A → C</code>：<code>F' = {A→B, B→A, B→C, C→A}</code>，\(A^+=\{A,B,C\}\) 含 C → <strong>可删</strong>。</li>
-          <li><code>C → A</code>：<code>F' = {A→B, B→A, B→C, A→C}</code>，\(C^+=\{C\}\) 不含 A → <strong>不能删</strong>。</li>
-        </ul>
-        处理后得到 <code>{A → B, B → A, B → C, C → A}</code>，再复查一次：<code>B → C</code> 在此集合下 \(B^+=\{B,A,C\}\) 含 C → 仍可删。<br>最终得到 <strong>\(F_{m1}=\{A\to B,\ B\to C,\ C\to A\}\)</strong>。
-      </li>
-      <li><strong>去掉左部多余属性</strong>：\(F_{m1}\) 中左部都是单属性，无需处理。</li>
-    </ol>
-    <p><strong>另一组解</strong>（不同处理顺序）：\(F_{m2}=\{A\to B,\ B\to A,\ A\to C,\ C\to A\}\)。</p>
-    <p><strong>结论</strong>：两组都与 F 等价，且都是最小覆盖——<u class="review-rule">最小依赖集不唯一</u>，与处理顺序有关。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-4　判断给定 F 是否为最小覆盖</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.12 · P188</span></p>
-  <p><code>Student(U, F)</code>，<code>U = {Sno, School, Mname, Cno, Grade}</code>，<code>F = {Sno → School, School → Mname, (Sno, Cno) → Grade}</code>。</p>
-  <div class="db-answer">
-    <p><strong>解</strong>：按定义 6.15 逐条验证——① 右部均为单属性 ✓；② 去掉任一依赖后右部属性都无法由其余推出（<code>School</code>、<code>Mname</code>、<code>Grade</code> 各只出现在一处右部）→ 都不能去 ✓；③ <code>(Sno, Cno) → Grade</code> 的左部：\(Sno^+=\{Sno,School,Mname\}\) 不含 Grade，\(Cno^+=\{Cno\}\) 不含 Grade → 左部不含多余属性 ✓。</p>
-    <p><strong>结论</strong>：<strong>F 是最小覆盖</strong>。</p>
-    <p><strong>对比</strong>：若 <code>F' = {Sno → School, Sno → Mname, School → Mname, (Sno, Cno) → Grade, (Sno, School) → School}</code>，则 F' <strong>不是</strong>最小覆盖——<code>Sno → Mname</code> 多余（由 <code>Sno → School</code>、<code>School → Mname</code> 可推出），<code>(Sno, School) → School</code> 是平凡依赖也多余。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-5　候选码与范式判断三连问</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>录音时间</strong> 11:43</span><span><strong>出处</strong> 习题 6 第 6 题 · P197</span></p>
-  <p><code>R(U, F)</code>，<code>U = (A, B, C, D, E)</code>：</p>
-
-  <h4>① 若 A 是候选码，且有 BC → DE，什么条件下 R 属于 BCNF？</h4>
-  <div class="db-answer">
-    <p><strong>答</strong>：BCNF 要求每个决定因素都含码。A 已是候选码，所以只需检查 <code>BC → DE</code>——要求 <strong>BC 必须是超码</strong>（\(BC^+=U\)）。由于 A 是候选码，只要 <strong>A ⊆ BC</strong>（即 BC 形如 <code>AB…</code> 或 <code>AC…</code>），BC 就含码，此时 R ∈ BCNF。</p>
-  </div>
-
-  <h4>② 若 F = {A → B, BC → D, DE → A}，列出 R 的所有码</h4>
-  <div class="db-answer">
-    <p><strong>解</strong>：先求闭包——\(A^+=\{A,B\}\)，\(BC^+=\{B,C,D\}\)，\(DE^+=\{D,E,A,B\}\)；两两组合 \(AC^+=\{A,C,B\}\)、\(CD^+=\{C,D\}\)、\(BE^+=\{B,E\}\)、\(CE^+=\{C,E\}\) 均 ≠ U。</p>
-    <p>三属性组合：</p>
-    <ul>
-      <li>\(\{A,C,E\}\)：<code>A→B</code> 得 B，<code>BC→D</code> 得 D → ACE⁺ = ABCDE ✓；去任一属性后闭包均 ≠ U → <strong>候选码</strong>。</li>
-      <li>\(\{B,C,E\}\)：<code>BC→D</code> 得 D，<code>DE→A</code> 得 A → BCE⁺ = ABCDE ✓；极小性验证通过 → <strong>候选码</strong>。</li>
-      <li>\(\{C,D,E\}\)：<code>DE→A</code> 得 A，<code>A→B</code> 得 B → CDE⁺ = ABCDE ✓；极小性验证通过 → <strong>候选码</strong>。</li>
-    </ul>
-    <p><strong>结论</strong>：R 的所有候选码为 <mark class="review-highlight">{A, C, E}</mark>、<mark class="review-highlight">{B, C, E}</mark>、<mark class="review-highlight">{C, D, E}</mark>。</p>
-  </div>
-
-  <h4>③ 承上，R 属于 3NF 还是 BCNF？</h4>
-  <div class="db-answer">
-    <p><strong>解</strong>：候选码为 ACE、BCE、CDE，主属性为 A、B、C、D、E，<strong>非主属性为空</strong>。</p>
-    <ul>
-      <li><strong>3NF</strong>：3NF 约束的是「非主属性对码的传递 / 部分依赖」。本题<strong>没有非主属性</strong>，该条件不可能被违反，因此 <strong>R ∈ 3NF</strong>。</li>
-      <li><strong>BCNF</strong>：检查三条依赖的决定因素——<code>A → B</code>：\(A^+=\{A,B\}\ne U\)；<code>BC → D</code>：\(BC^+=\{B,C,D\}\ne U\)；<code>DE → A</code>：\(DE^+=\{D,E,A,B\}\ne U\)。三条的决定因素<strong>都不是超码</strong>，故 <strong>R ∉ BCNF</strong>。</li>
-    </ul>
-    <p><strong>结论</strong>：R <strong>属于 3NF，不属于 BCNF</strong>——这是「3NF 但非 BCNF」的典型例子，与例 6.8 的 STJ 同类。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-6　2NF 反例：S-L-C 属于第几范式</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.4 · P177–179</span></p>
-  <p><code>S-L-C(Sno, School, Sloc, Cno, Grade)</code>，码为 <code>(Sno, Cno)</code>，<code>F = {Sno → School, Sno → Sloc, School → Sloc, (Sno, Cno) → Grade}</code>。</p>
-  <div class="db-answer">
-    <p><strong>解</strong>：主属性 Sno、Cno；非主属性 School、Sloc、Grade。<code>Grade</code> <strong>完全</strong>函数依赖于码 ✓；<code>School</code>、<code>Sloc</code> <strong>部分</strong>函数依赖于码（<code>Sno ⊂ (Sno, Cno)</code> 且 <code>Sno → School</code>）✗。因此 <strong>S-L-C ∉ 2NF，只属于 1NF</strong>。</p>
-    <p><strong>三类异常</strong>：① <strong>插入异常</strong>——新生 S7 未选课时无法插入（码的一部分 Cno 为空）；② <strong>删除异常</strong>——S4 只选 C3，退选后整条元组被删，S4 的固有信息随之丢失；③ <strong>修改复杂</strong>——学生转院时 School、Sloc 必须同步修改，选了 k 门课就要改 k 个元组。</p>
-    <p><strong>分解</strong>：先分解为 <code>SC(Sno, Cno, Grade)</code> 与 <code>S-L(Sno, School, Sloc)</code>（均达 2NF）；<code>S-L</code> 中 <code>Sloc</code> 传递依赖于 <code>Sno</code>，故 <strong>S-L ∉ 3NF</strong>，再分解为 <code>S-SS(Sno, School)</code> 与 <code>S-SL(School, Sloc)</code> 即达 <strong>3NF</strong>。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-7　3NF 但不是 BCNF：STJ</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.8 · P180</span></p>
-  <p><code>STJ(S, T, J)</code>，S 学生、T 教师、J 课程。<code>F = {(S,J) → T, (S,T) → J, T → J}</code>。</p>
-  <div class="db-answer">
-    <p><strong>解</strong>：候选码为 <code>(S, J)</code> 与 <code>(S, T)</code>（两者相交），主属性 S、T、J，<strong>没有非主属性</strong>。</p>
-    <ul>
-      <li><strong>3NF</strong>：只约束非主属性对码的传递 / 部分依赖；本题没有非主属性，故 <strong>STJ ∈ 3NF</strong>。</li>
-      <li><strong>BCNF</strong>：<code>T → J</code> 中 T 是决定因素，但 \(T^+=\{T,J\}\ne U\)，T 不是码 ✗，故 <strong>STJ ∉ BCNF</strong>。</li>
-    </ul>
-    <p><strong>分解</strong>：<code>ST(S, T)</code> 与 <code>TJ(T, J)</code>，两者都是 BCNF。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-8　举出三个多值依赖的实例</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 习题 6 第 5 题 · P197（答案见例 6.9、例 6.10 · P180–182）</span></p>
-  <ol class="db-points">
-    <li><strong>课程—教师—参考书</strong>（例 6.9）：<code>Teaching(C, T, B)</code>，一门课程由多个教师讲授、使用同一套参考书。给定课程 C，教师集合与参考书集合相互独立，故 <code>C →→ T</code> 且 <code>C →→ B</code>。例如「物理」由李勇、王军讲授，参考书有《普通物理学》《光学原理》《物理习题集》，增加教师周英时必须同时插入<strong>三个</strong>元组。</li>
-    <li><strong>仓库—保管员—商品</strong>（例 6.10）：<code>WSC(W, S, C)</code>，每个仓库有若干保管员和若干商品，每个保管员保管所在仓库的<strong>所有</strong>商品。保管员与商品在给定仓库下构成<strong>完全二分图</strong>，故 <code>W →→ S</code> 且 <code>W →→ C</code>。</li>
-    <li><strong>学生—课程—社团</strong>（自拟）：<code>SCC(Sno, Cno, Club)</code>，一个学生可选多门课程、也可参加多个社团，课程与社团之间没有联系。给定学号，课程集合与社团集合相互独立，故 <code>Sno →→ Cno</code> 且 <code>Sno →→ Club</code>。</li>
-  </ol>
-  <div class="db-answer">
-    <p><strong>共同特征</strong>：两个属性组彼此独立，但都与同一个属性有关；把它们放在一个关系里会造成大量冗余和增删改不便。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-9　证明 BCNF ⊂ 3NF ⊂ 2NF</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>录音时间</strong> 11:16</span><span><strong>出处</strong> 习题 6 第 8 题 · P197</span></p>
-  <div class="db-answer">
-    <p><strong>证明 ①：R ∈ BCNF ⟹ R ∈ 3NF，反之不成立。</strong></p>
-    <p>设 R ∈ BCNF。若 R ∉ 3NF，则存在码 X、属性组 Y、非主属性 Z（Y ⊄ Z），使 <code>X → Y</code>、<code>Y → Z</code> 成立，且 Y ⊄ X。</p>
-    <p>考虑 <code>Y → Z</code>：Z 是非主属性，所以 <strong>Y 不是超码</strong>（否则 Z 会包含在码中而成为主属性）；又 Z ⊄ Y，故 <code>Y → Z</code> 是<strong>非平凡</strong>函数依赖。于是存在非平凡函数依赖 <code>Y → Z</code>，其决定因素 Y <strong>不含码</strong>，与 R ∈ BCNF 矛盾。所以 R ∈ 3NF。</p>
-    <p><strong>反之不成立</strong>：例 6.8 的 <code>STJ ∈ 3NF</code> 但 <code>STJ ∉ BCNF</code>（<code>T → J</code>，T 不是码）；习题 6 第 6 题③ 同理。</p>
-    <p><strong>证明 ②：R ∈ 3NF ⟹ R ∈ 2NF。</strong></p>
-    <p>设 R ∈ 3NF 且 R ∈ 1NF。若 R ∉ 2NF，则存在候选码 X、非主属性 Z 及 X 的真子集 X′，使 <code>X′ → Z</code>。令 Y = X′，由自反律 <code>X → X′</code>（因为 X′ ⊂ X），又 <code>X′ → Z</code>，且 Z ⊄ X′（Z 是非主属性，而 X′ 由主属性构成）。这正是 3NF 定义所禁止的情形，与 R ∈ 3NF 矛盾。所以 R ∈ 2NF。</p>
-  </div>
-</article>
-
-<article class="db-entry">
-  <h3>例 6-10　4NF 反例：WSC 属于第几范式</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.10 · P181–184</span></p>
-  <p><code>WSC(W, S, C)</code>，W 仓库、S 保管员、C 商品。每个仓库有若干保管员和若干商品，每个保管员保管所在仓库的<strong>所有</strong>商品。</p>
-  <div class="db-answer">
-    <p><strong>解</strong>：<code>WSC</code> 的码是 <code>(W, S, C)</code>，即<strong>全码</strong>，故 <code>WSC ∈ BCNF</code>。</p>
-    <p>语义上有 <code>W →→ S</code> 且 <code>W →→ C</code>（保管员与商品在给定仓库下是完全二分图），都是<strong>非平凡多值依赖</strong>，而 W 不是码，因此 <strong>WSC ∉ 4NF</strong>。</p>
-    <p><strong>冗余</strong>：仓库 W₁ 有 n 个保管员、m 件商品，则 W₁ 的元组数必为 <strong>m × n</strong>，每个保管员重复存储 m 次、每种商品重复存储 n 次。</p>
-    <p><strong>分解</strong>：投影分解为 <code>WS(W, S)</code> 与 <code>WC(W, C)</code>，两者都达到 <strong>4NF</strong>。</p>
-  </div>
-</article>
-
-<div class="quiz-container" data-correct="2" data-explain="最小依赖集三条件：① 右部仅含一个属性；② 不存在多余的函数依赖（去掉后仍等价）；③ 左部不含多余属性（无真子集可推出右部）。最小依赖集不唯一，与处理顺序有关。">
-  <p class="quiz-q">12　关于函数依赖集 F 的最小依赖集，下列说法<strong>错误</strong>的是？</p>
-  <div class="quiz-options">
-    <label><input type="radio" name="db-q12" value="0" />任一函数依赖的右部仅含一个属性</label>
-    <label><input type="radio" name="db-q12" value="1" />左部不能有可推出右部的真子集</label>
-    <label><input type="radio" name="db-q12" value="2" />最小依赖集是唯一的</label>
-    <label><input type="radio" name="db-q12" value="3" />不能存在可由其余依赖推出的多余依赖</label>
-  </div>
-  <button class="quiz-btn" type="button">检查答案</button>
-  <div class="quiz-result" role="status"></div>
-</div>
-
-<div class="quiz-container" data-correct="1" data-explain="BCNF 的判定标准是「每一个决定因素都包含码」。STJ 中 T → J 的 T 不是码，故 STJ ∈ 3NF（无非主属性）但 ∉ BCNF。这正是录音所说「考察一个证明」所对应的习题 6 第 8 题的反例。">
-  <p class="quiz-q">13　关系模式 <code>STJ(S, T, J)</code>，<code>F = {(S,J)→T, (S,T)→J, T→J}</code>，则 STJ 属于？</p>
-  <div class="quiz-options">
-    <label><input type="radio" name="db-q13" value="0" />BCNF</label>
-    <label><input type="radio" name="db-q13" value="1" />3NF 但不属于 BCNF</label>
-    <label><input type="radio" name="db-q13" value="2" />2NF 但不属于 3NF</label>
-    <label><input type="radio" name="db-q13" value="3" />只属于 1NF</label>
-  </div>
-  <button class="quiz-btn" type="button">检查答案</button>
-  <div class="quiz-result" role="status"></div>
-</div>
-
-<div class="quiz-container" data-correct="0" data-explain="4NF 要求对每个非平凡多值依赖 X→→Y，X 都含有码。WSC 的码是全码 (W,S,C)，而 W→→S 与 W→→C 是非平凡多值依赖且 W 不是码，故 WSC ∈ BCNF 但 ∉ 4NF。分解为 WS(W,S) 与 WC(W,C) 后可达 4NF。">
-  <p class="quiz-q">14　关系模式 <code>WSC(W, S, C)</code> 的码是全码 <code>(W, S, C)</code>，且有 <code>W →→ S</code>、<code>W →→ C</code>，则 WSC 最高属于？</p>
-  <div class="quiz-options">
-    <label><input type="radio" name="db-q14" value="0" />BCNF（但不属于 4NF）</label>
-    <label><input type="radio" name="db-q14" value="1" />4NF</label>
-    <label><input type="radio" name="db-q14" value="2" />3NF</label>
-    <label><input type="radio" name="db-q14" value="3" />2NF</label>
-  </div>
-  <button class="quiz-btn" type="button">检查答案</button>
-  <div class="quiz-result" role="status"></div>
-</div>
 <!-- REPLAY_TOPICS:theory -->
+
+<article class="db-entry">
+  <h3>例 6-1【补充直觉题】用闭包找全部候选码：为什么「算闭包」比瞎猜快得多</h3>
+  <p class="db-meta"><span class="db-tag db-tag--new">自创题</span><span><strong>配套</strong> 可在上方闭包实验室自定义输入 F 验证</span></p>
+  <p>已知 <code>R(A,B,C,D,E)</code> 上函数依赖集 <code>F = { A → BC, CD → E, E → A }</code>。求 R 的全部候选码、主属性和非主属性。</p>
+  <div class="db-answer">
+    <ol>
+      <li><strong>找必属属性</strong>：所有字母都在某些依赖右部出现过，没有「必定自带」的属性。</li>
+      <li><strong>算单属性闭包</strong>：<code>A⁺ = {A,B,C}</code>，<code>B⁺={B}</code>，<code>C⁺={C}</code>，<code>D⁺={D}</code>，<code>E⁺={A,B,C,E}</code>——<strong>没有一个单属性闭包等于全属性集 U</strong>，所以不存在单属性候选码。</li>
+      <li><strong>找二属性闭包达到 U 的组合</strong>：
+        <ul>
+          <li><code>AD⁺</code>：A→BC 得 B、C，此时手上有 C、D？没有 D 在右部新给？D 自带！C 和 D 都在，触发 <code>CD→E</code> 得 E！⇒ 一轮全齐 <code>{A,B,C,D,E}=U</code>。去掉 A 剩 <code>D⁺={D}</code>，去掉 D 剩 <code>A⁺={A,B,C}</code> 都不是 U ⇒ <strong>AD 是候选码</strong>。</li>
+          <li><code>CD⁺</code>：CD→E 得 E；E→A 得 A；A→BC 又得 B ⇒ 闭包为 U。C⁺={C}、D⁺={D} 都不是 U ⇒ <strong>CD 是候选码</strong>。</li>
+          <li><code>DE⁺</code>：E→A 得 A；A→BC 得 B、C ⇒ 闭包为 U。D⁺={D}、E⁺={A,B,C,E} 都不是 U ⇒ <strong>DE 是候选码</strong>。</li>
+        </ul>
+      </li>
+      <li>其余能推出 U 的集合（如 ACD、ABDE 等）都是上述三个候选码的超集，不是极小码。</li>
+    </ol>
+    <p><strong>结论</strong>：候选码为 <strong>{A,D}、{C,D}、{D,E}</strong>（即 AD、CD、DE）；主属性并集为 <strong>{A, C, D, E}</strong>，唯一的<strong>非主属性是 B</strong>。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-2【课本原题 · 例 6.11】手算属性闭包并判断候选码</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.11 · P187</span></p>
+  <p>已知 <code>R(U, F)</code>，<code>U = {A, B, C, D, E}</code>，<code>F = {AB → C, B → D, C → E, EC → B, AC → B}</code>。求 <code>(AB)_F⁺</code>，判断 AB 是否为候选码。</p>
+  <div class="db-answer">
+    <ol>
+      <li><code>X⁽⁰⁾ = {A, B}</code>。</li>
+      <li>第 1 轮：左部是 {A,B} 子集的依赖有 <code>AB→C</code> 和 <code>B→D</code>，放进篮子得 <code>X⁽¹⁾ = {A,B,C,D}</code>。</li>
+      <li>第 2 轮：新增左部为 {A,B,C,D} 子集的 <code>C→E</code>、<code>AC→B</code>，得 <code>X⁽²⁾ = {A,B,C,D,E} = U</code>，终止。</li>
+      <li><strong>极小性验证</strong>：去掉 A 后 <code>B⁺ = {B, D}</code> ≠ U；去掉 B 后 <code>A⁺ = {A}</code> ≠ U ⇒ <strong>AB 是候选码</strong>。</li>
+      <li><strong>顺便找出另一候选码</strong>：试 <code>AC</code>：AC→B 得 B，B→D 得 D，C→E 得 E ⇒ <code>AC⁺ = U</code>，且 A⁺={A}、C⁺={C,E} 都不是 U ⇒ <strong>AC 也是候选码</strong>。全部候选码为 AB 和 AC，主属性 {A,B,C}，非主属性 {D,E}。</li>
+    </ol>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-3【录音原题 · 课本习题 6 第 4 题】给函数依赖求所有候选码</h3>
+  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>出处</strong> 习题 6 第 4 题 · P197（已脚本验算）</span></p>
+  <p>给定 <code>R(U, F)</code>，<code>U = (A, B, C, D, E)</code>，<code>F = { B → D, DE → C, EC → B }</code>。列出 R 中所有的码，并给出主属性、非主属性。</p>
+  <div class="db-answer">
+    <ol>
+      <li><strong>找必属属性</strong>：A 不在任何依赖的右部出现，所以候选码<strong>必须自带 A</strong>。</li>
+      <li><strong>看 B、C、D、E 怎样互相补齐</strong>：给定 E 后，任意从 {B, C, D} 中再取一个属性就能全部推出来：
+        <ul>
+          <li>取 B（得 B、E）：B→D 得 D；有了 D 和 E，DE→C 得 C ⇒ 闭包为 U。</li>
+          <li>取 C（得 C、E）：EC→B 得 B；B→D 得 D ⇒ 闭包为 U。</li>
+          <li>取 D（得 D、E）：DE→C 得 C；EC→B 得 B ⇒ 闭包为 U。</li>
+        </ul>
+      </li>
+      <li><strong>极小性验证</strong>：
+        <ul>
+          <li><code>ABE</code>：去 A→BE⁺={B,D,C,E}≠U；去 B→AE⁺={A,E}≠U；去 E→AB⁺={A,B,D}≠U ⇒ 极小。</li>
+          <li><code>ACE</code>：去 A→CE⁺={C,B,D,E}≠U（无 A）；去 C→AE⁺≠U；去 E→AC⁺={A,C}≠U ⇒ 极小。</li>
+          <li><code>ADE</code>：去 A→DE⁺={D,C,E,B}≠U（无 A）；去 D→AE⁺≠U；去 E→AD⁺≠U ⇒ 极小。</li>
+        </ul>
+      </li>
+      <li>若不带 E，仅 A 加 {B,C,D} 的组合（如 ABD 闭包只有 ABD，缺 C、E）无法闭合，所以无其它候选码。</li>
+    </ol>
+    <p><strong>结论</strong>：所有候选码为 <strong>{A,B,E}、{A,C,E}、{A,D,E}</strong>；主属性为 <strong>A、B、C、D、E</strong>，<strong>非主属性为空（无）</strong>。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-4【录音原题 · 三步完整演算】右部拆单、去多余依赖、去左部冗余求最小依赖集</h3>
+  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>配套</strong> 教材定理 6.3 · P189（全子集闭包已脚本验证等价）</span></p>
+  <p>求函数依赖集 <code>F = { C → B, A → C, AC → BD, BC → D }</code> 的最小依赖集。</p>
+  <div class="db-answer">
+    <p><strong>第 1 步：右部拆单。</strong>只有 <code>AC → BD</code> 的右部有两个属性，拆成两条：</p>
+    <pre><code>F₁ = { C → B, A → C, AC → B, AC → D, BC → D }</code></pre>
+    <p><strong>第 2 步：去多余函数依赖</strong>（按顺序逐条拿掉检查，删掉后后续闭包要在<strong>剩余集合</strong>里算）：</p>
+    <ol>
+      <li>查 <code>C → B</code>：剩余集合下 C⁺ = {C}，不含 B ⇒ <strong>保留</strong>。</li>
+      <li>查 <code>A → C</code>：剩余集合下 A⁺ = {A}，不含 C ⇒ <strong>保留</strong>。</li>
+      <li>查 <code>AC → B</code>：剩余集合 {C→B, A→C, AC→D, BC→D} 下，由 A→C 得 C，再由 C→B 得 B，故 AC 闭包含 B ⇒ <strong>删掉 AC→B</strong>。</li>
+      <li>查 <code>AC → D</code>：在<strong>已删掉 AC→B</strong> 后的集合 {C→B, A→C, BC→D} 下，A→C 得 C，C→B 得 B，凑出 BC 后由 <code>BC→D</code> 得 D！闭包含 D ⇒ <strong>删掉 AC→D</strong>。</li>
+      <li>查 <code>BC → D</code>：剩余集合只有 {C→B, A→C}，BC 的闭包只有 {B,C} 不含 D ⇒ <strong>保留</strong>。</li>
+    </ol>
+    <p>第 2 步结束后集合为 <code>{ C → B, A → C, BC → D }</code>。</p>
+    <p><strong>第 3 步：去左部多余属性。</strong>只剩 <code>BC → D</code> 左部是双属性。尝试去掉 B 换成 C，在当前集合下算 C 的闭包：由 <code>C→B</code> 得到 B，手上有了 B 和 C，立即触发 <code>BC→D</code> 得 D ⇒ <code>C⁺ = {B,C,D}</code> 含 D！说明 B 是多余属性，用 <code>C → D</code> 替换 <code>BC → D</code>。</p>
+    <p><strong>最终答案</strong>：<code>F<sub>m</sub> = { C → B, A → C, C → D }</code>（也可以写成 { A→C, C→B, C→D }，与左边顺序无关）。</p>
+    <p><strong>等价性自检</strong>：在原 F 下 A⁺ = {A,B,C,D}、C⁺ = {B,C,D}；在新 F<sub>m</sub> 下 A→C→B 和 C→D 同样得到 A⁺={A,B,C,D}、C⁺={B,C,D}，完全等价。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-5【录音原题 · 课本例 6.13】最小依赖集结果不唯一</h3>
+  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>出处</strong> 教材例 6.13 · P189（已用所有排列顺序脚本验证）</span></p>
+  <p>求 <code>F = { A → B, B → A, B → C, A → C, C → A }</code> 的最小依赖集。</p>
+  <div class="db-answer">
+    <p>右部均已单属性，直接做第 2 步（去掉多余依赖）和第 3 步（左部已全为单属性，无需处理）。按列表顺序逐个检查：</p>
+    <ol>
+      <li>查 <code>A→B</code>：拿掉它后其余 {B→A, B→C, A→C, C→A} 下 A⁺ = {A,C} 不含 B ⇒ <strong>保留 A→B</strong>。</li>
+      <li>查 <code>B→A</code>：拿掉后由 B→C 得 C，再由 C→A 得 A ⇒ B⁺ = {B,C,A} 含 A ⇒ <strong>删掉 B→A</strong>。</li>
+      <li>查 <code>B→C</code>：在当前已删掉 B→A 的集合 {A→B, B→C, A→C, C→A} 下，B⁺ 仅有 B ⇒ <strong>保留 B→C</strong>。</li>
+      <li>查 <code>A→C</code>：在当前集合 {A→B, B→C, A→C, C→A} 下拿掉它，A→B→C 依然得到 C ⇒ A⁺ = {A,B,C} 含 C ⇒ <strong>删掉 A→C</strong>。</li>
+      <li>查 <code>C→A</code>：剩下 {A→B, B→C} 下 C⁺ = {C} 不含 A ⇒ <strong>保留 C→A</strong>。</li>
+    </ol>
+    <p><strong>最小依赖集之一</strong>：<code>F<sub>m1</sub> = { A → B, B → C, C → A }</code>（一个干净的三角循环）。</p>
+    <p><strong>若换处理顺序会得到不同结果</strong>：例如先尝试删 <code>A→C</code> 保留 <code>B→C</code>，再处理其他项，经程序枚举所有 120 种删除顺序验证，另一种合法最小覆盖是 <code>{ A→B, A→C, B→A, C→A }</code>（A↔B 互推 + A→C、C→A）。</p>
+    <p><strong>考试加分句</strong>：写完答案后补一句「最小依赖集一般不唯一，以上是一组最小依赖集」，避免和标准答案顺序不同时被判错。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-6【课本原题 · 例 6.12】判断 F 是否为最小覆盖</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.12 · P188</span></p>
+  <p>已知学生选课依赖集 <code>F = { Sno → School, School → Mname, (Sno, Cno) → Grade }</code>，判断 F 是否为最小覆盖。</p>
+  <div class="db-answer">
+    <ul>
+      <li><strong>条件①</strong>：三个右部 School、Mname、Grade 都是单属性 ✓</li>
+      <li><strong>条件②</strong>：School 只在第 1 条右部，Mname 只在第 2 条右部，Grade 只在第 3 条右部；分别拿掉任意一条都使对应属性再也推不出来，无多余依赖 ✓</li>
+      <li><strong>条件③</strong>：唯一双属性左部是 (Sno, Cno)→Grade。只留 Sno 时 <code>Sno⁺ = {Sno, School, Mname}</code> 不含 Grade；只留 Cno 时 <code>Cno⁺ = {Cno}</code> 也不含 Grade，两个属性缺一不可 ✓</li>
+    </ul>
+    <p><strong>结论</strong>：F 是极小函数依赖集（最小覆盖）。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-7【课本原题 · 习题 6 第 6 题】3NF 但不是 BCNF 的经典候选码题</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 习题 6 第 6 题 · P197</span></p>
+  <p>设 <code>U = (A, B, C, D, E)</code>，<code>F = { A → B, BC → D, DE → A }</code>。① 若 A 是候选码，且有 BC→DE 时什么条件下 R 属于 BCNF？② 在 F={A→B, BC→D, DE→A} 下求 R 的所有码，并判断属于 3NF 还是 BCNF。</p>
+  <div class="db-answer">
+    <p><strong>①</strong>：BCNF 要求每个非平凡依赖的决定因素含码。已知 A 是候选码，只要 <code>BC</code> 的左部包含 A（即 BC 中含 A，BC⁺=U，BC 成为超码），此时 BC→DE 就不违反 BCNF（其它由 A 决定的依赖因 A 本身是码也合规）。准确答法：<strong>当且仅当 BC 的闭包等于 U（即 BC⁺=U，BC 为超码）时满足该依赖要求</strong>。注意：若 BC 不含 A 且 BC⁺≠U，则即使 A 是候选码，BC→DE 仍违反 BCNF。</p>
+    <p><strong>②</strong>：算闭包得三组三属性候选码：</p>
+    <ul>
+      <li><code>ACE⁺</code>：A→B 得 B；BC→D 得 D ⇒ U。去 A 剩 CE⁺={C,E}，去 C 剩 AE⁺={A,B,E}，去 E 剩 AC⁺={A,B,C}，都 ≠ U ⇒ 候选码。</li>
+      <li><code>BCE⁺</code>：BC→D 得 D；DE→A 得 A ⇒ U；极小性同理成立 ⇒ 候选码。</li>
+      <li><code>CDE⁺</code>：DE→A 得 A；A→B 得 B ⇒ U；极小性同理成立 ⇒ 候选码。</li>
+    </ul>
+    <p>候选码为 <strong>ACE、BCE、CDE</strong>，主属性并集为 {A,B,C,D,E}，<strong>没有非主属性</strong>。因此 3NF 条件自动满足（<strong>R ∈ 3NF</strong>）；但 BC→D 的左部 BC⁺={B,C,D} 不含 A、E 不是超码，A→B 与 DE→A 左部也不是超码 ⇒ <strong>R ∉ BCNF</strong>。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-8【课本原题 · 例 6.4】S-L-C 逐次分解：1NF → 2NF → 3NF</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.4 · P177–179</span></p>
+  <p>关系 <code>S-L-C(Sno, School, Sloc, Cno, Grade)</code> 主码为 (Sno, Cno)，F={ Sno→School, Sno→Sloc, School→Sloc, (Sno,Cno)→Grade }。判断范式并分解。</p>
+  <div class="db-answer">
+    <ul>
+      <li><strong>当前只有 1NF</strong>：非主属性 School、Sloc 被主码真子集 Sno 单独决定（部分依赖）。</li>
+      <li><strong>第一次分解到 2NF</strong>：拆为 <code>SC(Sno, Cno, Grade)</code> 与 <code>S-L(Sno, School, Sloc)</code>。</li>
+      <li><strong>第二次分解到 3NF</strong>：<code>S-L</code> 内 Sno→School→Sloc，系主任/系地址传递依赖于学号（Sloc 依赖非主属性 School）⇒ 仍非 3NF；再拆为 <code>S(Sno, School)</code> 与 <code>SL(School, Sloc)</code>，两表均达 3NF。</li>
+    </ul>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-9【课本原题 · 例 6.8】STJ：全主属性的 3NF 为什么不是 BCNF</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.8 · P180</span></p>
+  <p><code>STJ(S, T, J)</code> 中候选码为 (S,J) 和 (S,T)，F={(S,J)→T, (S,T)→J, T→J}，判断范式并分解。</p>
+  <div class="db-answer">
+    <ul>
+      <li>三个属性 S、T、J 都属于某个候选码 ⇒ <strong>全是主属性</strong>，没有非主属性 ⇒ <strong>属于 3NF</strong>。</li>
+      <li>但 <code>T → J</code> 的左部 T 闭包只有 {T,J}，不含 S，不是超码 ⇒ <strong>不属于 BCNF</strong>。</li>
+      <li>分解为 <code>TJ(T, J)</code>（主码 T）与 <code>ST(S, T)</code>（主码 (S,T)），两者均达 BCNF。注意代价：原依赖 (S,J)→T 跨了两个表，不再能单靠单表约束保持。</li>
+    </ul>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-10【课本原题 · 例 6.10 与习题 6 第 5 题】多值依赖与 4NF：为什么 WSC 全码也不是 4NF</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 6.10 P181–184、习题 6 第 5 题 P197</span></p>
+  <p>仓库 WSC(W, S, C)：每个仓库有多名保管员和多种商品，每个保管员负责所在仓库的全部商品。判断范式、解释冗余，并举出另外两个多值依赖实例。</p>
+  <div class="db-answer">
+    <p><strong>数值直观</strong>：仓库 W1 有 2 名保管员、3 种商品，表里必须存 <strong>2×3=6 行</strong>。给 W1 增 1 名新保管员必须<strong>同时插 3 行</strong>，漏插就错；删掉某种商品的全部记录还可能连带删掉某位保管员的信息。</p>
+    <p><strong>概念区分</strong>：W→S 不成立（一个仓库有多个保管员，不是单值依赖），而是<strong>多值依赖</strong> <code>W ↠ S</code> 与 <code>W ↠ C</code>（给定 W，S 集合与 C 集合相互独立取值且完全配对）。</p>
+    <p><strong>范式结论</strong>：WSC 是<strong>全码</strong> (W,S,C)，无非平凡函数依赖能违反 BCNF ⇒ 属于 <strong>BCNF</strong>；但多值依赖 W↠S 的左部 W 不是超码 ⇒ <strong>不属于 4NF</strong>。拆为 <code>WS(W, S)</code> 与 <code>WC(W, C)</code> 后行数降为 2+3 行，两表均达 4NF。</p>
+    <p><strong>另外两个多值依赖实例（习题 6 第 5 题）</strong>：① 课程—教师—参考书 <code>Teaching(C, T, B)</code>：一门课多老师、多参考书，满足 C↠T、C↠B；② 学生—选修课—社团 <code>SAC(Sno, Cno, Club)</code>：学生所选课程与所参加社团互不决定，满足 Sno↠Cno、Sno↠Club。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>例 6-11【录音原题 · 证明题 · 习题 6 第 8 题】证明 4NF ⊂ BCNF ⊂ 3NF ⊂ 2NF 中的 BCNF⊂3NF⊂2NF</h3>
+  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>出处</strong> 习题 6 第 8 题 · P197</span></p>
+  <p>证明：① 若 R ∈ BCNF，则 R ∈ 3NF，反之不然；② 若 R ∈ 3NF，则 R ∈ 2NF。</p>
+  <div class="db-answer">
+    <p><strong>① 反证法</strong>：设 R ∈ BCNF 但 R ∉ 3NF。则存在码 X、非超码属性组 Y 和非主属性 Z，使 X→Y、Y→Z 成立。因为 Z 是非主属性且 Z ⊄ Y，所以 <code>Y → Z</code> 是非平凡函数依赖；而 Y 不含码，这与 R ∈ BCNF（每个非平凡依赖左部都含码）矛盾。故必有 R ∈ 3NF。反之不成立：取例 6-9 的 STJ（属于 3NF，不属于 BCNF）。</p>
+    <p><strong>② 反证法</strong>：设 R ∈ 3NF 但 R ∉ 2NF。则存在候选码 K 的真子集 K'（K' ⊂ K）和非主属性 Z，使 K'→Z。由自反律 K→K'（K'⊂K），且 K↛K'（否则 K' 就能推出 K 乃至全表，与候选码极小矛盾）。于是 K→K'、K'→Z 构成非主属性 Z 对码 K 的<strong>传递依赖</strong>，与 R ∈ 3NF 矛盾。故必有 R ∈ 2NF。反之不成立：取例 6-8 分解第二步前的 S-L（属于 2NF，但 Sloc 经 School 传递依赖于 Sno，不属于 3NF）。</p>
+  </div>
+</article>
+
+<div class="db-intro-lead">
+  <strong>第 6 章考场速记卡</strong>：
+  <ol class="db-cheat">
+    <li><strong>求候选码</strong>：先找「不在右部出现的必属属性」＋ 算闭包（左部全在闭包里就把右部放进闭包）＋ 验证极小性（去掉任一个属性闭包就不再是 U）。</li>
+    <li><strong>最小依赖集</strong>：右部拆单 → 逐条拿走算闭包去多余依赖 → 对复合左部逐属性试探去冗余（答完注明「最小依赖集不唯一」）。</li>
+    <li><strong>判范式顺序</strong>：先求所有候选码与主/非主属性 → 查非主属性部分依赖（2NF）→ 查非主属性传递依赖（3NF）→ 查所有非平凡依赖左部是否含码（BCNF）→ 查多值依赖（4NF）。</li>
+    <li><strong>分解口诀</strong>：拆成两表 R₁、R₂ 无损判定看交集：<code>(R₁∩R₂)⁺</code> 若能推出 R₁ 或 R₂ 就无损。</li>
+  </ol>
+</div>
+
 
 <h2 id="design">第 7 章 · 数据库设计</h2>
 <p>

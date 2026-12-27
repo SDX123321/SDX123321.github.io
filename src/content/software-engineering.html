@@ -1624,67 +1624,88 @@
       <div>
         <h4>Sequence diagram：谁在什么顺序发消息</h4>
         <figure class="se-figure">
-          <svg viewBox="0 0 580 220" role="img" aria-label="时序图示意：学生、注册系统、课程目录">
-            <defs>
-              <marker id="se-seq-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-                <path d="M0,0 L9,4.5 L0,9 z" fill="#174fb8"/>
-              </marker>
-            </defs>
-            <g font-family="Segoe UI, sans-serif" font-size="11" fill="#1d2a44">
-              <rect x="32" y="20" width="112" height="32" rx="5" fill="#e9f0ff" stroke="#174fb8"/>
-              <text x="88" y="41" text-anchor="middle" font-weight="700">Student</text>
-              <line x1="88" y1="52" x2="88" y2="198" stroke="#9bb5e8" stroke-dasharray="5 4"/>
-              <rect x="232" y="20" width="120" height="32" rx="5" fill="#e9f0ff" stroke="#174fb8"/>
-              <text x="292" y="41" text-anchor="middle" font-weight="700">Registration</text>
-              <line x1="292" y1="52" x2="292" y2="198" stroke="#9bb5e8" stroke-dasharray="5 4"/>
-              <rect x="438" y="20" width="112" height="32" rx="5" fill="#e9f0ff" stroke="#174fb8"/>
-              <text x="494" y="41" text-anchor="middle" font-weight="700">Catalog</text>
-              <line x1="494" y1="52" x2="494" y2="198" stroke="#9bb5e8" stroke-dasharray="5 4"/>
-              <line x1="88" y1="86" x2="288" y2="86" stroke="#174fb8" marker-end="url(#se-seq-arrow)"/>
-              <text x="176" y="78" text-anchor="middle">request registration</text>
-              <line x1="292" y1="118" x2="490" y2="118" stroke="#174fb8" marker-end="url(#se-seq-arrow)"/>
-              <text x="390" y="110" text-anchor="middle">check places</text>
-              <line x1="494" y1="150" x2="296" y2="150" stroke="#174fb8" marker-end="url(#se-seq-arrow)" stroke-dasharray="4 3"/>
-              <text x="394" y="142" text-anchor="middle">available / full</text>
-              <line x1="292" y1="184" x2="92" y2="184" stroke="#174fb8" marker-end="url(#se-seq-arrow)" stroke-dasharray="4 3"/>
-              <text x="190" y="176" text-anchor="middle">confirm / reject</text>
-            </g>
-          </svg>
+          <svg viewBox="0 0 860 300" role="img" aria-label="状态机图：Idle 经 start 进入 Running，Running 经 pause 进入 Paused 并经 resume 返回 Running，Running 与 Paused 均可经 stop 进入 Stopped">
+  <defs>
+    <marker id="se-sm-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <g font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="13" fill="currentColor">
+    <!-- Nodes (fill only, no strokes) -->
+    <circle cx="32" cy="135" r="8" fill="#2563eb"/>
+    <rect x="62" y="105" width="128" height="60" rx="30" fill="#e8f0fe"/>
+    <text x="126" y="141" text-anchor="middle" font-weight="700" font-size="14">Idle 空闲</text>
+
+    <rect x="260" y="105" width="140" height="60" rx="30" fill="#e8f0fe"/>
+    <text x="330" y="141" text-anchor="middle" font-weight="700" font-size="14">Running 运行</text>
+
+    <rect x="590" y="32" width="140" height="56" rx="28" fill="#fef4dc"/>
+    <text x="660" y="66" text-anchor="middle" font-weight="700" font-size="14">Paused 暂停</text>
+
+    <rect x="590" y="212" width="140" height="56" rx="28" fill="#f1f3f5"/>
+    <text x="660" y="246" text-anchor="middle" font-weight="700" font-size="14">Stopped 结束</text>
+
+    <!-- Initial -> Idle -->
+    <line x1="40" y1="135" x2="58" y2="135" stroke="#2563eb" stroke-width="2" marker-end="url(#se-sm-arrow)"/>
+
+    <!-- Idle -> Running (start) -->
+    <line x1="190" y1="135" x2="256" y2="135" stroke="#2563eb" stroke-width="2" marker-end="url(#se-sm-arrow)"/>
+    <text x="223" y="123" text-anchor="middle" fill="#1d4ed8" font-weight="600">start</text>
+
+    <!-- Running -> Paused (pause): orthogonal up-right path, label in clear band -->
+    <path d="M400 120 L490 120 L490 60 L586 60" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#se-sm-arrow)"/>
+    <text x="498" y="52" font-size="12" fill="#1d4ed8" font-weight="600">pause</text>
+
+    <!-- Paused -> Running (resume): separate lower orthogonal lane y=90, no overlap with pause -->
+    <path d="M590 84 L474 84 L474 150 L404 150" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#se-sm-arrow)"/>
+    <text x="488" y="80" font-size="12" fill="#0f766e" font-weight="600">resume</text>
+
+    <!-- Running -> Stopped (stop): down-right lane -->
+    <path d="M370 165 L370 240 L586 240" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#se-sm-arrow)"/>
+    <text x="384" y="232" font-size="12" fill="#475569" font-weight="600">stop</text>
+
+    <!-- Paused -> Stopped (terminate): straight down right edge x=760 -->
+    <path d="M730 60 L776 60 L776 240 L734 240" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#se-sm-arrow)"/>
+    <text x="786" y="152" font-size="12" fill="#475569" font-weight="600">stop</text>
+
+    <text x="30" y="290" font-size="12" opacity="0.75">正交折线走线、每条转换线使用独立通道：状态机箭头只表示「事件触发状态迁移」，连线互不交叉、标签不压线。</text>
+  </g>
+</svg>
           <figcaption>消息按时间从上到下排列；返回消息用虚线。</figcaption>
         </figure>
       </div>
       <div>
         <h4>State diagram：一个对象如何改变状态</h4>
         <figure class="se-figure">
-          <svg viewBox="0 0 580 220" role="img" aria-label="状态图示意：空闲、运行、暂停、结束">
-            <defs>
-              <marker id="se-state-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-                <path d="M0,0 L9,4.5 L0,9 z" fill="#174fb8"/>
-              </marker>
-            </defs>
-            <g font-family="Segoe UI, sans-serif" font-size="11" fill="#1d2a44">
-              <circle cx="35" cy="110" r="7" fill="#174fb8"/>
-              <rect x="78" y="83" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
-              <text x="132" y="115" text-anchor="middle" font-weight="700">Idle</text>
-              <rect x="252" y="83" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
-              <text x="306" y="115" text-anchor="middle" font-weight="700">Running</text>
-              <rect x="426" y="34" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
-              <text x="480" y="66" text-anchor="middle" font-weight="700">Paused</text>
-              <rect x="426" y="144" width="108" height="54" rx="27" fill="#e9f0ff" stroke="#174fb8"/>
-              <text x="480" y="176" text-anchor="middle" font-weight="700">Stopped</text>
-              <line x1="42" y1="110" x2="74" y2="110" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
-              <line x1="186" y1="110" x2="248" y2="110" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
-              <text x="216" y="101" text-anchor="middle">start</text>
-              <line x1="358" y1="100" x2="422" y2="72" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
-              <text x="383" y="75" text-anchor="middle">pause</text>
-              <line x1="422" y1="72" x2="358" y2="100" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
-              <text x="395" y="100" text-anchor="middle">resume</text>
-              <line x1="358" y1="123" x2="422" y2="161" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
-              <text x="382" y="153" text-anchor="middle">stop</text>
-              <line x1="480" y1="88" x2="480" y2="140" stroke="#174fb8" marker-end="url(#se-state-arrow)"/>
-              <text x="500" y="118">stop</text>
-            </g>
-          </svg>
+          <svg viewBox="0 0 820 270" role="img" aria-label="状态图示意：空闲、运行、暂停、结束（横向正交流转，文字不压线）">
+  <defs>
+    <marker id="se-state-arrow2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#174fb8"/>
+    </marker>
+  </defs>
+  <g font-family="'Segoe UI', sans-serif" font-size="12" fill="currentColor">
+    <circle cx="28" cy="130" r="7" fill="#174fb8"/>
+    <rect x="56" y="102" width="112" height="56" rx="28" fill="#e8f0fe"/>
+    <text x="112" y="136" text-anchor="middle" font-weight="700" font-size="13">Idle 空闲</text>
+    <rect x="240" y="102" width="124" height="56" rx="28" fill="#e8f0fe"/>
+    <text x="302" y="136" text-anchor="middle" font-weight="700" font-size="13">Running 运行</text>
+    <rect x="528" y="28" width="120" height="52" rx="26" fill="#fef4dc"/>
+    <text x="588" y="60" text-anchor="middle" font-weight="700" font-size="13">Paused 暂停</text>
+    <rect x="528" y="190" width="120" height="52" rx="26" fill="#f1f3f5"/>
+    <text x="588" y="222" text-anchor="middle" font-weight="700" font-size="13">Stopped 结束</text>
+    <line x1="35" y1="130" x2="53" y2="130" stroke="#174fb8" stroke-width="2" marker-end="url(#se-state-arrow2)"/>
+    <line x1="168" y1="130" x2="236" y2="130" stroke="#174fb8" stroke-width="2" marker-end="url(#se-state-arrow2)"/>
+    <text x="202" y="119" text-anchor="middle" fill="#174fb8" font-weight="600">start</text>
+    <path d="M364 118 L464 118 L464 52 L524 52" fill="none" stroke="#174fb8" stroke-width="2" marker-end="url(#se-state-arrow2)"/>
+    <text x="470" y="44" font-size="11.5" fill="#174fb8" font-weight="600">pause</text>
+    <path d="M528 78 L438 78 L438 144 L368 144" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#se-state-arrow2)"/>
+    <text x="392" y="73" font-size="11.5" fill="#0f766e" font-weight="600">resume</text>
+    <path d="M302 158 L302 216 L524 216" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#se-state-arrow2)"/>
+    <text x="318" y="207" font-size="11.5" fill="#475569" font-weight="600">stop</text>
+    <path d="M648 54 L696 54 L696 216 L652 216" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#se-state-arrow2)"/>
+    <text x="704" y="138" font-size="11.5" fill="#475569" font-weight="600">stop</text>
+  </g>
+</svg>
           <figcaption>状态写在圆角框内；箭头标签是 event / guard / action。</figcaption>
         </figure>
       </div>

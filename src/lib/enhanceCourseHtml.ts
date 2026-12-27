@@ -54,6 +54,7 @@ function wrapCodeBlocks(root: ParentNode) {
     const labels: Record<Exclude<CodeLanguage, 'text'>, string> = {
       sql: 'SQL',
       java: 'Java',
+      c: 'C / C++',
       algebra: '关系代数',
     }
     const wrapper = root.ownerDocument?.createElement('div') ?? document.createElement('div')
@@ -75,6 +76,11 @@ function wrapCodeBlocks(root: ParentNode) {
  * CourseView delegates all behaviour from the clean semantic classes.
  */
 function stripInlineHandlers(root: ParentNode) {
+  root.querySelectorAll<HTMLElement>('[style*="border-left"]').forEach((el) => {
+    el.style.removeProperty('border-left')
+    el.style.removeProperty('border-left-color')
+    el.style.removeProperty('border-left-width')
+  })
   root
     .querySelectorAll<HTMLElement>('[onclick], [onchange], [onmouseover], [onmouseout]')
     .forEach((el) => {

@@ -7,10 +7,10 @@ import { loadCourseContent, sanitizeCourseStylesheet } from '../src/data/course-
 describe('course modernization helpers', () => {
   it('highlights SQL keywords, strings, comments and numbers without executing markup', () => {
     const html = highlightCode("SELECT Sno FROM Student WHERE Name = 'Li' AND Grade >= 90; -- filter <script>")
-    expect(html).toContain('<span class="tok-k">SELECT</span>')
-    expect(html).toContain('<span class="tok-n">90</span>')
-    expect(html).toContain('tok-s')
-    expect(html).toContain('tok-c')
+    expect(html).toContain('<span class="token keyword">SELECT</span>')
+    expect(html).toContain('<span class="token number">90</span>')
+    expect(html).toContain('token string')
+    expect(html).toContain('token comment')
     expect(html).not.toContain('<script>')
   })
 

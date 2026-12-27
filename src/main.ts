@@ -7,6 +7,9 @@ import './styles/app.css'
 import './styles/ember.css'
 import './styles/course-modern.css'
 import './styles/course-software-modern.css'
+import './styles/course-shell-codex.css'
+import './styles/course-prism-and-diagram.css'
+import './styles/closure-lab.css'
 
 let handshakePromise: Promise<string> | null = null
 const apiBase = import.meta.env.VITE_API_BASE_URL || ''

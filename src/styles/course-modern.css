@@ -912,3 +912,493 @@ html .chapter-nav button.nav-link.has-active-child {
   color: var(--color-ink);
   font-weight: 650;
 }
+
+
+/* Review 1: code blocks fit their pane and wrap rather than scroll. */
+html .course-main .course-content .code-block {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible;
+}
+
+html .course-main .course-content .code-block pre,
+html .course-main .course-content pre {
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+@media (min-width: 1180px) {
+  html .course-main .course-content .db-entry-grid {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr) !important;
+  }
+}
+
+
+/* ==========================================================================
+   Global card & wide-reading normalization (review: remove left accent bars)
+   ========================================================================== */
+.course-content :is(
+  .card, .section, .quiz-container, .chapter, .example, .formula-box, .formula,
+  .keypoint, .key-point, .warning, .exam-banner, .kb, .note, .db-entry, .cg-entry,
+  .db-answer, .db-quote, .cg-answer, .quote, .blockquote, blockquote, .se-callout,
+  .se-page-callout, .se-margin-note, .course-replay-topics, .se-template, .se-mini-card
+) {
+  border-left-width: 1px !important;
+  border-left-color: var(--color-rule) !important;
+  border-left-style: solid !important;
+  border-top-width: 1px !important;
+  border-top-color: var(--color-rule) !important;
+  border-radius: 12px !important;
+  background-image: none !important;
+}
+
+.course-content blockquote {
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 10px !important;
+  background: var(--color-paper-2) !important;
+  padding: 12px 16px;
+}
+
+.course-content .db-quote,
+.course-content .cg-quote {
+  border-left: 1px solid var(--color-rule) !important;
+  border-radius: 10px !important;
+}
+
+.course-content .cg-entry,
+.course-content .db-entry {
+  padding: 1.1rem 1.3rem 1.2rem;
+}
+
+.course-content .cg-entry > h3,
+.course-content .db-entry > h3 {
+  font-size: 1.08rem;
+}
+
+.course-content .section[style*='border-left'] {
+  border-left-color: var(--color-rule) !important;
+  border-left-width: 1px !important;
+}
+
+/* Wide desktop reading surface */
+@media (min-width: 1440px) {
+  html .course-main.layout-double .course-content {
+    width: 100% !important;
+    max-width: 1740px !important;
+    margin: 0 auto !important;
+  }
+
+  .double-pair-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(36px, 3.2vw, 64px);
+    align-items: start;
+  }
+
+  .double-pair-row > :is(.db-entry, .cg-entry, .quiz-container, .se-book-card, .se-template) {
+    min-width: 0;
+  }
+
+  .double-pair-row .db-entry-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .double-pair-row .db-entry-solution {
+    margin-top: 1rem !important;
+    padding-left: 0 !important;
+    border-top: 1px dashed var(--color-rule) !important;
+    padding-top: 1rem !important;
+  }
+}
+
+@media (max-width: 1679px) {
+  .layout-switch { display: inline-flex; }
+}
+
+@media (max-width: 768px) {
+  html .course-main {
+    padding: 0 16px 80px !important;
+  }
+  .topbar-locate { display: none; }
+  .topbar-nav-btn { padding: 6px 9px; }
+  html .course-drawer { width: min(88vw, 320px) !important; }
+}
+
+/* Closure lab component styles */
+.closure-lab-wrapper {
+  margin: 1.6rem 0;
+  padding: 1.1rem 0 0.4rem;
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.closure-lab-head strong.closure-lab-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.closure-lab-sub {
+  margin: 0.3rem 0 0.8rem;
+  color: var(--color-muted);
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.closure-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 0.8rem;
+}
+
+.closure-preset-btn {
+  padding: 5px 11px;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.closure-preset-btn.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  font-weight: 650;
+}
+
+.closure-workbench {
+  display: grid;
+  gap: 1rem;
+  margin: 0.8rem 0;
+}
+
+.closure-fd-line {
+  font-size: 0.86rem;
+  margin-bottom: 0.5rem;
+}
+
+.closure-label {
+  font-weight: 700;
+  color: var(--color-muted);
+  margin-right: 6px;
+}
+
+.closure-custom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.closure-custom-row input {
+  flex: 1 1 240px;
+  min-height: 32px !important;
+  padding: 4px 10px;
+  border: 1px solid var(--color-rule);
+  border-radius: 7px;
+  background: transparent;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.closure-input-error {
+  margin: 0.3rem 0 0;
+  color: #b91c1c;
+  font-size: 0.74rem;
+}
+
+.closure-attr-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.closure-attr-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.closure-attr-btn.selected {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.closure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.closure-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--color-rule);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.closure-verdict {
+  padding: 0.65rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+  border-top: 1px solid var(--color-rule-2);
+}
+
+.closure-verdict strong {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.closure-verdict span {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.closure-verdict.is-candidate strong { color: var(--color-accent-soft-ink); }
+.closure-verdict.is-superkey strong { color: #b45309; }
+
+.closure-steps {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.closure-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 0.82rem;
+}
+
+.closure-step-badge {
+  min-width: 118px;
+  font-weight: 650;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.closure-triggered {
+  font-size: 0.76rem;
+  color: var(--color-accent-soft-ink);
+  margin-bottom: 2px;
+}
+
+.closure-attr-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.closure-attr-chips span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.closure-attr-chips .is-known {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+.closure-attr-chips .is-new {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  outline: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.closure-all-keys,
+.closure-preset-note {
+  margin: 0.35rem 0;
+  font-size: 0.8rem;
+  color: var(--color-ink-2);
+}
+
+.closure-preset-note {
+  color: var(--color-muted);
+  font-size: 0.76rem;
+}
+
+.db-intro-lead {
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: var(--color-ink-2);
+  margin: 0.8rem 0 1.2rem;
+}
+
+.course-comments-wrap,
+.home-comments-wrap {
+  max-width: 1080px;
+  margin: 3rem auto 0;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.course-content .course-replay-topics {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.2rem 0 0;
+}
+
+
+.course-topbar-bar {
+  left: 0 !important;
+  height: 54px !important;
+  padding: 0 172px 0 20px !important;
+}
+
+.course-topbar-inner {
+  width: 100% !important;
+  max-width: none !important;
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.topbar-actions .community-entry {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.topbar-actions .community-entry button {
+  white-space: nowrap;
+}
+
+html .course-main.layout-double .course-content {
+  column-count: 2;
+  column-gap: clamp(40px, 3.5vw, 72px);
+}
+
+html .course-main.layout-double .course-content h2 {
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+
+/* Plain-text editorial style: no icon-plus-text badge blocks */
+.course-drawer-title {
+  padding: 4px 6px 10px;
+  border-bottom: 1px solid var(--color-rule);
+  margin-bottom: 12px;
+}
+
+.course-drawer-title strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.course-drawer-title span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+html .ember-home .ember-index-panel .study-index-entry {
+  padding: 14px 2px !important;
+}
+
+html .ember-home .ember-index-panel .study-index-entry small {
+  margin-top: 3px !important;
+}
+
+.home-course-card .home-course-copy h3 {
+  font-size: 1.06rem !important;
+}
+
+.course-shell { overflow-x: clip; }
+html .course-main.layout-double .course-content {
+  overflow: visible !important;
+  column-width: auto;
+}
+html .course-main.layout-double .course-content {
+  column-count: initial !important;
+  column-width: auto !important;
+  display: block !important;
+}
+
+/* Fix home grid tracks after removing icon blocks */
+html .ember-home .ember-course-row {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: start;
+  gap: 14px;
+  padding: 16px 4px;
+}
+
+html .ember-home .ember-course-row .home-course-copy {
+  grid-column: 1;
+  min-width: 0;
+}
+
+html .ember-home .ember-course-row .home-course-side {
+  grid-column: 2;
+}
+
+html .ember-home .ember-course-row .home-course-copy h3 {
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+
+html .ember-home .ember-course-row .home-course-copy p {
+  line-height: 1.7;
+}
+
+html .study-index-entry,
+html .ember-home .ember-index-panel .study-index-entry {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center;
+}
+
+html .study-index-entry > span:first-child {
+  grid-column: 1;
+  min-width: 0;
+}
+
+html .study-index-entry > svg {
+  grid-column: 2;
+}

@@ -66,7 +66,7 @@
 <p>负片变换 \(s=L-1-r\) 反转明暗。对数变换 \(s=c\log(1+r)\) 扩展暗部、压缩亮部。幂律变换 \(s=r^\gamma\) 在输入归一化至 [0, 1] 时，\(0&lt;\gamma&lt;1\) 提亮中间调，\(\gamma&gt;1\) 压暗中间调。</p>
 <figure class="review-figure" aria-labelledby="image-point-op-caption">
   <figcaption id="image-point-op-caption">常见点运算曲线对比（归一化灰度 r ∈ [0,1] → s ∈ [0,1]）</figcaption>
-  <svg viewBox="0 0 420 205" role="img" aria-label="对比恒等变换、负片、γ 小于 1（提亮暗部）与 γ 大于 1（压暗暗部）的灰度映射曲线">
+  <svg viewBox="0 0 480 205" role="img" aria-label="对比恒等变换、负片、γ 小于 1（提亮暗部）与 γ 大于 1（压暗暗部）的灰度映射曲线">
     <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2">
       <line x1="65" y1="165" x2="235" y2="165" /><line x1="65" y1="25" x2="65" y2="165" />
       <rect x="65" y="25" width="170" height="140" fill="none" stroke-dasharray="3 3" />
@@ -148,7 +148,7 @@
 <p>校正几何畸变时，先建立校正函数，再逐点变换坐标，最后重采样。可遍历目标网格，用逆变换求原图位置。最近邻插值取最近的像素，双线性插值则对四个邻点加权。</p>
 <figure class="review-figure" aria-labelledby="image-bilinear-fig-caption">
   <figcaption id="image-bilinear-fig-caption">双线性插值单位方格加权示意：先横向插值，再纵向插值</figcaption>
-  <svg viewBox="0 0 420 175" role="img" aria-label="四个角点灰度 10、30、50、90 在 (0.25, 0.5) 处先横向得 15 与 60，再纵向得 37.5">
+  <svg viewBox="0 0 480 175" role="img" aria-label="四个角点灰度 10、30、50、90 在 (0.25, 0.5) 处先横向得 15 与 60，再纵向得 37.5">
     <g font-family="Segoe UI, sans-serif" font-size="11.5" fill="currentColor">
       <rect x="64" y="34" width="150" height="104" fill="#db2777" fill-opacity="0.06" stroke="#db2777" stroke-width="1.6" />
       <line x1="101.5" y1="34" x2="101.5" y2="138" stroke="#059669" stroke-dasharray="4 3" stroke-width="1.5" />

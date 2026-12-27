@@ -25,11 +25,13 @@ import {
 } from 'lucide-vue-next'
 import CourseIcon from '../components/CourseIcon.vue'
 import CommunityPanel from '../features/annotation/CommunityPanel.vue'
+import CommentSection from '../features/comments/CommentSection.vue'
 import { useAuth } from '../composables/useAuth'
 import { isAttachmentUrl, openProtectedAttachment } from '../lib/attachmentAccess'
 import { renderLatex } from '../lib/renderLatex'
 import { buildBankerTable, handleOsAction, mountDspVisuals } from '../lib/courseSimulators'
 import { enhanceCourseDom } from '../lib/enhanceCourseHtml'
+import { mountClosureLab } from '../lib/closureLab'
 import type { CourseContent } from '../data/course-content'
 import '../styles/classroom-concept-visuals.css'
 
@@ -41,7 +43,11 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuth()
 const contentElement = ref<HTMLElement | null>(null)
-const sidebarOpen = ref(false)
+const isDesktop = ref(typeof window !== 'undefined' ? window.innerWidth >= 1180 : false)
+const sidebarOpen = ref(typeof window !== 'undefined' ? window.innerWidth >= 1024 : true)
+const layoutMode = ref<'single' | 'double'>(
+  typeof window !== 'undefined' && window.innerWidth >= 1700 ? 'double' : 'single',
+)
 const searchOpen = ref(false)
 const searchQuery = ref('')
 const navQuery = ref('')
@@ -122,7 +128,12 @@ watch(
     appendixMountPromise = null
     activeSection.value = ''
     activeHeading.value = ''
-    expandedNav.value = {}
+    sidebarOpen.value = window.innerWidth >= 1024
+    const initExp: Record<string, boolean> = {}
+    next.nav.forEach((l) => {
+      if (l.children?.length) initExp[l.id] = true
+    })
+    expandedNav.value = initExp
     navQuery.value = ''
     localStorage.setItem('review_recent_course', next.id)
     onCleanup(() => {
@@ -144,6 +155,11 @@ watch(
     restoreQuizSelections()
     refreshNavTargets()
     prepareReveals()
+    el.querySelectorAll<HTMLElement>('[data-closure-lab]').forEach((slot) => {
+      if (slot.dataset.labMounted) return
+      slot.dataset.labMounted = 'true'
+      mountClosureLab(slot)
+    })
     if (course.value.id === 'dsp') {
       mountDspVisuals(el)
     } else if (course.value.id === 'os' && el.querySelector('#bankerTables')) {
@@ -154,11 +170,18 @@ watch(
       scheduleAppendixMount()
       void scrollToRouteHash()
       updateActiveSection()
+      applyDoubleColumnPairs(el, layoutMode.value === 'double')
       updateProgress()
     })
   },
   { flush: 'post' },
 )
+
+watch(layoutMode, (mode) => {
+  void nextTick(() => {
+    applyDoubleColumnPairs(contentElement.value, mode === 'double')
+  })
+})
 
 watch(
   () => route.hash,
@@ -166,6 +189,41 @@ watch(
     if (course.value && route.hash) void scrollToRouteHash()
   },
 )
+
+function applyDoubleColumnPairs(root: HTMLElement | null, enabled: boolean) {
+  if (!root) return
+  // Unwrap all previous pair rows first (preserving document order)
+  root.querySelectorAll('.double-pair-row').forEach((row) => {
+    const parent = row.parentNode
+    if (!parent) return
+    while (row.firstChild) parent.insertBefore(row.firstChild, row)
+    parent.removeChild(row)
+  })
+  if (!enabled || window.innerWidth < 1440) return
+  const cardSelector = '.db-entry, .cg-entry, .quiz-container, .se-book-card, .se-template'
+  let group: Element[] = []
+  const flush = () => {
+    if (group.length < 2) {
+      group = []
+      return
+    }
+    // group contiguous runs in pairs of 2, odd trailing card stays single in a pair row for alignment
+    for (let i = 0; i < group.length; i += 2) {
+      const chunk = group.slice(i, i + 2)
+      const wrapper = document.createElement('div')
+      wrapper.className = 'double-pair-row'
+      chunk[0].parentNode?.insertBefore(wrapper, chunk[0])
+      chunk.forEach((node) => wrapper.appendChild(node))
+    }
+    group = []
+  }
+  const children = [...root.children]
+  for (const el of children) {
+    if (el.matches(cardSelector)) group.push(el)
+    else flush()
+  }
+  flush()
+}
 
 function cleanupEnhancements() {
   if (appendixTimer) clearTimeout(appendixTimer)
@@ -299,46 +357,25 @@ function scrollToAnchor(id: string, closeSidebar = true) {
 }
 
 function scrollTargetIntoView(target: HTMLElement) {
-  const targetId = target.id
   const offset = window.innerWidth <= 768 ? 74 : 72
   lastProgrammaticScrollAt = Date.now()
+  if (activeScrollAnimation) cancelAnimationFrame(activeScrollAnimation)
+  activeScrollAnimation = 0
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset)
+  const htmlEl = document.documentElement
+  const prevBehavior = htmlEl.style.scrollBehavior
+  htmlEl.style.scrollBehavior = 'auto'
+  window.scrollTo(0, top)
+  htmlEl.style.scrollBehavior = prevBehavior
   if (target.id) {
     history.replaceState(history.state, '', `#${encodeURIComponent(target.id)}`)
-  }
-  const topOf = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY - offset
-  if (activeScrollAnimation) cancelAnimationFrame(activeScrollAnimation)
-  if (prefersReducedMotion()) {
-    window.scrollTo({ top: Math.max(0, topOf(target)), behavior: 'instant' })
-  } else {
-    const from = window.scrollY
-    const duration = 480
-    const start = performance.now()
-    const htmlEl = document.documentElement
-    const prevBehavior = htmlEl.style.scrollBehavior
-    htmlEl.style.scrollBehavior = 'auto'
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / duration)
-      const eased = 1 - Math.pow(1 - t, 3)
-      const current = (targetId && document.getElementById(targetId)) || target
-      window.scrollTo(0, from + (Math.max(0, topOf(current)) - from) * eased)
-      if (t < 1) {
-        activeScrollAnimation = requestAnimationFrame(step)
-      } else {
-        activeScrollAnimation = 0
-        window.scrollTo({ top: Math.max(0, topOf(current)), behavior: 'instant' })
-        htmlEl.style.scrollBehavior = prevBehavior
-        updateActiveSection()
-      }
-    }
-    activeScrollAnimation = requestAnimationFrame(step)
   }
   target.classList.remove('anchor-flash')
   void target.offsetWidth
   target.classList.add('anchor-flash')
-  window.setTimeout(() => target.classList.remove('anchor-flash'), 1400)
-  activeHeading.value = targetId
-  const parent = targetId ? parentNavForHeading(targetId) : ''
-  activeSection.value = parent || targetId
+  window.setTimeout(() => target.classList.remove('anchor-flash'), 1300)
+  activeHeading.value = target.id
+  activeSection.value = parentNavForHeading(target.id) || target.id
 }
 
 function prefersReducedMotion() {
@@ -391,6 +428,7 @@ async function mountAppendixNow(): Promise<void> {
       restoreQuizSelections()
       refreshNavTargets()
       void renderLatex(slot, () => slot.isConnected).catch(() => undefined)
+      applyDoubleColumnPairs(root, layoutMode.value === 'double')
       resolve()
     }
     appendixTimer = setTimeout(run, 0)
@@ -808,6 +846,14 @@ function handleKeydown(event: KeyboardEvent) {
   }
 }
 
+function handleResize() {
+  const nowDesktop = window.innerWidth >= 1180
+  if (nowDesktop && !isDesktop.value && window.innerWidth >= 1700) layoutMode.value = 'double'
+  isDesktop.value = nowDesktop
+  sidebarOpen.value = nowDesktop
+  refreshNavTargets()
+}
+
 function handleWindowScroll() {
   updateProgress()
   updateActiveSection()
@@ -815,14 +861,14 @@ function handleWindowScroll() {
 
 onMounted(() => {
   window.addEventListener('scroll', handleWindowScroll, { passive: true })
-  window.addEventListener('resize', refreshNavTargets)
+  window.addEventListener('resize', handleResize)
   window.addEventListener('keydown', handleKeydown)
   updateProgress()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleWindowScroll)
-  window.removeEventListener('resize', refreshNavTargets)
+  window.removeEventListener('resize', handleResize)
   window.removeEventListener('keydown', handleKeydown)
   unbindContentEvents()
   cancelAnimationFrame(progressFrame)
@@ -835,26 +881,32 @@ onBeforeUnmount(() => {
   <div
     v-if="course"
     class="course-shell"
+    :class="{ 'sidebar-pinned': sidebarOpen && isDesktop }"
     :style="{ '--course-accent': course.accent, '--course-soft': course.softAccent }"
   >
     <div ref="progressBar" class="reading-progress" style="transform: scaleX(0)" />
-    <button
-      class="mobile-menu"
-      type="button"
-      :aria-expanded="sidebarOpen"
-      aria-controls="course-sidebar"
-      @click="sidebarOpen = !sidebarOpen"
+    <aside
+      v-show="sidebarOpen"
+      id="course-sidebar"
+      class="course-sidebar course-drawer course-persistent-sidebar"
+      :class="{ open: sidebarOpen }"
+      aria-label="课程目录抽屉"
     >
-      <X v-if="sidebarOpen" :size="20" /><Menu v-else :size="20" /><span>目录</span>
-    </button>
-
-    <aside id="course-sidebar" class="course-sidebar" :class="{ open: sidebarOpen }">
+      <div class="drawer-top-actions">
+        <span>课程目录</span>
+        <button
+          type="button"
+          class="drawer-close"
+          aria-label="收起目录"
+          @click="sidebarOpen = false"
+        >
+          <X :size="18" />
+        </button>
+      </div>
       <RouterLink class="course-back" to="/"><ArrowLeft :size="17" />全部课程</RouterLink>
-      <div class="course-identity">
-        <span><CourseIcon :name="course.icon" :size="24" /></span>
-        <div>
-          <small>{{ course.shortName }}</small><strong>{{ course.name }}</strong>
-        </div>
+      <div class="course-drawer-title">
+        <strong>{{ course.name }}</strong
+        ><span>{{ course.description.slice(0, 36) }}…</span>
       </div>
       <div class="sidebar-tools">
         <button type="button" @click="searchOpen = true">
@@ -904,7 +956,7 @@ onBeforeUnmount(() => {
               </button>
               <ChevronRight v-else class="nav-leaf-icon" :size="14" aria-hidden="true" />
             </div>
-            <div v-if="link.children?.length && isNavGroupOpen(link.id)" class="nav-children">
+            <div v-if="link.children?.length" class="nav-children">
               <button
                 v-for="child in link.children"
                 :key="child.id"
@@ -924,26 +976,58 @@ onBeforeUnmount(() => {
       </div>
     </aside>
     <button
-      v-if="sidebarOpen"
+      v-if="sidebarOpen && !isDesktop"
       class="sidebar-scrim"
       type="button"
       aria-label="关闭目录"
       @click="sidebarOpen = false"
     />
 
-    <main id="main-content" class="course-main" :class="course.id">
+    <main id="main-content" class="course-main" :class="[course.id, 'layout-' + layoutMode]">
       <div class="course-topbar-bar">
         <div class="course-topbar-inner">
-          <button
-            type="button"
-            class="topbar-locate"
-            @click="scrollToAnchor(activeSection || course.nav[0]?.id || '')"
-          >
-            <BookOpen :size="14" aria-hidden="true" />
-            <span>{{ activeLabel || course.shortName }}</span>
-          </button>
+          <div class="topbar-left">
+            <button
+              v-if="!isDesktop"
+              type="button"
+              class="topbar-nav-btn"
+              :aria-expanded="sidebarOpen"
+              aria-controls="course-sidebar"
+              @click="sidebarOpen = !sidebarOpen"
+            >
+              <X v-if="sidebarOpen" :size="16" /><Menu v-else :size="16" />
+              <span>{{ sidebarOpen && isDesktop ? '隐藏目录' : '目录' }}</span>
+            </button>
+            <button
+              type="button"
+              class="topbar-locate"
+              :title="activeLabel || course.shortName"
+              @click="scrollToAnchor(activeSection || course.nav[0]?.id || '')"
+            >
+              <BookOpen :size="14" aria-hidden="true" />
+              <span>{{ activeLabel || course.shortName }}</span>
+            </button>
+          </div>
           <div class="topbar-actions">
             <CommunityPanel :resource="`course/${course.id}`" :source="contentElement" />
+            <div class="layout-switch" role="group" aria-label="阅读栏数">
+              <button
+                type="button"
+                :class="{ active: layoutMode === 'single' }"
+                title="单栏阅读"
+                @click="layoutMode = 'single'"
+              >
+                单栏
+              </button>
+              <button
+                type="button"
+                :class="{ active: layoutMode === 'double' }"
+                title="超宽屏双栏阅读（并排更多知识点）"
+                @click="layoutMode = 'double'"
+              >
+                双栏
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -969,6 +1053,9 @@ onBeforeUnmount(() => {
           <ArrowLeft :size="17" />返回课程库
         </button>
       </section>
+      <div class="course-comments-wrap">
+        <CommentSection :page-path="route.path" heading="课程讨论" />
+      </div>
     </main>
 
     <button

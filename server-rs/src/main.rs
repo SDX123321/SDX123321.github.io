@@ -17,12 +17,15 @@ mod admin;
 mod auth;
 mod cache;
 mod community;
+#[cfg(test)]
+mod db_tests;
 mod feishu;
 mod gaokao;
 mod high_school;
 mod indexer;
 mod knowledge;
 mod learning;
+mod legacy_comments;
 mod types;
 
 pub(crate) use auth::*;
@@ -366,6 +369,17 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/me/stats", get(auth::me_stats))
         .route("/api/me/import-local", post(auth::import_local))
         .route("/api/study/event", post(auth::study_event))
+        .route(
+            "/api/comments",
+            get(legacy_comments::list).post(legacy_comments::create),
+        )
+        .route("/api/comments/health", get(legacy_comments::health))
+        .route(
+            "/api/comments/:id",
+            axum::routing::patch(legacy_comments::update).delete(legacy_comments::remove),
+        )
+        .route("/api/comments/:id/like", post(legacy_comments::like))
+        .route("/api/comments/:id/report", post(legacy_comments::report))
         .route("/api/handshake", post(auth::api_handshake))
         .layer(middleware::from_fn_with_state(
             state.clone(),
@@ -395,6 +409,8 @@ async fn security_headers(req: axum::extract::Request, next: middleware::Next) -
     let path = req.uri().path();
     let account_content = path == "/api/community"
         || path.starts_with("/api/community/")
+        || path == "/api/comments"
+        || path.starts_with("/api/comments/")
         || path == "/api/me"
         || path.starts_with("/api/me/");
     let mut response = next.run(req).await;
@@ -519,15 +535,11 @@ async fn ensure_schema(db: &sqlx::PgPool) -> anyhow::Result<()> {
         "CREATE TABLE IF NOT EXISTS gaokao_rag_documents (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), source_path TEXT NOT NULL UNIQUE, file_name TEXT NOT NULL, subject_key TEXT NOT NULL, year INT, doc_kind TEXT NOT NULL DEFAULT 'other', text_length INT NOT NULL DEFAULT 0, metadata JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())",
         "CREATE TABLE IF NOT EXISTS gaokao_rag_chunks (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), document_id UUID NOT NULL REFERENCES gaokao_rag_documents(id) ON DELETE CASCADE, chunk_index INT NOT NULL, chunk_text TEXT NOT NULL, token_estimate INT NOT NULL DEFAULT 0, metadata JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE(document_id, chunk_index))",
         "CREATE TABLE IF NOT EXISTS gaokao_rag_imports (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), requested_by UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE, source_path TEXT NOT NULL, subject_key TEXT, note TEXT, status TEXT NOT NULL DEFAULT 'requested', metadata JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT now())",
-        "CREATE INDEX IF NOT EXISTS idx_users_username ON users(username)",
         "CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id)",
-        "CREATE INDEX IF NOT EXISTS idx_sessions_token_hash ON sessions(token_hash)",
         "CREATE INDEX IF NOT EXISTS idx_study_events_user_id ON study_events(user_id)",
-        "CREATE INDEX IF NOT EXISTS idx_gaokao_questions_subject_year ON gaokao_questions(subject_key, year)",
         "CREATE INDEX IF NOT EXISTS idx_gaokao_questions_quality ON gaokao_questions(quality)",
         "CREATE INDEX IF NOT EXISTS idx_gaokao_attempts_user ON gaokao_answer_attempts(user_id)",
         "CREATE INDEX IF NOT EXISTS idx_gaokao_rag_docs_subject ON gaokao_rag_documents(subject_key)",
-        "CREATE INDEX IF NOT EXISTS idx_gaokao_rag_chunks_doc ON gaokao_rag_chunks(document_id)",
     ];
     for statement in statements {
         sqlx::query(statement).execute(db).await?;

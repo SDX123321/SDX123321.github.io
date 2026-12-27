@@ -3,47 +3,47 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
   algorithm: [
     {
       id: 'home',
-      label: '<span class="icon">&#127968;</span>首页',
+      label: '首页',
       keywords: '',
     },
     {
       id: 'ch1',
-      label: '<span class="icon">&#128214;</span>第1章 算法概述',
+      label: '第1章 算法概述',
       keywords: '',
     },
     {
       id: 'ch2',
-      label: '<span class="icon">&#128260;</span>第2章 递归与分治',
+      label: '第2章 递归与分治',
       keywords: '',
     },
     {
       id: 'ch3',
-      label: '<span class="icon">&#128200;</span>第3章 动态规划',
+      label: '第3章 动态规划',
       keywords: '',
     },
     {
       id: 'ch4',
-      label: '<span class="icon">&#128176;</span>第4章 贪心算法',
+      label: '第4章 贪心算法',
       keywords: '',
     },
     {
       id: 'ch5',
-      label: '<span class="icon">&#128270;</span>第5章 回溯法',
+      label: '第5章 回溯法',
       keywords: '',
     },
     {
       id: 'ch6',
-      label: '<span class="icon">&#128256;</span>第6章 分支限界法',
+      label: '第6章 分支限界法',
       keywords: '',
     },
     {
       id: 'ch7',
-      label: '<span class="icon">&#127922;</span>第7章 随机化方法',
+      label: '第7章 随机化方法',
       keywords: '',
     },
     {
       id: 'compare',
-      label: '<span class="icon">&#128202;</span>算法对比总结',
+      label: '算法对比总结',
       keywords: '',
     },
     {
@@ -588,7 +588,7 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
         },
         {
           id: 'db-spj',
-          label: 'SPJ 数据库 · 习题 2 第 6 题（录音原题）',
+          label: 'SPJ 数据库（录音原题）',
         },
       ],
     },
@@ -629,7 +629,7 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
         },
         {
           id: 'referential-actions',
-          label: '参照完整性：4 种可能破坏的情况与违约处理',
+          label: '参照完整性的 4 种破坏情况与处理',
         },
         {
           id: 'db-trigger',
@@ -643,20 +643,32 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
       keywords: '函数依赖 候选码 闭包 最小依赖集 2NF 3NF BCNF 4NF',
       children: [
         {
+          id: 'why-normalization',
+          label: '为什么需要规范化：四类数据异常',
+        },
+        {
+          id: 'functional-dependency',
+          label: '函数依赖与码的直观含义',
+        },
+        {
           id: 'normal-forms',
-          label: '范式层次与判定标准',
+          label: '范式阶梯与闭包实验室',
         },
         {
           id: 'armstrong-closure',
-          label: 'Armstrong 公理系统与属性闭包',
+          label: '属性闭包与 Armstrong 公理',
+        },
+        {
+          id: 'nf-decision-guide',
+          label: '范式判断四步实操法',
+        },
+        {
+          id: 'lossless-decomposition',
+          label: '模式分解与无损连接判定',
         },
         {
           id: 'db-mincover',
-          label: '最小依赖集三条件与极小化过程',
-        },
-        {
-          id: 'schema-decomposition',
-          label: '模式分解的三种等价准则',
+          label: '最小依赖集：三步手算大题',
         },
       ],
     },
@@ -671,7 +683,7 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
         },
         {
           id: 'db-conflict',
-          label: '分 E-R 图合并的三类冲突（录音点名的小题）',
+          label: '分 E-R 图合并的三类冲突',
         },
         {
           id: 'db-er-mapping',
@@ -725,7 +737,7 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
         },
         {
           id: 'tpl-er',
-          label: 'E-R 图 → 关系模型',
+          label: 'E-R 图转关系模型',
         },
         {
           id: 'tpl-cursor',

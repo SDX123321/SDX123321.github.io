@@ -1,6 +1,10 @@
 import type { Course, NavLink } from '../types/course'
 import { courseMap } from './courses'
 import { COURSE_NAV } from './course-nav'
+import {
+  enhanceSoftwareEngineeringHtml,
+  enhanceSoftwareEngineeringAppendix,
+} from '../lib/enhanceSoftwareEngineeringHtml'
 
 export interface CourseContent extends Course {
   stylesheet?: string
@@ -60,7 +64,14 @@ export async function loadCourseContent(id: string): Promise<CourseContent | und
 
   const appendixLoader = appendices[`../content/${id}-pages.html`]
   const appendixHtml = appendixLoader ? await appendixLoader() : undefined
-  const withAppendix = appendixHtml ? html.replace('<!-- COURSE_APPENDIX -->', appendixHtml) : html
+  const processedHtml = id === 'software-engineering' ? enhanceSoftwareEngineeringHtml(html) : html
+  const processedAppendix =
+    id === 'software-engineering' && appendixHtml
+      ? enhanceSoftwareEngineeringAppendix(appendixHtml)
+      : appendixHtml
+  const withAppendix = processedAppendix
+    ? processedHtml.replace('<!-- COURSE_APPENDIX -->', processedAppendix)
+    : processedHtml
 
   let enrichedHtml = withAppendix
   if (withAppendix.includes('<!-- REPLAY_')) {

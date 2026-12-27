@@ -202,6 +202,8 @@ pub(crate) async fn api_key_auth(
         || path == "/metrics"
         || path == "/api/docs"
         || path.starts_with("/api/docs/")
+        || (req.method() == Method::GET && path == "/api/comments")
+        || path == "/api/comments/health"
     {
         return Ok(next.run(req).await);
     }
@@ -217,9 +219,14 @@ pub(crate) async fn api_key_auth(
                     | "/api/auth/change-password"
                     | "/api/me/import-local"
                     | "/api/study/event"
-            ) | (&Method::GET, "/api/me" | "/api/me/stats")
+            ) | (&Method::GET, "/api/me" | "/api/me/stats" | "/api/comments/health")
+                | (&Method::POST, "/api/comments")
         )
     {
+        return Ok(next.run(req).await);
+    }
+
+    if (path.starts_with("/api/comments")) && req.headers().contains_key("cookie") {
         return Ok(next.run(req).await);
     }
 
