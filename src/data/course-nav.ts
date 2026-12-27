@@ -474,56 +474,222 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
       id: 'ppt-exercises',
       label: 'PPT 课堂练习',
       keywords: '教材 习题 原文 批注',
+      children: [
+        {
+          id: 'se-ex-ethics',
+          label: '教材 1.10 伦理讨论题',
+        },
+        {
+          id: 'se-ex-process',
+          label: '教材 2.1 过程模型选型',
+        },
+        {
+          id: 'se-ex-arch',
+          label: '教材 6.6–6.8 架构选型',
+        },
+      ],
     },
     {
       id: 'ch1',
       label: 'Ch1 软件工程导论',
       keywords: 'software engineering 产品质量',
+      children: [
+        {
+          id: 'ch1-topic-1',
+          label: '填空：personal vs professional',
+        },
+        {
+          id: 'ch1-topic-2',
+          label: '简答：四个质量属性',
+        },
+        {
+          id: 'ch1-topic-3',
+          label: '三空填空：四个过程活动',
+        },
+      ],
     },
     {
       id: 'ch2',
       label: 'Ch2 软件过程',
       keywords: 'waterfall incremental reuse',
+      children: [
+        {
+          id: 'ch2-topic-1',
+          label: '大题 2.1：过程模型选型',
+        },
+        {
+          id: 'ch2-topic-2',
+          label: '简答：变更预期与容忍',
+        },
+        {
+          id: 'ch2-topic-3',
+          label: '画图：V-model 测试配对',
+        },
+        {
+          id: 'ch2-topic-4',
+          label: '简答：过程改进循环',
+        },
+      ],
     },
     {
       id: 'ch3',
       label: 'Ch3 敏捷开发',
       keywords: 'agile XP Scrum',
+      children: [
+        {
+          id: 'ch3-topic-1',
+          label: '辨析：敏捷四价值观',
+        },
+        {
+          id: 'ch3-topic-2',
+          label: '配对：Scrum 与 XP 术语',
+        },
+        {
+          id: 'ch3-topic-3',
+          label: '简答：XP 核心实践',
+        },
+        {
+          id: 'ch3-topic-4',
+          label: '论述：敏捷适用边界',
+        },
+      ],
     },
     {
       id: 'ch4',
       label: 'Ch4 需求工程',
       keywords: 'functional non-functional specification',
+      children: [
+        {
+          id: 'ch4-topic-1',
+          label: '大题：非功能需求可测化',
+        },
+        {
+          id: 'ch4-topic-2',
+          label: '实验一模板：结构化规格表',
+        },
+        {
+          id: 'ch4-topic-3',
+          label: '简答：需求螺旋过程',
+        },
+      ],
     },
     {
       id: 'ch5',
       label: 'Ch5 系统建模',
       keywords: 'use case class sequence state',
+      children: [
+        {
+          id: 'ch5-topic-1',
+          label: '实验二：用例图与用例表',
+        },
+        {
+          id: 'ch5-topic-2',
+          label: '识图：类图关系符号',
+        },
+        {
+          id: 'ch5-topic-3',
+          label: '建模辨析：场景选图',
+        },
+      ],
     },
     {
       id: 'ch6',
       label: 'Ch6 架构设计',
       keywords: 'layered client-server repository',
+      children: [
+        {
+          id: 'ch6-topic-1',
+          label: '实验三：架构模式选型',
+        },
+        {
+          id: 'ch6-topic-2',
+          label: '背诵：四类应用架构',
+        },
+        {
+          id: 'ch6-topic-3',
+          label: '简答：4+1 视图与权衡',
+        },
+      ],
     },
     {
       id: 'ch7',
       label: 'Ch7 设计与实现',
       keywords: 'object-oriented design UML',
+      children: [
+        {
+          id: 'ch7-topic-1',
+          label: 'Quiz：OOD 五个关键活动',
+        },
+        {
+          id: 'ch7-topic-2',
+          label: '补图：设计模型与接口',
+        },
+        {
+          id: 'ch7-topic-3',
+          label: '简答：设计模式与开源许可证',
+        },
+      ],
     },
     {
       id: 'ch8',
       label: 'Ch8 软件测试',
       keywords: 'equivalence partitions stress testing',
+      children: [
+        {
+          id: 'ch8-topic-1',
+          label: '实验五：等价类与边界值',
+        },
+        {
+          id: 'ch8-topic-2',
+          label: '简答：压力测试与用户测试',
+        },
+        {
+          id: 'ch8-topic-3',
+          label: '填空：验证 vs 确认',
+        },
+        {
+          id: 'ch8-topic-4',
+          label: '对比：系统测试 vs 发布测试',
+        },
+      ],
     },
     {
       id: 'ch9',
       label: 'Ch9 软件演化',
       keywords: 'legacy maintenance evolution',
+      children: [
+        {
+          id: 'ch9-topic-1',
+          label: '简答：演化 vs 维护服务',
+        },
+        {
+          id: 'ch9-topic-2',
+          label: '决策：遗留系统四象限',
+        },
+        {
+          id: 'ch9-topic-3',
+          label: '填空：四种维护与再工程',
+        },
+      ],
     },
     {
       id: 'ch22',
       label: 'Ch22 项目管理',
       keywords: 'risk people teamwork',
+      children: [
+        {
+          id: 'ch22-topic-1',
+          label: '风险题：三分类与应对',
+        },
+        {
+          id: 'ch22-topic-2',
+          label: '讨论：人员四因素与团队',
+        },
+        {
+          id: 'ch22-topic-3',
+          label: '简答：五项管理活动',
+        },
+      ],
     },
     {
       id: 'page-notes',
@@ -534,6 +700,24 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
       id: 'exam-practice',
       label: '实验大题模板',
       keywords: '60 分 用例 架构 测试',
+      children: [
+        {
+          id: 'se-lab-1',
+          label: '实验一：用例 + 需求规格',
+        },
+        {
+          id: 'se-lab-2',
+          label: '实验二：系统建模图',
+        },
+        {
+          id: 'se-lab-3',
+          label: '实验三：架构设计',
+        },
+        {
+          id: 'se-lab-5',
+          label: '实验五：测试用例设计',
+        },
+      ],
     },
     {
       id: 'drills',

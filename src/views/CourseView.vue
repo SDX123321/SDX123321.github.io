@@ -905,8 +905,7 @@ onBeforeUnmount(() => {
       </div>
       <RouterLink class="course-back" to="/"><ArrowLeft :size="17" />全部课程</RouterLink>
       <div class="course-drawer-title">
-        <strong>{{ course.name }}</strong
-        ><span>{{ course.description.slice(0, 36) }}…</span>
+        <strong>{{ course.name }}</strong><span>{{ course.description }}</span>
       </div>
       <div class="sidebar-tools">
         <button type="button" @click="searchOpen = true">

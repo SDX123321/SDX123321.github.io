@@ -225,7 +225,7 @@
 </p>
 
 <input class="se-ann-toggle" id="se-ann-e1" type="checkbox" aria-label="显示或隐藏 Ch1 伦理练习题标注">
-<article class="se-book-card se-exam-card" data-chapter="1" data-kind="exercise" data-book-start="28" data-book-end="28">
+<article id="se-ex-ethics" class="se-book-card se-exam-card" data-chapter="1" data-kind="exercise" data-book-start="28" data-book-end="28">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P28</span>
@@ -262,7 +262,7 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-e2" type="checkbox" aria-label="显示或隐藏 Ch2 过程模型选型练习题标注">
-<article class="se-book-card se-exam-card" data-chapter="2" data-kind="exercise" data-book-start="56" data-book-end="56">
+<article id="se-ex-process" class="se-book-card se-exam-card" data-chapter="2" data-kind="exercise" data-book-start="56" data-book-end="56">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P56</span>
@@ -308,7 +308,7 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-e3" type="checkbox" aria-label="显示或隐藏 Ch6 架构选型练习题标注">
-<article class="se-book-card se-exam-card" data-chapter="6" data-kind="exercise" data-book-start="179" data-book-end="180">
+<article id="se-ex-arch" class="se-book-card se-exam-card" data-chapter="6" data-kind="exercise" data-book-start="179" data-book-end="180">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P179–180</span>
@@ -461,14 +461,15 @@
   这一章通常不会单独出 60 分实践题，但最容易进入三空填空和简答。把“专业软件、工程质量属性、软件工程定义”写成一条线。
   <br><span lang="en">Software engineering covers the production and maintenance of professional software. Its essential quality attributes are maintainability, dependability and security, efficiency, and acceptability.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：填空 + 简答：软件 vs 程序、四个质量属性、四类过程活动</p><p><strong>对应教材习题</strong>：教材习题 1.2（四质量属性举例）、1.3/1.5（软件应用类型差异）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-01" type="checkbox" aria-label="显示或隐藏第 1 张原文卡的标注">
-<article class="se-book-card" data-chapter="1" data-kind="chapter" data-book-start="5" data-book-end="7">
+<article id="ch1-topic-1" class="se-book-card" data-chapter="1" data-kind="chapter" data-book-start="5" data-book-end="7">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P5–7</span>
       <span class="se-source-chip">PPT Ch1 · 专业软件</span>
-      <span class="se-card-title">Professional software ≠ personal program</span>
+      <span class="se-card-title">Professional software ≠ personal program< <small class="se-topic-exam-tag">考法：填空/选择：professional vs personal 区别</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-01"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -491,12 +492,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-02" type="checkbox" aria-label="显示或隐藏第 2 张原文卡的标注">
-<article class="se-book-card" data-chapter="1" data-kind="chapter" data-book-start="7" data-book-end="8">
+<article id="ch1-topic-2" class="se-book-card" data-chapter="1" data-kind="chapter" data-book-start="7" data-book-end="8">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P7–8</span>
       <span class="se-source-chip">PPT Ch1 · 四质量属性</span>
-      <span class="se-card-title">Definition + four quality attributes</span>
+      <span class="se-card-title">Definition + four quality attributes< <small class="se-topic-exam-tag">考法：简答必背：四个质量属性 A-D-E-M</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-02"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -520,12 +521,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k1" type="checkbox" aria-label="显示或隐藏 Ch1 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="1" data-kind="ppt" data-book-start="9" data-book-end="11">
+<article id="ch1-topic-3" class="se-book-card se-ppt-card" data-chapter="1" data-kind="ppt" data-book-start="9" data-book-end="11">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P9–11</span>
       <span class="se-source-chip">PPT Ch1 · 过程与应用类型</span>
-      <span class="se-card-title">Four process activities + software diversity</span>
+      <span class="se-card-title">Four process activities + software diversity< <small class="se-topic-exam-tag">考法：三空填空：specify/develop/validate/evolve</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k1"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -557,14 +558,15 @@
   重点是三种通用过程模型各自解决什么问题、又留下什么问题。看到“requirements change”就马上联想到 rework、prototype、incremental development。
   <br><span lang="en">Compare the waterfall model, incremental development, and integration and configuration. Prototyping and incremental delivery can help anticipate changes and reduce rework.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：简答与过程选型大题：瀑布、增量、复用三种模型的适用条件</p><p><strong>对应教材习题</strong>：教材习题 2.1（四类系统选型，PPT 课堂练习原题）、2.2（增量为什么适合业务软件）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-03" type="checkbox" aria-label="显示或隐藏第 3 张原文卡的标注">
-<article class="se-book-card" data-chapter="2" data-kind="chapter" data-book-start="31" data-book-end="35">
+<article id="ch2-topic-1" class="se-book-card" data-chapter="2" data-kind="chapter" data-book-start="31" data-book-end="35">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P31–35</span>
       <span class="se-source-chip">PPT Ch2 · 过程模型</span>
-      <span class="se-card-title">Waterfall / incremental / reuse</span>
+      <span class="se-card-title">Waterfall / incremental / reuse< <small class="se-topic-exam-tag">考法：大题 2.1 选型：按安全/需求稳定/复用选模型</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-03"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -590,12 +592,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-04" type="checkbox" aria-label="显示或隐藏第 4 张原文卡的标注">
-<article class="se-book-card" data-chapter="2" data-kind="chapter" data-book-start="47" data-book-end="50">
+<article id="ch2-topic-2" class="se-book-card" data-chapter="2" data-kind="chapter" data-book-start="47" data-book-end="50">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P47–50</span>
       <span class="se-source-chip">PPT Ch2 · 变更成本</span>
-      <span class="se-card-title">Coping with change</span>
+      <span class="se-card-title">Coping with change< <small class="se-topic-exam-tag">考法：填空与简答：变更预期 vs 变更容忍</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-04"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -614,12 +616,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k2" type="checkbox" aria-label="显示或隐藏 Ch2 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="2" data-kind="ppt" data-book-start="39" data-book-end="46">
+<article id="ch2-topic-3" class="se-book-card se-ppt-card" data-chapter="2" data-kind="ppt" data-book-start="39" data-book-end="46">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P39–46</span>
       <span class="se-source-chip">PPT Ch2 · 过程活动与 V-model</span>
-      <span class="se-card-title">Interleaved activities + V-model</span>
+      <span class="se-card-title">Interleaved activities + V-model< <small class="se-topic-exam-tag">考法：画图/配对题：V-model 各阶段对应测试</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k2"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -644,12 +646,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k2b" type="checkbox" aria-label="显示或隐藏 Ch2 过程改进补充标注">
-<article class="se-book-card se-ppt-card" data-chapter="2" data-kind="ppt" data-book-start="51" data-book-end="54">
+<article id="ch2-topic-4" class="se-book-card se-ppt-card" data-chapter="2" data-kind="ppt" data-book-start="51" data-book-end="54">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P51–54</span>
       <span class="se-source-chip">PPT Ch2 · 过程改进 / CMM</span>
-      <span class="se-card-title">Process improvement cycle + maturity levels</span>
+      <span class="se-card-title">Process improvement cycle + maturity levels< <small class="se-topic-exam-tag">考法：简答：过程改进循环与成熟度路线</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k2b"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -680,14 +682,15 @@
   Agile 不是“不写文档”，而是把计划、交付和反馈缩成短循环。XP 的连接点是 test-first、pair programming、refactoring；Scrum 的连接点是 backlog、sprint、scrum master。
   <br><span lang="en">Agile development works in short feedback cycles. Extreme Programming (XP) emphasizes test-first development, pair programming, and refactoring. Scrum organizes work around a Product Backlog and Sprints.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：概念辨析与讨论：敏捷宣言、XP 实践、Scrum 角色、适用边界</p><p><strong>对应教材习题</strong>：教材习题 3.1（敏捷宣言理解）、3.5/3.7（XP 与 Scrum 团队组织）、习题 3.8（大型系统敏捷局限）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-05" type="checkbox" aria-label="显示或隐藏第 5 张原文卡的标注">
-<article class="se-book-card" data-chapter="3" data-kind="chapter" data-book-start="61" data-book-end="62">
+<article id="ch3-topic-1" class="se-book-card" data-chapter="3" data-kind="chapter" data-book-start="61" data-book-end="62">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P61–62</span>
       <span class="se-source-chip">PPT Ch3 · Agile 宣言</span>
-      <span class="se-card-title">Agile manifesto</span>
+      <span class="se-card-title">Agile manifesto< <small class="se-topic-exam-tag">考法：简答/辨析：四个“优于”不是全盘否定</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-05"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -710,12 +713,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-06" type="checkbox" aria-label="显示或隐藏第 6 张原文卡的标注">
-<article class="se-book-card" data-chapter="3" data-kind="chapter" data-book-start="70" data-book-end="74">
+<article id="ch3-topic-2" class="se-book-card" data-chapter="3" data-kind="chapter" data-book-start="70" data-book-end="74">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P70–74</span>
       <span class="se-source-chip">PPT Ch3 · Scrum / 管理</span>
-      <span class="se-card-title">Agile still needs management</span>
+      <span class="se-card-title">Agile still needs management< <small class="se-topic-exam-tag">考法：选择填空：Scrum vs XP 术语配对</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-06"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -734,12 +737,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k3" type="checkbox" aria-label="显示或隐藏 Ch3 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="3" data-kind="ppt" data-book-start="63" data-book-end="70">
+<article id="ch3-topic-3" class="se-book-card se-ppt-card" data-chapter="3" data-kind="ppt" data-book-start="63" data-book-end="70">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P63–70</span>
       <span class="se-source-chip">PPT Ch3 · XP 工程实践</span>
-      <span class="se-card-title">XP practices + scaling limits</span>
+      <span class="se-card-title">XP practices + scaling limits< <small class="se-topic-exam-tag">考法：简答：XP 五个核心实践及作用</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k3"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -758,12 +761,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k3b" type="checkbox" aria-label="显示或隐藏 Ch3 敏捷规模化补充标注">
-<article class="se-book-card se-ppt-card" data-chapter="3" data-kind="ppt" data-book-start="75" data-book-end="82">
+<article id="ch3-topic-4" class="se-book-card se-ppt-card" data-chapter="3" data-kind="ppt" data-book-start="75" data-book-end="82">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P75–82</span>
       <span class="se-source-chip">PPT Ch3 · 敏捷边界 / 规模扩展</span>
-      <span class="se-card-title">When agile stops fitting + multi-team Scrum</span>
+      <span class="se-card-title">When agile stops fitting + multi-team Scrum< <small class="se-topic-exam-tag">考法：论述题：何时敏捷失效及补偿措施</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k3b"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -793,14 +796,15 @@
   实验一几乎就是 60 分实践题的原型：先挑出含糊和遗漏，再画用例图，补标准表格说明，最后写可测量的非功能需求。
   <br><span lang="en">Identify ambiguous and missing requirements, model actor goals with a use case diagram, document each use case in a structured specification, and make non-functional requirements measurable.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：60 分实验一大题核心：功能/非功能需求、可测指标、结构化规格表</p><p><strong>对应教材习题</strong>：教材习题 4.2（NFR 可测化改写）、4.5（需求规格说明问题）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-07" type="checkbox" aria-label="显示或隐藏第 7 张原文卡的标注">
-<article class="se-book-card" data-chapter="4" data-kind="chapter" data-book-start="91" data-book-end="97">
+<article id="ch4-topic-1" class="se-book-card" data-chapter="4" data-kind="chapter" data-book-start="91" data-book-end="97">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P91–97</span>
       <span class="se-source-chip">教材 Ch4 · 需求分类</span>
-      <span class="se-card-title">Functional vs non-functional</span>
+      <span class="se-card-title">Functional vs non-functional< <small class="se-topic-exam-tag">考法：填空 + 实验一大题：把模糊描述改成可测 NFR</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-07"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -822,12 +826,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-08" type="checkbox" aria-label="显示或隐藏第 8 张原文卡的标注">
-<article class="se-book-card" data-chapter="4" data-kind="chapter" data-book-start="108" data-book-end="110">
+<article id="ch4-topic-2" class="se-book-card" data-chapter="4" data-kind="chapter" data-book-start="108" data-book-end="110">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P108–110</span>
       <span class="se-source-chip">教材 Ch4 · 结构化规格</span>
-      <span class="se-card-title">Structured specification template</span>
+      <span class="se-card-title">Structured specification template< <small class="se-topic-exam-tag">考法：60 分大题模板：图 4.13 九字段需求表</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-08"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -857,12 +861,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k4" type="checkbox" aria-label="显示或隐藏 Ch4 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="4" data-kind="ppt" data-book-start="97" data-book-end="112">
+<article id="ch4-topic-3" class="se-book-card se-ppt-card" data-chapter="4" data-kind="ppt" data-book-start="97" data-book-end="112">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P97–112</span>
       <span class="se-source-chip">教材 Ch4 · 需求过程与 SRS（课件缺失）</span>
-      <span class="se-card-title">Requirements spiral + document</span>
+      <span class="se-card-title">Requirements spiral + document< <small class="se-topic-exam-tag">考法：简答：需求工程四过程螺旋循环</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k4"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -892,14 +896,15 @@
   Use case 和 class 是最高频得分点。Class diagram 是静态结构；sequence 和 state 是动态行为。考试如果让三选一，先在书边写一句“我选哪一个，为什么”。
   <br><span lang="en">A class diagram shows static structure. A sequence diagram shows the order of messages, and a state machine diagram shows how events trigger state transitions.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：60 分实验二大题核心：认图选图、用例表、类图符号</p><p><strong>对应教材习题</strong>：教材习题 5.1/5.2（用例图与序列图）、5.4（类图关系）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-09" type="checkbox" aria-label="显示或隐藏第 9 张原文卡的标注">
-<article class="se-book-card" data-chapter="5" data-kind="chapter" data-book-start="130" data-book-end="131">
+<article id="ch5-topic-1" class="se-book-card" data-chapter="5" data-kind="chapter" data-book-start="130" data-book-end="131">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P130–131</span>
       <span class="se-source-chip">PPT Ch5 · 用例表</span>
-      <span class="se-card-title">Use case + tabular description</span>
+      <span class="se-card-title">Use case + tabular description< <small class="se-topic-exam-tag">考法：实验二大题：画带系统边界的用例图 + 六行表</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-09"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -931,12 +936,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-10" type="checkbox" aria-label="显示或隐藏第 10 张原文卡的标注">
-<article class="se-book-card" data-chapter="5" data-kind="chapter" data-book-start="135" data-book-end="139">
+<article id="ch5-topic-2" class="se-book-card" data-chapter="5" data-kind="chapter" data-book-start="135" data-book-end="139">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P135–139</span>
       <span class="se-source-chip">PPT Ch5 · 类图</span>
-      <span class="se-card-title">Class diagram = static structure</span>
+      <span class="se-card-title">Class diagram = static structure< <small class="se-topic-exam-tag">考法：识图题：泛化/聚合/组合符号与可见性</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-10"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -994,12 +999,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k5" type="checkbox" aria-label="显示或隐藏 Ch5 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="5" data-kind="ppt" data-book-start="126" data-book-end="143">
+<article id="ch5-topic-3" class="se-book-card se-ppt-card" data-chapter="5" data-kind="ppt" data-book-start="126" data-book-end="143">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P126–143</span>
       <span class="se-source-chip">PPT Ch5 · 五类系统模型</span>
-      <span class="se-card-title">Context, interaction, structure, behaviour</span>
+      <span class="se-card-title">Context, interaction, structure, behaviour< <small class="se-topic-exam-tag">考法：建模辨析：给场景选 context/sequence/class/state 图</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k5"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1029,14 +1034,15 @@
   架构题不要求把系统做得漂亮，而是要求“组件 + 连接 + 选择理由”。先写你用了哪个 pattern，再画图，再用一句 trade-off 收尾。
   <br><span lang="en">Choose an architectural pattern based on the dominant system requirements, draw its components and connectors, and explain the main trade-off.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：60 分实验三大题核心：架构模式选型与画图</p><p><strong>对应教材习题</strong>：教材习题 6.6（iTunes 客户端-服务器）、6.7（资产分层）、6.8（NL→SQL 管道过滤），对应 P179–180 习题 6.6–6.8</p></div>
 
 <input class="se-ann-toggle" id="se-ann-11" type="checkbox" aria-label="显示或隐藏第 11 张原文卡的标注">
-<article class="se-book-card" data-chapter="6" data-kind="chapter" data-book-start="161" data-book-end="169">
+<article id="ch6-topic-1" class="se-book-card" data-chapter="6" data-kind="chapter" data-book-start="161" data-book-end="169">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P161–169</span>
       <span class="se-source-chip">PPT Ch6 · 架构模式</span>
-      <span class="se-card-title">Architectural patterns</span>
+      <span class="se-card-title">Architectural patterns< <small class="se-topic-exam-tag">考法：实验三大题：按主导特征选分层/仓库/C-S/管道</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-11"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1065,12 +1071,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-12" type="checkbox" aria-label="显示或隐藏第 12 张原文卡的标注">
-<article class="se-book-card" data-chapter="6" data-kind="chapter" data-book-start="170" data-book-end="182">
+<article id="ch6-topic-2" class="se-book-card" data-chapter="6" data-kind="chapter" data-book-start="170" data-book-end="182">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P170–182</span>
       <span class="se-source-chip">PPT Ch6 · 应用架构</span>
-      <span class="se-card-title">Application architectures</span>
+      <span class="se-card-title">Application architectures< <small class="se-topic-exam-tag">考法：背诵模板：四类应用系统对应架构</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-12"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1094,12 +1100,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k6" type="checkbox" aria-label="显示或隐藏 Ch6 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="6" data-kind="ppt" data-book-start="153" data-book-end="160">
+<article id="ch6-topic-3" class="se-book-card se-ppt-card" data-chapter="6" data-kind="ppt" data-book-start="153" data-book-end="160">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P153–160</span>
       <span class="se-source-chip">PPT Ch6 · 架构决策与视图</span>
-      <span class="se-card-title">Architecture is decisions, views and trade-offs</span>
+      <span class="se-card-title">Architecture is decisions, views and trade-offs< <small class="se-topic-exam-tag">考法：简答：4+1 视图与 trade-off 表述</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k6"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1129,14 +1135,15 @@
   这一章把“需求里的名词”变成类，把“用例里的步骤”变成时序图或状态图。考试重点是：属性、操作、接口、状态和交互不要混淆。
   <br><span lang="en">Identify candidate classes from requirements and derive interactions and state transitions from use cases. Distinguish attributes, operations, interfaces, states, and messages in the design.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：简答与设计题：OOD 五步骤、对象识别、接口、设计模式与开源</p><p><strong>对应教材习题</strong>：教材习题 7.1/7.2（对象识别方法）、PPT Section Quiz（OOD 五活动）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-13" type="checkbox" aria-label="显示或隐藏第 13 张原文卡的标注">
-<article class="se-book-card" data-chapter="7" data-kind="chapter" data-book-start="184" data-book-end="189">
+<article id="ch7-topic-1" class="se-book-card" data-chapter="7" data-kind="chapter" data-book-start="184" data-book-end="189">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P184–189</span>
       <span class="se-source-chip">PPT Ch7 · OOD 流程</span>
-      <span class="se-card-title">Object-oriented design process</span>
+      <span class="se-card-title">Object-oriented design process< <small class="se-topic-exam-tag">考法：Section Quiz 原题：OOD 五个关键活动</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-13"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1168,12 +1175,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-14" type="checkbox" aria-label="显示或隐藏第 14 张原文卡的标注">
-<article class="se-book-card" data-chapter="7" data-kind="chapter" data-book-start="189" data-book-end="195">
+<article id="ch7-topic-2" class="se-book-card" data-chapter="7" data-kind="chapter" data-book-start="189" data-book-end="195">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P189–195</span>
       <span class="se-source-chip">PPT Ch7 · 设计模型 / 接口</span>
-      <span class="se-card-title">Design models and interfaces</span>
+      <span class="se-card-title">Design models and interfaces< <small class="se-topic-exam-tag">考法：补全类图：属性、操作、接口符号</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-14"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1193,12 +1200,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k7" type="checkbox" aria-label="显示或隐藏 Ch7 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="7" data-kind="ppt" data-book-start="195" data-book-end="206">
+<article id="ch7-topic-3" class="se-book-card se-ppt-card" data-chapter="7" data-kind="ppt" data-book-start="195" data-book-end="206">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P195–206</span>
       <span class="se-source-chip">PPT Ch7 · 模式、复用与配置管理</span>
-      <span class="se-card-title">Design patterns + implementation issues</span>
+      <span class="se-card-title">Design patterns + implementation issues< <small class="se-topic-exam-tag">考法：简答：Observer 三角色与配置管理</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k7"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1217,12 +1224,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k7b" type="checkbox" aria-label="显示或隐藏 Ch7 开源许可证补充标注">
-<article class="se-book-card se-ppt-card" data-chapter="7" data-kind="ppt" data-book-start="206" data-book-end="207">
+<article id="ch7-topic-4" class="se-book-card se-ppt-card" data-chapter="7" data-kind="ppt" data-book-start="206" data-book-end="207">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P206–207</span>
       <span class="se-source-chip">PPT Ch7 · 开源与许可证</span>
-      <span class="se-card-title">Open source is not “no licence”</span>
+      <span class="se-card-title">Open source is not “no licence”< <small class="se-topic-exam-tag">考法：填空/简答：GPL 与 BSD 许可证义务区别</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k7b"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1247,14 +1254,15 @@
   实验五直接提示了考场套路：先把输入划成无效低端 / 有效 / 无效高端，再补上下边界和代表值，最后写一个压力测试场景。
   <br><span lang="en">Use equivalence partitioning to divide a bounded input range into valid and invalid classes. Select representative values, apply boundary value analysis, and define a stress test beyond the expected workload.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：实验五与填空大题：等价类划分、边界值、压力测试、V&V 辨析</p><p><strong>对应教材习题</strong>：教材习题 8.2（测试用例设计）、8.5（等价类边界值）、8.8（压力测试 fail-soft）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-15" type="checkbox" aria-label="显示或隐藏第 15 张原文卡的标注">
-<article class="se-book-card" data-chapter="8" data-kind="chapter" data-book-start="220" data-book-end="222">
+<article id="ch8-topic-1" class="se-book-card" data-chapter="8" data-kind="chapter" data-book-start="220" data-book-end="222">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P220–222</span>
       <span class="se-source-chip">PPT Ch8 · 等价类</span>
-      <span class="se-card-title">Equivalence partitions + boundaries</span>
+      <span class="se-card-title">Equivalence partitions + boundaries< <small class="se-topic-exam-tag">考法：实验五大题：等价类 + 边界代表值</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-15"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1284,12 +1292,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-16" type="checkbox" aria-label="显示或隐藏第 16 张原文卡的标注">
-<article class="se-book-card" data-chapter="8" data-kind="chapter" data-book-start="234" data-book-end="240">
+<article id="ch8-topic-2" class="se-book-card" data-chapter="8" data-kind="chapter" data-book-start="234" data-book-end="240">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P234–240</span>
       <span class="se-source-chip">PPT Ch8 · 压力 / 用户测试</span>
-      <span class="se-card-title">Stress testing and user testing</span>
+      <span class="se-card-title">Stress testing and user testing< <small class="se-topic-exam-tag">考法：简答：压力测试指标与 alpha/beta/验收测试</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-16"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1312,12 +1320,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k8" type="checkbox" aria-label="显示或隐藏 Ch8 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="8" data-kind="ppt" data-book-start="213" data-book-end="230">
+<article id="ch8-topic-3" class="se-book-card se-ppt-card" data-chapter="8" data-kind="ppt" data-book-start="213" data-book-end="230">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P213–230</span>
       <span class="se-source-chip">PPT Ch8 · V&amp;V 与测试层次</span>
-      <span class="se-card-title">Verification, validation and test levels</span>
+      <span class="se-card-title">Verification, validation and test levels< <small class="se-topic-exam-tag">考法：概念填空：验证 vs 确认、静态 vs 动态</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k8"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1344,12 +1352,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k8b" type="checkbox" aria-label="显示或隐藏 Ch8 发布与场景测试补充标注">
-<article class="se-book-card se-ppt-card" data-chapter="8" data-kind="ppt" data-book-start="231" data-book-end="234">
+<article id="ch8-topic-4" class="se-book-card se-ppt-card" data-chapter="8" data-kind="ppt" data-book-start="231" data-book-end="234">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P231–234</span>
       <span class="se-source-chip">PPT Ch8 · 发布 / 场景测试</span>
-      <span class="se-card-title">Release testing is validation, not development defect testing</span>
+      <span class="se-card-title">Release testing is validation, not development defect testing< <small class="se-topic-exam-tag">考法：简答对比：开发测试 vs 发布测试</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k8b"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1380,14 +1388,15 @@
   这章适合简答：解释为什么系统必须变化、为什么维护越来越贵、遗留系统用什么维度评估。关键词是 evolution、servicing、legacy、maintenance。
   <br><span lang="en">Explain why software evolves, distinguish evolution from servicing, and assess legacy systems using both business value and system quality.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：简答与演化策略题：evolution vs servicing、遗留系统决策、维护类型</p><p><strong>对应教材习题</strong>：教材习题 9.2（遗留系统四象限决策）、9.5（维护类型区分）</p></div>
 
 <input class="se-ann-toggle" id="se-ann-17" type="checkbox" aria-label="显示或隐藏第 17 张原文卡的标注">
-<article class="se-book-card" data-chapter="9" data-kind="chapter" data-book-start="244" data-book-end="247">
+<article id="ch9-topic-1" class="se-book-card" data-chapter="9" data-kind="chapter" data-book-start="244" data-book-end="247">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P244–247</span>
       <span class="se-source-chip">PPT Ch9 · 演化</span>
-      <span class="se-card-title">Evolution vs servicing</span>
+      <span class="se-card-title">Evolution vs servicing< <small class="se-topic-exam-tag">考法：简答：演化与维护服务的边界</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-17"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1406,12 +1415,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-18" type="checkbox" aria-label="显示或隐藏第 18 张原文卡的标注">
-<article class="se-book-card" data-chapter="9" data-kind="chapter" data-book-start="247" data-book-end="256">
+<article id="ch9-topic-2" class="se-book-card" data-chapter="9" data-kind="chapter" data-book-start="247" data-book-end="256">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P247–256</span>
       <span class="se-source-chip">PPT Ch9 · 遗留系统</span>
-      <span class="se-card-title">Legacy system + assessment</span>
+      <span class="se-card-title">Legacy system + assessment< <small class="se-topic-exam-tag">考法：分析题：scrap / maintain / reengineer / replace</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-18"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1430,12 +1439,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k9" type="checkbox" aria-label="显示或隐藏 Ch9 PPT 补充知识标注">
-<article class="se-book-card se-ppt-card" data-chapter="9" data-kind="ppt" data-book-start="256" data-book-end="264">
+<article id="ch9-topic-3" class="se-book-card se-ppt-card" data-chapter="9" data-kind="ppt" data-book-start="256" data-book-end="264">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P256–264</span>
       <span class="se-source-chip">PPT Ch9 · 维护、再工程与重构</span>
-      <span class="se-card-title">Maintenance + reengineering + refactoring</span>
+      <span class="se-card-title">Maintenance + reengineering + refactoring< <small class="se-topic-exam-tag">考法：三空填空：四种维护类型与再工程步骤</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k9"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1464,14 +1473,15 @@
   录音把最后的讨论与项目管理联系起来。答题不要只写“多沟通”，要按 risk、people、team 的教材术语展开，再给具体行动。
   <br><span lang="en">Frame project management decisions around risk management, people management, and teamwork. Describe what action to take, who owns it, and how progress will be monitored.</span>
 </p>
+<div class="se-chapter-exam-map"><p><strong>本章怎么考</strong>：讨论题主场：软件 PM 特点、风险三分类、人员四因素与 Maslow</p><p><strong>对应教材习题</strong>：教材习题 22.2（PM 特殊性）、22.4（风险举例）、22.8（XP 团队授权问题），见 P651–652</p></div>
 
 <input class="se-ann-toggle" id="se-ann-19" type="checkbox" aria-label="显示或隐藏第 19 张原文卡的标注">
-<article class="se-book-card" data-chapter="22" data-kind="chapter" data-book-start="630" data-book-end="638">
+<article id="ch22-topic-1" class="se-book-card" data-chapter="22" data-kind="chapter" data-book-start="630" data-book-end="638">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P630–638</span>
       <span class="se-source-chip">PPT Ch22 · 风险</span>
-      <span class="se-card-title">Risk management</span>
+      <span class="se-card-title">Risk management< <small class="se-topic-exam-tag">考法：简答/讨论：风险三类、四阶段与应对策略</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-19"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1495,12 +1505,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-20" type="checkbox" aria-label="显示或隐藏第 20 张原文卡的标注">
-<article class="se-book-card" data-chapter="22" data-kind="chapter" data-book-start="638" data-book-end="652">
+<article id="ch22-topic-2" class="se-book-card" data-chapter="22" data-kind="chapter" data-book-start="638" data-book-end="652">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P638–652</span>
       <span class="se-source-chip">PPT Ch22 · 人员 / 团队</span>
-      <span class="se-card-title">People management + teamwork</span>
+      <span class="se-card-title">People management + teamwork< <small class="se-topic-exam-tag">考法：讨论题：一致性/尊重/包容/诚实 + 团队凝聚</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-20"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1519,12 +1529,12 @@
 </article>
 
 <input class="se-ann-toggle" id="se-ann-k22" type="checkbox" aria-label="显示或隐藏 Ch22 项目管理总框架补充标注">
-<article class="se-book-card se-ppt-card" data-chapter="22" data-kind="ppt" data-book-start="628" data-book-end="630">
+<article id="ch22-topic-3" class="se-book-card se-ppt-card" data-chapter="22" data-kind="ppt" data-book-start="628" data-book-end="630">
   <div class="se-page-strip">
     <div class="se-page-meta">
       <span class="se-book-page">P628–630</span>
       <span class="se-source-chip">PPT Ch22 · PM 全景 / 成功标准</span>
-      <span class="se-card-title">Project success, context factors and five activities</span>
+      <span class="se-card-title">Project success, context factors and five activities< <small class="se-topic-exam-tag">考法：填空简答：五项基本管理活动与无形性</small>/span>
     </div>
     <label class="se-toggle" for="se-ann-k22"><span class="sr-only">切换本段原文标注</span></label>
   </div>
@@ -1560,7 +1570,7 @@
 </div>
 
 <div class="se-template-grid">
-  <article class="se-template is-wide">
+  <article id="se-lab-1" class="se-template is-wide">
     <h3>实验一 → 用例图 + 结构化规格 + 非功能需求</h3>
     <p>典型题：自动售票机、直播系统、医疗系统。先挑出含糊／遗漏，再画用例，最后为单个功能写结构化规格。</p>
     <div class="se-two-col">
@@ -1591,7 +1601,7 @@
     </div>
   </article>
 
-  <article class="se-template">
+  <article id="se-lab-2" class="se-template">
     <h3>实验二 → 系统建模图</h3>
     <p>题目会给一个业务场景，让你在 activity、use case、sequence、class、state 中选图。</p>
     <ul>
@@ -1603,7 +1613,7 @@
     </ul>
   </article>
 
-  <article class="se-template">
+  <article id="se-lab-3" class="se-template">
     <h3>实验三 → 架构设计</h3>
     <p>先判断系统类型，再选架构模式，最后画组件与连接。</p>
     <ul>
@@ -1712,7 +1722,7 @@
     </div>
   </article>
 
-  <article class="se-template is-wide">
+  <article id="se-lab-5" class="se-template is-wide">
     <h3>实验五 → 等价类、边界值、压力测试</h3>
     <p>题目给一个函数或功能，要求设计单元测试用例。不要只列输入，必须有测试编号、输入、预期结果和覆盖的分区。</p>
     <div class="se-table-wrap" style="margin-top:12px">
