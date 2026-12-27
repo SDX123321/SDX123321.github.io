@@ -190,6 +190,7 @@ async fn main() -> anyhow::Result<()> {
         .route("/api/gaokao/summary", get(gaokao::gaokao_summary))
         .route("/health/live", get(health_live))
         .route("/health/ready", get(health_ready))
+        .route("/api/health", get(health_live))
         .route("/metrics", get(prometheus_metrics))
         .route("/api/docs", get(openapi_ui))
         .route("/api/docs/openapi.yaml", get(openapi_spec))

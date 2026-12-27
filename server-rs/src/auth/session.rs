@@ -199,6 +199,7 @@ pub(crate) async fn api_key_auth(
         || (req.method() == Method::GET && path.starts_with("/api/auth/oauth/"))
         || path == "/health/live"
         || path == "/health/ready"
+        || path == "/api/health"
         || path == "/metrics"
         || path == "/api/docs"
         || path.starts_with("/api/docs/")
