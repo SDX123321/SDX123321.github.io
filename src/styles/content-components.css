@@ -1,0 +1,450 @@
+/* ==========================================================================
+   EDS Knowledge & Exam-Type Component Library (shared by ALL courses)
+   Contract classes (.eds-k-*) applied both by Vue components in
+   src/components/content/ and by src/lib/applyContentComponents.ts on DOM.
+   ========================================================================== */
+
+:root {
+  --eds-reading-font: 'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --eds-reading-line: 1.85;
+}
+
+/* 1. Answer rationale / grading logic (答题策略, 阅卷逻辑, 答题分析) */
+html .course-main .course-content :is(.eds-k-rationale, .se-margin-note, .db-points),
+html[data-theme='dark'] .course-main .course-content :is(.eds-k-rationale, .se-margin-note) {
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.9rem !important;
+  line-height: var(--eds-reading-line) !important;
+  letter-spacing: 0.005em !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0.2rem 0 !important;
+  margin: 0.7rem 0 !important;
+}
+
+html .course-main .course-content :is(.se-margin-note, .eds-k-rationale)::before,
+html .course-main .course-content :is(.se-margin-note, .eds-k-rationale)::after {
+  content: none !important;
+  display: none !important;
+}
+
+.eds-k-rationale :is(p, li) {
+  font-family: var(--eds-reading-font) !important;
+  line-height: var(--eds-reading-line) !important;
+  margin: 0.35rem 0;
+}
+
+.eds-k-rationale > strong,
+.eds-k-rationale > p > strong:first-child,
+.se-margin-note > strong {
+  font-family: var(--eds-reading-font) !important;
+  color: var(--eds-sys-primary-ink) !important;
+  font-weight: 700 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.eds-k-rationale ul {
+  padding-left: 1.25rem !important;
+  margin: 0.45rem 0 !important;
+  list-style: disc;
+}
+
+.eds-k-rationale li::marker {
+  color: var(--eds-sys-primary) !important;
+}
+
+.eds-k-rationale .se-grading-tip {
+  border: 0 !important;
+  border-top: 0 !important;
+  padding-top: 0.2rem !important;
+  color: var(--eds-sys-primary-ink) !important;
+  font-size: 0.84rem !important;
+}
+
+.eds-k-rationale-compact {
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.75 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* 2. Vocabulary & terminology (带例句的术语块 + 正文生词悬浮解释) */
+html .course-main .course-content .eds-vocab-block {
+  display: grid !important;
+  gap: 0.55rem !important;
+  margin: 0.8rem 0 1.2rem !important;
+  padding: 0.2rem 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--eds-reading-font) !important;
+}
+
+.eds-vocab-lead {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--eds-sys-on-surface-muted);
+}
+
+.eds-vocab-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-family: var(--eds-reading-font);
+  line-height: 1.7;
+}
+
+.eds-vocab-item > strong {
+  color: var(--eds-sys-primary-ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.eds-vocab-zh {
+  color: var(--eds-sys-on-surface);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.eds-vocab-ex {
+  flex-basis: 100%;
+  padding-left: 0;
+  color: var(--eds-sys-on-surface-muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+html .course-main .course-content .se-term-gloss {
+  font-family: inherit !important;
+  border-bottom: 1.5px dotted var(--eds-sys-primary) !important;
+  color: inherit;
+  cursor: help;
+}
+
+.course-content .se-term-gloss:hover::after,
+.course-content .se-term-gloss:focus-visible::after {
+  white-space: pre-line !important;
+  max-width: 360px !important;
+  line-height: 1.65 !important;
+  font-family: var(--eds-reading-font) !important;
+}
+
+/* 3. Pure-text terms and tags (no pills, no borders, no graphics) */
+html .course-main .course-content :is(
+  .se-page-term,
+  .se-page-core,
+  .eds-k-term-tag,
+  .eds-k-inline-tag,
+  .se-page-callout,
+  .tag,
+  .badge
+) {
+  display: inline !important;
+  padding: 0 0.35rem 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-primary-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  min-height: 0 !important;
+}
+
+html .course-main .course-content .se-page-term:not(:last-child)::after,
+html .course-main .course-content .eds-k-term-tag:not(:last-child)::after {
+  content: '·';
+  margin-left: 0.4rem;
+  color: var(--eds-sys-on-surface-faint);
+  font-weight: 400;
+}
+
+html .course-main .course-content .se-page-terms {
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.78rem !important;
+  gap: 4px !important;
+}
+
+html .course-main .course-content .se-copy-line {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.35rem 0 !important;
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.86rem !important;
+  line-height: 1.75 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-main .course-content .se-copy-line > strong {
+  color: var(--eds-sys-primary-ink) !important;
+  font-weight: 700 !important;
+}
+
+/* 4. Unified tables across all courses (clean rows, readable type, zero outer boxes) */
+html .course-main .course-content .eds-k-table,
+html .course-main .course-content table.concept-table,
+html .course-main .course-content table.review-figure-table,
+html .course-main .course-content table.se-map-table,
+html .course-main .course-content table:not(.katex table) {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-top: 1.5px solid var(--eds-sys-outline) !important;
+  border-bottom: 1.5px solid var(--eds-sys-outline) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.65 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-main .course-content .eds-k-table :is(th, td),
+html .course-main .course-content :is(table.concept-table, table.se-map-table) :is(th, td) {
+  padding: 0.65rem 0.85rem !important;
+  text-align: left !important;
+  vertical-align: top !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--eds-sys-outline-subtle) !important;
+  box-shadow: none !important;
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.65 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-main .course-content .eds-k-table thead th {
+  font-weight: 700 !important;
+  color: var(--eds-sys-on-surface) !important;
+  border-bottom: 1.5px solid var(--eds-sys-outline) !important;
+  white-space: nowrap;
+}
+
+html .course-main .course-content .eds-k-table tbody th {
+  font-weight: 650 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-main .course-content .eds-k-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0 !important;
+}
+
+html .course-main .course-content .se-table-wrap,
+html .course-main .course-content .table-wrap,
+html .course-main .course-content figure.eds-k-figure {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+html .course-main .course-content .concept-figure > figcaption {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-main .course-content .concept-figure > figcaption > span {
+  color: var(--eds-sys-primary-ink) !important;
+  font-weight: 700 !important;
+}
+
+/* 5. Classroom replay lessons & expandable concepts: unified across all subjects */
+html .course-main .course-content .course-replay-topics,
+html .course-main .course-content :is(.course-replay-lesson, .eds-k-replay-lesson) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 1.6rem 0 !important;
+}
+
+html .course-main .course-content .course-replay-lesson > h4 {
+  font-family: var(--eds-reading-font) !important;
+  font-size: 1.04rem !important;
+  font-weight: 700 !important;
+  color: var(--eds-sys-on-surface) !important;
+  margin: 0 0 0.25rem !important;
+}
+
+html .course-main .course-content .course-replay-source {
+  display: inline-block !important;
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.78rem !important;
+  color: var(--eds-sys-primary-ink) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+html .course-main .course-content :is(details.course-replay-concept, .eds-k-replay-concept) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0.55rem 0 !important;
+  margin: 0 !important;
+}
+
+html .course-main .course-content details.course-replay-concept > summary {
+  display: block !important;
+  list-style: none !important;
+  cursor: pointer;
+  padding: 0 !important;
+  background: transparent !important;
+  font-family: var(--eds-reading-font) !important;
+}
+
+html .course-main .course-content details.course-replay-concept > summary::-webkit-details-marker {
+  display: none;
+}
+
+html .course-main .course-content details.course-replay-concept > summary strong {
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-main .course-content details.course-replay-concept > summary strong::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--eds-sys-primary) !important;
+  font-size: 0.85rem;
+  transition: transform 120ms ease;
+}
+
+html .course-main .course-content details.course-replay-concept[open] > summary strong::before {
+  transform: rotate(90deg);
+}
+
+html .course-main .course-content details.course-replay-concept > summary mark.review-highlight {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+html .course-main .course-content details.course-replay-concept > summary small[lang='en'] {
+  display: inline !important;
+  margin-left: 10px !important;
+  font-size: 0.8rem !important;
+  color: var(--eds-sys-on-surface-muted) !important;
+}
+
+html .course-main .course-content details.course-replay-concept > summary > span {
+  display: block !important;
+  margin: 0.2rem 0 0.25rem 1.15rem !important;
+  font-size: 0.86rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+}
+
+html .course-main .course-content details.course-replay-concept > p {
+  margin: 0.4rem 0 0.4rem 1.15rem !important;
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.87rem !important;
+  line-height: 1.75 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+/* 6. Exam-map / chapter intro blocks (本章怎么考, 对应教材习题) */
+html .course-main .course-content :is(.se-chapter-exam-map, .eds-k-exam-map) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.2rem 0 !important;
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.8 !important;
+}
+
+html .course-main .course-content .se-chapter-exam-map p {
+  margin: 0.2rem 0 !important;
+}
+
+html .course-main .course-content :is(.se-chapter-exam-map, .eds-k-exam-map) strong {
+  color: var(--eds-sys-primary-ink) !important;
+  font-weight: 700 !important;
+}
+
+/* 7. Worked examples unified label & stem readability */
+html .course-main .course-content .se-exam-question {
+  font-family: var(--eds-reading-font) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.8 !important;
+}
+
+/* SE toggle label as clean text switch instead of bordered button */
+html .course-main.software-engineering label.se-toggle,
+html .course-main.software-engineering .se-ann-toggle:checked + .se-book-card label.se-toggle {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* Final unification for replay inner blocks, inline code and page labels */
+html .course-main .course-content details.course-replay-concept > p {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+html .course-main .course-content details.course-replay-concept > p u.review-rule {
+  text-decoration: underline !important;
+  text-decoration-color: var(--eds-sys-primary) !important;
+  text-underline-offset: 4px;
+}
+
+html .course-main .course-content .se-page-inline,
+html .course-main .course-content .se-exam-question .se-page-inline {
+  display: inline !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-primary-ink) !important;
+  font-weight: 700 !important;
+  font-size: 0.86em !important;
+}
+
+html .course-main .course-content p :not(pre) > code,
+html .course-main .course-content li :not(pre) > code {
+  background: var(--eds-sys-surface-sunken) !important;
+  border: 0 !important;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}

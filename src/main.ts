@@ -12,6 +12,7 @@ import './styles/course-shell-codex.css'
 import './styles/course-prism-and-diagram.css'
 import './styles/closure-lab.css'
 import './styles/course-components.css'
+import './styles/content-components.css'
 
 let handshakePromise: Promise<string> | null = null
 const apiBase = import.meta.env.VITE_API_BASE_URL || ''

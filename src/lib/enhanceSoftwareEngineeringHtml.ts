@@ -1,4 +1,5 @@
 import locators from '../data/software-engineering-locators.json'
+import { exampleForWord } from '../data/vocabExamples'
 
 const VOCAB: Record<string, string> = {
   intangible: '无形的',
@@ -433,6 +434,8 @@ export function annotateEnglishText(root: HTMLElement): void {
   }
 }
 
+const vocabKeyByGloss = new Map<string, string>(Object.entries(VOCAB).map(([k, v]) => [v, k]))
+
 interface LexiconEntry {
   kind: 'phrase' | 'word'
   gloss?: string
@@ -566,10 +569,16 @@ function scanEnglishReplacements(
               : undefined
       if (entry?.gloss) {
         vocabCount++
+        const matchedKey =
+          tokens[i].lower in VOCAB
+            ? tokens[i].lower
+            : vocabKeyByGloss.get(entry.gloss) || tokens[i].lower
+        const example = exampleForWord(matchedKey) || exampleForWord(tokens[i].text)
+        const fullTip = example ? `${entry.gloss}｜例：${example}` : entry.gloss
         matched = {
           start: tokens[i].start,
           end: tokens[i].end,
-          html: `<span class="se-term-gloss" tabindex="0" data-gloss="${escapeAttr(entry.gloss)}" title="${escapeAttr(entry.gloss)}">${escapeHtml(tokens[i].text)}</span>`,
+          html: `<span class="se-term-gloss" tabindex="0" data-gloss="${escapeAttr(fullTip)}" title="${escapeAttr(fullTip)}">${escapeHtml(tokens[i].text)}</span>`,
         }
       }
     }
@@ -623,19 +632,24 @@ export function enhanceSoftwareEngineeringHtml(html: string): string {
       // Append 2-3 contextual glosses for key words found in the copy line
       const raw = copyLine.textContent ?? ''
       const glosses: string[] = []
+      const richItems: string[] = []
       for (const [w, zh] of Object.entries(VOCAB)) {
         const re = new RegExp('\\b' + escapeRegExp(w) + '\\b', 'i')
         if (re.test(raw) && !glosses.some((g) => g.includes(zh))) {
           const firstEn =
             raw.match(new RegExp('\\b' + escapeRegExp(w) + '[a-z]*\\b', 'i'))?.[0] ?? w
           glosses.push(`${firstEn} = ${zh}`)
+          const example = exampleForWord(w)
+          richItems.push(
+            `<span class="eds-vocab-item"><strong>${escapeHtml(firstEn)}</strong><span class="eds-vocab-zh">${escapeHtml(zh)}</span>${example ? `<span class="eds-vocab-ex">例：${escapeHtml(example)}</span>` : ''}</span>`,
+          )
           if (glosses.length >= 3) break
         }
       }
       if (glosses.length) {
-        const tip = doc.createElement('p')
-        tip.className = 'se-vocab-inline'
-        tip.textContent = '术语释义：' + glosses.join(' · ')
+        const tip = doc.createElement('div')
+        tip.className = 'se-vocab-inline eds-vocab-block'
+        tip.innerHTML = `<span class="eds-vocab-lead">术语与例子</span>` + richItems.join('')
         copyLine.after(tip)
       }
     }

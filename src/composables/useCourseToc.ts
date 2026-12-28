@@ -6,6 +6,7 @@ interface TrackedAnchor {
   parentId: string
   el: HTMLElement
   top: number
+  endTop?: number
 }
 
 export function useCourseToc(
@@ -26,6 +27,9 @@ export function useCourseToc(
   let lastHighlighted: HTMLElement | null = null
   let lastActiveSubId = ''
   let lastProgressPct = -1
+  let lastProgressBtn: HTMLElement | null = null
+  let lastProgressValue = -1
+  const tocBtnCache = new Map<string, HTMLElement>()
   let resizeObserver: ResizeObserver | undefined
   let observedRoot: HTMLElement | null = null
 
@@ -87,7 +91,14 @@ export function useCourseToc(
       })
     }
     next.sort((a, b) => a.top - b.top)
+    for (let i = 0; i < next.length; i++) {
+      const following = next.slice(i + 1).find((item) => item.top > next[i].top + 8)
+      next[i].endTop = following ? following.top : document.documentElement.scrollHeight
+    }
     tracked = next
+    tocBtnCache.clear()
+    lastProgressBtn = null
+    lastProgressValue = -1
     observeResize(root)
   }
 
@@ -204,7 +215,67 @@ export function useCourseToc(
     if (activeSub && activeSub !== activeHeading.value) activeHeading.value = activeSub
     if (activeSub) {
       highlightCurrentReadingBlock(activeSub)
+      updateTocProgressBar(activeSub, idx, line)
       keepActiveNavVisible()
+    } else {
+      clearTocProgressBar()
+    }
+  }
+
+  function findTocButton(id: string): HTMLElement | null {
+    const cached = tocBtnCache.get(id)
+    if (cached && cached.isConnected) return cached
+    const btn =
+      document.querySelector<HTMLElement>(
+        '#course-sidebar [data-toc-id="' + CSS.escape(id) + '"]',
+      ) ??
+      document.querySelector<HTMLElement>(
+        '#course-sidebar .nav-sublink.active, #course-sidebar .nav-link.active',
+      )
+    if (btn) tocBtnCache.set(id, btn)
+    return btn
+  }
+
+  function clearTocProgressBar() {
+    if (lastProgressBtn) {
+      lastProgressBtn.classList.remove('toc-progress-item')
+      lastProgressBtn.style.removeProperty('--toc-progress')
+      lastProgressBtn = null
+      lastProgressValue = -1
+    }
+  }
+
+  function updateTocProgressBar(activeSubId: string, anchorIndex: number, line: number) {
+    const btn = findTocButton(activeSubId)
+    const item = anchorIndex >= 0 ? tracked[anchorIndex] : undefined
+    if (!btn || !item) {
+      clearTocProgressBar()
+      return
+    }
+    const span = (item.endTop ?? item.top + 1000) - item.top
+    const isLongSection = span >= window.innerHeight * 0.85
+
+    if (lastProgressBtn && lastProgressBtn !== btn) {
+      lastProgressBtn.classList.remove('toc-progress-item')
+      lastProgressBtn.style.removeProperty('--toc-progress')
+      lastProgressValue = -1
+    }
+
+    if (!isLongSection) {
+      btn.classList.remove('toc-progress-item')
+      btn.style.removeProperty('--toc-progress')
+      lastProgressBtn = null
+      lastProgressValue = -1
+      return
+    }
+
+    const pct = Math.max(0, Math.min(100, ((line - item.top) / Math.max(1, span)) * 100))
+    const rounded = Math.round(pct)
+    if (btn !== lastProgressBtn || Math.abs(rounded - lastProgressValue) >= 1) {
+      btn.classList.add('toc-progress-item')
+      btn.style.setProperty('--toc-progress', rounded.toFixed(1) + '%')
+      lastProgressBtn = btn
+      lastProgressValue = rounded
     }
   }
 
@@ -301,6 +372,8 @@ export function useCourseToc(
     tracked = []
     lastHighlighted = null
     lastActiveSubId = ''
+    clearTocProgressBar()
+    tocBtnCache.clear()
     resizeObserver?.disconnect()
     resizeObserver = undefined
     observedRoot = null

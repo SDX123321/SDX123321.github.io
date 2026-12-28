@@ -368,3 +368,18 @@ html .course-toc-sidebar[style*='display: none'] {
   box-shadow: none !important;
   color: var(--eds-sys-on-surface-secondary) !important;
 }
+
+
+/* Long-section TOC item: background acts as a live reading progress bar */
+html .course-toc-sidebar .chapter-nav button.toc-progress-item.active {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--eds-sys-primary) 32%, var(--eds-sys-surface-elevated)) 0%,
+    color-mix(in srgb, var(--eds-sys-primary) 32%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    var(--eds-comp-toc-active-bg) var(--toc-progress, 0%),
+    var(--eds-comp-toc-active-bg) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  transition: background-image 80ms linear;
+}

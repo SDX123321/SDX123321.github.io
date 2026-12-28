@@ -1,4 +1,5 @@
 import { detectCodeLanguage, highlightCode, type CodeLanguage } from './codeHighlight'
+import { applyContentComponents } from './applyContentComponents'
 
 export interface CourseTocItem {
   id: string
@@ -306,6 +307,7 @@ export function enhanceCourseDom(root: HTMLElement): CourseTocItem[] {
   stripInlineHandlers(root)
   structureInlineExamples(root)
   wrapCodeBlocks(root)
+  applyContentComponents(root)
   return collectToc(root)
 }
 

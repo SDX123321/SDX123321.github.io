@@ -28,6 +28,7 @@ const cleanLabel = computed(() => formatNavLabel(props.label))
     ]"
     :aria-current="current ? 'location' : undefined"
     :title="cleanLabel"
+    :data-toc-id="id"
     @click="emit('navigate', id)"
   >
     <span>{{ cleanLabel }}</span>
