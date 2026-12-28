@@ -1,0 +1,152 @@
+
+
+/* Shared editorial layout overrides for ALL courses (applied via component layer) */
+html .course-main .course-content > h2 {
+  border-bottom: 0 !important;
+  border-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0.85rem !important;
+  background: transparent !important;
+}
+
+html .course-main .course-content .section-header {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Classroom replay lesson blocks: NO cards, pure text sections */
+html .course-main .course-content .course-replay-topics,
+html .course-main .course-content .course-replay-lesson,
+html .course-main .course-content .course-replay-concepts {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html .course-main .course-content .course-replay-lesson {
+  margin: 1.6rem 0 !important;
+  padding: 0 !important;
+}
+
+html .course-main .course-content .course-replay-lesson > h4 {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  margin: 0 0 0.3rem !important;
+}
+
+html .course-main .course-content .course-replay-concepts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem 2rem;
+  margin-top: 0.6rem;
+}
+
+html .course-main .course-content details.course-replay-concept {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.3rem 0 !important;
+}
+
+/* Software engineering meta badges (P244-247, PPT Ch9) as pure text typography */
+html .course-main.software-engineering .se-book-page,
+html[data-theme='dark'] .course-main.software-engineering .se-book-page {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 6px 0 0 !important;
+  color: var(--color-accent-soft-ink) !important;
+  -webkit-text-fill-color: var(--color-accent-soft-ink) !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+
+html .course-main.software-engineering .se-source-chip,
+html[data-theme='dark'] .course-main.software-engineering .se-book-card .se-source-chip {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 4px !important;
+  color: var(--color-muted) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+}
+
+html .course-main.software-engineering .se-page-strip,
+html .course-main.software-engineering .se-locator-bar,
+html .course-main.software-engineering .se-chapter-exam-map {
+  border-bottom: 0 !important;
+  border-top: 0 !important;
+}
+
+/* Sidebar persistent styling generic */
+html .course-toc-sidebar.is-desktop {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  width: 268px !important;
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 18px 14px 16px !important;
+  z-index: 320 !important;
+  border: 0 !important;
+  border-right: 1px solid var(--color-rule) !important;
+  background: var(--color-paper-2) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: hidden !important;
+}
+
+@media (min-width: 1024px) {
+  html .course-main {
+    width: calc(100% - 268px) !important;
+    margin-left: 268px !important;
+  }
+  .course-topbar-component {
+    left: 268px !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  html .course-toc-sidebar:not(.is-desktop) {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: min(88vw, 320px) !important;
+    height: 100vh !important;
+    z-index: 330 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--color-paper-2) !important;
+    transform: none !important;
+  }
+  html .course-main { width: 100% !important; margin-left: 0 !important; }
+  .course-topbar-component { left: 0 !important; }
+}
+
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active,
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
+  background-color: color-mix(in srgb, var(--course-accent) 16%, var(--color-paper-2)) !important;
+  background-image: none !important;
+  color: var(--color-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: 7px !important;
+}
+html .course-toc-sidebar .chapter-nav button::before,
+html .course-toc-sidebar .chapter-nav button::after,
+html .course-toc-sidebar .nav-row::before,
+html .course-toc-sidebar .nav-item::before {
+  content: none !important;
+  display: none !important;
+}

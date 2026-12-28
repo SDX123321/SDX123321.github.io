@@ -14,10 +14,12 @@
 ## Frontend Architecture
 
 - Entry: `src/main.ts` mounts `src/App.vue` with Pinia and Vue Router (`src/router/index.ts`).
-- Global styles: `src/styles/app.css`, `src/styles/ember.css`, plus the ordered course override layers `course-modern.css` and `course-software-modern.css` (loaded last so legacy per-course rules cannot override shared UI).
-- Course shell: `src/views/CourseView.vue` renders:
-  - Sidebar navigation from `course.nav` (supports two-level `children`, keyword filter, active-section tracking and fast programmatic anchor scrolling).
-  - Top frosted bar holding breadcrumbs, annotation (`CommunityPanel`) and aligned login/theme controls.
+- Global styles: `src/styles/app.css`, `src/styles/ember.css`, plus the ordered course override layers (`course-modern.css`, `course-software-modern.css`, `course-shell-codex.css`, `course-prism-and-diagram.css`, `closure-lab.css`, and `course-components.css` last in `src/main.ts`).
+- Course shell: `src/views/CourseView.vue` orchestrates shared course components (reused by all course pages):
+  - `src/components/course/CourseTocSidebar.vue` + `src/composables/useCourseToc.ts`: two-level TOC from `course.nav` (expanded by default, keyword filter, active item highlighted with background color, bidirectional scroll/click binding,错题本 and search entry).
+  - `src/components/course/CourseTopBar.vue`: frosted top bar with full (non-truncated) current-section label, annotation toggle, single/dual-column toggle, and login/theme controls.
+  - `src/components/course/CourseWrongBook.vue` and `CourseSearchDialog.vue`: shared wrong-question book and in-page search dialogs.
+  - Shared course content styles live in `src/styles/course-components.css`: borderless/left-bar-free reading surfaces, frameless textbook/source tags, non-card replay blocks, and `h2` headings without bottom rules.
   - Course content from `loadCourseContent(courseId)` in `src/data/course-content.ts`, enhanced on mount by `src/lib/enhanceCourseHtml.ts`:
     - Strips legacy inline `onclick`/`onchange` attributes (delegated handlers live in `CourseView.vue`).
     - Adds anchor IDs to headings and builds `code-block` wrappers with syntax highlighting via `src/lib/codeHighlight.ts` (SQL, Java, relational algebra).
