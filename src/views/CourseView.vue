@@ -72,6 +72,7 @@ const course = computed(() => props.course)
 
 let chapterHeadings: HTMLElement[] = []
 let allHeadings: HTMLElement[] = []
+let navSubElements: { id: string; label: string }[] = []
 let observer: IntersectionObserver | undefined
 let progressFrame = 0
 let appendixTimer: ReturnType<typeof setTimeout> | undefined
@@ -247,13 +248,19 @@ function refreshNavTargets() {
   const root = contentElement.value
   if (!root || !course.value) return
   const topIds = new Set(course.value.nav.map((link) => link.id))
-  const subIds = new Set<string>()
-  course.value.nav.forEach((link) => (link.children ?? []).forEach((c) => subIds.add(c.id)))
+  navSubElements = []
+  course.value.nav.forEach((link) =>
+    (link.children ?? []).forEach((c) => {
+      if (!navSubElements.some((item) => item.id === c.id))
+        navSubElements.push({ id: c.id, label: c.label })
+    }),
+  )
+  const subIds = new Set(navSubElements.map((c) => c.id))
   chapterHeadings = [...root.querySelectorAll<HTMLElement>('[id]')].filter((el) =>
     topIds.has(el.id),
   )
-  allHeadings = [...root.querySelectorAll<HTMLElement>('h2[id], h3[id]')].filter(
-    (el) => topIds.has(el.id) || subIds.has(el.id),
+  allHeadings = [...root.querySelectorAll<HTMLElement>('[id]')].filter(
+    (el) => (topIds.has(el.id) || subIds.has(el.id)) && el.tagName !== 'A',
   )
   observeHeadings()
 }
@@ -292,25 +299,77 @@ function parentNavForHeading(id: string): string {
 
 function updateActiveSection() {
   if (!contentElement.value) return
-  const line = window.scrollY + (window.innerWidth <= 768 ? 88 : 86)
-  let currentTop = ''
-  let currentAny = ''
-  for (const el of chapterHeadings) {
-    if (el.getClientRects().length && el.getBoundingClientRect().top + window.scrollY <= line)
-      currentTop = el.id
+  const line = window.scrollY + (window.innerWidth <= 768 ? 96 : 108)
+  const topIds = new Set(chapterHeadings.map((el) => el.id))
+  const subIds = new Set(navSubElements.map((item) => item.id))
+
+  // Build a single ordered stream of (id, isTop) sorted by document position
+  const stream = allHeadings
+    .filter((el) => el.getClientRects().length)
+    .map((el) => ({
+      id: el.id,
+      isTop: topIds.has(el.id),
+      isSub: subIds.has(el.id),
+      docTop: el.getBoundingClientRect().top + window.scrollY,
+    }))
+    .sort((x, y) => x.docTop - y.docTop)
+
+  let activeTopId = ''
+  let activeChildId = ''
+  for (const item of stream) {
+    if (item.docTop > line) break
+    if (item.isTop) {
+      activeTopId = item.id
+      activeChildId = item.id
+    } else if (item.isSub) {
+      const parent = parentNavForHeading(item.id)
+      if (!activeTopId || parent === activeTopId) {
+        activeChildId = item.id
+      }
+    }
   }
-  for (const el of allHeadings) {
-    if (el.getClientRects().length && el.getBoundingClientRect().top + window.scrollY <= line + 4)
-      currentAny = el.id
+
+  const bottomReached =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60
+  if (bottomReached && course.value?.nav.length) {
+    const lastNav = course.value.nav[course.value.nav.length - 1]
+    activeTopId = lastNav.id
+    activeChildId = lastNav.children?.length
+      ? lastNav.children[lastNav.children.length - 1].id
+      : lastNav.id
   }
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
-    const last = chapterHeadings[chapterHeadings.length - 1]
-    if (last) currentTop = last.id
-    const lastAny = allHeadings[allHeadings.length - 1]
-    if (lastAny) currentAny = lastAny.id
+
+  activeSection.value = activeTopId
+  activeHeading.value = activeChildId
+  highlightCurrentReadingBlock(activeChildId)
+  keepActiveNavVisible()
+}
+
+function highlightCurrentReadingBlock(id: string) {
+  const root = contentElement.value
+  if (!root) return
+  root
+    .querySelectorAll('.is-current-reading')
+    .forEach((el) => el.classList.remove('is-current-reading'))
+  if (!id) return
+  const el = document.getElementById(id)
+  if (el && root.contains(el)) {
+    el.classList.add('is-current-reading')
   }
-  activeSection.value = currentTop || (currentAny ? parentNavForHeading(currentAny) : '')
-  activeHeading.value = currentAny
+}
+
+function keepActiveNavVisible() {
+  void nextTick(() => {
+    const sidebar = document.getElementById('course-sidebar')
+    const active = sidebar?.querySelector<HTMLElement>('.nav-sublink.active, .nav-link.active')
+    if (!sidebar || !active) return
+    const list = sidebar.querySelector<HTMLElement>('.chapter-nav-list') ?? sidebar
+    const listRect = list.getBoundingClientRect()
+    const actRect = active.getBoundingClientRect()
+    if (actRect.top < listRect.top + 12 || actRect.bottom > listRect.bottom - 12) {
+      active.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
+  })
 }
 
 function updateProgress() {
@@ -334,9 +393,7 @@ function isNavGroupOpen(id: string) {
 }
 
 function isParentActive(link: { id: string; children?: unknown[] }) {
-  if (activeSection.value !== link.id) return false
-  if (!link.children?.length) return true
-  return activeHeading.value === link.id || !activeHeading.value
+  return activeSection.value === link.id
 }
 
 function hasActiveChild(link: { id: string; children?: { id: string }[] }) {
@@ -357,7 +414,7 @@ function scrollToAnchor(id: string, closeSidebar = true) {
 }
 
 function scrollTargetIntoView(target: HTMLElement) {
-  const offset = window.innerWidth <= 768 ? 74 : 72
+  const offset = window.innerWidth <= 768 ? 74 : 76
   lastProgrammaticScrollAt = Date.now()
   if (activeScrollAnimation) cancelAnimationFrame(activeScrollAnimation)
   activeScrollAnimation = 0
@@ -368,7 +425,7 @@ function scrollTargetIntoView(target: HTMLElement) {
   window.scrollTo(0, top)
   htmlEl.style.scrollBehavior = prevBehavior
   if (target.id) {
-    history.replaceState(history.state, '', `#${encodeURIComponent(target.id)}`)
+    history.replaceState(history.state, '', '#' + encodeURIComponent(target.id))
   }
   target.classList.remove('anchor-flash')
   void target.offsetWidth
@@ -376,6 +433,8 @@ function scrollTargetIntoView(target: HTMLElement) {
   window.setTimeout(() => target.classList.remove('anchor-flash'), 1300)
   activeHeading.value = target.id
   activeSection.value = parentNavForHeading(target.id) || target.id
+  highlightCurrentReadingBlock(target.id)
+  keepActiveNavVisible()
 }
 
 function prefersReducedMotion() {
@@ -913,10 +972,6 @@ onBeforeUnmount(() => {
         </button>
       </div>
       <nav class="chapter-nav" aria-label="章节目录">
-        <div class="chapter-nav-heading">
-          <p>课程目录</p>
-          <span>{{ course.nav.length }} 节</span>
-        </div>
         <div v-if="course.nav.length > 12" class="nav-filter">
           <ListTree :size="14" aria-hidden="true" />
           <input v-model="navQuery" type="search" placeholder="筛选章节…" aria-label="筛选目录" />

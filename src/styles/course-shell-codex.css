@@ -144,3 +144,79 @@ html .ember-home .ember-index-panel .study-index-entry > svg { color: var(--colo
   font-size: 0.76rem !important;
   line-height: 1.6 !important;
 }
+
+/* Active parent keeps soft emphasis when a child sublink is active */
+html .chapter-nav button.nav-link.active {
+  background: var(--course-soft) !important;
+  box-shadow: inset 2.5px 0 0 var(--course-accent) !important;
+  color: var(--color-ink) !important;
+  font-weight: 680 !important;
+}
+html .chapter-nav button.nav-sublink.active {
+  background: var(--course-soft) !important;
+  box-shadow: inset 2px 0 0 var(--course-accent) !important;
+  color: var(--color-ink) !important;
+  font-weight: 680 !important;
+}
+/* Current reading block: highlight its heading text softly, never draw a box around it */
+.course-content [id].is-current-reading > h3,
+.course-content [id].is-current-reading .se-card-title {
+  background: color-mix(in srgb, var(--course-accent) 16%, transparent);
+  border-radius: 6px;
+  padding-left: 6px;
+  box-decoration-break: clone;
+  transition: background-color 200ms ease;
+}
+.course-content [id].is-current-reading.se-book-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+}
+.course-content .double-pair-row > .is-current-reading .se-card-title {
+  background: color-mix(in srgb, var(--course-accent) 14%, transparent);
+}
+
+/* Clean sidebar layout: single header, non-scrolling filter bar, isolated scrolling nav list */
+html .course-shell .course-drawer.course-persistent-sidebar .chapter-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  margin-top: 16px !important;
+}
+
+html .course-shell .course-drawer.course-persistent-sidebar .nav-filter {
+  flex: 0 0 auto;
+  margin-bottom: 8px;
+}
+
+html .course-shell .course-drawer.course-persistent-sidebar .chapter-nav-list {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+}
+
+html .chapter-nav button.nav-link,
+html .chapter-nav button.nav-sublink {
+  border-left: 0 !important;
+}
+
+html .chapter-nav button.nav-link.active {
+  border-left: 0 !important;
+  box-shadow: inset 3px 0 0 var(--course-accent) !important;
+}
+
+html .chapter-nav button.nav-sublink.active {
+  border-left: 0 !important;
+  box-shadow: inset 3px 0 0 var(--course-accent) !important;
+}
+
+html .course-shell .chapter-nav button.nav-link.active,
+html .course-shell .chapter-nav button.nav-sublink.active {
+  border: 0 !important;
+  border-left: 0 !important;
+  background-color: var(--course-soft) !important;
+  background-image: none !important;
+  box-shadow: inset 3px 0 0 var(--course-accent) !important;
+  border-radius: 7px !important;
+}
