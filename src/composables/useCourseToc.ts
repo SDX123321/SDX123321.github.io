@@ -138,10 +138,27 @@ export function useCourseToc(
       if (!list) return
       const listRect = list.getBoundingClientRect()
       const actRect = active.getBoundingClientRect()
-      if (actRect.top < listRect.top + 8) {
-        list.scrollTop += actRect.top - listRect.top - 40
-      } else if (actRect.bottom > listRect.bottom - 8) {
-        list.scrollTop += actRect.bottom - listRect.bottom + 40
+      const zoneHeight = listRect.height
+      // Comfort band: keep the active entry between 22% and 55% of the visible TOC,
+      // so once it moves past ~halfway down, the TOC automatically rises a stretch
+      // and reveals upcoming sibling sections instead of hugging the bottom edge.
+      const topComfort = listRect.top + zoneHeight * 0.22
+      const bottomComfort = listRect.top + zoneHeight * 0.55
+
+      let delta = 0
+      if (actRect.top < topComfort) {
+        delta = actRect.top - (listRect.top + zoneHeight * 0.3)
+      } else if (actRect.bottom > bottomComfort) {
+        delta = actRect.top - (listRect.top + zoneHeight * 0.3)
+      }
+
+      if (Math.abs(delta) > 1) {
+        list.scrollTo({
+          top: Math.max(0, Math.min(list.scrollHeight - list.clientHeight, list.scrollTop + delta)),
+          behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+        })
       }
     })
   }
