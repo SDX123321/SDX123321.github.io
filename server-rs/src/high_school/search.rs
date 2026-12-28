@@ -288,9 +288,8 @@ pub(crate) async fn rag_search(
 pub(crate) async fn source_preview(
     AxumPath(id): AxumPath<Uuid>,
     State(state): State<SharedState>,
-    headers: HeaderMap,
+    _headers: HeaderMap,
 ) -> Result<Json<Value>, ApiError> {
-    auth_user(&state, &headers).await?;
     let row = sqlx::query(
         r#"SELECT c.id,c.chunk_index,c.chunk_text,c.metadata AS chunk_metadata,
            m.id AS material_id,m.file_name,m.file_ext,m.mime_type,m.subject,m.grade,m.year,m.region,m.kind,m.rag_status
@@ -327,9 +326,9 @@ mod tests {
 pub(crate) async fn material_preview(
     AxumPath(id): AxumPath<Uuid>,
     State(state): State<SharedState>,
-    headers: HeaderMap,
+    _headers: HeaderMap,
 ) -> Result<Json<Value>, ApiError> {
-    auth_user(&state, &headers).await?;
+    
     let row = sqlx::query(
         r#"SELECT c.id,c.chunk_index,c.chunk_text,c.metadata AS chunk_metadata,
            m.id AS material_id,m.file_name,m.file_ext,m.mime_type,m.subject,m.grade,m.year,m.region,m.kind,m.rag_status

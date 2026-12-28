@@ -1,249 +1,387 @@
-.account-entry {
-  position: fixed;
-  top: 16px;
-  right: max(64px, calc((100vw - 1108px) / 2));
-  z-index: 500;
-  display: inline-flex;
-  gap: 8px;
+/* EDS Account Center styles (loaded with AccountWidget, overrides legacy look) */
+body:has(.hs-app) .account-entry,
+body:has(.workspace-shell) .account-entry {
+  display: none !important;
+}
+
+.course-topbar-component .account-entry,
+.course-topbar-component .eds-account-entry {
+  position: static !important;
+  min-height: 30px !important;
+  max-width: 140px !important;
+  background: var(--eds-sys-surface-sunken) !important;
+}
+
+.theme-switch {
+  border: 0 !important;
+  background: var(--eds-sys-surface-sunken, #f4f1e9) !important;
+  box-shadow: none !important;
+}
+
+body:has(.course-main) .theme-switch {
+  display: none !important;
+}
+
+
+.eds-account-entry {
+  position: fixed !important;
+  top: 13px !important;
+  right: max(64px, calc((100vw - 1180px) / 2)) !important;
+  z-index: 500 !important;
+  display: inline-flex !important;
   align-items: center;
-  min-height: 38px;
-  padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface, var(--card));
-  color: var(--text);
-  box-shadow: var(--shadow);
+  gap: 6px;
+  min-height: 32px !important;
+  max-width: 168px !important;
+  padding: 4px 11px !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: var(--eds-sys-surface-sunken, #efece4) !important;
+  color: var(--eds-sys-on-surface-secondary, #3a3933) !important;
+  box-shadow: none !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
   cursor: pointer;
-  font: inherit;
-  font-size: .86rem;
-  font-weight: 700;
 }
 
-.account-panel::backdrop {
-  background: rgb(14 16 20 / 58%);
+.eds-account-entry span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.account-panel {
-  position: relative;
-  width: min(620px, 94vw);
-  max-height: 88vh;
-  overflow: auto;
-  padding: 26px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: var(--shadow-lg);
+.eds-account-entry:hover {
+  background: var(--eds-sys-primary-container, #dcece7) !important;
+  color: var(--eds-sys-primary-ink, #0f5f52) !important;
 }
 
-.account-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 32px;
-  height: 32px;
+/* Course topbar right padding only reserves space for the floating account + theme buttons */
+.course-topbar-component .course-topbar-inner {
+  max-width: none !important;
+}
+
+.eds-account-panel {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: min(480px, calc(100vw - 28px)) !important;
+  max-height: min(88vh, 780px) !important;
+  padding: 22px 24px 24px !important;
+  border: 0 !important;
+  border-radius: var(--eds-comp-dialog-radius, 14px) !important;
+  background: var(--eds-sys-surface-elevated, #fbfaf6) !important;
+  color: var(--eds-sys-on-surface, #171717) !important;
+  box-shadow: var(--eds-sys-shadow-float, 0 20px 56px rgb(0 0 0 / 0.2)) !important;
+  overflow-y: auto !important;
+}
+
+.eds-account-panel::backdrop {
+  background: var(--eds-sys-backdrop, rgb(18 18 14 / 0.36)) !important;
+  backdrop-filter: blur(3px);
+}
+
+.eds-account-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eds-account-eyebrow {
+  margin: 0 0 4px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600;
+  color: var(--eds-sys-primary-ink, var(--color-accent-soft-ink)) !important;
+  letter-spacing: 0.06em;
+}
+
+.eds-account-head h2 {
+  margin: 0 !important;
+  font-family: var(--eds-ref-font-sans) !important;
+  font-size: 1.35rem !important;
+  font-weight: 750 !important;
+  color: var(--eds-sys-on-surface) !important;
+  letter-spacing: -0.01em;
+}
+
+.eds-account-close {
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg2);
-  color: var(--text2);
+  width: 30px;
+  height: 30px;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: transparent !important;
+  color: var(--eds-sys-on-surface-muted) !important;
   cursor: pointer;
-  font-size: 1.1rem;
 }
 
-.account-head h2 {
-  margin: 8px 0;
-  font-size: 1.45rem;
-  letter-spacing: 0;
+.eds-account-close:hover {
+  background: var(--eds-sys-surface-sunken) !important;
+  color: var(--eds-sys-on-surface) !important;
 }
 
-.account-head p,
-.account-message,
-.account-recent p {
-  color: var(--text2);
+.eds-account-note {
+  margin: 12px 0 14px !important;
+  padding: 9px 12px;
+  border-radius: var(--eds-ref-radius-sm);
+  background: var(--eds-sys-surface-sunken, #f4f1e9) !important;
+  color: var(--eds-sys-on-surface-secondary, #3a3933) !important;
+  font-size: 0.78rem !important;
+  line-height: 1.65 !important;
+}
+
+.eds-account-tabs {
+  display: flex !important;
+  gap: 4px !important;
+  margin: 16px 0 14px !important;
+  padding: 3px;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-md, 10px) !important;
+  background: var(--eds-sys-surface-sunken, #f4f1e9) !important;
+  grid-template-columns: none !important;
+}
+
+.eds-account-tabs.is-two {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.eds-account-tabs button {
+  flex: 1;
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm, 7px) !important;
+  background: transparent !important;
+  color: var(--eds-sys-on-surface-muted, #6c6960) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.eds-account-tabs button.active {
+  background: var(--eds-sys-surface-elevated, #fbfaf6) !important;
+  color: var(--eds-sys-primary-ink, var(--color-accent-soft-ink)) !important;
+  box-shadow: none !important;
+}
+
+.eds-account-section {
+  display: grid;
+  gap: 12px;
+}
+
+.eds-account-form {
+  display: grid;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+
+.eds-account-form label {
+  display: grid !important;
+  gap: 6px !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+.eds-account-form input {
+  width: 100%;
+  min-height: 40px !important;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: var(--eds-sys-surface-sunken) !important;
+  color: var(--eds-sys-on-surface) !important;
+  font-size: 0.88rem !important;
+  outline: none !important;
+  transition: box-shadow 110ms ease;
+}
+
+.eds-account-form input:focus {
+  box-shadow: 0 0 0 3px var(--eds-sys-focus-ring) !important;
+}
+
+.eds-password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.eds-password-field input {
+  padding-right: 40px !important;
+}
+
+.eds-password-field button {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--eds-sys-on-surface-muted);
+  cursor: pointer;
+}
+
+.eds-password-field button:hover {
+  background: color-mix(in srgb, var(--eds-sys-outline) 30%, transparent);
+}
+
+.eds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  font-size: 0.85rem !important;
+  font-weight: 650 !important;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.eds-btn.is-block {
+  width: 100%;
+}
+
+.eds-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.eds-btn-primary {
+  background: var(--eds-sys-primary, var(--color-accent)) !important;
+  color: #ffffff !important;
+}
+
+.eds-btn-secondary {
+  background: var(--eds-sys-surface-sunken) !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+}
+
+.eds-btn-ghost-danger {
+  margin-top: 8px;
+  background: transparent !important;
+  color: var(--color-danger, #d95f59) !important;
+  justify-self: start;
+  padding-left: 0 !important;
+}
+
+.eds-account-oauth {
+  margin-top: 16px;
+  font-size: 0.76rem;
+  color: var(--eds-sys-on-surface-muted);
+}
+
+.eds-account-oauth-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.eds-account-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.eds-account-stat {
+  display: grid;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: var(--eds-ref-radius-sm);
+  background: var(--eds-sys-surface-sunken);
+}
+
+.eds-account-stat strong {
+  font-size: 1.05rem;
+  color: var(--eds-sys-primary-ink);
+}
+
+.eds-account-stat span {
+  font-size: 0.74rem;
+  color: var(--eds-sys-on-surface-muted);
+}
+
+.eds-account-recent ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: var(--eds-sys-on-surface-secondary);
   line-height: 1.7;
 }
 
-.account-form {
-  display: grid;
-  gap: 14px;
-  margin-top: 18px;
+.eds-account-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 14px 0 0 !important;
+  padding: 9px 12px;
+  border-radius: var(--eds-ref-radius-sm);
+  font-size: 0.8rem !important;
+  line-height: 1.6 !important;
+  background: var(--eds-sys-primary-container) !important;
+  color: var(--eds-sys-primary-ink) !important;
 }
 
-.account-tabs {
+.eds-account-banner.is-warn {
+  background: color-mix(in srgb, #d97706 14%, var(--eds-sys-surface-elevated)) !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+.eds-account-notes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 
-.account-user-tabs {
-  grid-template-columns: 1fr 1.5fr 1fr;
-  margin-bottom: 1rem;
-}
-
-.account-tabs button,
-.account-submit {
-  min-height: 40px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface, var(--card));
-  color: var(--text);
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-}
-
-.account-tabs button.active,
-.account-submit {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
-.account-form label {
+.eds-account-notes-list a {
   display: grid;
-  gap: 6px;
-  color: var(--text2);
-  font-size: .84rem;
-  font-weight: 700;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm);
+  background: var(--eds-sys-surface-sunken);
+  text-decoration: none;
 }
 
-.account-form input {
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg2);
-  color: var(--text);
-  font: inherit;
+.eds-account-notes-list small {
+  color: var(--eds-sys-primary-ink);
+  font-size: 0.74rem;
 }
 
-.account-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px 0;
+.eds-fade-enter-active,
+.eds-fade-leave-active {
+  transition: opacity 120ms ease;
 }
-
-.account-stat {
-  min-height: 96px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg2);
-}
-
-.account-stat strong {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--accent);
-  font-size: 1.1rem;
-  line-height: 1.2;
-}
-
-.account-stat span {
-  color: var(--text2);
-  font-size: .8rem;
-}
-
-.account-recent {
-  margin-bottom: 16px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg2);
-}
-
-.account-recent ul {
-  margin: 10px 0 0;
-  padding-left: 18px;
-  color: var(--text2);
-  line-height: 1.8;
-}
-
-.account-signout {
-  margin-top: 1rem;
-  padding: .5rem .75rem;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-}
-
-.account-help {
-  margin: 0;
-  color: var(--text2);
-  font-size: .825rem;
-}
-
-.account-oauth {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: .5rem;
-  margin-top: 1rem;
-}
-
-.account-oauth .account-submit {
-  min-height: 44px;
-}
-
-.account-notes ul {
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.account-notes a {
-  display: grid;
-  gap: .25rem;
-  padding: .7rem 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--text);
-}
-
-.account-notes a small {
-  color: var(--text2);
-}
-
-.account-note-preview {
-  max-height: 3.8em;
-  overflow: hidden;
-}
-
-.account-note-preview .katex-display {
-  margin-block: .1em;
-  overflow-x: auto;
-}
-
-body:has(.hs-app, .workspace-shell, .course-main.software-engineering) .account-entry {
-  right: 64px;
+.eds-fade-enter-from,
+.eds-fade-leave-to {
+  opacity: 0;
 }
 
 @media (max-width: 640px) {
-  .account-entry {
-    top: 13px;
-    right: 57px;
-    min-height: 36px;
-    padding-inline: .55rem;
+  .eds-account-entry {
+    right: 56px !important;
+    padding-inline: 8px !important;
+    max-width: 110px !important;
   }
-
-  .account-entry span {
-    font-size: .75rem;
-  }
-
-  .account-panel {
-    padding: 22px 16px;
-  }
-
-  .account-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .eds-account-panel {
+    padding: 18px 16px 20px !important;
   }
 }
 
 @media print {
-  .account-entry,
-  .account-panel {
+  .eds-account-entry,
+  .eds-account-panel {
     display: none !important;
   }
 }

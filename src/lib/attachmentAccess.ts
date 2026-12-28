@@ -21,24 +21,16 @@ export function isAttachmentUrl(href: string): boolean {
   return ATTACHMENT_EXT_RE.test(trimmed)
 }
 
-export async function ensureAttachmentAuth(
-  auth: AttachmentAuthLike,
-  reason = '请先登录账号后再下载附件。',
-): Promise<boolean> {
-  if (!auth.user && auth.loading) {
-    try {
-      await auth.initialize()
-    } catch {
-      // Ignore initialization errors and fall through to login prompt.
-    }
-  }
-  if (auth.user) return true
-  auth.requireLogin(reason)
-  return false
+/**
+ * Attachments are open for reading and download. Login is optional (used only to
+ * sync personal progress/annotations), so guests are never gated by extra auth.
+ */
+export async function ensureAttachmentAuth(_auth: AttachmentAuthLike): Promise<boolean> {
+  return true
 }
 
 export async function openProtectedAttachment(
-  auth: AttachmentAuthLike,
+  _auth: AttachmentAuthLike,
   path: string,
   options: {
     fileName?: string
@@ -47,21 +39,9 @@ export async function openProtectedAttachment(
     reason?: string
   } = {},
 ): Promise<boolean> {
-  const reason =
-    options.reason ??
-    (options.fileName
-      ? `请先登录账号后再下载《${options.fileName}》。`
-      : '请先登录账号后再下载附件。')
-  const allowed = await ensureAttachmentAuth(auth, reason)
-  if (!allowed) return false
-
-  if (options.isTextbook) {
-    const ok = window.confirm('该电子课本仅供个人学习交流使用，不得用于商业用途。是否继续？')
-    if (!ok) return false
-  }
-
   const url = resolveAttachmentUrl(path)
-  if (options.download) {
+  const isDownload = options.download ?? false
+  if (isDownload) {
     const link = document.createElement('a')
     link.href = url
     link.download = options.fileName || ''
@@ -71,7 +51,6 @@ export async function openProtectedAttachment(
     link.remove()
     return true
   }
-
   window.open(url, '_blank', 'noopener,noreferrer')
   return true
 }

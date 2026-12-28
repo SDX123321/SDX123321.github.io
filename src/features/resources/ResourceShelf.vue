@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { ExternalLink, FileArchive, FileText, Lock, Search } from 'lucide-vue-next'
+import { Download, ExternalLink, FileArchive, FileText, Search } from 'lucide-vue-next'
 import { useAuth } from '../../composables/useAuth'
 import { FILES as filesRaw } from '../../data/files.js'
-import { openProtectedAttachment } from '../../lib/attachmentAccess'
+import { isAttachmentUrl, openProtectedAttachment } from '../../lib/attachmentAccess'
 
 interface ResourceFile {
   s: string
@@ -52,15 +52,12 @@ watch(
 function resetVisible() {
   visible.value = 12
 }
-async function handleDownload(file: ResourceFile) {
-  const opened = await openProtectedAttachment(auth, file.p, {
-    fileName: file.n,
-    isTextbook: file.t === 'textbook',
+async function handleOpen(file: ResourceFile, download = false) {
+  const isPdf = /\.pdf(?:$|[?#])/i.test(file.p)
+  await openProtectedAttachment(auth, file.p, {
+    fileName: download ? file.n : undefined,
+    download: download || !isPdf,
   })
-  authNotice.value = opened ? '' : `下载《${file.n}》需要先登录账号。`
-}
-function openLogin() {
-  auth.requireLogin('登录后即可下载站内复习资料与历年试卷附件。')
 }
 </script>
 
@@ -95,38 +92,51 @@ function openLogin() {
       >
     </div>
     <div class="resource-status-bar">
-      <p class="resource-count" role="status">
-        {{ filtered.length }} 份文件<span v-if="!auth.user"> · 下载附件需先登录账号</span>
-      </p>
-      <button v-if="!auth.user" class="resource-login-btn" type="button" @click="openLogin">
-        <Lock :size="14" aria-hidden="true" />
-        登录后下载
-      </button>
+      <p class="resource-count" role="status">{{ filtered.length }} 份文件 · 点击即可浏览或下载</p>
     </div>
     <p v-if="authNotice" class="resource-auth-notice" role="status">{{ authNotice }}</p>
     <div v-if="filtered.length" class="resource-grid">
-      <button
+      <div
         v-for="file in filtered.slice(0, visible)"
         :key="file.p"
-        v-edge-glow
-        type="button"
-        class="resource-card"
-        :class="{ 'is-locked': !auth.user }"
+        class="resource-card eds-resource-card"
         :style="{ '--file-color': file.c }"
-        :aria-label="auth.user ? `下载或打开 ${file.n}` : `登录后下载 ${file.n}`"
-        @click="handleDownload(file)"
       >
-        <span class="resource-file-icon"
-          ><FileArchive v-if="/ppt|slide/i.test(file.t)" :size="20" /><FileText v-else :size="20"
-        /></span>
-        <div>
-          <small>{{ file.sn }} · {{ file.tn }}</small
-          ><strong>{{ file.n }}</strong
-          ><span>{{ file.sz }}<template v-if="!auth.user"> · 需登录</template></span>
-        </div>
-        <Lock v-if="!auth.user" :size="16" aria-hidden="true" />
-        <ExternalLink v-else :size="16" aria-hidden="true" />
-      </button>
+        <button
+          type="button"
+          class="resource-open-main"
+          :aria-label="'打开 ' + file.n"
+          @click="handleOpen(file)"
+        >
+          <span class="resource-file-icon"
+            ><FileArchive v-if="/ppt|slide/i.test(file.t)" :size="20" /><FileText v-else :size="20"
+          /></span>
+          <span class="resource-card-copy">
+            <small>{{ file.sn }} · {{ file.tn }}</small>
+            <strong>{{ file.n }}</strong>
+            <span>{{ file.sz }}</span>
+          </span>
+        </button>
+        <span class="resource-card-actions">
+          <button
+            type="button"
+            title="在新窗口预览"
+            :aria-label="'预览 ' + file.n"
+            @click="handleOpen(file)"
+          >
+            <ExternalLink :size="16" />
+          </button>
+          <button
+            v-if="isAttachmentUrl(file.p)"
+            type="button"
+            title="下载文件"
+            :aria-label="'下载 ' + file.n"
+            @click="handleOpen(file, true)"
+          >
+            <Download :size="16" />
+          </button>
+        </span>
+      </div>
     </div>
     <div v-else class="no-results">
       <Search :size="28" />

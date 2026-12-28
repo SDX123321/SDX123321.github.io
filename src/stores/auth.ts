@@ -30,6 +30,7 @@ export const useAuthStore = defineStore('auth', () => {
   const loading = ref(true)
   const accountOpen = ref(false)
   const authPrompt = ref('')
+  const accountModeHint = ref<'login' | 'register'>('login')
   const busy = ref(false)
   const apiAvailable = ref(true)
   const mustChangePassword = ref(false)
@@ -42,13 +43,16 @@ export const useAuthStore = defineStore('auth', () => {
     path: string,
     options: RequestInit = {},
   ): Promise<T> {
+    const headers = new Headers(options.headers as HeadersInit | undefined)
+    if (!headers.has('Content-Type') && options.body)
+      headers.set('Content-Type', 'application/json')
+    const apiKey =
+      typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('visitor_api_key') : null
+    if (apiKey && !headers.has('X-API-Key')) headers.set('X-API-Key', apiKey)
     const response = await fetch(`${API_BASE.replace(/\/$/, '')}${path}`, {
-      ...options,
       credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json',
-        ...((options.headers as Record<string, string>) || {}),
-      },
+      ...options,
+      headers,
     })
     const data = (response.status === 204 ? undefined : await response.json().catch(() => null)) as
       Record<string, unknown> | null | undefined
@@ -258,6 +262,7 @@ export const useAuthStore = defineStore('auth', () => {
     loading,
     accountOpen,
     authPrompt,
+    accountModeHint,
     busy,
     apiAvailable,
     mustChangePassword,

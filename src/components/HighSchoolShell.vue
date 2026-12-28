@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import {
   BookOpenCheck,
@@ -67,6 +67,20 @@ function toggleAuthMode() {
   error.value = ''
 }
 
+function openGlobalAccount(nextMode: 'login' | 'register' = 'login') {
+  auth.accountModeHint = nextMode
+  auth.accountOpen = true
+  authOpen.value = false
+}
+
+// Watch local authOpen so legacy triggers still open the unified modal
+watch(authOpen, (open) => {
+  if (open) {
+    authOpen.value = false
+    openGlobalAccount(authMode.value)
+  }
+})
+
 onMounted(async () => {
   await nextTick()
   revealModules()
@@ -132,13 +146,14 @@ onBeforeUnmount(() => unobserveReveals(revealedElements))
           v-if="auth.user"
           class="hs-user"
           type="button"
-          :aria-label="`退出登录：${auth.user.username}`"
-          @click="auth.logout"
+          :title="`打开账号中心（当前：${auth.user.displayName || auth.user.username}）`"
+          :aria-label="`打开账号中心：${auth.user.username}`"
+          @click="openGlobalAccount('login')"
         >
-          <span>{{ auth.user.username }}</span><LogOut :size="16" />
+          <span>{{ auth.user.displayName || auth.user.username }}</span><LogOut :size="16" />
         </button>
-        <button v-else class="hs-login" type="button" @click="authOpen = true">
-          <LogIn :size="16" />登录
+        <button v-else class="hs-login" type="button" @click="openGlobalAccount('login')">
+          <LogIn :size="16" />登录 / 注册
         </button>
       </div>
     </header>
@@ -149,7 +164,7 @@ onBeforeUnmount(() => unobserveReveals(revealedElements))
 
     <RouterView v-slot="{ Component, route }">
       <Transition name="route-shift" mode="out-in" @after-enter="revealModules">
-        <component :is="Component" :key="route.path" @require-auth="authOpen = true" />
+        <component :is="Component" :key="route.path" @require-auth="openGlobalAccount('login')" />
       </Transition>
     </RouterView>
     <HighSchoolOnboarding />

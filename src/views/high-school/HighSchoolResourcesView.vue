@@ -204,7 +204,7 @@ onBeforeUnmount(() => {
       <div>
         <p class="hs-kicker">本机资料目录</p>
         <h1>从 {{ total.toLocaleString('zh-CN') }} 份资料里，找到此刻需要的那一份。</h1>
-        <p>文件按内容去重，目录公开浏览；登录后可下载原文件。</p>
+        <p>文件按内容去重，目录、预览与原文件下载全部开放，无需登录。</p>
       </div>
     </section>
     <section class="hs-container hs-resource-layout">
@@ -315,8 +315,9 @@ onBeforeUnmount(() => {
               <span class="hs-file-icon"><component :is="iconFor(item)" :size="21" /></span>
               <div class="hs-material-copy">
                 <div>
-                  <span>{{ gradeNames[item.grade] || item.grade }}</span
-                  ><span>{{ kindNames[item.kind] || item.kind }}</span
+                  <span>{{ gradeNames[item.grade] || item.grade }}</span><span>{{
+                    kindNames[item.kind] || item.kind
+                  }}</span
                   ><span v-if="item.year">{{ item.year }}</span
                   ><span :class="item.ragStatus === 'indexed' ? 'is-indexed' : ''">{{
                     item.ragStatus === 'indexed' ? '可语义检索' : '目录资料'

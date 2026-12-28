@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { ArrowLeft, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
+import { ArrowLeft, Moon, PanelLeftClose, PanelLeftOpen, Sun } from 'lucide-vue-next'
 import CommunityPanel from '../../features/annotation/CommunityPanel.vue'
 import type { Course } from '../../types/course'
 import UiSegmentedControl from '../ui/UiSegmentedControl.vue'
+import AccountWidget from '../../features/account/AccountWidget.vue'
+import { useTheme } from '../../composables/useTheme'
+
+const { isDark, toggleTheme } = useTheme()
 
 defineProps<{
   course: Course
@@ -59,6 +63,7 @@ const LAYOUT_OPTIONS = [
         </button>
       </div>
       <div class="topbar-actions">
+        <AccountWidget />
         <CommunityPanel :resource="'course/' + course.id" :source="contentElement" />
         <UiSegmentedControl
           class="layout-switch eds-layout-segmented"
@@ -67,6 +72,15 @@ const LAYOUT_OPTIONS = [
           label="阅读栏数"
           @update:model-value="emit('update:layoutMode', $event)"
         />
+        <button
+          class="eds-topbar-theme-btn"
+          type="button"
+          :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
+          :title="isDark ? '切换到浅色模式' : '切换到深色模式'"
+          @click="toggleTheme"
+        >
+          <Sun v-if="isDark" :size="16" /><Moon v-else :size="16" />
+        </button>
       </div>
     </div>
   </div>
@@ -182,5 +196,22 @@ const LAYOUT_OPTIONS = [
   .course-topbar-component .topbar-back {
     padding: 4px 8px !important;
   }
+}
+
+.eds-topbar-theme-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--eds-ref-radius-sm);
+  background: var(--eds-sys-surface-sunken);
+  color: var(--eds-sys-on-surface-secondary);
+  cursor: pointer;
+}
+
+.eds-topbar-theme-btn:hover {
+  background: var(--eds-sys-primary-container);
+  color: var(--eds-sys-primary-ink);
 }
 </style>

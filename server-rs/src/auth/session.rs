@@ -195,7 +195,22 @@ pub(crate) async fn api_key_auth(
     next: axum::middleware::Next,
 ) -> Result<Response, ApiError> {
     let path = req.uri().path();
+    // Public study materials: browsing, text preview, inline file preview and downloads
+    // must never require an extra visitor API key or session cookie.
+    let open_material_read = req.method() == Method::GET
+        && (path == "/api/high-school/overview"
+            || path == "/api/high-school/materials"
+            || path == "/api/high-school/rag/search"
+            || path == "/api/knowledge/materials"
+            || path == "/api/knowledge/domains"
+            || path == "/api/domains"
+            || path.starts_with("/api/knowledge/materials/")
+            || (path.starts_with("/api/high-school/materials/") && !path.contains("/admin"))
+            || (path.starts_with("/api/high-school/rag/sources/")
+                && path.ends_with("/download") == false));
+
     if path == "/api/handshake"
+        || open_material_read
         || (req.method() == Method::GET && path.starts_with("/api/auth/oauth/"))
         || path == "/health/live"
         || path == "/health/ready"

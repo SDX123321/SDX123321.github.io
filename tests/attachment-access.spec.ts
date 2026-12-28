@@ -13,7 +13,7 @@ import {
 } from '../src/lib/attachmentAccess'
 import { useAuthStore } from '../src/stores/auth'
 
-describe('attachment catalog and login gate', () => {
+describe('attachment catalog and open browsing policy', () => {
   let openSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
@@ -52,25 +52,16 @@ describe('attachment catalog and login gate', () => {
     expect(isAttachmentUrl('/courses/graphics')).toBe(false)
   })
 
-  it('prompts login for guests and allows authenticated downloads', async () => {
+  it('allows guests to browse and download attachments without prompting login', async () => {
     const auth = useAuthStore()
     auth.loading = false
     auth.user = null
 
-    const blocked = await openProtectedAttachment(auth, '/materials/graphics/cg-final-exam.pdf', {
+    const opened = await openProtectedAttachment(auth, '/materials/graphics/cg-final-exam.pdf', {
       fileName: '计算机图形学期末试卷.pdf',
     })
-    expect(blocked).toBe(false)
-    expect(auth.accountOpen).toBe(true)
-    expect(auth.authPrompt).toContain('计算机图形学期末试卷.pdf')
-    expect(openSpy).not.toHaveBeenCalled()
-
-    auth.user = { id: 'u1', username: 'alice', role: 'student' }
-    auth.accountOpen = false
-    const allowed = await openProtectedAttachment(auth, '/materials/graphics/cg-final-exam.pdf', {
-      fileName: '计算机图形学期末试卷.pdf',
-    })
-    expect(allowed).toBe(true)
+    expect(opened).toBe(true)
+    expect(auth.accountOpen).toBe(false)
     expect(openSpy).toHaveBeenCalledWith(
       '/materials/graphics/cg-final-exam.pdf',
       '_blank',
@@ -78,26 +69,21 @@ describe('attachment catalog and login gate', () => {
     )
   })
 
-  it('waits for pending auth initialization before deciding', async () => {
+  it('never blocks attachment access on pending auth initialization', async () => {
     const requireLogin = vi.fn()
     const auth = {
       user: null as { id: string } | null,
       loading: true,
-      initialize: vi.fn(async () => {
-        auth.user = { id: 'u2' }
-        auth.loading = false
-        return auth.user
-      }),
+      initialize: vi.fn(async () => null),
       requireLogin,
     }
 
     const ok = await ensureAttachmentAuth(auth)
     expect(ok).toBe(true)
-    expect(auth.initialize).toHaveBeenCalledOnce()
     expect(requireLogin).not.toHaveBeenCalled()
   })
 
-  it('guards ResourceShelf cards behind login without exposing raw hrefs', async () => {
+  it('lets guests open and download ResourceShelf files without login prompts', async () => {
     const auth = useAuthStore()
     auth.loading = false
     auth.user = null
@@ -111,20 +97,13 @@ describe('attachment catalog and login gate', () => {
       },
     })
 
-    expect(wrapper.findAll('a.resource-card')).toHaveLength(0)
-    const firstCard = wrapper.find('button.resource-card')
-    expect(firstCard.exists()).toBe(true)
-    expect(wrapper.text()).toContain('下载附件需先登录账号')
-
-    await firstCard.trigger('click')
-    expect(auth.accountOpen).toBe(true)
-    expect(openSpy).not.toHaveBeenCalled()
-
-    auth.user = { id: 'u3', username: 'bob', role: 'student' }
-    await wrapper.vm.$nextTick()
     expect(wrapper.text()).not.toContain('下载附件需先登录账号')
+    expect(wrapper.text()).toContain('点击即可浏览或下载')
+    const openBtn = wrapper.find('button.resource-open-main')
+    expect(openBtn.exists()).toBe(true)
 
-    await firstCard.trigger('click')
+    await openBtn.trigger('click')
+    expect(auth.accountOpen).toBe(false)
     expect(openSpy).toHaveBeenCalledOnce()
   })
 })

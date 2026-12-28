@@ -236,14 +236,11 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     if (anchor) {
       const rawHref = anchor.getAttribute('href') || ''
       if (anchor.hasAttribute('download') || isAttachmentUrl(rawHref)) {
-        if (!options.auth.user) {
-          event.preventDefault()
-          void openProtectedAttachment(options.auth, rawHref, {
-            fileName: anchor.getAttribute('download') || anchor.textContent?.trim() || undefined,
-            download: anchor.hasAttribute('download'),
-            reason: '请先登录账号后再查看或下载课程附件。',
-          })
-        }
+        event.preventDefault()
+        void openProtectedAttachment(options.auth, rawHref, {
+          fileName: anchor.getAttribute('download') || undefined,
+          download: anchor.hasAttribute('download') || !/\.pdf(?:$|[?#])/i.test(rawHref),
+        })
         return
       }
       if (rawHref.startsWith('#') && rawHref.length > 1) {

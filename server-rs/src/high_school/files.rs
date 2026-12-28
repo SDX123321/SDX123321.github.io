@@ -12,14 +12,13 @@ use tokio::{
 };
 use tokio_util::io::ReaderStream;
 
-use crate::{auth_user, ApiError, HeaderMap, SharedState, State, Uuid};
+use crate::{ApiError, HeaderMap, SharedState, State, Uuid};
 
 pub(crate) async fn download(
     AxumPath(id): AxumPath<Uuid>,
     State(state): State<SharedState>,
     headers: HeaderMap,
 ) -> Result<Response, ApiError> {
-    auth_user(&state, &headers).await?;
     serve_material_file(&state, id, &headers, false).await
 }
 
@@ -28,7 +27,6 @@ pub(crate) async fn file_preview(
     State(state): State<SharedState>,
     headers: HeaderMap,
 ) -> Result<Response, ApiError> {
-    auth_user(&state, &headers).await?;
     serve_material_file(&state, id, &headers, true).await
 }
 
