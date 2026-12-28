@@ -112,6 +112,21 @@ export function prepareNavAnchors(doc: Document): Map<HTMLHeadingElement, string
     headingAnchor.set(heading, ensureElementId(heading, text))
   })
 
+  // Give parallel-display cards (examples, graphics entries, quizzes) unique anchors
+  doc
+    .querySelectorAll<HTMLElement>(
+      '.db-entry, .cg-entry, .se-book-card, .quiz-container[data-correct], .quiz-container[data-type]',
+    )
+    .forEach((card) => {
+      if (card.closest('.course-replay-topics, script, style')) return
+      if (card.id) return
+      const titleEl = card.querySelector<HTMLElement>('.quiz-q, h3, h4, .se-exam-question')
+      const rawTitle = cleanNavLabel(titleEl?.textContent ?? '').slice(0, 40)
+      const slug = 'card-' + slugifyHeading(rawTitle, 'item')
+      card.id = uniqueId(slug, used)
+      if (rawTitle) card.dataset.tocCardLabel = rawTitle
+    })
+
   return headingAnchor
 }
 
@@ -190,6 +205,20 @@ function collectSectionChildren(
       label: cleanNavLabel(h3.textContent ?? ''),
       pos: order++,
     })
+  }
+
+  // Parallel example blocks (.db-entry): include concise example titles in sub-TOC
+  const exampleCards = allInScope<HTMLElement>('article.db-entry[id], div.db-entry[id]').filter(
+    (el) => !el.classList.contains('se-book-card'),
+  )
+  for (const card of exampleCards) {
+    const h3 = card.querySelector<HTMLElement>(':scope > .db-entry-head h3, :scope > h3, h3')
+    if (!h3) continue
+    let label = cleanNavLabel(h3.textContent ?? '')
+    // Keep concise label (strip long parenthetical lecture-note tails)
+    label = label.replace(/（(?:录音|课本|教材|习题)[^）]*）/g, '').trim()
+    if (label.length > 32) label = label.slice(0, 32) + '…'
+    candidates.push({ id: card.id, label, pos: order++ })
   }
 
   // Soft-eng book cards not already covered by curated subtopics (e.g. remaining PPT cards)

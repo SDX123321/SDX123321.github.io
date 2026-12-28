@@ -14,6 +14,7 @@ const props = defineProps<{
   isDesktop: boolean
   activeSection: string
   activeHeading: string
+  peerHeadingIds?: string[]
   navQuery: string
   expandedNav: Record<string, boolean>
 }>()
@@ -89,6 +90,7 @@ const filteredNav = computed(() => {
         :force-open="Boolean(navQuery.trim())"
         :active-section="activeSection"
         :active-heading="activeHeading"
+        :peer-heading-ids="peerHeadingIds"
         @navigate="emit('navigate', $event)"
         @toggle-group="emit('toggleGroup', $event)"
       />
@@ -220,5 +222,34 @@ html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
   scrollbar-width: thin;
   scrollbar-color: var(--eds-sys-outline) transparent;
   contain: layout style;
+}
+
+/* Parallel peer item: lighter companion highlight while sibling card is primary */
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active-peer {
+  background-color: color-mix(
+    in srgb,
+    var(--eds-sys-primary) 8%,
+    var(--eds-sys-surface-elevated)
+  ) !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  font-weight: 550 !important;
+}
+
+html
+  body
+  .course-shell
+  aside#course-sidebar
+  .chapter-nav
+  button.nav-sublink.active-peer.toc-progress-item {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--eds-sys-primary) 16%, var(--eds-sys-surface-elevated)) 0%,
+    color-mix(in srgb, var(--eds-sys-primary) 16%, var(--eds-sys-surface-elevated))
+      var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 7%, var(--eds-sys-surface-elevated))
+      var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 7%, var(--eds-sys-surface-elevated)) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
 }
 </style>

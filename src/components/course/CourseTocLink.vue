@@ -8,10 +8,11 @@ const props = withDefaults(
     label: string
     variant?: 'top' | 'sub'
     active?: boolean
+    peer?: boolean
     current?: boolean
     hasActiveChild?: boolean
   }>(),
-  { variant: 'sub', active: false, current: false, hasActiveChild: false },
+  { variant: 'sub', active: false, peer: false, current: false, hasActiveChild: false },
 )
 
 const emit = defineEmits<{ (e: 'navigate', id: string): void }>()
@@ -24,7 +25,7 @@ const cleanLabel = computed(() => formatNavLabel(props.label))
     type="button"
     :class="[
       variant === 'top' ? 'nav-link' : 'nav-sublink',
-      { active, 'has-active-child': hasActiveChild },
+      { active, 'active-peer': peer, 'has-active-child': hasActiveChild },
     ]"
     :aria-current="current ? 'location' : undefined"
     :title="cleanLabel"

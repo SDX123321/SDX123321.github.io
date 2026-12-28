@@ -4,6 +4,7 @@ import { COURSE_NAV } from './course-nav'
 import {
   enhanceSoftwareEngineeringHtml,
   enhanceSoftwareEngineeringAppendix,
+  enhanceSoftwareEngineeringAppendixElement,
 } from '../lib/enhanceSoftwareEngineeringHtml'
 import { buildCourseNav, prepareNavAnchors } from '../lib/courseNavBuilder'
 
@@ -107,7 +108,14 @@ export async function loadCourseContent(id: string): Promise<CourseContent | und
   }
 
   const appendixSource = rawAppendix
-  const base = enrichedHtml
+  const fullIdedDoc = new DOMParser().parseFromString(
+    appendixSource
+      ? enrichedHtml.replace('<!-- COURSE_APPENDIX -->', appendixSource)
+      : enrichedHtml,
+    'text/html',
+  )
+  prepareNavAnchors(fullIdedDoc)
+  const base = fullIdedDoc.body.innerHTML
   let fullHtmlCache: string | undefined
   let appendixHtmlCache: string | undefined
 
@@ -122,8 +130,18 @@ export async function loadCourseContent(id: string): Promise<CourseContent | und
     ...course,
     get html() {
       if (fullHtmlCache !== undefined) return fullHtmlCache
-      const appendix = ensureAppendixHtml()
-      fullHtmlCache = appendix ? base.replace('<!-- COURSE_APPENDIX -->', appendix) : base
+      // Rebuild lazily on demand with enhanced appendix + identical heading/card IDs
+      if (!appendixSource) {
+        fullHtmlCache = base
+        return fullHtmlCache
+      }
+      const doc = new DOMParser().parseFromString(enrichedHtml, 'text/html')
+      const holder = doc.createElement('div')
+      holder.innerHTML = appendixSource
+      enhanceSoftwareEngineeringAppendixElement(holder)
+      doc.body.innerHTML = doc.body.innerHTML.replace('<!-- COURSE_APPENDIX -->', holder.innerHTML)
+      prepareNavAnchors(doc)
+      fullHtmlCache = doc.body.innerHTML
       return fullHtmlCache
     },
     set html(value: string | undefined) {

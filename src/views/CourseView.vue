@@ -45,7 +45,15 @@ const courseIdRef = computed(() => course.value?.id ?? '')
 const courseNameRef = computed(() => course.value?.name ?? '')
 const quiz = useCourseQuiz(courseIdRef, courseNameRef)
 const toc = useCourseToc(course, contentElement)
-const { expandedNav, navQuery, activeSection, activeHeading, activeLabel, showBackTop } = toc
+const {
+  expandedNav,
+  navQuery,
+  activeSection,
+  activeHeading,
+  peerHeadingIds,
+  activeLabel,
+  showBackTop,
+} = toc
 
 let styleEl: HTMLStyleElement | undefined
 
@@ -61,6 +69,8 @@ const enhancer = useCourseContentEnhancer({
     toc.refreshNavTargets()
     toc.updateActiveSection()
   },
+  onCardHover: (id) => toc.setHoverCard(id),
+  onCardFocus: (id) => toc.pinCard(id),
 })
 
 watch(
@@ -105,7 +115,13 @@ watch(
 )
 
 watch(layoutMode, (mode) => {
-  void nextTick(() => enhancer.applyDoubleColumnPairs(contentElement.value, mode === 'double'))
+  void nextTick(() => {
+    enhancer.applyDoubleColumnPairs(contentElement.value, mode === 'double')
+    requestAnimationFrame(() => {
+      toc.refreshNavTargets()
+      toc.updateActiveSection()
+    })
+  })
 })
 
 watch(
@@ -282,6 +298,7 @@ onBeforeUnmount(() => {
       :is-desktop="isDesktop"
       :active-section="activeSection"
       :active-heading="activeHeading"
+      :peer-heading-ids="peerHeadingIds"
       :nav-query="navQuery"
       :expanded-nav="expandedNav"
       @update:nav-query="navQuery = $event"

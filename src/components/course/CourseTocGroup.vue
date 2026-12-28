@@ -10,6 +10,7 @@ const props = defineProps<{
   expanded: boolean
   activeSection: string
   activeHeading: string
+  peerHeadingIds?: string[]
   forceOpen?: boolean
 }>()
 
@@ -60,6 +61,7 @@ const childActive = computed(
         :label="child.label"
         variant="sub"
         :active="activeHeading === child.id"
+        :peer="peerHeadingIds?.includes(child.id)"
         :current="activeHeading === child.id"
         @navigate="emit('navigate', $event)"
       />

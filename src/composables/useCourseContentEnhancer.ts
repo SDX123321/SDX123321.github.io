@@ -26,6 +26,8 @@ interface EnhancerOptions {
   auth: ReturnType<typeof useAuth>
   quiz: ReturnType<typeof useCourseQuiz>
   onNavReady: () => void
+  onCardHover?: (id: string) => void
+  onCardFocus?: (id: string) => void
 }
 
 export function useCourseContentEnhancer(options: EnhancerOptions) {
@@ -48,8 +50,8 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     bindEvents(el)
     options.quiz.restore(el)
     mountWidgets(el)
-    options.onNavReady()
     applyDoubleColumnPairs(el, options.layoutMode.value === 'double')
+    options.onNavReady()
 
     // Non-blocking formula & syntax pass after first paint
     scheduleIdle(() => {
@@ -191,6 +193,8 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     el.addEventListener('click', onClick, true)
     el.addEventListener('click', onBubbleClick)
     el.addEventListener('change', onChange)
+    el.addEventListener('mouseover', onCardMouseOver, true)
+    el.addEventListener('click', onCardClickPin, true)
     boundRoot = el
   }
 
@@ -199,6 +203,8 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     boundRoot.removeEventListener('click', onClick, true)
     boundRoot.removeEventListener('click', onBubbleClick)
     boundRoot.removeEventListener('change', onChange)
+    boundRoot.removeEventListener('mouseover', onCardMouseOver, true)
+    boundRoot.removeEventListener('click', onCardClickPin, true)
     boundRoot = null
   }
 
@@ -343,6 +349,34 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
       header.nextElementSibling?.classList.toggle('show', open)
       header.setAttribute('aria-expanded', String(open))
     }
+  }
+
+  const PARALLEL_CARD_SELECTOR =
+    '.double-pair-row > [id], .db-entry[id], .cg-entry[id], .se-book-card[id], .se-template[id]'
+
+  function onCardMouseOver(event: MouseEvent) {
+    const card = (event.target as HTMLElement).closest<HTMLElement>(PARALLEL_CARD_SELECTOR)
+    if (!card || !card.id) return
+    const row = card.closest('.double-pair-row')
+    // Only react to hover when card is part of a parallel row OR has its own TOC link
+    if (
+      row ||
+      document.querySelector('#course-sidebar [data-toc-id="' + CSS.escape(card.id) + '"]')
+    ) {
+      options.onCardHover?.(card.id)
+    }
+  }
+
+  function onCardClickPin(event: MouseEvent) {
+    const card = (event.target as HTMLElement).closest<HTMLElement>(PARALLEL_CARD_SELECTOR)
+    if (!card || !card.id) return
+    if (
+      card.closest('.double-pair-row') ||
+      document.querySelector('#course-sidebar [data-toc-id="' + CSS.escape(card.id) + '"]')
+    ) {
+      options.onCardFocus?.(card.id)
+    }
+    void event
   }
 
   function onChange(event: Event) {
