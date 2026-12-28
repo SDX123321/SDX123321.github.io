@@ -324,3 +324,47 @@ html .course-main .course-content :is(table, .se-table-wrap) {
 html .course-toc-sidebar[style*='display: none'] {
   display: none !important;
 }
+
+
+/* Unified borderless EDS controls in sidebar and topbar */
+.course-toc-sidebar .sidebar-tools {
+  padding: 0 2px;
+  margin: 8px 0 4px;
+}
+
+.course-toc-sidebar .sidebar-tools button {
+  width: 100%;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 7px;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: var(--eds-sys-surface-sunken) !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+}
+
+.course-toc-sidebar .sidebar-tools button:hover {
+  color: var(--eds-sys-primary-ink) !important;
+}
+
+.course-toc-sidebar .sidebar-tools kbd {
+  margin-left: auto;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--eds-sys-on-surface-faint) !important;
+  font-size: 0.68rem !important;
+  box-shadow: none !important;
+}
+
+.course-topbar-component .topbar-actions .community-entry button {
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: var(--eds-sys-surface-sunken) !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+}

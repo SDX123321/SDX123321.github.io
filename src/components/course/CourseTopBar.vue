@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, X } from 'lucide-vue-next'
+import { ArrowLeft, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
 import CommunityPanel from '../../features/annotation/CommunityPanel.vue'
 import type { Course } from '../../types/course'
 import UiSegmentedControl from '../ui/UiSegmentedControl.vue'
@@ -29,20 +29,30 @@ const LAYOUT_OPTIONS = [
   <div class="course-topbar-bar course-topbar-component">
     <div class="course-topbar-inner">
       <div class="topbar-left">
-        <button
-          type="button"
-          class="topbar-nav-btn"
-          :aria-expanded="sidebarOpen"
-          aria-controls="course-sidebar"
-          @click="emit('toggleSidebar')"
-        >
-          <X v-if="sidebarOpen" :size="16" /><Menu v-else :size="16" />
-          <span>目录</span>
-        </button>
+        <div class="eds-nav-actions">
+          <RouterLink class="topbar-back" to="/" title="返回全部课程" aria-label="返回全部课程">
+            <ArrowLeft :size="15" aria-hidden="true" />
+            <span class="topbar-back-text">全部课程</span>
+          </RouterLink>
+          <button
+            type="button"
+            class="topbar-nav-btn"
+            :class="{ 'is-open': sidebarOpen }"
+            :aria-expanded="sidebarOpen"
+            aria-controls="course-sidebar"
+            :title="sidebarOpen ? '收起课程目录' : '展开课程目录'"
+            :aria-label="sidebarOpen ? '收起课程目录' : '展开课程目录'"
+            @click="emit('toggleSidebar')"
+          >
+            <PanelLeftClose v-if="sidebarOpen" :size="15" aria-hidden="true" />
+            <PanelLeftOpen v-else :size="15" aria-hidden="true" />
+            <span>目录</span>
+          </button>
+        </div>
         <button
           type="button"
           class="topbar-locate"
-          :title="activeLabel || course.shortName"
+          :title="`当前位置：${activeLabel || course.shortName}（点击定位）`"
           @click="emit('locateCurrent')"
         >
           <span>{{ activeLabel || course.shortName }}</span>
@@ -66,27 +76,111 @@ const LAYOUT_OPTIONS = [
 <style>
 .course-topbar-component {
   background: var(--eds-sys-surface-glass) !important;
-  border-bottom-color: var(--eds-sys-outline-subtle) !important;
+  border-bottom: 0 !important;
+  backdrop-filter: blur(14px);
+}
+
+.eds-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--eds-ref-radius-md);
+  background: var(--eds-sys-surface-sunken);
+  flex: 0 0 auto;
+}
+
+.course-topbar-component .topbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--eds-ref-duration-fast) var(--eds-ref-ease-standard),
+    color var(--eds-ref-duration-fast) var(--eds-ref-ease-standard);
+}
+
+.course-topbar-component .topbar-back:hover {
+  background: var(--eds-sys-surface-elevated) !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+.course-topbar-component .topbar-nav-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.course-topbar-component .topbar-nav-btn:hover,
+.course-topbar-component .topbar-nav-btn.is-open {
+  background: var(--eds-sys-surface-elevated) !important;
+  color: var(--eds-sys-primary-ink) !important;
 }
 
 .course-topbar-component .topbar-locate {
-  border: 0;
-  background: transparent;
-  color: var(--eds-sys-on-surface-muted);
-  font-size: 0.8rem;
-  padding: 5px 10px;
-  border-radius: var(--eds-ref-radius-sm);
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-muted) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  padding: 5px 10px !important;
+  margin-left: 4px;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  text-align: left;
   cursor: pointer;
+  min-width: 0;
+}
+
+.course-topbar-component .topbar-locate::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 13px;
+  margin-right: 10px;
+  vertical-align: -2px;
+  background: var(--eds-sys-outline);
 }
 
 .course-topbar-component .topbar-locate:hover {
-  background: var(--eds-comp-toc-item-hover-bg);
-  color: var(--eds-sys-on-surface);
+  color: var(--eds-sys-on-surface) !important;
 }
 
 @media (max-width: 1439px) {
   .layout-switch.eds-layout-segmented {
     display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-back-text {
+    display: none;
+  }
+
+  .course-topbar-component .topbar-back {
+    padding: 4px 8px !important;
   }
 }
 </style>

@@ -67,7 +67,6 @@ const filteredNav = computed(() => {
         <X :size="17" />
       </UiIconButton>
     </div>
-    <RouterLink class="course-back" to="/">返回全部课程</RouterLink>
     <div class="toc-course-info">
       <strong>{{ formatNavLabel(course.name) }}</strong>
       <span>{{ course.description }}</span>
