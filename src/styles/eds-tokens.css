@@ -20,6 +20,32 @@
   --eds-ref-radius-md: 10px;
   --eds-ref-radius-lg: 14px;
   --eds-ref-radius-full: 999px;
+
+  /* "去 AI 味" explicit typographic & spacing scale (tutu long-form spec) */
+  --eds-type-h1: 32px;
+  --eds-type-h1-line: 1.25;
+  --eds-type-h1-weight: 700;
+  --eds-type-h2: 24px;
+  --eds-type-h2-line: 1.35;
+  --eds-type-h2-weight: 700;
+  --eds-type-lead: 18px;
+  --eds-type-lead-line: 1.6;
+  --eds-type-lead-weight: 500;
+  --eds-type-body: 16px;
+  --eds-type-body-line: 1.75;
+  --eds-type-body-weight: 400;
+  --eds-type-meta: 13px;
+  --eds-type-meta-line: 1.5;
+  --eds-type-meta-weight: 400;
+
+  --eds-space-1: 8px;
+  --eds-space-2: 16px;
+  --eds-space-3: 24px;
+  --eds-space-4: 32px;
+  --eds-space-5: 48px;
+  --eds-radius-ui: 8px;
+  --eds-radius-inline: 4px;
+  --eds-reading-max-inline: 68ch;
   --eds-ref-duration-fast: 110ms;
   --eds-ref-duration-normal: 180ms;
   --eds-ref-ease-standard: cubic-bezier(0.2, 0, 0, 1);

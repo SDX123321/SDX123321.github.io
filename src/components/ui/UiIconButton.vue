@@ -26,7 +26,7 @@ withDefaults(
   display: inline-grid;
   place-items: center;
   border: 0;
-  border-radius: var(--eds-ref-radius-sm);
+  border-radius: var(--eds-radius-ui, 8px);
   background: transparent;
   color: var(--eds-sys-on-surface-muted);
   cursor: pointer;

@@ -351,16 +351,10 @@ onMounted(async () => {
   height: 2px;
   margin-top: 7px;
   margin-left: -7px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--eds-sys-primary) 0 10px,
-    transparent 10px 16px
-  );
-  background-size: 32px 2px;
+  background: var(--eds-sys-primary);
   transform-origin: left center;
-  animation:
-    eds-now-draw 520ms cubic-bezier(0.2, 0, 0, 1) both,
-    eds-dash-move 1.4s linear infinite;
+  opacity: 0.75;
+  animation: eds-now-draw 520ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 .exam-timeline-date {
@@ -534,7 +528,7 @@ onMounted(async () => {
   height: 100%;
   border-radius: inherit;
   background: var(--eds-sys-primary);
-  transition: width 600ms linear;
+  transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .exam-timeline-progress small,
@@ -665,15 +659,6 @@ onMounted(async () => {
   }
   to {
     transform: scaleX(1);
-  }
-}
-
-@keyframes eds-dash-move {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 32px 0;
   }
 }
 
