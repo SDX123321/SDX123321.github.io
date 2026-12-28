@@ -65,6 +65,17 @@ function courseLabel(resource: string) {
   return title && (kind === 'replay' ? `${title}录播` : title)
 }
 
+async function doLogout() {
+  await auth.logout()
+  close()
+  return '已退出登录。'
+}
+
+function switchMode(next: 'login' | 'register') {
+  mode.value = next
+  message.value = ''
+}
+
 function close() {
   auth.clearAuthPrompt()
   auth.accountOpen = false
@@ -460,13 +471,7 @@ onBeforeUnmount(() => {
             class="eds-btn eds-btn-ghost-danger"
             type="button"
             :disabled="busy"
-            @click="
-              run(async () => {
-                await auth.logout()
-                close()
-                return '已退出登录。'
-              })
-            "
+            @click="run(doLogout)"
           >
             退出登录
           </button>
@@ -480,10 +485,7 @@ onBeforeUnmount(() => {
             role="tab"
             :class="{ active: mode === 'login' }"
             :aria-selected="mode === 'login'"
-            @click="
-              mode = 'login'
-              message = ''
-            "
+            @click="switchMode('login')"
           >
             登录
           </button>
@@ -492,10 +494,7 @@ onBeforeUnmount(() => {
             role="tab"
             :class="{ active: mode === 'register' }"
             :aria-selected="mode === 'register'"
-            @click="
-              mode = 'register'
-              message = ''
-            "
+            @click="switchMode('register')"
           >
             注册
           </button>
