@@ -449,3 +449,17 @@ html body .course-shell aside#course-sidebar .chapter-nav button.nav-link.active
   background-repeat: no-repeat !important;
   background-size: 100% 100% !important;
 }
+
+
+/* Chapter (一级单元标题) progress bar background: distinct layered fill */
+html body .course-shell aside#course-sidebar .chapter-nav button.nav-link.active.toc-progress-item {
+  background-color: color-mix(in srgb, var(--eds-sys-primary) 10%, var(--eds-sys-surface-elevated)) !important;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--eds-sys-primary) 28%, var(--eds-sys-surface-elevated)) 0%,
+    color-mix(in srgb, var(--eds-sys-primary) 28%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 10%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 10%, var(--eds-sys-surface-elevated)) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+}

@@ -28,6 +28,7 @@ export function useCourseToc(
   let lastActiveSubId = ''
   let lastProgressPct = -1
   let lastProgressBtn: HTMLElement | null = null
+  let lastTopProgressBtn: HTMLElement | null = null
   let lastProgressValue = -1
   const tocBtnCache = new Map<string, HTMLElement>()
   let resizeObserver: ResizeObserver | undefined
@@ -213,9 +214,9 @@ export function useCourseToc(
 
     if (activeTop && activeTop !== activeSection.value) activeSection.value = activeTop
     if (activeSub && activeSub !== activeHeading.value) activeHeading.value = activeSub
-    if (activeSub) {
-      highlightCurrentReadingBlock(activeSub)
-      updateTocProgressBar(activeSub, idx, line)
+    if (activeSub || activeTop) {
+      if (activeSub) highlightCurrentReadingBlock(activeSub)
+      updateTocProgressBar(activeSub, activeTop, idx, line)
       keepActiveNavVisible()
     } else {
       clearTocProgressBar()
@@ -232,43 +233,74 @@ export function useCourseToc(
     return btn
   }
 
+  function clearBarOn(btn: HTMLElement | null) {
+    if (!btn) return
+    btn.classList.remove('toc-progress-item')
+    btn.style.removeProperty('--toc-progress')
+  }
+
   function clearTocProgressBar() {
-    if (lastProgressBtn) {
-      lastProgressBtn.classList.remove('toc-progress-item')
-      lastProgressBtn.style.removeProperty('--toc-progress')
+    clearBarOn(lastProgressBtn)
+    clearBarOn(lastTopProgressBtn)
+    lastProgressBtn = null
+    lastTopProgressBtn = null
+    lastProgressValue = -1
+  }
+
+  function applyFill(btn: HTMLElement | null, pct: number): boolean {
+    if (!btn) return false
+    const rounded = Math.round(Math.max(2, Math.min(100, pct)) * 2) / 2
+    btn.classList.add('toc-progress-item')
+    if (btn !== lastProgressBtn || Math.abs(rounded - lastProgressValue) >= 0.5) {
+      btn.style.setProperty('--toc-progress', rounded.toFixed(1) + '%')
+    }
+    return true
+  }
+
+  function spanPct(start: number, end: number, line: number): number {
+    const span = Math.max(1, end - start)
+    return ((line - start) / span) * 100
+  }
+
+  function updateTocProgressBar(
+    activeSubId: string,
+    activeTopId: string,
+    anchorIndex: number,
+    line: number,
+  ) {
+    // 1. Current leaf item (or top link when no sub-item) progress
+    const item = anchorIndex >= 0 ? tracked[anchorIndex] : undefined
+    const subBtn = activeSubId ? findTocButton(activeSubId) : null
+    const subEnd =
+      item?.endTop && item.endTop > item.top ? item.endTop : (item?.top ?? 0) + window.innerHeight
+
+    if (subBtn && subBtn.classList.contains('nav-sublink') && item) {
+      const pct = spanPct(item.top, subEnd, line)
+      if (lastProgressBtn && lastProgressBtn !== subBtn) clearBarOn(lastProgressBtn)
+      applyFill(subBtn, pct)
+      lastProgressBtn = subBtn
+      lastProgressValue = Math.round(Math.max(2, Math.min(100, pct)) * 2) / 2
+    } else {
+      clearBarOn(lastProgressBtn)
       lastProgressBtn = null
       lastProgressValue = -1
     }
-  }
 
-  function updateTocProgressBar(activeSubId: string, anchorIndex: number, line: number) {
-    const btn = findTocButton(activeSubId)
-    const item = anchorIndex >= 0 ? tracked[anchorIndex] : undefined
-    if (!btn || !item) {
-      clearTocProgressBar()
-      return
-    }
-
-    // Fill from this anchor's position to the next tracked anchor (or end of chapter/doc).
-    // Every active item gets a live progress background regardless of section length.
-    const endTop =
-      item.endTop && item.endTop > item.top ? item.endTop : item.top + window.innerHeight
-    const span = Math.max(1, endTop - item.top)
-    const rawPct = ((line - item.top) / span) * 100
-    const pct = Math.max(2, Math.min(100, rawPct))
-    const rounded = Math.round(pct * 2) / 2
-
-    if (lastProgressBtn && lastProgressBtn !== btn) {
-      lastProgressBtn.classList.remove('toc-progress-item')
-      lastProgressBtn.style.removeProperty('--toc-progress')
-      lastProgressValue = -1
-    }
-
-    if (btn !== lastProgressBtn || Math.abs(rounded - lastProgressValue) >= 0.5) {
-      btn.classList.add('toc-progress-item')
-      btn.style.setProperty('--toc-progress', rounded.toFixed(1) + '%')
-      lastProgressBtn = btn
-      lastProgressValue = rounded
+    // 2. Parent chapter (一级单元标题) progress across the whole chapter span
+    const topBtn = activeTopId ? findTocButton(activeTopId) : null
+    const chapterStartItem = activeTopId ? tracked.find((t) => t.id === activeTopId) : undefined
+    if (topBtn && chapterStartItem) {
+      const chapterIdx = tracked.indexOf(chapterStartItem)
+      const nextChapterItem = tracked.slice(chapterIdx + 1).find((t) => t.parentId !== activeTopId)
+      const chapterEnd = nextChapterItem
+        ? nextChapterItem.top
+        : document.documentElement.scrollHeight
+      const pct = spanPct(chapterStartItem.top, chapterEnd, line)
+      applyFill(topBtn, pct)
+      lastTopProgressBtn = topBtn
+    } else {
+      if (lastTopProgressBtn && lastTopProgressBtn !== topBtn) clearBarOn(lastTopProgressBtn)
+      lastTopProgressBtn = null
     }
   }
 
@@ -338,6 +370,7 @@ export function useCourseToc(
       expandedNav.value = { ...expandedNav.value, [parentId]: true }
     }
     highlightCurrentReadingBlock(target.id)
+    scheduleScrollUpdate()
     keepActiveNavVisible()
   }
 
