@@ -225,13 +225,9 @@ export function useCourseToc(
   function findTocButton(id: string): HTMLElement | null {
     const cached = tocBtnCache.get(id)
     if (cached && cached.isConnected) return cached
-    const btn =
-      document.querySelector<HTMLElement>(
-        '#course-sidebar [data-toc-id="' + CSS.escape(id) + '"]',
-      ) ??
-      document.querySelector<HTMLElement>(
-        '#course-sidebar .nav-sublink.active, #course-sidebar .nav-link.active',
-      )
+    const btn = document.querySelector<HTMLElement>(
+      '#course-sidebar [data-toc-id="' + CSS.escape(id) + '"]',
+    )
     if (btn) tocBtnCache.set(id, btn)
     return btn
   }
@@ -252,8 +248,15 @@ export function useCourseToc(
       clearTocProgressBar()
       return
     }
-    const span = (item.endTop ?? item.top + 1000) - item.top
-    const isLongSection = span >= window.innerHeight * 0.85
+
+    // Fill from this anchor's position to the next tracked anchor (or end of chapter/doc).
+    // Every active item gets a live progress background regardless of section length.
+    const endTop =
+      item.endTop && item.endTop > item.top ? item.endTop : item.top + window.innerHeight
+    const span = Math.max(1, endTop - item.top)
+    const rawPct = ((line - item.top) / span) * 100
+    const pct = Math.max(2, Math.min(100, rawPct))
+    const rounded = Math.round(pct * 2) / 2
 
     if (lastProgressBtn && lastProgressBtn !== btn) {
       lastProgressBtn.classList.remove('toc-progress-item')
@@ -261,17 +264,7 @@ export function useCourseToc(
       lastProgressValue = -1
     }
 
-    if (!isLongSection) {
-      btn.classList.remove('toc-progress-item')
-      btn.style.removeProperty('--toc-progress')
-      lastProgressBtn = null
-      lastProgressValue = -1
-      return
-    }
-
-    const pct = Math.max(0, Math.min(100, ((line - item.top) / Math.max(1, span)) * 100))
-    const rounded = Math.round(pct)
-    if (btn !== lastProgressBtn || Math.abs(rounded - lastProgressValue) >= 1) {
+    if (btn !== lastProgressBtn || Math.abs(rounded - lastProgressValue) >= 0.5) {
       btn.classList.add('toc-progress-item')
       btn.style.setProperty('--toc-progress', rounded.toFixed(1) + '%')
       lastProgressBtn = btn

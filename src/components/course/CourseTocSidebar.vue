@@ -130,7 +130,6 @@ const filteredNav = computed(() => {
 .course-toc-sidebar .nav-link.active,
 html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active {
   background-color: var(--eds-comp-toc-active-bg) !important;
-  background-image: none !important;
   box-shadow: none !important;
   border: 0 !important;
   border-left: 0 !important;

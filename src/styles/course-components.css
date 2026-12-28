@@ -133,9 +133,9 @@ html .course-toc-sidebar.is-desktop {
 }
 
 html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active,
-html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active, html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
   background-color: var(--eds-comp-toc-active-bg) !important;
-  background-image: none !important;
+  
   color: var(--color-ink) !important;
   font-weight: 700 !important;
   box-shadow: none !important;
@@ -398,4 +398,54 @@ html .course-toc-sidebar .chapter-nav button.toc-progress-item.active {
 
 .course-main .course-content :is(h1, h2, h3, [id]) {
   scroll-margin-top: 84px;
+}
+
+
+/* 1. Hierarchy: top-level chapter links darker, sub-links lighter */
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-link {
+  color: var(--eds-sys-on-surface) !important;
+  font-weight: 600 !important;
+}
+
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink {
+  color: var(--eds-sys-on-surface-muted) !important;
+  font-weight: 450 !important;
+}
+
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink:hover {
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
+  color: var(--eds-sys-on-surface) !important;
+  font-weight: 650 !important;
+}
+
+/* 2. Every active TOC item uses background as live progress bar (overrides plain background rules) */
+html .course-shell .course-toc-sidebar .chapter-nav button.toc-progress-item.active {
+  background-color: var(--eds-comp-toc-active-bg) !important;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--eds-sys-primary) 30%, var(--eds-sys-surface-elevated)) 0%,
+    color-mix(in srgb, var(--eds-sys-primary) 30%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    var(--eds-comp-toc-active-bg) var(--toc-progress, 0%),
+    var(--eds-comp-toc-active-bg) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  transition: background-image 90ms linear;
+}
+
+
+html body .course-shell aside#course-sidebar .chapter-nav button.nav-sublink.active.toc-progress-item,
+html body .course-shell aside#course-sidebar .chapter-nav button.nav-link.active.toc-progress-item {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--eds-sys-primary) 34%, var(--eds-sys-surface-elevated)) 0%,
+    color-mix(in srgb, var(--eds-sys-primary) 34%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    var(--eds-comp-toc-active-bg) var(--toc-progress, 0%),
+    var(--eds-comp-toc-active-bg) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
 }
