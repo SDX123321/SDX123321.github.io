@@ -29,7 +29,7 @@ const emit = defineEmits<{ (e: 'update:modelValue', value: T): void }>()
   display: inline-flex;
   padding: 2px;
   border: 0;
-  border-radius: var(--eds-radius-ui, 8px);
+  border-radius: var(--eds-ref-radius-sm);
   background: var(--eds-sys-surface-sunken);
   gap: 2px;
 }

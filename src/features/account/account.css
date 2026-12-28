@@ -385,15 +385,3 @@ body:has(.course-main) .theme-switch {
     display: none !important;
   }
 }
-
-/* Course pages use ONLY the inline AccountWidget inside CourseTopBar */
-body:has(.course-main) > #app > .account-entry {
-  display: none !important;
-}
-
-.course-topbar-component .account-entry,
-.course-topbar-component .eds-account-entry {
-  display: inline-flex !important;
-  position: static !important;
-  min-height: 32px !important;
-}
