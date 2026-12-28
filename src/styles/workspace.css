@@ -833,3 +833,88 @@ body:has(.workspace-shell) .theme-switch {
 .graph-level-legend span[data-level='advanced']::before {
   background: var(--seal);
 }
+
+
+/* EDS unified overrides for Workspace / Knowledge Space */
+.workspace-shell .workspace-header {
+  background: var(--eds-sys-surface-glass) !important;
+  border-bottom: 0 !important;
+  backdrop-filter: blur(14px);
+  box-shadow: none !important;
+}
+
+.workspace-shell :is(.workspace-nav, .workspace-menu) a {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+}
+
+.workspace-shell :is(.workspace-nav, .workspace-menu) a.router-link-active,
+.workspace-shell :is(.workspace-nav, .workspace-menu) a[aria-current='page'] {
+  background: var(--eds-sys-primary-container) !important;
+  color: var(--eds-sys-primary-ink) !important;
+}
+
+.workspace-shell :is(.workspace-icon-button, .workspace-account, .workspace-primary, .workspace-search, .workspace-empty) {
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.workspace-shell :is(.workspace-icon-button, .workspace-search, .workspace-empty) {
+  background: var(--eds-sys-surface-sunken) !important;
+}
+
+.workspace-shell .workspace-course-grid {
+  background: transparent !important;
+  border: 0 !important;
+  gap: 1.2rem 2.4rem !important;
+}
+
+.workspace-shell .workspace-course-grid > a,
+.workspace-shell .workspace-course-grid > article,
+.workspace-shell .workspace-course-grid > div {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 2px solid var(--eds-sys-primary-container-strong) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0.85rem 0 !important;
+}
+
+.workspace-shell .workspace-course-grid > * :is(p, h3) {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.workspace-shell .workspace-course-grid > * h3 {
+  border-left: 0 !important;
+}
+
+.workspace-shell .workspace-course-grid > *::before {
+  content: none !important;
+  display: none !important;
+}
+
+.workspace-shell .workspace-band {
+  background: transparent !important;
+  border-top: 1px solid var(--eds-sys-outline) !important;
+  border-bottom: 0 !important;
+}
+
+.workspace-shell .workspace-course-grid > a > span:first-child {
+  display: none !important;
+}
+
+.workspace-shell .workspace-course-grid > a:hover {
+  background: var(--eds-comp-toc-item-hover-bg) !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+.workspace-shell .workspace-course-grid > a {
+  grid-template-columns: minmax(0, 1fr) 20px !important;
+  gap: 12px !important;
+}

@@ -1,0 +1,175 @@
+/* EDS unified style layer for High School pages (loaded after high-school.css) */
+.hs-app {
+  --hs: var(--color-accent-soft-ink);
+  --hs2: var(--color-accent);
+  --hs-soft: color-mix(in srgb, var(--color-accent) 12%, var(--color-paper-2));
+  font-family: var(--eds-ref-font-sans);
+}
+
+.hs-app .hs-header {
+  background: var(--eds-sys-surface-glass) !important;
+  border-bottom: 0 !important;
+  backdrop-filter: blur(14px);
+  box-shadow: none !important;
+}
+
+.hs-app .hs-nav a {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-muted) !important;
+  font-weight: 500 !important;
+  transition: background-color var(--eds-ref-duration-fast) ease, color var(--eds-ref-duration-fast) ease;
+}
+
+.hs-app .hs-nav a::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hs-app .hs-nav a:hover {
+  background: var(--eds-comp-toc-item-hover-bg) !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+.hs-app .hs-nav a.router-link-exact-active {
+  background: var(--eds-sys-primary-container) !important;
+  color: var(--eds-sys-primary-ink) !important;
+  font-weight: 700 !important;
+}
+
+.hs-app .hs-edition,
+.hs-app .hs-login,
+.hs-app .hs-icon-btn,
+.hs-app .hs-user,
+.hs-app button.hs-edition {
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: var(--eds-sys-surface-sunken) !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+}
+
+.hs-app :is(.hs-focus-card, .hs-stat-grid, .hs-subject-grid, .hs-path-grid article, .hs-filter-panel, .hs-material-list, .hs-chat-panel, .hs-source-panel, .hs-question-card, .hs-settings-card, .hs-practice-progress, .hs-empty, .hs-conversation-panel) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.hs-app .hs-stat-grid,
+.hs-app .hs-subject-grid,
+.hs-app .hs-material-list {
+  border-top: 1px solid var(--eds-sys-outline) !important;
+  border-bottom: 1px solid var(--eds-sys-outline) !important;
+}
+
+.hs-app .hs-stat-grid article,
+.hs-app .hs-subject-card,
+.hs-app .hs-material-row {
+  border: 0 !important;
+  border-bottom: 1px solid var(--eds-sys-outline-subtle) !important;
+  background: transparent !important;
+}
+
+.hs-app .hs-stat-grid article:last-child {
+  border-right: 0 !important;
+}
+
+.hs-app .hs-subject-card:hover,
+.hs-app .hs-material-row:hover {
+  background: var(--eds-comp-toc-item-hover-bg) !important;
+}
+
+.hs-app .hs-path-grid {
+  gap: 1.6rem 2rem !important;
+}
+
+.hs-app .hs-path-grid article {
+  padding: 0.5rem 0 1rem !important;
+  min-height: 0 !important;
+  border-top: 2px solid var(--eds-sys-primary-container-strong) !important;
+}
+
+.hs-app :is(.hs-primary-button, .hs-secondary-button, .hs-subject-tab, .hs-subject-tabs button, .hs-filter-panel select, .hs-filter-panel input, .hs-scope-selects select, .hs-library-search, .hs-composer, .hs-material-actions button, .hs-empty button, .hs-load-more, .hs-chat-welcome button) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.hs-app .hs-primary-button {
+  background: var(--eds-sys-primary) !important;
+  color: var(--color-paper-2) !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+}
+
+.hs-app .hs-secondary-button,
+.hs-app :is(.hs-subject-tab, .hs-subject-tabs button, .hs-empty button, .hs-load-more, .hs-chat-welcome button) {
+  background: var(--eds-sys-surface-sunken) !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+}
+
+.hs-app :is(.hs-subject-tabs, .subject-tabs, [class*='subject-tabs']) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  gap: 6px;
+}
+
+.hs-app :is(.hs-subject-tabs button.active, [class*='subject-tabs'] button.active, [class*='subject-tab'].active, button[aria-pressed='true']) {
+  background: var(--eds-sys-primary-container) !important;
+  color: var(--eds-sys-primary-ink) !important;
+}
+
+.hs-app :is(.hs-filter-panel select, .hs-filter-panel input, .hs-scope-selects select, .hs-library-search, .hs-composer) {
+  background: var(--eds-sys-surface-sunken) !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+}
+
+.hs-app .hs-library-search:focus-within {
+  box-shadow: 0 0 0 3px var(--eds-sys-focus-ring) !important;
+}
+
+.hs-app :is(.hs-material-copy > div span, .hs-question-meta span, .hs-tag, .hs-rag-results > header > span) {
+  border: 0 !important;
+  padding: 0 6px 0 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  color: var(--eds-sys-primary-ink) !important;
+  font-weight: 600 !important;
+}
+
+.hs-app h1, .hs-app h2, .hs-app h3 {
+  border-bottom: 0 !important;
+  background: transparent !important;
+}
+
+.hs-app .hs-practice-subjects {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0.4rem !important;
+}
+
+.hs-app .hs-practice-subjects button {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+}
+
+.hs-app .hs-practice-subjects button.active,
+.hs-app .hs-practice-subjects button:hover {
+  background: var(--eds-sys-primary-container) !important;
+  color: var(--eds-sys-primary-ink) !important;
+}
+
+.hs-app .hs-brand > span {
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: var(--eds-sys-primary) !important;
+}

@@ -20,6 +20,7 @@ import { observeReveals, unobserveReveals } from '../composables/useScrollReveal
 import HighSchoolOnboarding from './HighSchoolOnboarding.vue'
 // 高中版样式只在进入 /high-school 路由时加载，不再随首页首屏打包
 import '../styles/high-school.css'
+import '../styles/high-school-modern.css'
 
 const auth = useAuth()
 const shellRoot = ref<HTMLElement | null>(null)
