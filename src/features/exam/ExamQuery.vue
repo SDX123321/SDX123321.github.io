@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
-import { ArrowUpRight, Search, X } from 'lucide-vue-next'
-import { countdown, examDetails, findExams } from './schedule'
+import { Search } from 'lucide-vue-next'
+import { examDetails, findExams } from './schedule'
 import { buildCoursePlan, publishCoursePlan } from './coursePlan'
+import ExamTimeline from './ExamTimeline.vue'
 
 const classKey = 'exam_class_id'
 const input = ref('')
@@ -41,7 +42,7 @@ const simultaneous = computed(() => {
 })
 
 watch(
-  () => upcoming.value.length > 0,
+  () => rows.value.length > 0 || upcoming.value.length > 0,
   (active) => {
     clearInterval(timer)
     if (active) timer = setInterval(() => (now.value = Date.now()), 1000)
@@ -113,13 +114,35 @@ function clearQuery() {
   }
 }
 
+async function loadPreview() {
+  if (submitted.value || rows.value.length) return
+  loading.value = true
+  try {
+    const schedule = (await import('../../data/exam-schedule.json')).default
+    const nowMs = Date.now()
+    const detailed = schedule.map(examDetails)
+    // Show upcoming exams first (up to 8); if all finished, show the most recent 8
+    const upcomingItems = detailed.filter((e) => e.endTime > nowMs).slice(0, 8)
+    const preview = upcomingItems.length ? upcomingItems : [...detailed].slice(-8).reverse()
+    rows.value = preview
+    now.value = nowMs
+  } finally {
+    loading.value = false
+    if (rows.value.length && !timer) timer = setInterval(() => (now.value = Date.now()), 1000)
+  }
+}
+
 onMounted(() => {
   try {
     const saved = localStorage.getItem(classKey)
-    if (saved) void search(saved)
+    if (saved) {
+      void search(saved)
+      return
+    }
   } catch {
-    return
+    /* fall back to preview */
   }
+  void loadPreview()
 })
 </script>
 
@@ -168,41 +191,20 @@ onMounted(() => {
         {{ name }}
       </button>
     </div>
-    <ol v-else-if="displayed.length" class="exam-list">
-      <li v-for="exam in pageRows" :key="exam.id" :class="{ finished: now >= exam.endTime }">
-        <div>
-          <time :datetime="exam.date">{{ exam.date }} {{ exam.weekday }}</time>
-          <strong>{{ exam.start }} – {{ exam.end }}</strong>
-        </div>
-        <div>
-          <strong>{{ exam.course }}</strong>
-          <span>{{ exam.code }} · {{ exam.teacher }}</span>
-          <span v-if="!classId">{{ exam.classes.join('、') }}</span>
-          <RouterLink v-if="exam.courseId" :to="`/courses/${exam.courseId}`">
-            复习笔记 <ArrowUpRight :size="14" aria-hidden="true" />
-          </RouterLink>
-        </div>
-        <div>
-          <strong>{{ exam.campus }} · {{ exam.room }}</strong>
-          <span v-if="exam.uncertainRoom">原表未列明教室，请确认地点</span>
-          <span v-if="simultaneous.has(exam.startTime)">同一时段有多条安排，请核对</span>
-        </div>
-        <div class="exam-state">
-          <span v-if="now >= exam.endTime">已结束</span>
-          <strong v-else-if="now >= exam.startTime">进行中</strong>
-          <strong v-else>距开考 {{ countdown(exam.startTime - now) }}</strong>
-          <button
-            v-if="classId"
-            :aria-label="`隐藏${exam.course} ${exam.room}`"
-            title="隐藏此场"
-            @click="setHidden([...hidden, exam.id])"
-          >
-            <X :size="16" />
-          </button>
-        </div>
-      </li>
-    </ol>
-    <button v-if="pageRows.length < displayed.length" class="load-more" @click="limit += pageSize">
+    <ExamTimeline
+      v-else-if="pageRows.length || !classId"
+      :items="pageRows.length ? pageRows : displayed.slice(0, limit)"
+      :now="now"
+      :class-id="classId"
+      :simultaneous="simultaneous"
+      :can-hide="Boolean(classId)"
+      @hide="(id: string) => setHidden([...hidden, id])"
+    />
+    <button
+      v-if="classId && pageRows.length < displayed.length"
+      class="load-more"
+      @click="limit += pageSize"
+    >
       加载更多考试（还剩 {{ displayed.length - pageRows.length }} 场）
     </button>
   </section>
@@ -314,5 +316,40 @@ time {
     flex-wrap: wrap;
     gap: 10px;
   }
+}
+
+.exam-section :deep(.exam-toolbar form),
+.exam-toolbar form :deep(input) {
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  box-shadow: none !important;
+}
+.exam-toolbar form button {
+  border-radius: var(--eds-ref-radius-sm) !important;
+}
+
+.exam-toolbar form.home-search,
+.exam-section form.home-search {
+  border: 0 !important;
+  background: var(--eds-sys-surface-sunken) !important;
+  box-shadow: none !important;
+  border-radius: var(--eds-ref-radius-md) !important;
+  padding-left: 14px !important;
+}
+.exam-section form.home-search input {
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+}
+.exam-section form.home-search button[type='submit'] {
+  background: var(--eds-sys-primary) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  margin: 4px 4px 4px 8px !important;
+  min-width: 72px;
+}
+.exam-section form.home-search:focus-within {
+  box-shadow: 0 0 0 3px var(--eds-sys-focus-ring) !important;
 }
 </style>
