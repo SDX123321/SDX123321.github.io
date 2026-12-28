@@ -383,3 +383,19 @@ html .course-toc-sidebar .chapter-nav button.toc-progress-item.active {
   background-size: 100% 100% !important;
   transition: background-image 80ms linear;
 }
+
+
+/* Fix first heading hidden behind the fixed 54px top bar on every course page */
+.course-topbar-component + .course-topbar-spacer,
+.course-topbar-spacer {
+  height: calc(var(--eds-comp-topbar-height, 54px) + 26px) !important;
+  display: block !important;
+}
+
+.course-main .course-content {
+  scroll-margin-top: 88px;
+}
+
+.course-main .course-content :is(h1, h2, h3, [id]) {
+  scroll-margin-top: 84px;
+}

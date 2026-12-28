@@ -18,6 +18,18 @@ export type KnowledgeKind =
   | 'chapter-intro'
 
 export function applyContentComponents(root: HTMLElement): void {
+  // Clean obsolete login-gate wording left in legacy static HTML
+  for (const el of root.querySelectorAll<HTMLElement>('a, p, span')) {
+    if (el.children.length === 0 && el.textContent) {
+      const t = el.textContent
+      const cleaned = t
+        .replace(/（需登录）/g, '')
+        .replace(/登录后即可下载/g, '点击即可下载')
+        .replace(/登录后下载/g, '直接下载')
+      if (cleaned !== t) el.textContent = cleaned
+    }
+  }
+
   // 1. Answer rationale / grading logic blocks -> pure typographic reading block (no KaiTi, no box)
   root
     .querySelectorAll<HTMLElement>(
