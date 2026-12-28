@@ -1,0 +1,93 @@
+/*
+ * Ember Design System (EDS)
+ * Token layers inspired by Material Web (reference -> system -> component),
+ * Fluent UI (semantic adaptive tokens) and Shoelace (CSS custom properties API).
+ * Components consume ONLY --eds-sys-* and --eds-comp-*; raw palette values stay
+ * in this file so light/dark themes and per-course accents adapt automatically.
+ */
+
+:root {
+  /* Reference tokens: raw values, never referenced directly by components */
+  --eds-ref-space-1: 4px;
+  --eds-ref-space-2: 8px;
+  --eds-ref-space-3: 12px;
+  --eds-ref-space-4: 16px;
+  --eds-ref-space-5: 20px;
+  --eds-ref-space-6: 24px;
+  --eds-ref-space-8: 32px;
+  --eds-ref-radius-xs: 5px;
+  --eds-ref-radius-sm: 7px;
+  --eds-ref-radius-md: 10px;
+  --eds-ref-radius-lg: 14px;
+  --eds-ref-radius-full: 999px;
+  --eds-ref-duration-fast: 110ms;
+  --eds-ref-duration-normal: 180ms;
+  --eds-ref-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --eds-ref-font-sans: Inter, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --eds-ref-font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* System tokens: semantic, adaptive to theme and course accent */
+  --eds-sys-surface: var(--color-paper);
+  --eds-sys-surface-elevated: var(--color-paper-2);
+  --eds-sys-surface-sunken: color-mix(in srgb, var(--color-paper-3) 55%, var(--color-paper-2));
+  --eds-sys-surface-glass: color-mix(in srgb, var(--color-paper) 90%, transparent);
+  --eds-sys-on-surface: var(--color-ink);
+  --eds-sys-on-surface-secondary: var(--color-ink-2);
+  --eds-sys-on-surface-muted: var(--color-muted);
+  --eds-sys-on-surface-faint: var(--color-faint);
+  --eds-sys-outline: var(--color-rule);
+  --eds-sys-outline-subtle: color-mix(in srgb, var(--color-rule) 62%, transparent);
+  --eds-sys-primary: var(--course-accent, var(--color-accent));
+  --eds-sys-primary-ink: var(--course-accent-ink, var(--color-accent-soft-ink));
+  --eds-sys-primary-container: color-mix(
+    in srgb,
+    var(--eds-sys-primary) 15%,
+    var(--eds-sys-surface-elevated)
+  );
+  --eds-sys-primary-container-strong: color-mix(
+    in srgb,
+    var(--eds-sys-primary) 23%,
+    var(--eds-sys-surface-elevated)
+  );
+  --eds-sys-focus-ring: color-mix(in srgb, var(--eds-sys-primary) 30%, transparent);
+  --eds-sys-shadow-float: 0 18px 48px rgb(18 18 14 / 0.14);
+  --eds-sys-backdrop: rgb(18 18 14 / 0.32);
+
+  /* Component tokens: local API surface (override on any component subtree) */
+  --eds-comp-sidebar-width: 272px;
+  --eds-comp-toc-item-radius: var(--eds-ref-radius-sm);
+  --eds-comp-toc-item-hover-bg: var(--eds-sys-surface-sunken);
+  --eds-comp-toc-active-bg: var(--eds-sys-primary-container);
+  --eds-comp-toc-active-parent-bg: color-mix(
+    in srgb,
+    var(--eds-sys-primary) 9%,
+    var(--eds-sys-surface-elevated)
+  );
+  --eds-comp-toc-active-ink: var(--eds-sys-on-surface);
+  --eds-comp-toc-child-indent: 14px;
+  --eds-comp-topbar-height: 54px;
+  --eds-comp-chip-bg: var(--eds-sys-surface-sunken);
+  --eds-comp-chip-ink: var(--eds-sys-on-surface-secondary);
+  --eds-comp-dialog-radius: var(--eds-ref-radius-lg);
+}
+
+:root[data-theme='dark'] {
+  --eds-sys-surface-glass: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  --eds-sys-shadow-float: 0 20px 56px rgb(0 0 0 / 0.46);
+  --eds-sys-backdrop: rgb(0 0 0 / 0.56);
+}
+
+.course-shell {
+  --course-accent-ink: color-mix(in srgb, var(--course-accent, var(--color-accent)) 76%, #14201c);
+}
+
+:root[data-theme='dark'] .course-shell {
+  --course-accent-ink: color-mix(in srgb, var(--course-accent, var(--color-accent)) 58%, #ffffff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --eds-ref-duration-fast: 0ms;
+    --eds-ref-duration-normal: 0ms;
+  }
+}

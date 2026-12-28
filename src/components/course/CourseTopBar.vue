@@ -2,6 +2,7 @@
 import { Menu, X } from 'lucide-vue-next'
 import CommunityPanel from '../../features/annotation/CommunityPanel.vue'
 import type { Course } from '../../types/course'
+import UiSegmentedControl from '../ui/UiSegmentedControl.vue'
 
 defineProps<{
   course: Course
@@ -17,6 +18,11 @@ const emit = defineEmits<{
   (e: 'update:layoutMode', value: 'single' | 'double'): void
   (e: 'locateCurrent'): void
 }>()
+
+const LAYOUT_OPTIONS = [
+  { value: 'single' as const, label: '单栏', title: '单栏阅读' },
+  { value: 'double' as const, label: '双栏', title: '超宽屏双栏阅读' },
+]
 </script>
 
 <template>
@@ -24,7 +30,6 @@ const emit = defineEmits<{
     <div class="course-topbar-inner">
       <div class="topbar-left">
         <button
-          v-if="!isDesktop"
           type="button"
           class="topbar-nav-btn"
           :aria-expanded="sidebarOpen"
@@ -44,25 +49,14 @@ const emit = defineEmits<{
         </button>
       </div>
       <div class="topbar-actions">
-        <CommunityPanel :resource="`course/${course.id}`" :source="contentElement" />
-        <div class="layout-switch" role="group" aria-label="阅读栏数">
-          <button
-            type="button"
-            :class="{ active: layoutMode === 'single' }"
-            title="单栏阅读"
-            @click="emit('update:layoutMode', 'single')"
-          >
-            单栏
-          </button>
-          <button
-            type="button"
-            :class="{ active: layoutMode === 'double' }"
-            title="超宽屏双栏阅读"
-            @click="emit('update:layoutMode', 'double')"
-          >
-            双栏
-          </button>
-        </div>
+        <CommunityPanel :resource="'course/' + course.id" :source="contentElement" />
+        <UiSegmentedControl
+          class="layout-switch eds-layout-segmented"
+          :model-value="layoutMode"
+          :options="LAYOUT_OPTIONS"
+          label="阅读栏数"
+          @update:model-value="emit('update:layoutMode', $event)"
+        />
       </div>
     </div>
   </div>
@@ -70,18 +64,29 @@ const emit = defineEmits<{
 </template>
 
 <style>
+.course-topbar-component {
+  background: var(--eds-sys-surface-glass) !important;
+  border-bottom-color: var(--eds-sys-outline-subtle) !important;
+}
+
 .course-topbar-component .topbar-locate {
   border: 0;
   background: transparent;
-  color: var(--color-muted);
+  color: var(--eds-sys-on-surface-muted);
   font-size: 0.8rem;
-  padding: 4px 8px;
-  border-radius: 7px;
+  padding: 5px 10px;
+  border-radius: var(--eds-ref-radius-sm);
   cursor: pointer;
 }
 
 .course-topbar-component .topbar-locate:hover {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
+  background: var(--eds-comp-toc-item-hover-bg);
+  color: var(--eds-sys-on-surface);
+}
+
+@media (max-width: 1439px) {
+  .layout-switch.eds-layout-segmented {
+    display: none !important;
+  }
 }
 </style>

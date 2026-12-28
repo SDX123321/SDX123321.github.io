@@ -412,51 +412,12 @@ export function annotateEnglishText(root: HTMLElement): void {
   const textNodes: Text[] = []
   while (walker.nextNode()) textNodes.push(walker.currentNode as Text)
 
-  // Longer phrases first to avoid overlapping partial replacements
-  const phrases = [...KEY_PHRASES].sort((a, b) => b.length - a.length)
-  const vocabKeys = Object.keys(VOCAB).sort((a, b) => b.length - a.length)
+  const dict = getEnglishLexicon()
 
   for (const textNode of textNodes) {
     const original = textNode.nodeValue ?? ''
     if (original.length < 14) continue
-    const replacements: { start: number; end: number; html: string }[] = []
-
-    for (const phrase of phrases) {
-      const re = new RegExp(`\\b${escapeRegExp(phrase)}\\b`, 'gi')
-      let m: RegExpExecArray | null
-      while ((m = re.exec(original))) {
-        const start = m.index
-        const end = start + m[0].length
-        if (!replacements.some((r) => start < r.end && end > r.start)) {
-          replacements.push({
-            start,
-            end,
-            html: `<mark class="se-key-phrase">${escapeHtml(original.slice(start, end))}</mark>`,
-          })
-        }
-      }
-    }
-
-    for (const word of vocabKeys) {
-      const re = new RegExp(`\\b${escapeRegExp(word)}(?:s|es)?\\b`, 'gi')
-      let m: RegExpExecArray | null
-      let perNodeCount = 0
-      while ((m = re.exec(original))) {
-        if (perNodeCount >= 3) break
-        const start = m.index
-        const end = start + m[0].length
-        if (!replacements.some((r) => start < r.end && end > r.start)) {
-          // Avoid annotating generic tiny words inside already-obvious contexts
-          const gloss = VOCAB[word]
-          replacements.push({
-            start,
-            end,
-            html: `<span class="se-term-gloss" tabindex="0" data-gloss="${escapeAttr(gloss)}" title="${escapeAttr(gloss)}">${escapeHtml(original.slice(start, end))}</span>`,
-          })
-          perNodeCount += 1
-        }
-      }
-    }
+    const replacements = scanEnglishReplacements(original, dict)
 
     if (!replacements.length) continue
     replacements.sort((a, b) => a.start - b.start)
@@ -470,6 +431,157 @@ export function annotateEnglishText(root: HTMLElement): void {
     holder.appendChild(document.createTextNode(original.slice(cursor)))
     textNode.parentNode?.replaceChild(holder, textNode)
   }
+}
+
+interface LexiconEntry {
+  kind: 'phrase' | 'word'
+  gloss?: string
+}
+
+interface Lexicon {
+  entries: Map<string, LexiconEntry>
+  maxWords: number
+  byFirstWord: Set<string>
+}
+
+let lexiconCache: Lexicon | undefined
+
+function normalizePhraseKey(text: string): string {
+  return text.toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim()
+}
+
+function getEnglishLexicon(): Lexicon {
+  if (lexiconCache) return lexiconCache
+  const entries = new Map<string, LexiconEntry>()
+  let maxWords = 1
+  const byFirstWord = new Set<string>()
+
+  for (const phrase of KEY_PHRASES) {
+    const key = normalizePhraseKey(phrase)
+    if (!entries.has(key)) {
+      entries.set(key, { kind: 'phrase' })
+      const count = key.split(' ').length
+      if (count > maxWords) maxWords = count
+      byFirstWord.add(key.split(' ')[0])
+    }
+  }
+  for (const [word, gloss] of Object.entries(VOCAB)) {
+    const key = normalizePhraseKey(word)
+    if (!entries.has(key)) {
+      entries.set(key, { kind: 'word', gloss })
+      byFirstWord.add(key)
+    }
+  }
+
+  lexiconCache = { entries, maxWords, byFirstWord }
+  return lexiconCache
+}
+
+const WORD_TOKEN_RE = /[A-Za-z]+(?:['-][A-Za-z]+)*|[^\w\s]|\s+/g
+const BOUNDARY_PUNCT = new Set([
+  ',',
+  '.',
+  ';',
+  ':',
+  '!',
+  '?',
+  '(',
+  ')',
+  '[',
+  ']',
+  '"',
+  '“',
+  '”',
+  '—',
+  '–',
+])
+
+function scanEnglishReplacements(
+  original: string,
+  dict: Lexicon,
+): { start: number; end: number; html: string }[] {
+  // Tokenize into words + whitespace positions (prevents regex backtracking over long paragraphs)
+  const tokens: { text: string; lower: string; start: number; end: number; isWord: boolean }[] = []
+  WORD_TOKEN_RE.lastIndex = 0
+  let m: RegExpExecArray | null
+  while ((m = WORD_TOKEN_RE.exec(original))) {
+    const text = m[0]
+    const isWord = /[A-Za-z]/.test(text[0]) && !BOUNDARY_PUNCT.has(text)
+    tokens.push({
+      text,
+      lower: normalizePhraseKey(text),
+      start: m.index,
+      end: m.index + text.length,
+      isWord,
+    })
+  }
+
+  const replacements: { start: number; end: number; html: string }[] = []
+  let vocabCount = 0
+
+  // Only iterate positions that begin an ASCII word
+  for (let i = 0; i < tokens.length; i++) {
+    if (!tokens[i].isWord || !dict.byFirstWord.has(tokens[i].lower)) continue
+    let matched: { start: number; end: number; html: string } | null = null
+
+    // Longest phrase first (up to dict.maxWords words)
+    let phraseKey = ''
+    let lastWordIndex = -1
+    for (let j = i, words = 0; j < tokens.length && words < dict.maxWords; j++) {
+      const t = tokens[j]
+      if (t.isWord) {
+        phraseKey = phraseKey ? `${phraseKey} ${t.lower}` : t.lower
+        words++
+        lastWordIndex = j
+        if (words > 1) {
+          const entry = dict.entries.get(phraseKey)
+          if (entry?.kind === 'phrase') {
+            matched = {
+              start: tokens[i].start,
+              end: t.end,
+              html: `<mark class="se-key-phrase">${escapeHtml(original.slice(tokens[i].start, t.end))}</mark>`,
+            }
+          }
+        }
+      } else if (t.text.trim() === '') {
+        if (j === tokens.length - 1 || !tokens[j + 1].isWord) break
+      } else {
+        // Hyphens/dashes or punctuation between words break a plain phrase match
+        break
+      }
+    }
+    void lastWordIndex
+
+    if (!matched && vocabCount < 3) {
+      const single = dict.entries.get(tokens[i].lower)
+      const pluralBase = dict.entries.get(tokens[i].lower.replace(/(?:es|s)$/, ''))
+      const entry =
+        single?.kind === 'word'
+          ? single
+          : tokens[i].lower.endsWith('es') &&
+              dict.entries.get(tokens[i].lower.slice(0, -2))?.kind === 'word'
+            ? dict.entries.get(tokens[i].lower.slice(0, -2))
+            : pluralBase?.kind === 'word'
+              ? pluralBase
+              : undefined
+      if (entry?.gloss) {
+        vocabCount++
+        matched = {
+          start: tokens[i].start,
+          end: tokens[i].end,
+          html: `<span class="se-term-gloss" tabindex="0" data-gloss="${escapeAttr(entry.gloss)}" title="${escapeAttr(entry.gloss)}">${escapeHtml(tokens[i].text)}</span>`,
+        }
+      }
+    }
+
+    if (matched) {
+      replacements.push(matched)
+      while (i < tokens.length && tokens[i].start < matched.end) i++
+      i--
+    }
+  }
+
+  return replacements
 }
 
 const LOCATOR_LIST: string[] = Object.keys(locators)
@@ -571,7 +683,18 @@ function upgradeGenericNote(note: HTMLElement): string {
 export function enhanceSoftwareEngineeringAppendix(html: string): string {
   if (typeof DOMParser === 'undefined') return html
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  doc.querySelectorAll<HTMLElement>('.se-page-row').forEach((row) => {
+  enhanceSoftwareEngineeringAppendixElement(doc.body)
+  return doc.body.innerHTML
+}
+
+/**
+ * In-place variant: runs directly on an already-mounted container so callers
+ * avoid re-parsing and re-serializing 338 KB of HTML.
+ */
+export function enhanceSoftwareEngineeringAppendixElement(root: ParentNode): void {
+  root.querySelectorAll<HTMLElement>('.se-page-row').forEach((row) => {
+    if (row.dataset.edsEnhanced === 'true') return
+    row.dataset.edsEnhanced = 'true'
     const focus = (row.querySelector('.se-page-focus')?.textContent ?? '').trim()
     const excerptP = row.querySelector<HTMLElement>('.se-page-excerpt p')
     if (excerptP) annotateEnglishText(excerptP)
@@ -584,7 +707,6 @@ export function enhanceSoftwareEngineeringAppendix(html: string): string {
       note.innerHTML = `<strong>答题分析</strong><p>本页考点「${escapeHtml(cleanFocus)}」的作用：${describeFocusReason(cleanFocus, copyText)}</p><span class="se-page-copy">核心术语链：${escapeHtml(copyText || focus)}</span>`
     }
   })
-  return doc.body.innerHTML
 }
 
 function describeFocusReason(focus: string, _chain?: string): string {

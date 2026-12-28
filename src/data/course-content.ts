@@ -1,15 +1,19 @@
-import type { Course, NavLink } from '../types/course'
+import type { Course } from '../types/course'
 import { courseMap } from './courses'
 import { COURSE_NAV } from './course-nav'
 import {
   enhanceSoftwareEngineeringHtml,
   enhanceSoftwareEngineeringAppendix,
 } from '../lib/enhanceSoftwareEngineeringHtml'
+import { buildCourseNav, prepareNavAnchors } from '../lib/courseNavBuilder'
 
 export interface CourseContent extends Course {
   stylesheet?: string
   appendixHtml?: string
   appendixPlaceholder?: string
+  appendixRaw?: string
+  hasAppendix?: boolean
+  appendixLoaded?: boolean
   initialHtml?: string
 }
 
@@ -49,70 +53,101 @@ export async function loadCourseContent(id: string): Promise<CourseContent | und
   const chapter = chapters[`../content/${id}.html`]
   if (!course || !chapter) return undefined
 
-  const [html, nav, stylesheetResult] = await Promise.all([
+  const [html, stylesheetResult] = await Promise.all([
     chapter(),
-    Promise.resolve(COURSE_NAV[id]),
     styles[`../styles/courses/${id}.css`]
       ? styles[`../styles/courses/${id}.css`]()
       : Promise.resolve(undefined),
-    Promise.resolve(undefined),
   ])
   const stylesheet =
     typeof stylesheetResult === 'string'
       ? stylesheetResult
       : (stylesheetResult as unknown as { default?: string } | undefined)?.default
 
-  const appendixLoader = appendices[`../content/${id}-pages.html`]
-  const appendixHtml = appendixLoader ? await appendixLoader() : undefined
   const processedHtml = id === 'software-engineering' ? enhanceSoftwareEngineeringHtml(html) : html
-  const processedAppendix =
-    id === 'software-engineering' && appendixHtml
-      ? enhanceSoftwareEngineeringAppendix(appendixHtml)
-      : appendixHtml
-  const withAppendix = processedAppendix
-    ? processedHtml.replace('<!-- COURSE_APPENDIX -->', processedAppendix)
-    : processedHtml
 
-  let enrichedHtml = withAppendix
-  if (withAppendix.includes('<!-- REPLAY_')) {
+  let enrichedHtml = processedHtml
+  if (processedHtml.includes('<!-- REPLAY_')) {
     const replayModule = await import('./classroom-replay-content')
-    enrichedHtml = await replayModule.insertReplayTopics(id, withAppendix)
+    enrichedHtml = await replayModule.insertReplayTopics(id, processedHtml)
   }
 
-  const resolvedNav = mergeNavigation(nav ?? course.nav, enrichedHtml)
-  const finalNav = resolvedNav.length ? resolvedNav : deriveNavFromHeadings(enrichedHtml)
+  const curatedNav = COURSE_NAV[id] ?? course.nav
+  const appendixLoader = appendices[`../content/${id}-pages.html`]
+  const rawAppendix = appendixLoader ? await appendixLoader() : undefined
+
+  let initialHtml = enrichedHtml
+  const fullDoc = new DOMParser().parseFromString(
+    rawAppendix ? enrichedHtml.replace('<!-- COURSE_APPENDIX -->', rawAppendix) : enrichedHtml,
+    'text/html',
+  )
+  prepareNavAnchors(fullDoc)
+  const finalNav = buildCourseNav(curatedNav, fullDoc)
+
+  if (rawAppendix) {
+    const pageNotes = fullDoc.getElementById('page-notes')
+    const stopNode = fullDoc.getElementById('exam-practice')
+    if (pageNotes && stopNode) {
+      // Keep the <h2 id="page-notes"> heading itself in initial HTML so its anchor
+      // is immediately scrollable; insert the lazy appendix slot right after it.
+      const slot = fullDoc.createElement('div')
+      slot.innerHTML = APPENDIX_PLACEHOLDER
+      const markerNode = slot.firstElementChild ?? slot
+      pageNotes.parentNode?.insertBefore(markerNode, pageNotes.nextSibling)
+      let node: ChildNode | null = markerNode.nextSibling
+      while (node && node !== stopNode) {
+        const next = node.nextSibling
+        node.parentNode?.removeChild(node)
+        node = next
+      }
+      initialHtml = fullDoc.body.innerHTML
+    }
+  } else {
+    initialHtml = fullDoc.body.innerHTML
+  }
+
+  const appendixSource = rawAppendix
+  const base = enrichedHtml
+  let fullHtmlCache: string | undefined
+  let appendixHtmlCache: string | undefined
+
+  const ensureAppendixHtml = () => {
+    if (appendixHtmlCache !== undefined) return appendixHtmlCache
+    if (!appendixSource) return undefined
+    appendixHtmlCache = enhanceSoftwareEngineeringAppendix(appendixSource)
+    return appendixHtmlCache
+  }
+
   const result: CourseContent = {
     ...course,
-    html: enrichedHtml,
-    nav: finalNav,
+    get html() {
+      if (fullHtmlCache !== undefined) return fullHtmlCache
+      const appendix = ensureAppendixHtml()
+      fullHtmlCache = appendix ? base.replace('<!-- COURSE_APPENDIX -->', appendix) : base
+      return fullHtmlCache
+    },
+    set html(value: string | undefined) {
+      fullHtmlCache = value
+    },
+    get appendixHtml() {
+      return ensureAppendixHtml()
+    },
+    set appendixHtml(value: string | undefined) {
+      appendixHtmlCache = value
+    },
+    nav: finalNav.length ? finalNav : curatedNav,
     stylesheet: sanitizeCourseStylesheet(stylesheet, id),
-  }
-
-  if (id === 'software-engineering' && appendixHtml) {
-    const start = enrichedHtml.indexOf('<h2 id="page-notes">')
-    const end = enrichedHtml.indexOf('<h2 id="exam-practice">')
-    if (start >= 0 && end > start) {
-      const placeholder = `<div id="${APPENDIX_PLACEHOLDER_ID}"></div>`
-      result.appendixHtml = enrichedHtml.slice(start, end)
-      result.appendixPlaceholder = APPENDIX_PLACEHOLDER
-      result.initialHtml = enrichedHtml.slice(0, start) + placeholder + enrichedHtml.slice(end)
-    }
+    initialHtml,
+    ...(appendixSource
+      ? {
+          appendixRaw: appendixSource,
+          appendixPlaceholder: APPENDIX_PLACEHOLDER,
+          hasAppendix: true,
+        }
+      : {}),
   }
 
   courseCache.set(id, result)
-  return result
-}
-
-function mergeNavigation(curated: NavLink[], html: string): NavLink[] {
-  const ids = new Set<string>()
-  for (const m of html.matchAll(/\bid=["']([^"']+)["']/g)) ids.add(m[1])
-  const result: NavLink[] = []
-  const seen = new Set<string>()
-  for (const link of curated) {
-    if (!ids.has(link.id) || seen.has(link.id)) continue
-    seen.add(link.id)
-    result.push(link)
-  }
   return result
 }
 
@@ -128,18 +163,4 @@ export function sanitizeCourseStylesheet(
       /(^|[}\s])(html|body)(?=[\s,{.:#])/g,
       (_, prefix: string, tag: string) => `${prefix}${tag === 'html' ? ':root' : scope}`,
     )
-}
-
-function deriveNavFromHeadings(html: string): NavLink[] {
-  const items: NavLink[] = []
-  const re = /<h2[^>]*\bid=["']([^"']+)["'][^>]*>([\s\S]*?)<\/h2>/gi
-  let match: RegExpExecArray | null
-  while ((match = re.exec(html))) {
-    const label = match[2]
-      .replace(/<[^>]+>/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-    if (label && !items.some((item) => item.id === match![1])) items.push({ id: match[1], label })
-  }
-  return items
 }

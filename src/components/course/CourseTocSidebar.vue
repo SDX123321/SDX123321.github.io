@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ChevronDown, ChevronRight, ListTree, Search, X } from 'lucide-vue-next'
+import { Search, X } from 'lucide-vue-next'
 import type { NavLink } from '../../types/course'
 import type { Course } from '../../types/course'
+import { formatNavLabel } from '../../lib/courseNavBuilder'
+import UiFilterInput from '../ui/UiFilterInput.vue'
+import UiIconButton from '../ui/UiIconButton.vue'
+import CourseTocGroup from './CourseTocGroup.vue'
 
 const props = defineProps<{
   course: Course
@@ -22,35 +26,31 @@ const emit = defineEmits<{
   (e: 'toggleGroup', id: string): void
 }>()
 
-const cleanLabel = (label: string) =>
-  label
-    .replace(/<span\b[^>]*\bclass=["'][^"']*\bicon\b[^"']*["'][^>]*>.*?<\/span>/gis, '')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([\da-f]+);/gi, (_, code: string) =>
-      String.fromCodePoint(Number.parseInt(code, 16)),
-    )
-    .replace(/\s+/g, ' ')
-    .trim()
+const queryModel = computed({
+  get: () => props.navQuery,
+  set: (value: string) => emit('update:navQuery', value),
+})
 
 const filteredNav = computed(() => {
   const q = props.navQuery.trim().toLowerCase()
   const nav = props.course.nav ?? []
   if (!q) return nav
-  return nav.filter((link) => {
-    const children = (link.children ?? []).map((c) => c.label).join(' ')
-    return (link.label + ' ' + (link.keywords ?? '') + ' ' + children).toLowerCase().includes(q)
-  })
+  return nav
+    .map((link) => {
+      const matchedChildren = (link.children ?? []).filter((c) =>
+        (c.label + ' ' + link.id + ' ' + c.id).toLowerCase().includes(q),
+      )
+      const selfMatch = (link.label + ' ' + (link.keywords ?? '') + ' ' + link.id)
+        .toLowerCase()
+        .includes(q)
+      if (!selfMatch && !matchedChildren.length) return null
+      return {
+        ...link,
+        children: selfMatch || !matchedChildren.length ? link.children : matchedChildren,
+      } as NavLink
+    })
+    .filter((link): link is NavLink => Boolean(link))
 })
-
-function isGroupOpen(link: NavLink) {
-  if (props.navQuery.trim()) return true
-  return Boolean(props.expandedNav[link.id])
-}
-
-function isParentActive(link: NavLink) {
-  return props.activeSection === link.id
-}
 </script>
 
 <template>
@@ -63,19 +63,13 @@ function isParentActive(link: NavLink) {
   >
     <div class="toc-header">
       <span class="toc-header-label">课程目录</span>
-      <button
-        v-if="!isDesktop"
-        type="button"
-        class="toc-close"
-        aria-label="收起目录"
-        @click="emit('close')"
-      >
+      <UiIconButton v-if="!isDesktop" label="收起目录" size="sm" @click="emit('close')">
         <X :size="17" />
-      </button>
+      </UiIconButton>
     </div>
     <RouterLink class="course-back" to="/">返回全部课程</RouterLink>
     <div class="toc-course-info">
-      <strong>{{ course.name }}</strong>
+      <strong>{{ formatNavLabel(course.name) }}</strong>
       <span>{{ course.description }}</span>
     </div>
     <div class="sidebar-tools">
@@ -83,89 +77,100 @@ function isParentActive(link: NavLink) {
         <Search :size="15" />页内搜索<kbd>Ctrl F</kbd>
       </button>
     </div>
-    <div v-if="course.nav.length > 12" class="nav-filter">
-      <ListTree :size="14" aria-hidden="true" />
-      <input
-        :value="navQuery"
-        type="search"
-        placeholder="筛选章节…"
-        aria-label="筛选目录"
-        @input="emit('update:navQuery', ($event.target as HTMLInputElement).value)"
-      />
+    <div v-if="course.nav.length > 4" class="nav-filter">
+      <UiFilterInput v-model="queryModel" placeholder="筛选章节或考点…" label="筛选目录" />
     </div>
     <nav class="chapter-nav toc-nav-list" aria-label="章节目录">
-      <div
+      <p v-if="!filteredNav.length" class="toc-empty">没有匹配的章节</p>
+      <CourseTocGroup
         v-for="link in filteredNav"
         :key="link.id"
-        class="nav-item"
-        :class="{ 'has-children': link.children?.length, expanded: isGroupOpen(link) }"
-      >
-        <div class="nav-row">
-          <button
-            type="button"
-            class="nav-link"
-            :class="{ active: isParentActive(link) }"
-            :aria-current="activeHeading === link.id ? 'location' : undefined"
-            @click="emit('navigate', link.id)"
-          >
-            <span>{{ cleanLabel(link.label) }}</span>
-          </button>
-          <button
-            v-if="link.children?.length"
-            type="button"
-            class="nav-toggle"
-            :aria-expanded="isGroupOpen(link)"
-            :aria-label="`展开或收起 ${cleanLabel(link.label)}`"
-            @click="emit('toggleGroup', link.id)"
-          >
-            <ChevronDown :size="15" />
-          </button>
-          <ChevronRight v-else class="nav-leaf-icon" :size="14" aria-hidden="true" />
-        </div>
-        <div v-if="link.children?.length" class="nav-children">
-          <button
-            v-for="child in link.children"
-            :key="child.id"
-            type="button"
-            class="nav-sublink"
-            :class="{ active: activeHeading === child.id }"
-            :aria-current="activeHeading === child.id ? 'location' : undefined"
-            @click="emit('navigate', child.id)"
-          >
-            {{ cleanLabel(child.label) }}
-          </button>
-        </div>
-      </div>
+        :link="link"
+        :expanded="Boolean(expandedNav[link.id])"
+        :force-open="Boolean(navQuery.trim())"
+        :active-section="activeSection"
+        :active-heading="activeHeading"
+        @navigate="emit('navigate', $event)"
+        @toggle-group="emit('toggleGroup', $event)"
+      />
     </nav>
     <slot name="footer" />
   </aside>
 </template>
 
 <style>
-/* Shared TOC visual rules: background color indicates current item, zero left brackets */
+/* EDS-backed TOC styles: background fill shows current section, zero left bars/brackets */
+.course-toc-sidebar {
+  font-family: var(--eds-ref-font-sans);
+}
+
+.course-toc-sidebar .toc-empty {
+  padding: 12px 8px;
+  color: var(--eds-sys-on-surface-muted);
+  font-size: 0.78rem;
+}
+
 .course-toc-sidebar .nav-link,
 .course-toc-sidebar .nav-sublink {
   border: 0 !important;
+  border-left: 0 !important;
   box-shadow: none !important;
   background-color: transparent !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
+  transition:
+    background-color var(--eds-ref-duration-fast) var(--eds-ref-ease-standard),
+    color var(--eds-ref-duration-fast) var(--eds-ref-ease-standard);
 }
 
-.course-toc-sidebar .nav-link.active {
-  background-color: color-mix(in srgb, var(--course-accent) 16%, var(--color-paper-2)) !important;
-  color: var(--color-ink) !important;
-  font-weight: 700 !important;
-  border-radius: 8px !important;
+.course-toc-sidebar .nav-link:hover,
+.course-toc-sidebar .nav-sublink:hover {
+  background-color: var(--eds-comp-toc-item-hover-bg) !important;
+  color: var(--eds-sys-on-surface) !important;
 }
 
-.course-toc-sidebar .nav-sublink.active {
-  background-color: color-mix(in srgb, var(--course-accent) 16%, var(--color-paper-2)) !important;
-  color: var(--color-ink) !important;
+.course-toc-sidebar .nav-link.active,
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active {
+  background-color: var(--eds-comp-toc-active-bg) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  color: var(--eds-comp-toc-active-ink) !important;
   font-weight: 700 !important;
-  border-radius: 7px !important;
+  border-radius: var(--eds-comp-toc-item-radius) !important;
+}
+
+.course-toc-sidebar .nav-sublink.active,
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
+  background-color: var(--eds-comp-toc-active-bg) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  color: var(--eds-comp-toc-active-ink) !important;
+  font-weight: 700 !important;
+  border-radius: var(--eds-comp-toc-item-radius) !important;
 }
 
 .course-toc-sidebar .nav-link.has-active-child {
-  font-weight: 600;
+  font-weight: 650;
+}
+
+.course-toc-sidebar .nav-children {
+  margin-left: var(--eds-comp-toc-child-indent) !important;
+  padding-left: 6px !important;
+  border-left: 0 !important;
+  background-image: linear-gradient(var(--eds-sys-outline-subtle), var(--eds-sys-outline-subtle));
+  background-position: left 0;
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-origin: content-box;
+}
+
+.course-toc-sidebar .nav-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--eds-sys-on-surface-muted);
 }
 
 .course-toc-sidebar .toc-header {
@@ -173,45 +178,36 @@ function isParentActive(link: NavLink) {
   align-items: center;
   justify-content: space-between;
   padding: 4px 8px 12px;
-  border-bottom: 1px solid var(--color-rule);
-  margin-bottom: 12px;
+  border-bottom: 1px solid var(--eds-sys-outline-subtle);
+  margin-bottom: 10px;
 }
 
 .course-toc-sidebar .toc-header-label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--color-muted);
-}
-
-.course-toc-sidebar .toc-close {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--color-muted);
-  cursor: pointer;
+  color: var(--eds-sys-on-surface-muted);
 }
 
 .course-toc-sidebar .toc-course-info {
-  padding: 10px 8px 6px;
+  padding: 8px 8px 4px;
 }
 
 .course-toc-sidebar .toc-course-info strong {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.4;
-  color: var(--color-ink);
+  color: var(--eds-sys-on-surface);
 }
 
 .course-toc-sidebar .toc-course-info span {
-  display: block;
-  margin-top: 5px;
-  font-size: 0.74rem;
-  line-height: 1.65;
-  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--eds-sys-on-surface-muted);
 }
 
 .course-toc-sidebar .nav-filter {
@@ -224,6 +220,7 @@ function isParentActive(link: NavLink) {
   overflow-y: auto;
   padding-right: 4px;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-rule) transparent;
+  scrollbar-color: var(--eds-sys-outline) transparent;
+  contain: layout style;
 }
 </style>

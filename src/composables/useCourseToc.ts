@@ -1,5 +1,12 @@
-import { computed, nextTick, ref, type Ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 import type { CourseContent } from '../data/course-content'
+
+interface TrackedAnchor {
+  id: string
+  parentId: string
+  el: HTMLElement
+  top: number
+}
 
 export function useCourseToc(
   course: Ref<CourseContent | undefined>,
@@ -13,10 +20,14 @@ export function useCourseToc(
   const progressText = ref<HTMLElement | null>(null)
   const showBackTop = ref(false)
 
-  let chapterHeadings: HTMLElement[] = []
-  let trackedElements: HTMLElement[] = []
-  let subIdsList: { id: string }[] = []
-  let progressFrame = 0
+  let tracked: TrackedAnchor[] = []
+  let scrollRaf = 0
+  let navVisibleRaf = 0
+  let lastHighlighted: HTMLElement | null = null
+  let lastActiveSubId = ''
+  let lastProgressPct = -1
+  let resizeObserver: ResizeObserver | undefined
+  let observedRoot: HTMLElement | null = null
 
   function initExpanded() {
     const map: Record<string, boolean> = {}
@@ -27,126 +38,196 @@ export function useCourseToc(
     navQuery.value = ''
     activeSection.value = ''
     activeHeading.value = ''
+    lastHighlighted = null
+    lastActiveSubId = ''
   }
 
   const activeLabel = computed(() => {
     const nav = course.value?.nav ?? []
+    if (activeHeading.value) {
+      for (const link of nav) {
+        const child = link.children?.find((c) => c.id === activeHeading.value)
+        if (child) return formatPlain(child.label)
+      }
+    }
     const link = nav.find((item) => item.id === activeSection.value)
-    const child = link?.children?.find((c) => c.id === activeHeading.value)
-    const clean = (s: string) => s.replace(/<[^>]+>/g, '').trim()
-    return child ? clean(child.label) : link ? clean(link.label) : ''
+    return link ? formatPlain(link.label) : ''
   })
+
+  function formatPlain(s: string) {
+    return s
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  }
 
   function refreshNavTargets() {
     const root = contentElement.value
     if (!root || !course.value) return
-    const topIds = new Set(course.value.nav.map((link) => link.id))
-    subIdsList = []
-    course.value.nav.forEach((link) =>
-      (link.children ?? []).forEach((c) => {
-        if (!subIdsList.some((item) => item.id === c.id)) subIdsList.push({ id: c.id })
-      }),
-    )
-    const subIds = new Set(subIdsList.map((c) => c.id))
-    chapterHeadings = [...root.querySelectorAll<HTMLElement>('[id]')].filter((el) =>
-      topIds.has(el.id),
-    )
-    trackedElements = [...root.querySelectorAll<HTMLElement>('[id]')].filter(
-      (el) => (topIds.has(el.id) || subIds.has(el.id)) && el.tagName !== 'A',
-    )
+    const parentById = new Map<string, string>()
+    for (const link of course.value.nav) {
+      parentById.set(link.id, link.id)
+      for (const child of link.children ?? []) {
+        if (!parentById.has(child.id)) parentById.set(child.id, link.id)
+      }
+    }
+
+    const next: TrackedAnchor[] = []
+    const seen = new Set<string>()
+    for (const el of root.querySelectorAll<HTMLElement>('[id]')) {
+      const parentId = parentById.get(el.id)
+      if (!parentId || el.tagName === 'A' || seen.has(el.id)) continue
+      if (el.closest('[data-appendix-loading="true"]')) continue
+      seen.add(el.id)
+      next.push({
+        id: el.id,
+        parentId,
+        el,
+        top: el.getBoundingClientRect().top + window.scrollY,
+      })
+    }
+    next.sort((a, b) => a.top - b.top)
+    tracked = next
+    observeResize(root)
   }
 
-  function parentNavForHeading(id: string): string {
-    for (const link of course.value?.nav ?? []) {
-      if (link.id === id) return id
-      if ((link.children ?? []).some((c) => c.id === id)) return link.id
+  function observeResize(root: HTMLElement) {
+    if (typeof ResizeObserver === 'undefined') return
+    if (observedRoot === root) return
+    resizeObserver?.disconnect()
+    observedRoot = root
+    let timer = 0
+    resizeObserver = new ResizeObserver(() => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => refreshOffsetsOnly(), 160)
+    })
+    resizeObserver.observe(root)
+  }
+
+  function refreshOffsetsOnly() {
+    const scrollY = window.scrollY
+    for (const item of tracked) {
+      item.top = item.el.getBoundingClientRect().top + scrollY
     }
-    return ''
+    tracked.sort((a, b) => a.top - b.top)
+    scheduleScrollUpdate()
   }
 
   function highlightCurrentReadingBlock(id: string) {
-    const root = contentElement.value
-    if (!root) return
-    root
-      .querySelectorAll('.is-current-reading')
-      .forEach((el) => el.classList.remove('is-current-reading'))
+    if (id === lastActiveSubId) return
+    lastActiveSubId = id
+    lastHighlighted?.classList.remove('is-current-reading')
+    lastHighlighted = null
     if (!id) return
-    const el = document.getElementById(id)
-    if (el && root.contains(el)) el.classList.add('is-current-reading')
+    const match = tracked.find((t) => t.id === id)?.el
+    if (match && contentElement.value?.contains(match)) {
+      match.classList.add('is-current-reading')
+      lastHighlighted = match
+    }
   }
 
   function keepActiveNavVisible() {
-    void nextTick(() => {
+    if (navVisibleRaf) return
+    navVisibleRaf = requestAnimationFrame(() => {
+      navVisibleRaf = 0
       const sidebar = document.getElementById('course-sidebar')
-      const active = sidebar?.querySelector<HTMLElement>('.nav-sublink.active, .nav-link.active')
-      if (!sidebar || !active) return
-      const list = sidebar.querySelector<HTMLElement>('.toc-nav-list') ?? sidebar
+      if (!sidebar) return
+      const active = sidebar.querySelector<HTMLElement>('.nav-sublink.active, .nav-link.active')
+      if (!active) return
+      const list = sidebar.querySelector<HTMLElement>('.toc-nav-list')
+      if (!list) return
       const listRect = list.getBoundingClientRect()
       const actRect = active.getBoundingClientRect()
-      if (actRect.top < listRect.top + 8 || actRect.bottom > listRect.bottom - 8) {
-        list.scrollTop += actRect.top - listRect.top - listRect.height / 3
+      if (actRect.top < listRect.top + 8) {
+        list.scrollTop += actRect.top - listRect.top - 40
+      } else if (actRect.bottom > listRect.bottom - 8) {
+        list.scrollTop += actRect.bottom - listRect.bottom + 40
       }
     })
   }
 
-  function updateActiveSection() {
-    if (!contentElement.value) return
-    const line = window.scrollY + (window.innerWidth <= 768 ? 96 : 108)
-    const topIds = new Set(chapterHeadings.map((el) => el.id))
-    const subIds = new Set(subIdsList.map((item) => item.id))
+  function applyScrollPosition() {
+    if (!tracked.length) return
+    const scrollY = window.scrollY
+    const line = scrollY + (window.innerWidth <= 768 ? 96 : 108)
 
-    const stream = trackedElements
-      .filter((el) => el.getClientRects().length)
-      .map((el) => ({
-        id: el.id,
-        isTop: topIds.has(el.id),
-        isSub: subIds.has(el.id),
-        docTop: el.getBoundingClientRect().top + window.scrollY,
-      }))
-      .sort((a, b) => a.docTop - b.docTop)
-
-    let activeTopId = ''
-    let activeChildId = ''
-    for (const item of stream) {
-      if (item.docTop > line) break
-      if (item.isTop) {
-        activeTopId = item.id
-        activeChildId = item.id
-      } else if (item.isSub) {
-        const parent = parentNavForHeading(item.id)
-        if (!activeTopId || parent === activeTopId) activeChildId = item.id
+    // Binary search for last anchor at or above reading line: O(log n)
+    let lo = 0
+    let hi = tracked.length - 1
+    let idx = -1
+    while (lo <= hi) {
+      const mid = (lo + hi) >>> 1
+      if (tracked[mid].top <= line) {
+        idx = mid
+        lo = mid + 1
+      } else {
+        hi = mid - 1
       }
     }
 
-    const bottomReached =
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60
+    let activeTop = ''
+    let activeSub = ''
+    if (idx >= 0) {
+      const current = tracked[idx]
+      activeTop = current.parentId
+      activeSub = current.id
+    }
+
+    const docHeight = document.documentElement.scrollHeight
+    const bottomReached = window.innerHeight + scrollY >= docHeight - 80
     if (bottomReached && course.value?.nav.length) {
       const lastNav = course.value.nav[course.value.nav.length - 1]
-      activeTopId = lastNav.id
-      activeChildId = lastNav.children?.length
+      activeTop = lastNav.id
+      activeSub = lastNav.children?.length
         ? lastNav.children[lastNav.children.length - 1].id
         : lastNav.id
     }
 
-    activeSection.value = activeTopId
-    activeHeading.value = activeChildId
-    highlightCurrentReadingBlock(activeChildId)
-    keepActiveNavVisible()
+    if (activeTop && activeTop !== activeSection.value) activeSection.value = activeTop
+    if (activeSub && activeSub !== activeHeading.value) activeHeading.value = activeSub
+    if (activeSub) {
+      highlightCurrentReadingBlock(activeSub)
+      keepActiveNavVisible()
+    }
   }
 
-  function updateProgress() {
-    if (progressFrame) return
-    progressFrame = requestAnimationFrame(() => {
-      progressFrame = 0
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      const progress = max > 0 ? Math.max(0, Math.min(100, (window.scrollY / max) * 100)) : 0
-      if (progressBar.value) progressBar.value.style.transform = `scaleX(${progress / 100})`
-      if (progressText.value) progressText.value.textContent = `${Math.round(progress)}%`
-      showBackTop.value = progress > 12
+  function updateActiveSection() {
+    scheduleScrollUpdate()
+  }
+
+  function scheduleScrollUpdate() {
+    if (scrollRaf) return
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0
+      applyScrollPosition()
+      updateProgress()
     })
   }
 
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    const progress = max > 0 ? Math.max(0, Math.min(100, (window.scrollY / max) * 100)) : 0
+    if (progressBar.value)
+      progressBar.value.style.transform = `scaleX(${(progress / 100).toFixed(4)})`
+    const pct = Math.round(progress)
+    if (pct !== lastProgressPct) {
+      lastProgressPct = pct
+      if (progressText.value) progressText.value.textContent = `${pct}%`
+    }
+    const backTop = progress > 12
+    if (backTop !== showBackTop.value) showBackTop.value = backTop
+  }
+
   function scrollTargetIntoView(target: HTMLElement) {
+    // Expand any collapsed ancestor containers so the anchor can actually be reached
+    target.closest('.section.collapsed')?.classList.remove('collapsed')
+    const section = target.closest('.section')
+    if (section && section.classList.contains('collapsed')) section.classList.remove('collapsed')
+    target.parentElement?.closest('.collapsed')?.classList.remove('collapsed')
+    target
+      .querySelectorAll('.is-collapsible-card:not(.open)')
+      .forEach((c) => c.classList.add('open'))
+    if (target.classList.contains('is-collapsible-card')) target.classList.add('open')
     const offset = window.innerWidth <= 768 ? 74 : 76
     const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset)
     const htmlEl = document.documentElement
@@ -154,29 +235,45 @@ export function useCourseToc(
     htmlEl.style.scrollBehavior = 'auto'
     window.scrollTo(0, top)
     htmlEl.style.scrollBehavior = prevBehavior
-    if (target.id) history.replaceState(history.state, '', '#' + encodeURIComponent(target.id))
+    if (target.id) {
+      try {
+        history.replaceState(history.state, '', '#' + encodeURIComponent(target.id))
+      } catch {
+        /* ignore sandboxed history errors */
+      }
+    }
     target.classList.remove('anchor-flash')
     void target.offsetWidth
     target.classList.add('anchor-flash')
     window.setTimeout(() => target.classList.remove('anchor-flash'), 1300)
+
+    const parentEntry = course.value?.nav.find(
+      (link) => link.id === target.id || link.children?.some((c) => c.id === target.id),
+    )
+    const parentId = parentEntry?.id ?? target.id
+    activeSection.value = parentId
     activeHeading.value = target.id
-    activeSection.value = parentNavForHeading(target.id) || target.id
+    if (parentId && parentEntry?.children?.length) {
+      expandedNav.value = { ...expandedNav.value, [parentId]: true }
+    }
     highlightCurrentReadingBlock(target.id)
     keepActiveNavVisible()
   }
 
   function scrollToAnchor(id: string) {
-    const target = document.getElementById(id)
-    if (target && contentElement.value?.contains(target)) {
+    const root = contentElement.value
+    const target =
+      root?.querySelector<HTMLElement>('#' + CSS.escape(id)) ?? document.getElementById(id)
+    if (target && root?.contains(target)) {
       scrollTargetIntoView(target)
+      window.dispatchEvent(new CustomEvent('course:anchor-scrolled', { detail: id }))
       return
     }
-    // Target may be inside lazy appendix; dispatch event to load then retry
     window.dispatchEvent(new CustomEvent('course:need-appendix'))
     window.setTimeout(() => {
       const later = document.getElementById(id)
       if (later) scrollTargetIntoView(later)
-    }, 120)
+    }, 140)
   }
 
   function toggleGroup(id: string) {
@@ -184,14 +281,19 @@ export function useCourseToc(
   }
 
   function resetTracking() {
-    chapterHeadings = []
-    trackedElements = []
-    subIdsList = []
+    tracked = []
+    lastHighlighted = null
+    lastActiveSubId = ''
+    resizeObserver?.disconnect()
+    resizeObserver = undefined
+    observedRoot = null
   }
 
   function cancelFrames() {
-    if (progressFrame) cancelAnimationFrame(progressFrame)
-    progressFrame = 0
+    if (scrollRaf) cancelAnimationFrame(scrollRaf)
+    if (navVisibleRaf) cancelAnimationFrame(navVisibleRaf)
+    scrollRaf = 0
+    navVisibleRaf = 0
   }
 
   return {
