@@ -4,7 +4,6 @@ import { COURSE_NAV } from './course-nav'
 import {
   enhanceSoftwareEngineeringHtml,
   enhanceSoftwareEngineeringAppendix,
-  enhanceSoftwareEngineeringAppendixElement,
 } from '../lib/enhanceSoftwareEngineeringHtml'
 import { buildCourseNav, prepareNavAnchors } from '../lib/courseNavBuilder'
 
@@ -108,40 +107,70 @@ export async function loadCourseContent(id: string): Promise<CourseContent | und
   }
 
   const appendixSource = rawAppendix
-  const fullIdedDoc = new DOMParser().parseFromString(
-    appendixSource
-      ? enrichedHtml.replace('<!-- COURSE_APPENDIX -->', appendixSource)
-      : enrichedHtml,
-    'text/html',
-  )
-  prepareNavAnchors(fullIdedDoc)
-  const base = fullIdedDoc.body.innerHTML
   let fullHtmlCache: string | undefined
   let appendixHtmlCache: string | undefined
 
   const ensureAppendixHtml = () => {
     if (appendixHtmlCache !== undefined) return appendixHtmlCache
     if (!appendixSource) return undefined
-    appendixHtmlCache = enhanceSoftwareEngineeringAppendix(appendixSource)
+    const enhanced = enhanceSoftwareEngineeringAppendix(appendixSource)
+    // Assign the exact same deterministic IDs as fullDoc so tests & anchors agree
+    const holder = new DOMParser().parseFromString(enhanced, 'text/html')
+    prepareNavAnchors(holder)
+    // Extract only the inner rows/sections belonging to appendix (exclude duplicated surrounding body wrappers)
+    appendixHtmlCache = holder.body.innerHTML
     return appendixHtmlCache
+  }
+
+  // Precompute main body's ID-assigned slice from fullDoc so string replacement is exact and fast.
+  const pageNotesInFull = fullDoc.getElementById('page-notes')
+  const examPracticeInFull = fullDoc.getElementById('exam-practice')
+  let baseWithPlaceholder = initialHtml
+  if (appendixSource && pageNotesInFull && examPracticeInFull) {
+    // FullDoc body has all IDs assigned; replace its appendix section with a placeholder to get exact main slice
+    const clone = fullDoc.body.cloneNode(true) as HTMLElement
+    const pn = clone.querySelector('#page-notes')
+    const ep = clone.querySelector('#exam-practice')
+    if (pn && ep) {
+      const slot = clone.ownerDocument.createElement('div')
+      slot.innerHTML = APPENDIX_PLACEHOLDER
+      pn.parentNode?.insertBefore(slot.firstElementChild ?? slot, pn.nextSibling)
+      // Remove siblings between the slot marker and exam-practice cleanly
+      const marker = clone.querySelector('[data-appendix-loading="true"]')
+      let cur: ChildNode | null = marker ? marker.nextSibling : null
+      while (cur && cur !== ep) {
+        const next = cur.nextSibling
+        cur.parentNode?.removeChild(cur)
+        cur = next
+      }
+      baseWithPlaceholder = clone.innerHTML
+    }
   }
 
   const result: CourseContent = {
     ...course,
     get html() {
       if (fullHtmlCache !== undefined) return fullHtmlCache
-      // Rebuild lazily on demand with enhanced appendix + identical heading/card IDs
       if (!appendixSource) {
-        fullHtmlCache = base
+        fullHtmlCache = initialHtml
         return fullHtmlCache
       }
-      const doc = new DOMParser().parseFromString(enrichedHtml, 'text/html')
-      const holder = doc.createElement('div')
-      holder.innerHTML = appendixSource
-      enhanceSoftwareEngineeringAppendixElement(holder)
-      doc.body.innerHTML = doc.body.innerHTML.replace('<!-- COURSE_APPENDIX -->', holder.innerHTML)
-      prepareNavAnchors(doc)
-      fullHtmlCache = doc.body.innerHTML
+      const appendix = ensureAppendixHtml() || ''
+      // Appendix HTML is raw fragment (sections without outer body); extract inner of its section range if wrapper added
+      const doc = new DOMParser().parseFromString(appendix, 'text/html')
+      // Keep elements starting from <h2 id="page-notes"> through end (matching initialHtml slice semantics)
+      let htmlFrag = ''
+      const pn = doc.getElementById('page-notes')
+      if (pn) {
+        let node: ChildNode | null = pn
+        while (node) {
+          htmlFrag += (node as Element).outerHTML ?? node.textContent ?? ''
+          node = node.nextSibling
+        }
+      } else {
+        htmlFrag = appendix
+      }
+      fullHtmlCache = baseWithPlaceholder.replace(APPENDIX_PLACEHOLDER, () => htmlFrag)
       return fullHtmlCache
     },
     set html(value: string | undefined) {
