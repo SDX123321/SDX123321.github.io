@@ -4,7 +4,7 @@ import 'prismjs/components/prism-java'
 import 'prismjs/components/prism-c'
 import 'prismjs/components/prism-cpp'
 
-export type CodeLanguage = 'sql' | 'java' | 'c' | 'algebra' | 'text'
+export type CodeLanguage = 'sql' | 'java' | 'c' | 'algebra' | 'schema' | 'text'
 
 const C_HINT =
   /(?:#include\s*[<"]|\b(?:int|void|double|float|char|struct|return|for|while)\s+(?:[A-Za-z_]\w*\s*\(|main\b))/
@@ -16,6 +16,12 @@ export function detectCodeLanguage(text: string): CodeLanguage {
   const trimmed = text.trim()
   if (!trimmed) return 'text'
   if (JAVA_HINT.test(trimmed)) return 'java'
+  if (
+    /(?:^|\n)\s*[A-Z]{1,4}\s*\([A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)+\)\s*(?:--|$)/m.test(
+      trimmed,
+    )
+  )
+    return 'schema'
   if (
     SQL_HINT.test(trimmed) ||
     (/^\s*--/.test(trimmed) && /\b(?:SELECT|INSERT|UPDATE|DELETE|BEGIN|END)\b/i.test(trimmed))
@@ -35,6 +41,22 @@ if (!Prism.languages.relationalalgebra) {
   }
 }
 
+if (!Prism.languages.relschema) {
+  Prism.languages.relschema = {
+    comment: { pattern: /--.*$/m, greedy: true },
+    keyword: /\b(?:CHAR|INT|FLOAT|PRIMARY|KEY|NOT|NULL|FOREIGN|REFERENCES)\b/i,
+    attr: {
+      pattern: /(\(\s*)[A-Z][A-Z0-9_]*(?:\s*,\s*[A-Z][A-Z0-9_]*)+(?=\s*\))/m,
+      lookbehind: true,
+      inside: {
+        punctuation: /,/,
+      },
+    },
+    table: /^\s*[A-Za-z][A-Za-z0-9_]*(?=\s*\()/m,
+    punctuation: /[(),]/,
+  }
+}
+
 export function highlightCode(
   text: string,
   language: CodeLanguage = detectCodeLanguage(text),
@@ -48,7 +70,9 @@ export function highlightCode(
           ? 'c'
           : language === 'algebra'
             ? 'relationalalgebra'
-            : null
+            : language === 'schema'
+              ? 'relschema'
+              : null
   if (!langKey) return Prism.highlight(text, { plain: /[\s\S]+/ }, 'plain')
   return Prism.highlight(text, Prism.languages[langKey], langKey)
 }

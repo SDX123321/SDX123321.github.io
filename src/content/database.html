@@ -443,6 +443,29 @@ SPJ(SNO, PNO, JNO, QTY)          -- 供应情况：某供应商供应某种零�
 <article class="db-entry">
   <h3>例 2-1　SPJ 数据库 · 用关系代数完成 5 个查询</h3>
   <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 02:35</span><span><strong>出处</strong> 习题 2 第 6 题 · P64–66</span></p>
+  <details class="db-inline-ref" open>
+    <summary>SPJ 关系模式与样例数据速查（与上方 4 表同源，作答时对照此表即可）</summary>
+    <div class="db-inline-ref-grid">
+      <div class="db-inline-ref-tables">
+        <p><code>S</code> 供应商 / <code>P</code> 零件 / <code>J</code> 工程 / <code>SPJ</code> 供应情况：</p>
+        <ul>
+          <li><strong>S</strong>(SNO, SNAME, STATUS, CITY)：S1(20,天津)、S2(10,北京)、S3(30,北京)、S4(20,天津)、S5(30,上海)</li>
+          <li><strong>P</strong>(PNO, PNAME, COLOR, WEIGHT)：P1 红、P2 绿、P3 蓝、P4 红、P5 蓝、P6 红</li>
+          <li><strong>J</strong>(JNO, JNAME, CITY)：J1–J7 共 7 个工程</li>
+        </ul>
+      </div>
+      <div class="db-inline-ref-spj">
+        <table>
+          <thead><tr><th>SPJ 关键行</th><th>关系模式速记</th></tr></thead>
+          <tbody>
+            <tr><td>J1 供应：S1(P1)、S2(P1)、S3(P1,P6)、S4(P6)、S5(P3,P6)</td><td>S ⋈ SPJ ⋈ P：按 SNO / PNO 同名属性连接</td></tr>
+            <tr><td>P 红色零件：P1、P4、P6；天津供应商：S1、S4</td><td>σ<sub>JNO='J1'</sub> 选行，π<sub>SNO</sub> 取供应商列</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
 
   <h4>① 求供应工程 J1 零件的供应商代码 SNO</h4>
   <pre><code>π_SNO( σ_{JNO='J1'}(SPJ) )</code></pre>

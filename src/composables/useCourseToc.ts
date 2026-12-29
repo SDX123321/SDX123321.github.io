@@ -1,5 +1,6 @@
 import { computed, ref, type Ref } from 'vue'
 import type { CourseContent } from '../data/course-content'
+import { expandParentPptSections } from '../lib/databasePptFolding'
 
 interface TrackedAnchor {
   id: string
@@ -446,6 +447,16 @@ export function useCourseToc(
   }
 
   function scrollTargetIntoView(target: HTMLElement) {
+    expandParentPptSections(target)
+    const detailsAncestors: HTMLDetailsElement[] = []
+    let p = target.parentElement
+    while (p) {
+      if (p.tagName === 'DETAILS') detailsAncestors.push(p as HTMLDetailsElement)
+      p = p.parentElement
+    }
+    detailsAncestors.forEach((d) => {
+      d.open = true
+    })
     target.parentElement?.closest('.collapsed')?.classList.remove('collapsed')
     target
       .querySelectorAll('.is-collapsible-card:not(.open)')

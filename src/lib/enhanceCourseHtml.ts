@@ -1,5 +1,6 @@
 import { detectCodeLanguage, highlightCode, type CodeLanguage } from './codeHighlight'
 import { applyContentComponents } from './applyContentComponents'
+import { applyDatabasePptFolding } from './databasePptFolding'
 
 export interface CourseTocItem {
   id: string
@@ -47,24 +48,23 @@ function wrapCodeBlocks(root: ParentNode) {
       ? (pre.dataset.language as CodeLanguage)
       : detectCodeLanguage(raw)
 
-    if (language === 'text') {
-      pre.classList.add('code-plain')
-      return
-    }
-
-    const labels: Record<Exclude<CodeLanguage, 'text'>, string> = {
+    const labels: Record<CodeLanguage, string> = {
       sql: 'SQL',
       java: 'Java',
       c: 'C / C++',
       algebra: '关系代数',
+      schema: '关系模式',
+      text: '代码 / 示例',
     }
-    const wrapper = root.ownerDocument?.createElement('div') ?? document.createElement('div')
-    wrapper.className = `code-block code-lang-${language}`
-    const bar = document.createElement('div')
+    const doc = root.ownerDocument ?? document
+    const wrapper = doc.createElement('div')
+    wrapper.className = `code-block code-lang-${language}${language === 'text' ? ' code-block-plain' : ''}`
+    const bar = doc.createElement('div')
     bar.className = 'code-block-bar'
-    bar.innerHTML = `<span class="code-block-lang">${labels[language as Exclude<CodeLanguage, 'text'>]}</span><button type="button" class="code-copy-btn" aria-label="复制代码">复制</button>`
+    bar.innerHTML = `<span class="code-block-lang">${labels[language]}</span><button type="button" class="code-copy-btn" aria-label="复制代码">复制</button>`
     pre.parentNode?.insertBefore(wrapper, pre)
     wrapper.append(bar, pre)
+    pre.classList.remove('code-plain')
     pre.dataset.language = language
     pre.innerHTML = highlightCode(raw, language)
   })
@@ -151,6 +151,103 @@ function structureInlineExamples(root: ParentNode) {
   root.querySelectorAll<HTMLElement>('.db-entry').forEach((entry) => {
     if (entry.dataset.layout === 'ready') return
     entry.dataset.layout = 'ready'
+
+    // Multi-subquestion format (h4 + code/result repeated): pair EACH sub-question side-by-side
+    // so a stem and its answer stay directly adjacent, with a full-width summary at the bottom.
+    const subHeadings = [...entry.children].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el.tagName === 'H4',
+    )
+    if (subHeadings.length >= 2) {
+      const doc = root.ownerDocument ?? document
+      const children = [...entry.children] as HTMLElement[]
+      const headNodes: HTMLElement[] = []
+      let i = 0
+      while (i < children.length && children[i].tagName !== 'H4') {
+        if (!children[i].classList.contains('db-answer')) headNodes.push(children[i])
+        i++
+      }
+
+      const blocksWrap = doc.createElement('div')
+      blocksWrap.className = 'db-subqa-list'
+      while (i < children.length) {
+        const node = children[i]
+        if (node.classList.contains('db-answer')) break
+        if (node.tagName === 'H4') {
+          const qBlock = doc.createElement('div')
+          qBlock.className = 'db-subqa'
+          const qStem = doc.createElement('div')
+          qStem.className = 'db-subqa-stem'
+          const qAns = doc.createElement('div')
+          qAns.className = 'db-subqa-ans'
+          const label = doc.createElement('div')
+          label.className = 'example-pane-label is-stem'
+          label.textContent = '题目'
+          qStem.append(label, node.cloneNode(true))
+          node.remove()
+          i++
+
+          // Collect content until next H4 or db-answer; first code block(s) go to answer column if paired with result text,
+          // or put question text in left and formula+result in right.
+          const bucket: HTMLElement[] = []
+          while (
+            i < children.length &&
+            children[i].tagName !== 'H4' &&
+            !children[i].classList.contains('db-answer')
+          ) {
+            const item = children[i]
+            if (
+              !item.classList.contains('db-meta') &&
+              !item.classList.contains('example-pane-label')
+            ) {
+              bucket.push(item)
+            }
+            item.remove()
+            i++
+          }
+          // If there is a pre/formula plus following result/explanation, put formula + result on the right;
+          // if a block has its own explanatory text (like 思路), keep formula and result/explanation on right.
+          const firstPre = bucket.findIndex(
+            (el) => el.tagName === 'PRE' || el.classList.contains('code-block'),
+          )
+          if (firstPre >= 0) {
+            // Move any leading pure-question text before formula into stem
+            for (let k = 0; k < firstPre; k++) qStem.append(bucket[k])
+            for (let k = firstPre; k < bucket.length; k++) qAns.append(bucket[k])
+          } else {
+            bucket.forEach((el) => qAns.append(el))
+          }
+          const ansLabel = doc.createElement('div')
+          ansLabel.className = 'example-pane-label'
+          ansLabel.textContent = '答案与解析'
+          qAns.prepend(ansLabel)
+          qBlock.append(qStem, qAns)
+          blocksWrap.append(qBlock)
+        } else {
+          blocksWrap.append(node)
+          node.remove()
+          i++
+        }
+      }
+
+      // Any trailing db-answer block becomes a clean full-width summary
+      const tailSummary = doc.createElement('div')
+      tailSummary.className = 'db-subqa-summary'
+      for (const node of [...entry.children]) {
+        if (node.classList.contains('db-answer') || !node.classList.contains('db-subqa-list')) {
+          if (node.classList.contains('db-answer')) tailSummary.append(node)
+          else if (!node.classList.contains('db-subqa-list')) tailSummary.append(node)
+        }
+      }
+      entry.innerHTML = ''
+      const header = doc.createElement('header')
+      header.className = 'db-entry-head'
+      header.append(...headNodes)
+      entry.append(header, blocksWrap)
+      if (tailSummary.children.length) entry.append(tailSummary)
+      entry.classList.add('has-subqa-layout')
+      return
+    }
+
     const children = [...entry.children] as HTMLElement[]
     const headNodes: HTMLElement[] = []
     const stemNodes: HTMLElement[] = []
@@ -308,6 +405,7 @@ export function enhanceCourseDom(root: HTMLElement): CourseTocItem[] {
   structureInlineExamples(root)
   wrapCodeBlocks(root)
   applyContentComponents(root)
+  applyDatabasePptFolding(root)
   return collectToc(root)
 }
 

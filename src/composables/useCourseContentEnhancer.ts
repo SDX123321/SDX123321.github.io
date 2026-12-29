@@ -5,6 +5,7 @@ import { buildBankerTable, handleOsAction, mountDspVisuals } from '../lib/course
 import { mountClosureLab } from '../lib/closureLab'
 import { enhanceSoftwareEngineeringAppendixElement } from '../lib/enhanceSoftwareEngineeringHtml'
 import { isAttachmentUrl, openProtectedAttachment } from '../lib/attachmentAccess'
+import { setPptSectionExpanded } from '../lib/databasePptFolding'
 import type { useAuth } from './useAuth'
 import type { useCourseQuiz } from './useCourseQuiz'
 
@@ -151,7 +152,8 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
       parent.removeChild(row)
     })
     if (!enabled || window.innerWidth < 1440) return
-    const cardSelector = '.db-entry, .cg-entry, .quiz-container, .se-book-card, .se-template'
+    const cardSelector =
+      '.db-entry:not(.has-subqa-layout), .cg-entry, .quiz-container, .se-book-card, .se-template'
     let group: Element[] = []
     const flush = () => {
       if (group.length < 2) {
@@ -194,6 +196,7 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     el.addEventListener('click', onBubbleClick)
     el.addEventListener('change', onChange)
     el.addEventListener('mouseover', onCardMouseOver, true)
+    el.addEventListener('keydown', onFoldKeydown)
     el.addEventListener('click', onCardClickPin, true)
     boundRoot = el
   }
@@ -204,6 +207,7 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     boundRoot.removeEventListener('click', onBubbleClick)
     boundRoot.removeEventListener('change', onChange)
     boundRoot.removeEventListener('mouseover', onCardMouseOver, true)
+    boundRoot.removeEventListener('keydown', onFoldKeydown)
     boundRoot.removeEventListener('click', onCardClickPin, true)
     boundRoot = null
   }
@@ -237,6 +241,16 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     const root = options.root.value
     if (!root || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
     const target = event.target as HTMLElement
+
+    const foldHead = target.closest<HTMLElement>('.ppt-collapse-head')
+    if (foldHead && root.contains(foldHead) && !target.closest('a, button')) {
+      const section = foldHead.closest<HTMLElement>('.ppt-collapsible')
+      if (section) {
+        event.preventDefault()
+        setPptSectionExpanded(section, section.dataset.expanded !== 'true')
+      }
+      return
+    }
 
     const anchor = target.closest<HTMLAnchorElement>('a[href]')
     if (anchor) {
@@ -377,6 +391,15 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
       options.onCardFocus?.(card.id)
     }
     void event
+  }
+
+  function onFoldKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    const t = event.target as HTMLElement
+    if (!t.classList.contains('ppt-collapse-head')) return
+    event.preventDefault()
+    const section = t.closest<HTMLElement>('.ppt-collapsible')
+    if (section) setPptSectionExpanded(section, section.dataset.expanded !== 'true')
   }
 
   function onChange(event: Event) {

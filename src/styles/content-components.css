@@ -448,3 +448,66 @@ html .course-main .course-content li :not(pre) > code {
   padding: 1px 5px;
   font-size: 0.86em;
 }
+
+
+/* Final VS Code theme lock (loaded after EDS overrides so theme colors never get muted) */
+html body .course-main .course-content .code-block {
+  background: #1e1e1e !important;
+  border: 1px solid #3c3c3c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html body .course-main .course-content .code-block .code-block-bar {
+  background: #252526 !important;
+  border-bottom: 1px solid #2b2b2b !important;
+  color: #cccccc !important;
+}
+html body .course-main .course-content .code-block pre,
+html body .course-main .course-content .code-block pre code {
+  background: transparent !important;
+  color: #d4d4d4 !important;
+  -webkit-text-fill-color: #d4d4d4 !important;
+}
+html body .course-main .code-copy-btn {
+  border: 1px solid #3c3c3c !important;
+  background: #2d2d2d !important;
+  color: #cccccc !important;
+}
+html body .code-block .token.comment { color: #6a9955 !important; font-style: italic; }
+html body .code-block .token.keyword { color: #569cd6 !important; }
+html body .code-block .token.string { color: #ce9178 !important; }
+html body .code-block .token.number { color: #b5cea8 !important; }
+html body .code-block .token.operator { color: #d4d4d4 !important; }
+html body .code-block .token.punctuation { color: #d4d4d4 !important; }
+html body .code-block .token.table { color: #4ec9b0 !important; font-weight: 600; }
+html body .code-block .token.attr { color: #9cdcfe !important; }
+
+html[data-theme='light'] body .course-main .course-content .code-block {
+  background: #ffffff !important;
+  border: 1px solid #d4d4d4 !important;
+}
+html[data-theme='light'] body .course-main .course-content .code-block .code-block-bar {
+  background: #f3f3f3 !important;
+  border-bottom-color: #e5e5e5 !important;
+  color: #333333 !important;
+}
+html[data-theme='light'] body .course-main .course-content .code-block pre,
+html[data-theme='light'] body .course-main .course-content .code-block pre code {
+  color: #1e1e1e !important;
+  -webkit-text-fill-color: #1e1e1e !important;
+}
+html[data-theme='light'] body .course-main .code-block-lang { color: #0451a5 !important; }
+html[data-theme='light'] body .course-main .code-block-lang::before { background: #007acc !important; }
+html[data-theme='light'] body .course-main .code-copy-btn {
+  border-color: #cccccc !important;
+  background: #ffffff !important;
+  color: #333333 !important;
+}
+html[data-theme='light'] body .code-block .token.comment { color: #008000 !important; }
+html[data-theme='light'] body .code-block .token.keyword { color: #0000ff !important; }
+html[data-theme='light'] body .code-block .token.string { color: #a31515 !important; }
+html[data-theme='light'] body .code-block .token.number { color: #098658 !important; }
+html[data-theme='light'] body .code-block .token.operator { color: #000000 !important; }
+html[data-theme='light'] body .code-block .token.punctuation { color: #1e1e1e !important; }
+html[data-theme='light'] body .code-block .token.table { color: #267f99 !important; font-weight: 700; }
+html[data-theme='light'] body .code-block .token.attr { color: #001080 !important; }
