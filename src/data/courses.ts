@@ -129,11 +129,11 @@ export const courses: Course[] = [
     name: '数据库应用',
     shortName: '数据库',
     description:
-      '依据 2026-12-25 课堂复习录音与王珊《数据库系统概论》第 6 版整理：8 章 24 个考点、50 道例题，覆盖关系代数、SQL、授权、完整性、范式、E–R 落表与数据库编程。',
+      '依据 2026-12-25 课堂复习录音、8 份教师课件（878 页）与王珊《数据库系统概论》第 6 版整理：覆盖关系代数、SQL、授权、完整性、范式、E–R 落表、嵌入式 SQL、存储过程与 JDBC，并逐条勘正课件原片笔误。',
     accent: '#0e7490',
     softAccent: 'rgba(14,116,144,.14)',
     icon: 'database',
-    tags: ['录音重点', '8 章 50 题', 'SPJ 原题', '答题模板'],
+    tags: ['录音重点', '8 份课件补全', 'SPJ 原题', '答题模板'],
     renderer: 'katex',
     nav: COURSE_NAV.database,
   },

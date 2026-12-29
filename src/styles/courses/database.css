@@ -40,6 +40,13 @@
 :root[data-theme='light'] .course-content .db-tag--new {
   color: #075985;
 }
+.course-content .db-tag--ppt {
+  color: #c4b5fd;
+  background: rgba(167, 139, 250, 0.14);
+}
+:root[data-theme='light'] .course-content .db-tag--ppt {
+  color: #6d28d9;
+}
 
 .course-content .db-cheat {
   display: grid;
@@ -151,4 +158,12 @@
   .course-content .db-meta {
     font-size: 0.74rem;
   }
+}
+
+.course-content .ppt-supplement {
+  margin: 1.6rem 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }

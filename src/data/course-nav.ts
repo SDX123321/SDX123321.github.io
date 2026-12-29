@@ -745,7 +745,8 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
     {
       id: 'intro',
       label: '第 1 章 绪论与数据模型',
-      keywords: '数据模型三要素 三级模式 两级映像 数据独立性',
+      keywords:
+        '数据模型三要素 三级模式 两级映像 数据独立性 数据管理三阶段 网状模型 虚拟结点 冗余结点 实体型 实体集 域',
       children: [
         {
           id: 'data-model-elements',
@@ -755,12 +756,25 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
           id: 'three-schema-independence',
           label: '三级模式结构与两级数据独立性',
         },
+        {
+          id: 'ppt-c1-data-mgmt-stages',
+          label: '数据管理三阶段与文件系统易错点',
+        },
+        {
+          id: 'ppt-c1-concept-model-terms',
+          label: '概念模型术语与多元联系',
+        },
+        {
+          id: 'ppt-c1-hier-network',
+          label: '层次 vs 网状模型与 m:n 分解',
+        },
       ],
     },
     {
       id: 'relational',
       label: '第 2 章 关系模型与关系代数',
-      keywords: '候选码 外码 关系代数 自然连接 除法 SPJ 习题2第6题',
+      keywords:
+        '候选码 外码 关系代数 自然连接 除法 SPJ 习题2第6题 笛卡尔积 关系性质 运算符优先级 象集 除法 自引用外码',
       children: [
         {
           id: 'keys-integrity',
@@ -774,12 +788,25 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
           id: 'db-spj',
           label: 'SPJ 数据库（录音原题）',
         },
+        {
+          id: 'ppt-c2-cartesian-formal',
+          label: '笛卡尔积与关系形式化六性质',
+        },
+        {
+          id: 'ppt-c2-algebra-priority',
+          label: '关系代数运算符优先级',
+        },
+        {
+          id: 'ppt-c2-division-join-examples',
+          label: '象集与除法多表综合演算',
+        },
       ],
     },
     {
       id: 'sql',
       label: '第 3 章 关系数据库标准语言 SQL',
-      keywords: 'SELECT GROUP BY HAVING 外连接 NOT EXISTS 视图 习题3第5题',
+      keywords:
+        'SELECT GROUP BY HAVING 外连接 NOT EXISTS 视图 习题3第5题 CREATE SCHEMA 聚簇索引 ESCAPE ANY ALL INTERSECT EXCEPT CASCADE',
       children: [
         {
           id: 'db-sql-templates',
@@ -789,23 +816,65 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
           id: 'db-view',
           label: '视图：虚表特征与可更新性',
         },
+        {
+          id: 'ppt-c3-schema-table',
+          label: '课件补充：CREATE SCHEMA 与表约束修改',
+        },
+        {
+          id: 'ppt-c3-index',
+          label: '索引：UNIQUE 与聚簇 CLUSTER',
+        },
+        {
+          id: 'ppt-c3-like-null-order',
+          label: 'LIKE 转义、NULL 与三值逻辑',
+        },
+        {
+          id: 'ppt-c3-any-all',
+          label: 'ANY / ALL 与集函数等价转换',
+        },
+        {
+          id: 'ppt-c3-subquery-replace',
+          label: 'EXISTS 替换、集合运算与 NULL 陷阱',
+        },
+        {
+          id: 'ppt-c3-dml-subquery',
+          label: '带子查询的 INSERT / UPDATE / DELETE',
+        },
+        {
+          id: 'ppt-c3-view-details',
+          label: '视图不可更新全清单与转换限制',
+        },
       ],
     },
     {
       id: 'security',
       label: '第 4 章 数据库安全性',
-      keywords: 'GRANT REVOKE CASCADE 角色 DAC MAC 审计',
+      keywords:
+        'GRANT REVOKE CASCADE 角色 DAC MAC 审计 TCSEC MAC 绝密密级 上读下写 许可证级别 CREATE USER RESOURCE AUDIT 统计数据库',
       children: [
         {
           id: 'db-security-matrix',
           label: '授权语法与 DAC / MAC / 角色',
+        },
+        {
+          id: 'ppt-c4-privileges-user',
+          label: '权限对象表与 CONNECT/RESOURCE/DBA',
+        },
+        {
+          id: 'ppt-c4-mac-rules',
+          label: 'MAC 密级标记与修正写规则',
+        },
+        {
+          id: 'ppt-c4-role-view-audit',
+          label: '角色、视图配合授权与审计加密',
         },
       ],
     },
     {
       id: 'integrity',
       label: '第 5 章 数据库完整性',
-      keywords: '实体完整性 参照完整性 CHECK 违约处理 触发器 BEFORE AFTER',
+      keywords:
+        '实体完整性 参照完整性 CHECK 违约处理 触发器 BEFORE AFTER CONSTRAINT DROP CONSTRAINT ASSERTION 断言 触发器先后顺序 B+树唯一性',
       children: [
         {
           id: 'db-integrity-rules',
@@ -819,12 +888,25 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
           id: 'db-trigger',
           label: '触发器：ECA 规则与 BEFORE / AFTER',
         },
+        {
+          id: 'ppt-c5-named-constraints',
+          label: 'CONSTRAINT 命名子句与 ALTER 修改',
+        },
+        {
+          id: 'ppt-c5-assertion',
+          label: '断言 CREATE ASSERTION 与 CHECK 区别',
+        },
+        {
+          id: 'ppt-c5-trigger-chain-order',
+          label: '多触发器联动执行顺序推演',
+        },
       ],
     },
     {
       id: 'theory',
       label: '第 6 章 关系数据理论',
-      keywords: '函数依赖 候选码 闭包 最小依赖集 2NF 3NF BCNF 4NF',
+      keywords:
+        '函数依赖 候选码 闭包 最小依赖集 2NF 3NF BCNF 4NF 多值依赖 MVD 对称性 Teaching 平凡多值依赖 5NF R(U,D,DOM,F)',
       children: [
         {
           id: 'why-normalization',
@@ -854,12 +936,21 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
           id: 'db-mincover',
           label: '最小依赖集：三步手算大题',
         },
+        {
+          id: 'ppt-c6-bcnf-shortcuts',
+          label: '单候选码 3NF 即 BCNF 等快判定理',
+        },
+        {
+          id: 'ppt-c6-mvd-theory',
+          label: '多值依赖 MVD 严格定义与六条性质',
+        },
       ],
     },
     {
       id: 'design',
       label: '第 7 章 数据库设计',
-      keywords: '六阶段 E-R 图 三类冲突 属性冲突 命名冲突 结构冲突 关系模型转换',
+      keywords:
+        '六阶段 E-R 图 三类冲突 属性冲突 命名冲突 结构冲突 关系模型转换 数据字典 数据流 DFD 数据项 分类 聚集 概括 自联系 消除冗余 最小覆盖',
       children: [
         {
           id: 'design-phases',
@@ -873,12 +964,29 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
           id: 'db-er-mapping',
           label: 'E-R 图向关系模型的转换规则',
         },
+        {
+          id: 'ppt-c7-requirement-dd',
+          label: '需求分析调查与数据字典五要素',
+        },
+        {
+          id: 'ppt-c7-abstraction-attr',
+          label: '三种数据抽象与实体属性划分两准则',
+        },
+        {
+          id: 'ppt-c7-eliminate-redundancy',
+          label: '消除 E-R 冗余的最小覆盖差集法',
+        },
+        {
+          id: 'ppt-c7-self-join-efficiency',
+          label: '自联系与 1:1 合并效率',
+        },
       ],
     },
     {
       id: 'programming',
       label: '第 8 章 数据库编程',
-      keywords: '游标 存储过程 存储函数 JDBC CallableStatement 习题8第2题',
+      keywords:
+        '游标 存储过程 存储函数 JDBC CallableStatement 习题8第2题 嵌入式 SQL ESQL EXEC SQL SQLCA SQLCODE 指示变量 CURRENT OF 动态 SQL T-SQL ODBC 默认端口 54321 1521 1433',
       children: [
         {
           id: 'plsql-blocks',
@@ -895,6 +1003,34 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
         {
           id: 'db-jdbc',
           label: 'JDBC 常用类与工作流程',
+        },
+        {
+          id: 'ppt-c8-esql-comm',
+          label: '嵌入式 SQL：SQLCA、主变量与指示变量',
+        },
+        {
+          id: 'ppt-c8-esql-nocursor',
+          label: 'ESQL 不用游标的语句与 SQLCODE=100',
+        },
+        {
+          id: 'ppt-c8-esql-current',
+          label: 'ESQL 游标与 CURRENT 形式更新删除',
+        },
+        {
+          id: 'ppt-c8-dynamic-sql',
+          label: '静态 vs 动态嵌入式 SQL',
+        },
+        {
+          id: 'ppt-c8-tsql-vs-plsql',
+          label: 'T-SQL 与标准过程化 SQL 方言对照',
+        },
+        {
+          id: 'ppt-c8-named-block-spj',
+          label: '命名块/匿名块与 SPJ 存储过程订正',
+        },
+        {
+          id: 'ppt-c8-jdbc-deep',
+          label: 'JDBC 端口、SQL 注入与结果集资源释放',
         },
       ],
     },

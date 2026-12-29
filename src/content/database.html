@@ -5,7 +5,7 @@
   </p>
   <p>
     <strong>页码口径：</strong>P45、P188 等均为教材<strong>印刷页码</strong>，不是 PDF 页序（PDF 索引 = 印刷页码 + 26）。
-    <strong>例题标记：</strong>粉色为录音明确点名的原题，绿色为课本例题 / 习题，蓝色为补充自创题。
+    <strong>例题标记：</strong>粉色为录音明确点名的原题，绿色为课本例题 / 习题，蓝色为补充自创题，<strong>紫色“课件补充 / 课件例题”</strong>为依据教师 8 章课件（共 878 页）逐章核对后补入的知识点与习题，标注“第 X 章课件 P页码”（对应课件页码，非教材印刷页码）。
   </p>
   <nav class="image-practice" aria-label="考点速查">
     <a href="#exam-scope">重点分布与速记</a>
@@ -31,6 +31,7 @@
   <span class="db-tag db-tag--rec">粉色 · 录音原题</span>
   <span class="db-tag db-tag--book">绿色 · 课本原题</span>
   <span class="db-tag db-tag--new">蓝色 · 自创题</span>
+  <span class="db-tag db-tag--ppt">紫色 · 课件补充 / 课件例题（8 份课件 878 页核对）</span>
 </div>
 
 <div class="review-table-scroll" role="region" aria-label="章节与考点分布" tabindex="0">
@@ -73,10 +74,10 @@
 <div class="quiz-container" data-correct="1" data-explain="录音 11:43 与 16:47 明确指出三大题分别是存储过程/存储函数、游标查询、数据库设计（E-R 图转关系模型），因此本题选 B。">
   <p class="quiz-q">01　按录音点题，期末三大题分别对应下列哪三块内容？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q1" value="0" />三级模式、关系代数、视图</label>
-    <label><input type="radio" name="db-q1" value="1" />存储过程 / 存储函数、游标查询、数据库设计（E-R → 关系模型）</label>
-    <label><input type="radio" name="db-q1" value="2" />授权、触发器、审计</label>
-    <label><input type="radio" name="db-q1" value="3" />索引、查询优化、并发控制</label>
+    <label><input type="radio" name="db-q1" value="0">三级模式、关系代数、视图</label>
+    <label><input type="radio" name="db-q1" value="1">存储过程 / 存储函数、游标查询、数据库设计（E-R → 关系模型）</label>
+    <label><input type="radio" name="db-q1" value="2">授权、触发器、审计</label>
+    <label><input type="radio" name="db-q1" value="3">索引、查询优化、并发控制</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -101,39 +102,39 @@
   <g font-size="13" fill="currentColor">
     <text x="460" y="24" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">用户与应用程序视角（外模式可以有很多个）</text>
 
-    <rect x="80" y="40" width="210" height="54" rx="8" fill="#e3f0fc"/>
+    <rect x="80" y="40" width="210" height="54" rx="8" fill="#e3f0fc"></rect>
     <text x="185" y="72" text-anchor="middle" font-weight="700" font-size="14">外模式 1（视图 A）</text>
 
-    <rect x="355" y="40" width="210" height="54" rx="8" fill="#e3f0fc"/>
+    <rect x="355" y="40" width="210" height="54" rx="8" fill="#e3f0fc"></rect>
     <text x="460" y="72" text-anchor="middle" font-weight="700" font-size="14">外模式 2（视图 B）</text>
 
-    <rect x="630" y="40" width="210" height="54" rx="8" fill="#e3f0fc"/>
+    <rect x="630" y="40" width="210" height="54" rx="8" fill="#e3f0fc"></rect>
     <text x="735" y="72" text-anchor="middle" font-weight="700" font-size="14">外模式 n（应用视角）</text>
 
     <!-- Orthogonal merge bus from 3 external schemas to central schema (y=94..142) -->
-    <path d="M185 94 L185 128 L460 128" fill="none" stroke="#0e7490" stroke-width="2"/>
-    <line x1="460" y1="94" x2="460" y2="128" stroke="#0e7490" stroke-width="2"/>
-    <path d="M735 94 L735 128 L460 128" fill="none" stroke="#0e7490" stroke-width="2"/>
-    <line x1="460" y1="128" x2="460" y2="164" stroke="#0e7490" stroke-width="2"/>
-    <polygon points="460,168 454,159 466,159" fill="#0e7490"/>
+    <path d="M185 94 L185 128 L460 128" fill="none" stroke="#0e7490" stroke-width="2"></path>
+    <line x1="460" y1="94" x2="460" y2="128" stroke="#0e7490" stroke-width="2"></line>
+    <path d="M735 94 L735 128 L460 128" fill="none" stroke="#0e7490" stroke-width="2"></path>
+    <line x1="460" y1="128" x2="460" y2="164" stroke="#0e7490" stroke-width="2"></line>
+    <polygon points="460,168 454,159 466,159" fill="#0e7490"></polygon>
 
     <!-- Labels on clear left/right flanks, never touching lines -->
     <text x="328" y="152" font-size="11.5" fill="#0e7490" font-weight="600">外模式 / 模式映像</text>
     <text x="668" y="154" font-size="12" fill="#0e7490" font-weight="700">→ 保证【逻辑独立性】</text>
     <text x="668" y="174" font-size="11.5" fill="currentColor" opacity="0.72">增删字段/视图时改映像，应用不用改</text>
 
-    <rect x="270" y="170" width="380" height="56" rx="8" fill="#e2f4ec"/>
+    <rect x="270" y="170" width="380" height="56" rx="8" fill="#e2f4ec"></rect>
     <text x="460" y="204" text-anchor="middle" font-weight="700" font-size="14">模式 / 概念模式（全局逻辑结构，唯一）</text>
 
     <!-- Direct vertical arrow to internal schema -->
-    <line x1="460" y1="226" x2="460" y2="288" stroke="#b4700f" stroke-width="2"/>
-    <polygon points="460,292 454,283 466,283" fill="#b4700f"/>
+    <line x1="460" y1="226" x2="460" y2="288" stroke="#b4700f" stroke-width="2"></line>
+    <polygon points="460,292 454,283 466,283" fill="#b4700f"></polygon>
 
     <text x="224" y="262" text-anchor="end" font-size="11.5" fill="#b4700f" font-weight="600">模式 / 内模式映像（唯一）</text>
     <text x="484" y="260" font-size="12" fill="#b4700f" font-weight="700">→ 保证【物理独立性】</text>
     <text x="484" y="280" font-size="11.5" fill="currentColor" opacity="0.72">换存储引擎/加索引时改物理结构即可</text>
 
-    <rect x="270" y="296" width="380" height="56" rx="8" fill="#fbf0d9"/>
+    <rect x="270" y="296" width="380" height="56" rx="8" fill="#fbf0d9"></rect>
     <text x="460" y="330" text-anchor="middle" font-weight="700" font-size="14">内模式 / 存储模式（存储结构与索引，唯一）</text>
 
     <text x="460" y="386" text-anchor="middle" font-size="12.5" font-weight="600">速记：外对模式保逻辑（逻辑独立性），模式对内保物理（物理独立性）。</text>
@@ -187,14 +188,140 @@
 <div class="quiz-container" data-correct="1" data-explain="模式/内模式映像是唯一的，它定义了全局逻辑结构与存储结构之间的对应关系；存储结构改变时只需修改该映像，模式不变，因而保证数据的物理独立性。">
   <p class="quiz-q">02　为加速查询给选课表新增 B+ 树索引，而 SQL 应用程序无需改动，这体现了数据库的哪项特性？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q2" value="0" />数据逻辑独立性（外模式/模式映像）</label>
-    <label><input type="radio" name="db-q2" value="1" />数据物理独立性（模式/内模式映像）</label>
-    <label><input type="radio" name="db-q2" value="2" />实体完整性</label>
-    <label><input type="radio" name="db-q2" value="3" />数据冗余度最小化</label>
+    <label><input type="radio" name="db-q2" value="0">数据逻辑独立性（外模式/模式映像）</label>
+    <label><input type="radio" name="db-q2" value="1">数据物理独立性（模式/内模式映像）</label>
+    <label><input type="radio" name="db-q2" value="2">实体完整性</label>
+    <label><input type="radio" name="db-q2" value="3">数据冗余度最小化</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+
+<!-- PPT_SUPPLEMENT:ch1 -->
+<section class="ppt-supplement" data-ppt-source="第一章课件 P10–P18、P112–P115">
+  <h3 id="ppt-c1-concepts">数据、数据库、DBMS、DBS 四概念与 DBMS 五大功能</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第一章课件 P10–P18、P112–P115</span></p>
+  <ul>
+    <li><strong>数据（Data）</strong>：数据库中存储的基本对象，是<strong>描述事物的符号记录</strong>（数值、文字、图形、图像、声音等）。核心特点是<u class="review-rule">数据与其语义是不可分的</u>——同样一串数字「552」脱离上下文不知含义，放在「姓名、性别、出生年月、籍贯、院系、成绩」语义下才明确为高考成绩。</li>
+    <li><strong>数据库（DB）</strong>：<u class="review-rule">长期储存在计算机内、有组织的、可共享的大量数据集合</u>。按数据模型组织、描述和储存，特征为可共享、冗余度较小、数据独立性较高、易扩展。</li>
+    <li><strong>数据库管理系统（DBMS）</strong>：位于<strong>用户与操作系统（OS）之间</strong>的一层数据管理软件（层级从下往上：硬件 → OS → DBMS → 应用系统 → 用户）。</li>
+    <li><strong>数据库系统（DBS）</strong>：引入数据库后的系统整体，由 <strong>数据库 + 数据库管理系统（及其开发工具）+ 应用系统 + 数据库管理员（DBA）和用户</strong> 构成；不引起混淆时常简称为「数据库」。选择题常考「DBS 包含 DBMS」而不是并列或包含反向。</li>
+  </ul>
+  <table>
+    <thead><tr><th>DBMS 五大功能</th><th>具体内容与对应语言/机制</th></tr></thead>
+    <tbody>
+      <tr><td>① 数据定义功能</td><td>提供<strong>数据定义语言（DDL）</strong>，定义数据库中的数据对象（表、视图、索引等结构）</td></tr>
+      <tr><td>② 数据的组织、存储和管理</td><td>分类组织、存储和管理数据字典、用户数据、存取路径等</td></tr>
+      <tr><td>③ 数据操纵功能</td><td>提供<strong>数据操纵语言（DML）</strong>，实现查询、插入、删除、修改</td></tr>
+      <tr><td>④ 数据库的事务管理和运行管理</td><td>保证<strong>安全性、完整性、多用户并发使用控制、故障后的系统恢复</strong>（四大控制：Security / Integrity / Concurrency / Recovery）</td></tr>
+      <tr><td>⑤ 数据库的建立和维护功能</td><td>实用程序支持：初始数据批量装载、数据库转储、介质故障恢复、数据库重组织和性能监视</td></tr>
+    </tbody>
+  </table>
+  <p><strong>五类人员分工</strong>（P115）：<strong>数据库管理员（DBA）</strong>负责全面管理数据库（制定安全/备份策略、监控性能、故障恢复、决定存储结构与存取策略）；<strong>系统分析员</strong>负责应用系统需求分析和规范说明；<strong>数据库设计人员</strong>负责确定数据库中的数据（设计各级模式）；<strong>应用程序员</strong>编写应用程序；<strong>最终用户</strong>使用应用界面操作数据库。硬件要求上需足够内存（容纳 OS、DBMS 核心模块、数据缓冲区、应用程序）与外存（数据库及其备份）及较高通道传送能力。</p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第一章课件 P20–P34、P119">
+  <h3 id="ppt-c1-data-mgmt-stages">人工管理、文件系统与数据库系统三阶段对比</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第一章课件 P20–P34、P119</span></p>
+  <table>
+    <thead><tr><th>对比维度</th><th>人工管理阶段（40 年代中–50 年代中）</th><th>文件系统阶段（50 年代末–60 年代中）</th><th>数据库系统阶段（60 年代末–现在）</th></tr></thead>
+    <tbody>
+      <tr><td>应用背景</td><td>科学计算</td><td>科学计算、管理</td><td>大规模数据管理</td></tr>
+      <tr><td>硬件背景</td><td>无直接存取存储设备</td><td>磁盘、磁鼓</td><td>大容量磁盘</td></tr>
+      <tr><td>软件背景</td><td>没有操作系统</td><td>有文件系统</td><td>有数据库管理系统（DBMS）</td></tr>
+      <tr><td>处理方式</td><td>批处理</td><td>联机实时处理、批处理</td><td>联机实时处理、分布处理、批处理</td></tr>
+      <tr><td>数据管理者</td><td>应用程序，数据不保存</td><td>文件系统</td><td><strong>DBMS</strong></td></tr>
+      <tr><td>数据面向对象</td><td>某一应用程序</td><td>某一应用程序</td><td><strong>现实世界（多个应用共享）</strong></td></tr>
+      <tr><td>共享程度 / 冗余度</td><td>无共享、冗余度极大</td><td>共享性差、冗余度大</td><td><strong>共享性高、冗余度小</strong></td></tr>
+      <tr><td>数据独立性</td><td>不独立，完全依赖程序</td><td>独立性差，逻辑结构改变必须改程序</td><td><strong>物理独立性高、逻辑独立性较高</strong></td></tr>
+      <tr><td>数据结构化</td><td>无结构</td><td>记录内有结构，文件之间独立、<strong>数据整体无结构</strong>；最小存取单位是<strong>记录</strong></td><td><strong>数据整体结构化</strong>（由数据模型描述）；最小存取单位是<strong>数据项</strong>（字段），数据可变长</td></tr>
+      <tr><td>数据控制能力</td><td>应用程序自己控制</td><td>应用程序自己控制</td><td><strong>DBMS 统一控制</strong>（安全性、完整性、并发控制、恢复）</td></tr>
+    </tbody>
+  </table>
+  <p><strong>高频填空陷阱</strong>：「数据的最小存取单位」在<strong>文件系统</strong>中是<strong>记录</strong>，在<strong>数据库系统</strong>中是<strong>数据项</strong>；文件系统的结构是「记录内有结构、<u class="review-rule">数据整体无结构</u>」，这正是数据库阶段「真正的数据结构化」与之分界的地方。高共享性带来三大好处：降低冗余度节省存储、避免数据间不一致性、使系统易于扩充。</p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第一章课件 P40–P48、P119">
+  <h3 id="ppt-c1-concept-model-terms">概念模型基本术语辨析：域、实体型/集、自联系与多元联系</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第一章课件 P40–P48、P119</span></p>
+  <ul>
+    <li><strong>概念模型的作用</strong>：用于信息世界建模，是现实世界到机器世界的中间层次，是数据库设计人员和用户之间进行交流的语言；要求有较强的语义表达能力且简单清晰易理解，典型表示方法是 <strong>E-R 模型</strong>。</li>
+    <li><strong>域（Domain）</strong>：属性的取值范围。如学号的域为 8 位整数、性别的域为 {男, 女}、手机号码的域为 11 位整数（与第 2 章形式化定义中的「域」概念一致）。</li>
+    <li><strong>实体、实体型、实体集三层区分</strong>：实体是客观存在并可相互区别的事物（可以是具体的人/物，也可以是抽象概念或联系，如一次「选课」）；实体型是用实体名及其属性名集合抽象概括的同类事物类型（如 <code>学生（学号，姓名，性别，年龄）</code> 这个框架）；实体集是<strong>同类型实体的集合</strong>（如全体学生）。</li>
+    <li><strong>联系的三种发生位置</strong>：
+      <ul>
+        <li><strong>两个不同实体型之间</strong>：如班级与班长（1:1）、班级与学生（1:n）、学生与课程（m:n）。</li>
+        <li><strong>同一实体集内部（自联系）</strong>：如「职工」实体集内部的「领导与被领导」联系，某干部领导若干名职工（1:n），经理由某职工担任（1:1）。</li>
+        <li><strong>两个以上实体型之间（多元联系）</strong>：课件 P47 例——<strong>课程、教师与参考书</strong>三个实体型之间同样存在一对一、一对多和多对多联系：一门课程可由若干教师讲授、使用若干本参考书；若限定每位教师同一时段只讲一门课、每本参考书只供一门课使用，则课程与教师、参考书分别构成一对多联系。</li>
+      </ul>
+    </li>
+    <li><strong>包含关系</strong>：<u class="review-rule">一对一联系是一对多联系的特例，一对多是多对多的特例</u>；实体内部的联系指一个实体内各属性之间的联系（如学号与本人对应）。</li>
+    <li><strong>外模式数量与映像数量</strong>：一个数据库只有一个模式、一个内模式（模式/内模式映像唯一，定义在模式描述中）；可以有<strong>多个外模式</strong>，<u class="review-rule">每个外模式对应一个外模式/模式映像</u>（定义包含在各自外模式描述中），通常一个应用程序使用一个外模式，不同应用需求大改时调整外模式以兼顾扩充性。</li>
+  </ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第一章课件 P54–P84、P96–P97">
+  <h3 id="ppt-c1-hier-network">层次模型与网状模型：结构条件、m:n 分解与完整性差异</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第一章课件 P54–P84、P96–P97</span></p>
+  <table>
+    <thead><tr><th>维度</th><th>层次模型（典型代表：IBM IMS）</th><th>网状模型（典型代表：DBTG 系统）</th><th>关系模型（E.F. Codd 于 1970 年提出）</th></tr></thead>
+    <tbody>
+      <tr><td>数据结构</td><td>树形结构，结点为记录类型（实体集），结点间连线为记录类型间 1:n 联系</td><td>有向图（网络）结构，同样以记录和字段表示实体与属性</td><td>规范化二维表，行是元组、列是属性</td></tr>
+      <tr><td>必须满足的结构条件</td><td>① <u class="review-rule">有且只有一个结点没有双亲结点（根结点）</u>；② <u class="review-rule">根以外的其他结点有且只有一个双亲结点</u></td><td>① 允许<strong>一个以上</strong>结点无双亲结点；② 允许一个结点有<strong>多于一个双亲</strong>结点；③ 允许两个结点之间有多种联系（<strong>复合联系</strong>）</td><td>每一分量必须是<strong>不可分的基本数据项</strong>（原子性）</td></tr>
+      <tr><td>实体间联系表示</td><td>只能直接处理 <strong>1:n</strong> 层次联系（基本层次联系不可省略连线方向）；1:1 可看作 1:n 特例</td><td>直接处理 1:n；箭头指向联系的 n 方；m:n 通过引入中间记录（如「选课」记录）分解为两个 1:n</td><td>实体型直接用关系表示；1:1、1:n 可隐含在关系中；<strong>m:n 联系直接用独立关系表示</strong></td></tr>
+      <tr><td>查询与插入</td><td>查询必须从<strong>根结点</strong>开始沿层次路径；无相应双亲值<strong>不能插入</strong>子女值</td><td>允许插入尚未确定双亲结点值的子女结点</td><td>集合操作，操作对象与结果都是关系；只要指出「干什么」，存取路径对用户透明</td></tr>
+      <tr><td>删除与更新</td><td>删除双亲结点值会<strong>连带删除所有子女值</strong>；冗余数据修改需全部更新</td><td>允许只删除双亲结点而保留子女（完整性约束较层次模型宽松）</td><td>须满足实体、参照、用户定义三类完整性</td></tr>
+      <tr><td>存储结构实现</td><td><strong>邻接法</strong>（按层次树前序遍历顺序物理相邻存放）、<strong>链接法</strong>（子女-兄弟链接法、层次序列链接法）</td><td>链接法、指引元阵列法、索引法等</td><td>表以文件形式存储（一表一文件或 DBMS 自建文件空间）</td></tr>
+      <tr><td>优缺点</td><td>优：结构简单、根到任一结点路径唯一、处理固定层次效率高、完整性支持好；缺：描述非层次复杂联系不佳，插入/删除/查询限制多</td><td>优：更直接描述现实世界、存取效率较高；缺：结构复杂，用户不易使用</td><td>优：严格数学基础、概念单一、<strong>存取路径透明</strong>、数据独立性与安全保密性好；缺：<u class="review-rule">存取路径透明导致查询效率往往不如非关系模型</u>（需 DBMS 优化）</td></tr>
+    </tbody>
+  </table>
+  <p><strong>m:n 在层次模型中的两种分解法</strong>（P63–P64，填空常考）：</p>
+  <ul>
+    <li><strong>冗余结点法</strong>：把 m:n 拆成两个 1:n 时复制实体结点值。<u>优点</u>：允许改变存储位置（可按不同路径直接存取）；<u>缺点</u>：多占存储空间，且冗余副本更新时易产生<strong>数据不一致</strong>。</li>
+    <li><strong>虚拟结点法（虚拟记录/指引元法）</strong>：只存一份真实记录，其他位置用<strong>指针（指引元）</strong>代替。<u>优点</u>：减少存储浪费、无冗余不一致；<u>缺点</u>：被替代结点位置/内容改变时需修改指针（采用非自然数据表示）。</li>
+  </ul>
+  <p><strong>一句话串联</strong>：层次模型是网状模型的特例；网状模型与层次模型都基于记录类型和指针（非关系模型），不能天然直接表达 m:n 联系；面向对象模型是课件列出的第四类常用模型。</p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第一章课件 P55、P62、P63、P65、P119 配套自测">
+  <div class="quiz-container" data-correct="1" data-explain="文件系统阶段实现了记录内部的结构化，但各个文件之间相互独立，数据整体无结构；只有数据库系统阶段借助数据模型实现了数据整体结构化，最小存取单位是数据项。">
+    <p class="quiz-q">课件自测 1-1　关于文件系统阶段数据结构化特点，下列说法正确的是？</p>
+    <div class="quiz-options">
+      <label><input type="radio" name="db-ppt-c1-q1" value="0">数据整体高度结构化，最小存取单位是数据项</label>
+      <label><input type="radio" name="db-ppt-c1-q1" value="1">记录内部有结构，但文件之间独立、数据整体无结构</label>
+      <label><input type="radio" name="db-ppt-c1-q1" value="2">数据不保存，完全无结构</label>
+      <label><input type="radio" name="db-ppt-c1-q1" value="3">由 DBMS 统一管理所有共享数据</label>
+    </div>
+    <button class="quiz-btn" type="button">检查答案</button>
+    <div class="quiz-result" role="status"></div>
+  </div>
+
+  <div class="quiz-container" data-correct="2" data-explain="网状模型与层次模型在完整性约束上的关键区别在于：网状模型允许插入尚未确定双亲结点值的子女结点，也允许只删除双亲结点而保留子女结点；层次模型则严禁无双亲插入子女，删除双亲会连带删除子女。">
+    <p class="quiz-q">课件自测 1-2　下列哪项体现了网状模型在数据操纵/完整性约束上与层次模型的不同？</p>
+    <div class="quiz-options">
+      <label><input type="radio" name="db-ppt-c1-q2" value="0">网状模型要求有且只有一个根结点</label>
+      <label><input type="radio" name="db-ppt-c1-q2" value="1">网状模型查询也必须从唯一根结点沿单一路径开始</label>
+      <label><input type="radio" name="db-ppt-c1-q2" value="2">网状模型允许插入尚未确定双亲结点值的子女结点，也允许只删除双亲结点</label>
+      <label><input type="radio" name="db-ppt-c1-q2" value="3">层次模型允许一个结点同时拥有两个双亲结点</label>
+    </div>
+    <button class="quiz-btn" type="button">检查答案</button>
+    <div class="quiz-result" role="status"></div>
+  </div>
+
+  <div class="quiz-container" data-correct="0" data-explain="层次模型用冗余结点法表达 m:n 联系时，同一实体值在多处重复存放，好处是可以按不同层次路径直接访问（允许改变存储位置），坏处是占用额外存储且多处修改容易出现数据不一致。">
+    <p class="quiz-q">课件自测 1-3　在层次模型中采用「冗余结点法」表示多对多联系时，其优缺点对应正确的是？</p>
+    <div class="quiz-options">
+      <label><input type="radio" name="db-ppt-c1-q3" value="0">优点是可改变存储位置、便于按不同路径存取；缺点是占用存储多且冗余更新易不一致</label>
+      <label><input type="radio" name="db-ppt-c1-q3" value="1">优点是节省存储空间；缺点是必须修改所有指针</label>
+      <label><input type="radio" name="db-ppt-c1-q3" value="2">优点是完整性约束严格；缺点是不能表达 1:n 联系</label>
+      <label><input type="radio" name="db-ppt-c1-q3" value="3">优点是完全消除数据冗余；缺点是插入必须先有双亲</label>
+    </div>
+    <button class="quiz-btn" type="button">检查答案</button>
+    <div class="quiz-result" role="status"></div>
+  </div>
+</section>
+
 <!-- REPLAY_TOPICS:intro -->
 <h2 id="relational">第 2 章 · 关系模型与关系代数</h2>
 <p>
@@ -408,10 +535,10 @@ SPJ(SNO, PNO, JNO, QTY)          -- 供应情况：某供应商供应某种零�
 <div class="quiz-container" data-correct="2" data-explain="自然连接是一种特殊的等值连接，要求两个关系在同名属性列上取值相等，并在结果中去掉重复的同名属性列；它不要求并相容，也不等价于外连接。">
   <p class="quiz-q">03　关于自然连接 \(R \bowtie S\) 与一般等值连接的区别，下列说法正确的是？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q3" value="0" />自然连接要求两表必须并相容</label>
-    <label><input type="radio" name="db-q3" value="1" />自然连接会保留两表所有的重复属性列</label>
-    <label><input type="radio" name="db-q3" value="2" />自然连接按同名属性等值匹配并消去重复属性列</label>
-    <label><input type="radio" name="db-q3" value="3" />自然连接等价于左外连接</label>
+    <label><input type="radio" name="db-q3" value="0">自然连接要求两表必须并相容</label>
+    <label><input type="radio" name="db-q3" value="1">自然连接会保留两表所有的重复属性列</label>
+    <label><input type="radio" name="db-q3" value="2">自然连接按同名属性等值匹配并消去重复属性列</label>
+    <label><input type="radio" name="db-q3" value="3">自然连接等价于左外连接</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -420,14 +547,270 @@ SPJ(SNO, PNO, JNO, QTY)          -- 供应情况：某供应商供应某种零�
 <div class="quiz-container" data-correct="1" data-explain="查询「没有使用天津供应商生产的红色零件的工程」是典型的差运算：先用连接+选择求出「使用了天津红色零件的工程」，再用全部工程号减去它。若写成对连接结果取反条件，会漏掉「用天津蓝色零件」的工程。">
   <p class="quiz-q">04　「求没有使用天津供应商生产的红色零件的工程号」正确的思路是？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q4" value="0" />在 S⋈SPJ⋈P 的连接结果上用 ¬(CITY='天津' ∧ COLOR='红') 过滤后投影 JNO</label>
-    <label><input type="radio" name="db-q4" value="1" />用全部工程号减去「使用了天津供应商红色零件的工程号」</label>
-    <label><input type="radio" name="db-q4" value="2" />直接对 SPJ 做选择 ¬CITY='天津'</label>
-    <label><input type="radio" name="db-q4" value="3" />用 SPJ ÷ P 求出全部零件集合</label>
+    <label><input type="radio" name="db-q4" value="0">在 S⋈SPJ⋈P 的连接结果上用 ¬(CITY='天津' ∧ COLOR='红') 过滤后投影 JNO</label>
+    <label><input type="radio" name="db-q4" value="1">用全部工程号减去「使用了天津供应商红色零件的工程号」</label>
+    <label><input type="radio" name="db-q4" value="2">直接对 SPJ 做选择 ¬CITY='天津'</label>
+    <label><input type="radio" name="db-q4" value="3">用 SPJ ÷ P 求出全部零件集合</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+
+<!-- PPT_SUPPLEMENT:ch2 -->
+<section class="ppt-supplement" data-ppt-source="第二章课件 P6–P28、P31–P32">
+  <h3 id="ppt-c2-cartesian-formal">从域、笛卡尔积到关系与关系模式的形式化定义</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第二章课件 P6–P28、P31–P32</span></p>
+  <ul>
+    <li><strong>域（Domain）</strong>：一组具有相同数据类型的值的集合，如 {男, 女}、某个范围的整数或日期。</li>
+    <li><strong>笛卡尔积</strong>：给定域 $D_1, D_2, \dots, D_n$（域之间可以相同），$D_1 \times D_2 \times \dots \times D_n = \{(d_1, d_2, \dots, d_n) \mid d_i \in D_i,\ i=1,2,\dots,n\}$，是所有域的<strong>所有取值组合</strong>。每个元素 $(d_1,\dots,d_n)$ 叫 <strong>n 元组（n-tuple）</strong>，其中每个 $d_i$ 叫<strong>分量（Component）</strong>。</li>
+    <li><strong>基数（Cardinal number）</strong>：若各有限域 $D_i$ 的基数为 $m_i$，则笛卡尔积的基数 $M = m_1 \times m_2 \times \dots \times m_n$，即笛卡尔积表共有 $M$ 行、$n$ 列。</li>
+    <li><strong>关系（Relation）</strong>：笛卡尔积的<strong>子集</strong>才叫关系，记作 $R(D_1, D_2, \dots, D_n)$，$n$ 称为关系的<strong>目或度（Degree）</strong>。$n=1$ 称<strong>单元关系</strong>，$n=2$ 称<strong>二元关系</strong>。笛卡尔积中并非所有组合都有现实意义，因此关系只是其中有意义的子集，且同一笛卡尔积上可构造多个不同的关系。</li>
+    <li><strong>为什么必须给每列起名字（属性）</strong>：关系中不同的列可能对应<strong>同一个域</strong>。例如导师 Supervisor 和研究生 Postgraduate 都出自人的域 $D_{\text{Person}}$，因此 $dom(\text{Supervisor}) = dom(\text{Postgraduate}) = \text{Person}$，只能用属性名加以区分。$n$ 目关系必有 $n$ 个属性。</li>
+    <li><strong>关系模式的形式化定义</strong>：$R(U, D, \text{dom}, F)$——$R$ 关系名；$U$ 组成该关系的属性名集合；$D$ 所有属性所来自的域的集合；$\text{dom}$ 属性向域的映象集合；$F$ 属性间数据的依赖关系集合。因 $D$ 和 $\text{dom}$ 常合并隐含在属性定义中，通常简记为 $R(U)$ 或 $R(A_1, A_2, \dots, A_n)$。</li>
+    <li><strong>模式与关系（型与值）</strong>：关系模式是对关系的描述（元组集合的结构），是<strong>静态、稳定的型</strong>；关系是关系模式在某一时刻的状态或内容，是<strong>动态、随时间不断变化的值</strong>。上下文不混淆时二者统称「关系」。</li>
+    <li><strong>关系的三种类型</strong>：<strong>基本关系</strong>（基本表/基表，实际存储数据的逻辑表示）、<strong>查询表</strong>（查询结果对应的表）、<strong>视图表</strong>（由基本表或其他视图导出的表，常称虚表）。</li>
+  </ul>
+  <p><strong>基本关系（基本表）的六条性质</strong>（P20）：① 列是同质的（同一列分量数据类型相同）；② 不同列属性名不同，但可以出自同一域；③ 列的顺序无所谓；④ 任意两个元组不能完全相同；⑤ 行的顺序无所谓；⑥ 每一个分量必须取原子值（不可再分）。</p>
+  <article class="db-entry">
+    <h3>课件例 · 笛卡尔积基数、关系子集与候选码辨识（课件 P9–P18）</h3>
+    <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第二章课件 P9–P18</span></p>
+    <p>设三个域：导师域 $D_1 = \{\text{张玫}, \text{刘禹}\}$（2 个元素），专业域 $D_2 = \{\text{计算机}, \text{信息}\}$（2 个元素），研究生域 $D_3 = \{\text{李勇}, \text{刘晨}, \text{王敏}\}$（3 个元素）。取笛卡尔积的一个子集构成关系 $\text{SAP}(\text{Supervisor}, \text{Speciality}, \text{Postgraduate})$，包含三个元组：$(\text{张玫}, \text{信息}, \text{李勇})$、$(\text{张玫}, \text{信息}, \text{刘晨})$、$(\text{刘禹}, \text{计算机}, \text{王敏})$。已知「导师与专业为 1:1，导师与研究生为 1:n，研究生不得同名」，求笛卡尔积基数并指出 SAP 的候选码。</p>
+    <div class="db-answer">
+      <p><strong>解：</strong></p>
+      <ol>
+        <li><strong>笛卡尔积基数</strong>：$M = 2 \times 2 \times 3 = 12$，即 $D_1 \times D_2 \times D_3$ 共有 12 个元组；而关系 SAP 只是它的一个子集，此处只含 3 个元组。</li>
+        <li><strong>三列 SAP 的候选码分析</strong>：本题给出的 3 个元组中，只有「研究生 Postgraduate」这一列的三个取值（李勇、刘晨、王敏）两两不同，单独作为属性组即可唯一区分每个元组（且满足极小性）；相反，由「导师与专业 1:1、导师与研究生 1:n」可知一个导师对应多个研究生，所以单看 Supervisor（张玫出现 2 次）或组合 (Supervisor, Speciality)（同为 张玫+信息 的两行对应李勇和刘晨）都不能唯一标识元组。因此在这张三列 SAP 中唯一的最小候选码是 <strong>Postgraduate</strong>。</li>
+        <li><strong>课件 P17 完整四列补充表</strong>：若按课件 P17 增加主码列 <code>Stu_number</code> 后构成 SAP(Stu_number, Supervisor, Speciality, Postgraduate)，则 <code>Stu_number</code> 与 <code>Postgraduate</code> 都能唯一标识元组，因此该关系的候选码有两个：<strong>Stu_number、Postgraduate</strong>；若选定 Stu_number 为主码，则主属性为 <strong>Stu_number 和 Postgraduate</strong>。</li>
+      </ol></div>
+  </article>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第二章课件 P31–P32、P55–P58、P79、P101">
+  <h3 id="ppt-c2-algebra-priority">关系操作与关系代数符号体系：五种基本操作、四类运算符与优先级</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第二章课件 P31–P32、P55–P58、P79、P101</span></p>
+  <ul>
+    <li><strong>集合操作方式</strong>：关系操作对象是集合（元组集合）、结果也是关系（元组集合），称为<u class="review-rule">「一次一集合」（set-at-a-time）</u>操作方式，区别于早期非关系数据库「一次一记录」。查询类常用操作有选择、投影、连接、并、交、除、差等；更新为增、删、改。</li>
+    <li><strong>5 种基本操作</strong>：<u class="review-rule">选择、投影、并、差、笛卡儿积</u>；交、θ 连接、除属于非基本操作，可分别由它们导出（交 $R \cap S = R - (R - S)$），不增加语言查询能力但简化表达。</li>
+    <li><strong>四类运算符（表 2.4，P57–P58）</strong>：
+      <table>
+        <thead><tr><th>类别</th><th>符号与含义</th><th>作用方向</th></tr></thead>
+        <tbody>
+          <tr><td>集合运算符</td><td>$\cup$（并）、$-$（差）、$\cap$（交）、$\times$（广义笛卡尔积）</td><td>把关系看成元组集合，主要沿水平（行）方向运算</td></tr>
+          <tr><td>专门的关系运算符</td><td>$\sigma$（选择）、$\pi$（投影）、$\bowtie$（连接）、$\div$（除）</td><td>既涉及行又可能涉及列（选择偏行、投影偏列、除行+列）</td></tr>
+          <tr><td>算术比较运算符</td><td>$&gt;$（大于）、$\ge$（大于等于）、$&lt;$（小于）、$\le$（小于等于）、$=$（等于）、$\ne$ 或 $&lt;&gt;$（不等于）</td><td>辅助选择、连接条件表达式</td></tr>
+          <tr><td>逻辑运算符</td><td>$\neg$（非）、$\land$（与）、$\lor$（或）</td><td>组合多个条件</td></tr>
+        </tbody>
+      </table>
+    </li>
+    <li><strong>运算符优先次序（P79 考点）</strong>：由高到低为 <u class="review-rule">{圆括号（ ）} → {比较运算符 θ} → {非 ¬} → {与 ∧} → {或 ∨}</u>。即 $\neg$ 高于 $\land$，$\land$ 高于 $\lor$——不加括号时「与」比「或」先算。</li>
+    <li><strong>记号约定</strong>：设 $R(A_1,\dots,A_n)$，$t \in R$ 表示 $t$ 是 $R$ 的一个元组，$t[A_i]$ 表示元组 $t$ 在属性 $A_i$ 上的分量；若属性列 $A = \{A_{i1},\dots,A_{ik}\}$，则 $t[A] = (t[A_{i1}],\dots,t[A_{ik}])$ 表示 $t$ 在这些属性上的分量组，记号 $\bar{A}$（或 $U-A$）表示从 $U$ 中去掉 $A$ 后剩余的属性组。$t_r \hat{} t_s$（元组连接）表示把 $n$ 列的 $t_r$ 与 $m$ 列的 $t_s$ 串接成 $n+m$ 列的新元组。</li>
+    <li><strong>关系数据语言三大类</strong>：① 关系代数语言（用关系运算表达查询，典型系统语言 <strong>ISBL</strong>）；② 关系演算语言（用谓词表达查询：<strong>元组关系演算</strong> ALPHA、QUEL；<strong>域关系演算</strong> QBE）；③ 兼具代数与演算双重特点的语言——典型代表 <strong>SQL</strong>。</li>
+  </ul>
+  <article class="db-entry">
+    <h3>课件例 · 选择条件运算符优先级与列号写法（课件 P75–P82）</h3>
+    <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第二章课件 P75–P82</span></p>
+    <p>给定学生关系 Student（下表，课件中系别列名为 Sdep，第 5 列，姓名列序号为 2）：</p>
+    <table>
+      <thead><tr><th>列序号</th><th>1 (Sno)</th><th>2 (Sname)</th><th>3 (Ssex)</th><th>4 (Sage)</th><th>5 (Sdep)</th></tr></thead>
+      <tbody>
+        <tr><td>元组 1</td><td>95001</td><td>李勇</td><td>男</td><td>20</td><td>CS</td></tr>
+        <tr><td>元组 2</td><td>95002</td><td>刘晨</td><td>女</td><td>19</td><td>IS</td></tr>
+        <tr><td>元组 3</td><td>95003</td><td>王敏</td><td>女</td><td>18</td><td>MA</td></tr>
+        <tr><td>元组 4</td><td>95004</td><td>张力</td><td>男</td><td>19</td><td>IS</td></tr>
+      </tbody>
+    </table>
+    <p>分别写出并求出下列运算的结果（元组集合）：(1) $\sigma_{5='IS'}(\text{Student})$；(2) $\pi_{2,5}(\text{Student})$；(3) 不加括号的 $\sigma_{Sage \le 20 \lor Sage \ge 18 \land Sdep='MA'}(\text{Student})$；(4) 加括号的 $\sigma_{(Sage \le 20 \lor Sage \ge 18) \land Sdep='MA'}(\text{Student})$。</p>
+    <div class="db-answer">
+      <p><strong>解：</strong></p>
+      <ul>
+        <li><strong>(1) $\sigma_{5='IS'}(\text{Student})$</strong>：属性名可用列序号代替，第 5 列 Sdep='IS'，选出 95002 刘晨、95004 张力 两个元组（若写 $\sigma_{Sdep \ne 'IS'}(\text{Student})$ 则选出 95001 李勇、95003 王敏）。</li>
+        <li><strong>(2) $\pi_{2,5}(\text{Student})$</strong>：即 $\pi_{\text{Sname},\text{Sdep}}(\text{Student})$，选第 2 列与第 5 列得 {(李勇, CS), (刘晨, IS), (王敏, MA), (张力, IS)}。若做 $\pi_{\text{Sdep}}(\text{Student})$（即 $\pi_5$）投影只有 {CS, IS, MA} 三个元组——因为投影会自动<strong>消除重复元组</strong>。</li>
+        <li><strong>(3) 不加括号</strong>：因 $\land$ 优先级高于 $\lor$，条件等价于 $\text{Sage} \le 20 \lor (\text{Sage} \ge 18 \land \text{Sdep}='MA')$。4 个元组年龄均 ≤ 20，全部满足，结果为<strong>全部 4 个元组</strong>。</li>
+        <li><strong>(4) 加括号后</strong>：要求年龄在 [18, 20] 区间内且系别为 MA，只有 95003（王敏，18 岁，MA）满足，结果只有 <strong>{(95003, 王敏, 女, 18, MA)}</strong> 一个元组！</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第二章课件 P83–P88">
+  <h3 id="ppt-c2-join-comparison">θ 连接、等值连接与自然连接的分步对照演算</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第二章课件 P83–P88</span></p>
+  <p>连接运算本质是笛卡尔积与选择的组合：$R \underset{A\theta B}{\bowtie} S = \sigma_{t_r[A]\,\theta\,t_s[B]}(R \times S)$。θ 为「=」时称等值连接；自然连接是特殊的等值连接，要求比较属性组<strong>同名</strong>且在结果中<strong>去掉重复属性列</strong>。虽然数学上等价于 $\sigma(R \times S)$，但 DBMS 有专门连接算法，直接做连接比先做广义笛卡尔积再做大筛选效率高得多。</p>
+  <article class="db-entry">
+    <h3>课件例 · R(A,B,C) 与 S(B,E) 三种连接结果对照（课件 P87–P88）</h3>
+    <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第二章课件 P87–P88</span></p>
+    <p>给定关系 R(A, B, C) 与 S(B, E)：</p>
+    <table>
+      <thead><tr><th>R.A</th><th>R.B</th><th>R.C</th><th></th><th>S.B</th><th>S.E</th></tr></thead>
+      <tbody>
+        <tr><td>a1</td><td>b1</td><td>5</td><td></td><td>b1</td><td>3</td></tr>
+        <tr><td>a1</td><td>b2</td><td>6</td><td></td><td>b2</td><td>7</td></tr>
+        <tr><td>a2</td><td>b3</td><td>8</td><td></td><td>b3</td><td>10</td></tr>
+        <tr><td>a2</td><td>b4</td><td>12</td><td></td><td>b3</td><td>2</td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>b5</td><td>2</td></tr>
+      </tbody>
+    </table>
+    <p>求：(1) 一般 θ 连接 $R \underset{C &lt; E}{\bowtie} S$；(2) 等值连接 $R \underset{R.B = S.B}{\bowtie} S$；(3) 自然连接 $R \bowtie S$。</p>
+    <div class="db-answer">
+      <p><strong>解：</strong></p>
+      <p><strong>(1) θ 连接（条件 R.C &lt; S.E）</strong>——逐行拼接后筛选 C 严格小于 E 的串接元组（列仍为 R.A, R.B, R.C, S.B, S.E）：</p>
+      <table>
+        <thead><tr><th>A</th><th>R.B</th><th>C</th><th>S.B</th><th>E</th></tr></thead>
+        <tbody>
+          <tr><td>a1</td><td>b1</td><td>5</td><td>b2</td><td>7</td></tr>
+          <tr><td>a1</td><td>b1</td><td>5</td><td>b3</td><td>10</td></tr>
+          <tr><td>a1</td><td>b2</td><td>6</td><td>b2</td><td>7</td></tr>
+          <tr><td>a1</td><td>b2</td><td>6</td><td>b3</td><td>10</td></tr>
+          <tr><td>a2</td><td>b3</td><td>8</td><td>b3</td><td>10</td></tr>
+        </tbody>
+      </table>
+      <p>共 5 个元组（例如 R 第 1 行 C=5 只配 S 的 E=7、E=10；E=3 因 5≮3 被剔除）。</p>
+      <p><strong>(2) 等值连接（条件 R.B = S.B）</strong>——保留 R 和 S 中两个名为 B 的列（结果列为 A, R.B, C, S.B, E，共 5 列）：</p>
+      <table>
+        <thead><tr><th>A</th><th>R.B</th><th>C</th><th>S.B</th><th>E</th></tr></thead>
+        <tbody>
+          <tr><td>a1</td><td>b1</td><td>5</td><td>b1</td><td>3</td></tr>
+          <tr><td>a1</td><td>b2</td><td>6</td><td>b2</td><td>7</td></tr>
+          <tr><td>a2</td><td>b3</td><td>8</td><td>b3</td><td>10</td></tr>
+          <tr><td>a2</td><td>b3</td><td>8</td><td>b3</td><td>2</td></tr>
+        </tbody>
+      </table>
+      <p><strong>(3) 自然连接 $R \bowtie S$</strong>——在等值连接基础上去掉重复的 S.B 列，结果列为 A, B, C, E（4 列）4 个元组：$(\text{a1},\text{b1},5,3)$、$(\text{a1},\text{b2},6,7)$、$(\text{a2},\text{b3},8,10)$、$(\text{a2},\text{b3},8,2)$。R 中的 b4（S 中无 b4）与 S 中的 b5（R 中无 b5）均不进入结果——注意<strong>自然连接不保留无匹配悬浮元组</strong>（外连接才保留）。</p>
+    </div>
+  </article>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第二章课件 P40–P54、P102">
+  <h3 id="ppt-c2-foreign-key-pitfalls">外码易错细节：同域不同名、自引用与「被参照码不是外码」</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第二章课件 P40–P54、P102</span></p>
+  <ul>
+    <li><strong>外码四点说明（P49）</strong>：① 参照关系 R 与被参照关系（目标关系）S 不一定是不同关系；② 目标关系主码 $K_s$ 和外码 $F$ 必须定义在<strong>同一个（或同一组）域</strong>上；③ 外码并不一定要与相应的主码<strong>同名</strong>（不同关系时为方便识别常取同名，同一关系内部参照时<strong>必须取不同名</strong>才能区分属性列）；④ 实体完整性规则规定若属性 A 是基本关系 R 的主属性则不能取空值——注意教材规则 2.1 表述的主语是「基本关系 R 的主属性」（包含任一候选码中的属性，不仅是主码中的属性）。</li>
+    <li><strong>同一关系内自引用实例</strong>：<code>学生（学号，姓名，性别，专业号，年龄，班长）</code> 中「学号」是主码，「班长」引用的是本关系的「学号」，因此「班长」是<strong>外码</strong>（R 与 S 都是学生表），其值必须是本表某个真实存在学生的学号。</li>
+    <li><strong>用户定义完整性示例（P50）</strong>：如课程关系中「课程号必须取唯一值」「非主属性课程名不能取空值」「学分只能取值 {1,2,3,4}」。应由 <strong>DBMS 提供定义和检验机制</strong>，而不要完全交给应用程序自行完成（由系统自动支持更可靠、统一）。</li>
+  </ul>
+  <article class="db-entry">
+    <h3>课件例 · 主码、外码与基本关系合法性辨析（课件 P53、P102）</h3>
+    <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第二章课件 P53、P102</span></p>
+    <p>(1) 已知系关系 <code>系（系编号，系名称，系主任，电话，地点）</code> 和学生关系 <code>学生（学号，姓名，性别，专业，系编号）</code>。问：系关系的主码、系关系的外码、学生关系的主码、学生关系的外码各是什么？<br>(2) 在 R1(学生号,学生名,性别)、R2(学生号,学生名,班级号)、R3(学生号,学生名,宿舍号)、R4(学生号,学生名,简历) 四个关系中，通常哪一个不可以作为关系数据库中的关系？为什么？</p>
+    <div class="db-answer">
+      <p><strong>解：</strong></p>
+      <ul>
+        <li>(1) 系关系的主码 = <strong>系编号</strong>；系关系的外码 = <strong>无</strong>（「系编号」被学生关系引用，它是系关系的主码，不能因为被别的表引用就反过来当系表的外码！）；学生关系的主码 = <strong>学号</strong>；学生关系的外码 = <strong>系编号</strong>。</li>
+        <li>(2) <strong>R4</strong> 不可以。因为基本关系要求每个分量必须取<strong>原子值（不可分的数据项）</strong>，「简历」通常包含多段履历（时间、单位、职务等多项内容），不是不可再分的原子项，违反基本关系第 6 条性质。而「性别」「班级号」「宿舍号」都是原子属性，可以作为普通关系属性（它们的码仍可选学生号）。</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第二章课件 P89–P100、P104–P105">
+  <h3 id="ppt-c2-division-join-examples">象集、除法与多表连接综合演算（学生–课程库例题精解）</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第二章课件 P89–P100、P104–P105</span></p>
+  <p><strong>象集（Images Set）</strong>：给定关系 $R(X, Z)$（$X, Z$ 为属性组），当 $t[X] = x$ 时，$x$ 在 $R$ 中的象集为 $Z_x = \{t[Z] \mid t \in R \land t[X] = x\}$，即 R 中 X 属性值等于 x 的所有元组在 Z 属性组上的分量集合。<strong>除运算</strong>：$R \div S = \{ t_r[X] \mid t_r \in R \land \pi_Y(S) \subseteq Y_x \}$（$R(X,Y)$，$S(Y,Z)$，R 的 Y 与 S 的 Y 可属性名不同但须出自同一域）——结果只含 $R$ 中有而 $S$ 中没有的属性组 X，且要求每个入选的 $x$ 与 $S$ 的全部元组组合都曾在 $R$ 中出现。</p>
+
+  <article class="db-entry">
+    <h3>课件例 · 象集法手算 R(X,Y) ÷ S(Y)（课件 P92–P93）</h3>
+    <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第二章课件 P92–P93</span></p>
+    <p>给定关系 $R(A,B,C)$ 的 7 个元组为 $(a_1,b_1,c_2), (a_2,b_3,c_7), (a_3,b_4,c_6), (a_1,b_2,c_3), (a_4,b_6,c_6), (a_2,b_2,c_3), (a_1,b_2,c_1)$；关系 $S(B,C,D)$ 的 3 个元组为 $(b_1,c_2,d_1), (b_2,c_1,d_1), (b_2,c_3,d_2)$。求 $R \div S$（即 $R \div \pi_{B,C}(S)$）。</p>
+    <div class="db-answer">
+      <p><strong>解：</strong></p>
+      <ol>
+        <li>求除数投影：$\pi_{B,C}(S) = \{(b_1,c_2), (b_2,c_1), (b_2,c_3)\}$（3 个组合）。</li>
+        <li>R 在属性 A（即 X）上共有四个取值：$\{a_1, a_2, a_3, a_4\}$，分别求它们各自在 (B,C) 上的<strong>象集</strong>：
+          <ul>
+            <li>$a_1$ 的象集 $Y_{a_1} = \{(b_1,c_2), (b_2,c_3), (b_2,c_1)\}$</li>
+            <li>$a_2$ 的象集 $Y_{a_2} = \{(b_3,c_7), (b_2,c_3)\}$</li>
+            <li>$a_3$ 的象集 $Y_{a_3} = \{(b_4,c_6)\}$</li>
+            <li>$a_4$ 的象集 $Y_{a_4} = \{(b_6,c_6)\}$</li>
+          </ul>
+        </li>
+        <li>逐一比较「象集是否包含 $\{(b_1,c_2),(b_2,c_1),(b_2,c_3)\}$」：只有 $a_1$ 的象集恰好包含这三个组合，其余都缺元素。故 <strong>$R \div S = \{a_1\}$</strong>。</li>
+      </ol>
+    </div>
+  </article>
+
+  <p><strong>学生–课程数据库（课件 P95 数据）</strong>：Student(Sno, Sname, Ssex, Sage, Sdep) 含 95001 李勇 CS、95002 刘晨 IS、95003 王敏 MA、95004 张力 IS（年龄分别为 20,19,18,19）；SC(Sno, Cno, Grade) 含 $(95001,1,92),(95001,2,85),(95001,3,88),(95002,2,90),(95003,3,80)$；Course(Cno, Cname, Cpno, Ccredit) 含 1 数据库(先修 5, 学分 4)、2 数学(无先修, 2)、3 信号分析(先修 1, 4)、4 操作系统(先修 6, 3)、5 数据结构(先修 6, 4)、6 数据处理(无先修, 3)、7 PASCAL(先修 6, 4)。</p>
+
+  <article class="db-entry">
+    <h3>课件例 · 区分「同时选修」与「至少一门」、先行课查询与全选修（课件 P96–P99）</h3>
+    <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第二章课件 P96–P99</span></p>
+    <p>(1) 查询<strong>至少选修了 1 号课程和 3 号课程</strong>的学生学号；<br>(2) 查询<strong>至少选修了一门其直接先行课为 5 号课程的课程</strong>的学生姓名；<br>(3) 查询<strong>选修了全部课程</strong>的学生号码和姓名。</p>
+    <div class="db-answer">
+      <p><strong>解：</strong></p>
+      <p><strong>(1) 同时选修 1 号和 3 号（全称条件：两个都要）→ 用除运算构造目标课程集 $K$：</strong></p>
+      <pre><code>K = π_Cno( σ_{Cno='1' ∨ Cno='3'}(SC) )        -- K = {1, 3}
+π_Sno,Cno(SC) ÷ K</code></pre>
+      <ul>
+        <li>先求每个学生选课的象集：95001 的 Cno 象集为 $\{1,2,3\}$；95002 的象集为 $\{2\}$；95003 的象集为 $\{3\}$。</li>
+        <li>只有 $95001$ 的象集 $\{1,2,3\} \supseteq \{1,3\}$，故结果为 <strong>{95001}</strong>。</li>
+        <li><strong>对比陷阱</strong>：若题目问「选修了 1 号<strong>或者</strong> 3 号课程的学生学号」，则<strong>不能</strong>用除法（除法语义是「包含除数全部」），应直接写 $\pi_{\text{Sno}}(\sigma_{\text{Cno}='1' \lor \text{Cno}='3'}(\text{SC}))$，结果为 {95001, 95003}。</li>
+      </ul>
+      <p><strong>(2) 间接属性条件（先行课号 Cpno 在 Course 表）→ 先定位满足条件的课程号集合，再自然连接投影：</strong></p>
+      <pre><code>π_Sname( Student ⋈ π_Sno( σ_Cno=Cno( π_Cno(σ_{Cpno='5'}(Course)) ⋈ π_Sno,Cno(SC) ) ) )
+-- 简洁等价写法（同名 Cno 直接自然连接）：
+π_Sname( σ_{Cpno='5'}(Course) ⋈ SC ⋈ Student )</code></pre>
+      <p>分步中间结果：$\sigma_{\text{Cpno}='5'}(\text{Course})$ 筛出课程 1（数据库）；与 SC 自然连接得到选修课程 1 的记录（学生 95001）；再与 Student 自然连接取 $\pi_{\text{Sname}}$，结果为 <strong>{李勇}</strong>。</p>
+      <p><strong>(3) 选修全部课程 → 先除后连接补姓名：</strong></p>
+      <pre><code>① π_Cno(Course)                            -- 全部课程号集合 {1,2,3,4,5,6,7}
+② π_Sno,Cno(SC) ÷ π_Cno(Course)            -- 选出象集覆盖全部课程号的 Sno
+③ ( π_Sno,Cno(SC) ÷ π_Cno(Course) ) ⋈ Student
+④ π_Sno,Sname( (π_Sno,Cno(SC) ÷ π_Cno(Course)) ⋈ π_Sno,Sname(Student) )</code></pre>
+      <p>按课件 P95 给出的 SC 数据（95001 仅选 1,2,3；95002 仅选 2；95003 仅选 3），没有任何学生的象集包含全部 7 门课程，故该题按当前表值得 <strong>空关系 ∅</strong>；答题重点是写出正确的四步表达式。</p>
+    </div>
+  </article>
+
+  <article class="db-entry">
+    <h3>课件例 · 由结果反推关系代数式（课件 P104–P105 课后练习 6、7）</h3>
+    <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第二章课件 P104–P105</span></p>
+    <p>(1) 已知 $R(A,B,C)$ 为 $\{(1,2,3),(4,1,6),(3,2,9)\}$，$S(B,D,E)$ 为 $\{(4,1,6),(2,7,1)\}$，结果 $T$ 为 $\{(1,2,3,7,1),(3,2,9,7,1)\}$（5 列：A,B,C,D,E）。$T$ 是 R 和 S 经过哪种操作得到的？<br>(2) 已知 $E_1(A,B,C) = \{(1,2,3),(4,5,6),(7,8,9)\}$，经某运算得到 $E_2(B,C) = \{(5,6),(8,9)\}$，写出关系代数表达式（写出两种等价形式）。</p>
+    <div class="db-answer">
+      <p><strong>解：</strong></p>
+      <ul>
+        <li>(1) <strong>自然连接 $R \bowtie S$（选项 D）</strong>。判断依据：T 只有 5 列而非 R(3列)+S(3列)=6 列，说明消除了一个公共属性 B 列，排除笛卡尔积；按公共属性 B 相等匹配，R 的 B=2 元组 $(1,2,3)$ 与 $(3,2,9)$ 与 S 的 B=2 元组 $(2,7,1)$ 连接，产生这两行，故为自然连接。</li>
+        <li>(2) $\pi_{B,C}(\sigma_{B&gt;2}(E_1))$ 或 $\sigma_{B&gt;2}(\pi_{B,C}(E_1))$。验证：$B&gt;2$ 剔除第一行 $(1,2,3)$，保留 B=5 和 B=8 的两行，投影 (B,C) 得 $\{(5,6),(8,9)\}$。注意两种顺序可交换的前提：<u class="review-rule">选择条件中用到的属性列必须保留在投影列中</u>（此处条件属性 B 就在投影列 {B,C} 中）。</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第二章课件自测">
+  <div class="quiz-container" data-correct="3" data-explain="在基本表中，「简历」包含多条履历信息而非不可再分的原子数据项，违反分量必须原子化的基本关系性质；而性别、班级号、宿舍号本身都是单个不可分的属性值。">
+    <p class="quiz-q">课件自测 2-1　在通常的关系数据库中，下列哪个属性组合最不适合作为关系基本表的一列而违反基本关系性质？</p>
+    <div class="quiz-options">
+      <label><input type="radio" name="db-ppt-c2-q1" value="0">R1(学生号, 学生名, 性别)</label>
+      <label><input type="radio" name="db-ppt-c2-q1" value="1">R2(学生号, 学生名, 班级号)</label>
+      <label><input type="radio" name="db-ppt-c2-q1" value="2">R3(学生号, 学生名, 宿舍号)</label>
+      <label><input type="radio" name="db-ppt-c2-q1" value="3">R4(学生号, 学生名, 简历)</label>
+    </div>
+    <button class="quiz-btn" type="button">检查答案</button>
+    <div class="quiz-result" role="status"></div>
+  </div>
+
+  <div class="quiz-container" data-correct="1" data-explain="逻辑运算符优先级为 ¬ 高于 ∧、∧ 高于 ∨。不加括号时 ∧ 先与相邻比较式结合，因此条件等价于 Sage≤20 ∨ (Sage≥18 ∧ Sdep='MA')，而加括号后要求年龄区间与系别 MA 同时成立，两者结果通常不同。">
+    <p class="quiz-q">课件自测 2-2　关系代数式 $\sigma_{Sage\le 20 \lor Sage\ge 18 \land Sdep='MA'}(\text{Student})$ 与 $\sigma_{(Sage\le 20 \lor Sage\ge 18)\land Sdep='MA'}(\text{Student})$ 的关系是？</p>
+    <div class="quiz-options">
+      <label><input type="radio" name="db-ppt-c2-q2" value="0">两者恒等，括号在多条件选择中没有作用</label>
+      <label><input type="radio" name="db-ppt-c2-q2" value="1">两者一般不恒等，因为 ∧ 的优先级高于 ∨，不加括号时先算 Sage≥18 ∧ Sdep='MA'</label>
+      <label><input type="radio" name="db-ppt-c2-q2" value="2">前者只选 MA 系学生，后者只选 CS 系学生</label>
+      <label><input type="radio" name="db-ppt-c2-q2" value="3">两者都会改变原关系的列数</label>
+    </div>
+    <button class="quiz-btn" type="button">检查答案</button>
+    <div class="quiz-result" role="status"></div>
+  </div>
+
+  <div class="quiz-container" data-correct="2" data-explain="自然连接只保留同名属性列相等的元组并消除重复列，而 R 中 b4、S 中 b5 在对方无匹配项被自然连接直接舍弃（结果 4 个元组）；若要求保留无匹配元组则应使用外连接。">
+    <p class="quiz-q">课件自测 2-3　对于课件 P87 的关系 R(4 行) 与 S(5 行)（公共属性只有 B），下列关于 $R \bowtie S$ 的说法正确的是？</p>
+    <div class="quiz-options">
+      <label><input type="radio" name="db-ppt-c2-q3" value="0">结果共有 20 个元组、5 个属性列</label>
+      <label><input type="radio" name="db-ppt-c2-q3" value="1">结果保留 R 的 b4 元组，其 S 属性列用 0 补齐</label>
+      <label><input type="radio" name="db-ppt-c2-q3" value="2">结果有 4 个元组、4 个属性列（A, B, C, E），b4 与 b5 对应行均不保留</label>
+      <label><input type="radio" name="db-ppt-c2-q3" value="3">自然连接结果列数与等值连接 R⋈_{R.B=S.B}S 完全相同</label>
+    </div>
+    <button class="quiz-btn" type="button">检查答案</button>
+    <div class="quiz-result" role="status"></div>
+  </div>
+</section>
+
 <!-- REPLAY_TOPICS:relational -->
 <h2 id="sql">第 3 章 · 关系数据库标准语言 SQL</h2>
 <p>
@@ -638,10 +1021,10 @@ GROUP BY Sno;</code></pre>
 <div class="quiz-container" data-correct="1" data-explain="WHERE 在 GROUP BY 分组前过滤单行记录，不能包含聚集函数；HAVING 在 GROUP BY 分组后过滤分组，用于对 COUNT/AVG/SUM 等聚集结果设条件。">
   <p class="quiz-q">05　在 SQL 查询中，要筛选「选修课程超过 3 门的学生学号」，条件 <code>COUNT(Cno) &gt; 3</code> 必须写在？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q5" value="0" />WHERE 子句中</label>
-    <label><input type="radio" name="db-q5" value="1" />GROUP BY 之后的 HAVING 子句中</label>
-    <label><input type="radio" name="db-q5" value="2" />FROM 子句的 ON 条件中</label>
-    <label><input type="radio" name="db-q5" value="3" />ORDER BY 子句中</label>
+    <label><input type="radio" name="db-q5" value="0">WHERE 子句中</label>
+    <label><input type="radio" name="db-q5" value="1">GROUP BY 之后的 HAVING 子句中</label>
+    <label><input type="radio" name="db-q5" value="2">FROM 子句的 ON 条件中</label>
+    <label><input type="radio" name="db-q5" value="3">ORDER BY 子句中</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -650,14 +1033,401 @@ GROUP BY Sno;</code></pre>
 <div class="quiz-container" data-correct="2" data-explain="行列子集视图（从单个基本表导出、只去掉某些行列且保留主码）是可更新的；分组视图、含聚集函数或 DISTINCT 的视图无法唯一转换成对基本表的更新，因此不可更新。">
   <p class="quiz-q">06　下列哪类视图<strong>可以</strong>更新？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q6" value="0" />按学号分组统计平均成绩的视图 S_GradeAVG</label>
-    <label><input type="radio" name="db-q6" value="1" />带表达式（年龄由出生日期计算）的视图 S_AGE</label>
-    <label><input type="radio" name="db-q6" value="2" />从单表导出、保留主码的行列子集视图 IS_Student</label>
-    <label><input type="radio" name="db-q6" value="3" />用 DISTINCT 去重的视图</label>
+    <label><input type="radio" name="db-q6" value="0">按学号分组统计平均成绩的视图 S_GradeAVG</label>
+    <label><input type="radio" name="db-q6" value="1">带表达式（年龄由出生日期计算）的视图 S_AGE</label>
+    <label><input type="radio" name="db-q6" value="2">从单表导出、保留主码的行列子集视图 IS_Student</label>
+    <label><input type="radio" name="db-q6" value="3">用 DISTINCT 去重的视图</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+
+<!-- PPT_SUPPLEMENT:ch3 -->
+<section class="ppt-supplement" data-ppt-source="第三章课件 P3–P6、P8、P190–191">
+<h3 id="ppt-c3-sql-verbs">SQL 四大功能与动词速查、字段命名口径提醒</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P3–P6、P8、P190–191</span></p>
+
+<p>SQL 是<mark class="review-highlight">结构化查询语言</mark>（Structured Query Language），介于<strong>关系代数</strong>和<strong>关系演算</strong>之间。它有五大特点：<strong>综合统一、高度非过程化、面向集合的操作方式、同一语法结构提供两种使用方式（联机交互 / 嵌入宿主语言）、简洁易学</strong>。考试填空常考四大动词分类：</p>
+<table class="review-figure-table">
+  <thead><tr><th>SQL 功能</th><th>核心动词</th><th>一句话记忆</th></tr></thead>
+  <tbody>
+    <tr><td>数据查询（DQL）</td><td><code>SELECT</code></td><td>只有这一个动词，却是 SQL 的核心</td></tr>
+    <tr><td>数据定义（DDL）</td><td><code>CREATE</code>、<code>DROP</code>、<code>ALTER</code></td><td>建、删、改的是<strong>结构</strong>（模式/表/索引/视图）</td></tr>
+    <tr><td>数据操纵（DML）</td><td><code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code></td><td>改的是表里的<strong>行数据</strong>（增、改、删行）</td></tr>
+    <tr><td>数据控制（DCL）</td><td><code>GRANT</code>、<code>REVOKE</code></td><td>授权限与收权限（安全性，第 4 章）</td></tr>
+  </tbody>
+</table>
+<p><strong>字段名口径提醒（极易混！）</strong>：本课程<strong>课件</strong>沿用第 5 版习惯写法 <code>Student(Sno, Sname, Ssex, Sage, Sdept)</code>（年龄 <code>Sage</code>、所在系 <code>Sdept</code>），而第六版教材新例题写作 <code>Sbirthdate</code>（出生日期）、<code>Smajor</code>（专业）。<u class="review-rule">上机或默写 SQL 时，先看题目给的关系模式属性名，题目给什么就写什么</u>；若按课件系别简写（如 <code>'CS'</code>、<code>'IS'</code>、<code>'MA'</code>）不要写成中文系名。</p>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P10–P28">
+<h3 id="ppt-c3-schema-table">数据定义 DDL：模式、基本表与约束（CREATE / ALTER / DROP）</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P10–P28</span></p>
+
+<p><strong>1. 模式的定义与删除</strong>：模式是命名空间。只有 DBA 或被 DBA 授权的用户才能执行。</p>
+<pre data-language="sql"><code>-- ① 定义模式 S-T，属主用户为 WANG
+CREATE SCHEMA S-T AUTHORIZATION WANG;
+
+-- ② 省略模式名：隐含模式名等于用户名 WANG
+CREATE SCHEMA AUTHORIZATION WANG;
+
+-- ③ 创建模式的同时建表（标准 SQL 写法）
+CREATE SCHEMA TEST AUTHORIZATION ZHANG
+CREATE TABLE TAB1 (
+  COL1 SMALLINT PRIMARY KEY,
+  COL2 NUMERIC(10, 3)
+);
+
+-- ④ 删除模式：CASCADE 连同模式内对象一起删；RESTRICT 非空则拒绝
+DROP SCHEMA TEST CASCADE;</code></pre>
+<p><strong>表归属哪个模式（三种指定方式）</strong>：① 表名加模式前缀 <code>CREATE TABLE "S-T".Student (...)</code>；② 在 <code>CREATE SCHEMA</code> 语句内直接建表；③ 设置<strong>搜索路径</strong> <code>SET search_path TO "S-T", PUBLIC;</code>（默认搜索路径 <code>$user, PUBLIC</code>：先找与用户名同名的模式，找不到再找 <code>PUBLIC</code>；用 <code>SHOW search_path;</code> 查看）。</p>
+<p><strong>2. 定义基本表：列级约束与表级约束</strong>：列级约束写在列类型后（<code>PRIMARY KEY</code>、<code>UNIQUE</code>、<code>NOT NULL</code>、<code>REFERENCES</code>）；涉及<strong>多列</strong>的主码/外码必须写成<strong>表级约束</strong>。注意写关键字是 <code>FOREIGN KEY</code>（课件 P19 拼写为 FOREIGE 系排版漏字母，考试写标准拼写）。</p>
+<pre data-language="sql"><code>-- 例 5：Sno 非空唯一（单属性主码简写），Sname 也要求唯一
+CREATE TABLE Student (
+  Sno    CHAR(5) PRIMARY KEY,   -- 等价于 NOT NULL UNIQUE 再加 PRIMARY KEY
+  Sname  CHAR(20) UNIQUE,
+  Ssex   CHAR(2),
+  Sage   INT,
+  Sdept  CHAR(15)
+);
+
+-- 例 7：多列主码与外码必须用表级约束
+CREATE TABLE SC (
+  Sno   CHAR(5),
+  Cno   CHAR(3),
+  Grade INT,
+  PRIMARY KEY (Sno, Cno),
+  FOREIGN KEY (Sno) REFERENCES Student (Sno),
+  FOREIGN KEY (Cno) REFERENCES Course (Cno)
+);</code></pre>
+<p><strong>3. 修改与删除基本表（ALTER TABLE / DROP TABLE）</strong>：</p>
+<pre><code>-- 例 8：增加“入学时间”列（新加的列默认允许 NULL，已有行该列为空）
+ALTER TABLE Student ADD S_entrance DATE;
+
+-- 例 9：修改列数据类型为 SMALLINT（小心：缩小精度可能破坏已有数据）
+ALTER TABLE Student ALTER COLUMN Sage SMALLINT;
+
+-- 例 10：删除 Sname 上的 UNIQUE 约束（约束有名字时写 DROP CONSTRAINT 约束名）
+ALTER TABLE Student DROP UNIQUE (Sname);
+
+-- 删除表：RESTRICT 是默认保护（有视图/触发器/其他表外码引用则拒绝删）
+DROP TABLE Student RESTRICT;
+-- CASCADE：连同表数据、该表上的索引和视图一起删除
+DROP TABLE Student CASCADE;</code></pre>
+<table class="review-figure-table">
+  <thead><tr><th>操作</th><th>语法</th><th>易错点</th></tr></thead>
+  <tbody>
+    <tr><td>删除模式 / 删除表</td><td><code>DROP SCHEMA/TABLE ... [CASCADE|RESTRICT]</code></td><td><code>RESTRICT</code> 为默认保护策略；<code>CASCADE</code> 连带删依赖对象</td></tr>
+    <tr><td>ALTER TABLE 子句</td><td><code>ADD 列 类型</code> / <code>DROP COLUMN 列</code> / <code>ALTER COLUMN 列 新类型</code> / <code>DROP CONSTRAINT 约束名</code></td><td>注意课件简写 <code>DROP UNIQUE(Sname)</code> 与标准 <code>DROP CONSTRAINT</code> 的差别</td></tr>
+  </tbody>
+</table>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P29–P34">
+<h3 id="ppt-c3-index">索引的定义与删除：UNIQUE 与 CLUSTER 的含义</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P29–P34</span></p>
+
+<p><strong>分工与优缺点（简答常考）</strong>：索引能<strong>加快查询速度</strong>，但维护索引要占存储空间，且在增删改数据时系统要<strong>自动维护索引</strong>（所以索引并非越多越好）。<code>PRIMARY KEY</code> 和 <code>UNIQUE</code> 列很多 DBMS 会<strong>自动建唯一索引</strong>；索引的建立由 DBA 或表属主决定，<strong>自动维护与是否使用索引由 DBMS 决定</strong>（写 SQL 不用也不能指定走哪个索引）。</p>
+<pre data-language="sql"><code>CREATE [UNIQUE] [CLUSTER] INDEX &lt;索引名&gt;
+ON &lt;表名&gt; (&lt;列名&gt; [ASC|DESC] [, &lt;列名&gt; [ASC|DESC]]...);
+
+-- 例：在 Student 表 Sname 上建聚簇索引，表内记录按姓名升序物理存放
+CREATE CLUSTER INDEX Stusname ON Student (Sname);
+
+-- 例 13：SC 表按 Sno 升序、Cno 降序建唯一索引
+CREATE UNIQUE INDEX SCno ON SC (Sno ASC, Cno DESC);
+
+-- 删除索引：同时从数据字典删除描述（例 15）
+DROP INDEX Stusname;</code></pre>
+<ul>
+  <li><strong>UNIQUE（唯一索引）</strong>：每个索引值只对应唯一一条记录；若列中<strong>已存在重复值则建不了</strong>，建成后 DBMS 自动拦截重复插入。</li>
+  <li><strong>CLUSTER（聚簇索引）</strong>：索引项顺序与表中元组的<strong>物理存放顺序</strong>一致。因此一张表<strong>最多只能建一个聚簇索引</strong>（数据只能按一种物理顺序存放）！</li>
+</ul>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P47–P70">
+<h3 id="ppt-c3-like-null-order">单表查询细节：DISTINCT 作用域、LIKE 转义、NULL 排序与 3 值逻辑</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P47–P70</span></p>
+
+<p><strong>1. DISTINCT 作用于所有目标列</strong>：不能对每一列单独写 <code>DISTINCT</code>。课件 P49 专门点名错误写法：</p>
+<pre data-language="sql"><code>-- ✗ 错误：SELECT DISTINCT Cno, DISTINCT Grade FROM SC;
+-- ✓ 正确：对 (Cno, Grade) 组合整体去重
+SELECT DISTINCT Cno, Grade FROM SC;</code></pre>
+<p><strong>2. LIKE 字符串匹配与 ESCAPE 换码（常考）</strong>：<code>%</code> 匹配<strong>任意长度（含 0 个字符）</strong>字符串；<code>_</code> 匹配<strong>恰好 1 个</strong>字符（注意按字符计而非按字节计，不同 DBMS 对汉字宽度实现略有差异，概念上按 1 个字符理解）。若目标字符串本身含 <code>%</code> 或 <code>_</code>（如下划线课程名 <code>DB_Design</code>），必须用 <code>ESCAPE</code> 指定换码字符转义。匹配串不含通配符时，<code>LIKE '201215121'</code> 等价于 <code>='201215121'</code>。</p>
+<pre data-language="sql"><code>-- 例 35（课件 P61）：查找以 'DB_' 开头、且倒数第 3 个字符为 'i' 的课程
+-- 分析：'DB_' 是字面前缀 3 字符，'i' 倒数第 3 即后面还有 2 个任意字符 '__'
+SELECT * FROM Course
+WHERE Cname LIKE 'DB\_%i__' ESCAPE '\';</code></pre>
+<p><strong>3. 空值（NULL）与排序规则（课件 P66 明确口径）</strong>：查空值必须用 <code>IS NULL</code> / <code>IS NOT NULL</code>，<u class="review-rule">绝不能写 = NULL</u>（<code>= NULL</code> 结果是 UNKNOWN，筛不出任何行）。排序时<strong>空值的默认位置遵循课件口径：ASC 升序空值排在最后，DESC 降序空值排在最前</strong>（注意 SQL Server / PostgreSQL 与 Oracle 标准细节略有差异：Oracle 默认 ASC 空值最后、DESC 空值最前，与课件一致；PostgreSQL 默认 ASC NULLS LAST、DESC NULLS FIRST，标准 SQL 支持显式写 <code>NULLS FIRST/LAST</code>）。</p>
+<pre data-language="sql"><code>-- 例 36：找出选课了但未参加考试（Grade 为空）的学生学号和课程号
+SELECT Sno, Cno FROM SC WHERE Grade IS NULL;
+
+-- 例 40：先按系号升序，同系学生再按年龄降序
+SELECT * FROM Student ORDER BY Sdept, Sage DESC;</code></pre>
+<p><strong>4. 逻辑优先级与 BETWEEN 边界</strong>：<code>NOT</code> 高于 <code>AND</code>，<code>AND</code> 高于 <code>OR</code>；复杂条件一定加括号。<code>BETWEEN 20 AND 23</code> <strong>包含端点 20 和 23</strong>（等价于 <code>Sage &gt;= 20 AND Sage &lt;= 23</code>）。</p>
+<p><strong>5. 集函数与 GROUP BY 硬规矩</strong>：使用 <code>GROUP BY</code> 后，<code>SELECT</code> 列表里只能出现<u class="review-rule">分组属性和集函数</u>（不能写未分组的普通列，课件 P74）。<code>COUNT(*)</code> 统计行数（含 NULL 行），<code>COUNT(列名)</code> 跳过 NULL 值，<code>COUNT(DISTINCT 列名)</code> 去重后计数。例 77（课件 P77）经典题：「有 3 门以上课程在 90 分以上的学生学号及（90 分以上的）课程数」，<code>WHERE Grade &gt;= 90</code> 先筛出 90 分以上行再分组 <code>HAVING COUNT(*) &gt;= 3</code>，这样 <code>COUNT(*)</code> 恰好就是 90 分以上的门数。</p>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P102–P109">
+<h3 id="ppt-c3-any-all">子查询进阶：ANY / ALL 与集函数等价转换（含对照表）</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P102–P109</span></p>
+
+<p>只有当子查询<strong>确定返回单值</strong>时才能直接用普通比较符（如 <code>=</code>）；若子查询可能返回多个值，用 <code>=</code> 会直接报错，必须加 <code>IN</code>、<code>ANY</code> 或 <code>ALL</code>。记清 6 组对应关系（直接背表，考试换算题 30 秒出答案）：</p>
+<table class="review-figure-table">
+  <thead><tr><th>比较符</th><th><code>=</code></th><th><code>&lt;&gt;</code> / <code>!=</code></th><th><code>&lt;</code></th><th><code>&lt;=</code></th><th><code>&gt;</code></th><th><code>&gt;=</code></th></tr></thead>
+  <tbody>
+    <tr><td><strong>ANY</strong>（某一个）</td><td><code>IN</code></td><td><em>无简单对应</em></td><td><code>&lt; MAX</code></td><td><code>&lt;= MAX</code></td><td><code>&gt; MIN</code></td><td><code>&gt;= MIN</code></td></tr>
+    <tr><td><strong>ALL</strong>（所有）</td><td><em>无简单对应</em></td><td><code>NOT IN</code></td><td><code>&lt; MIN</code></td><td><code>&lt;= MIN</code></td><td><code>&gt; MAX</code></td><td><code>&gt;= MAX</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong>记忆诀窍</strong>：ANY 是“存在任何一个”，要求比<strong>最大值更大</strong>才比所有都大、比<strong>最小值更小</strong>才比所有都小；所以 <code>&gt; ANY</code> 只需超过<strong>最小值</strong>（MIN），<code>&gt; ALL</code> 必须超过<strong>最大值</strong>（MAX）。</li>
+  <li><strong>为什么 <code>&lt;&gt; ANY</code> 不能用集函数表示？</strong> 比如子查询结果是 <code>{18, 20}</code>，只要年龄不是 <strong>每一个</strong>值（不等于 18 或 不等于 20 至少满足一个）就成立——除非集合只有一个值，否则几乎人人满足，不能用“不等于 MIN/MAX”概括。同理 <code>= ALL</code> 要求列里所有值都相等且等于该值，很少用。</li>
+  <li><strong>效率</strong>：用集函数（<code>MAX</code> / <code>MIN</code>）实现子查询通常比直接用 <code>ANY</code> / <code>ALL</code> 效率高（课件 P107）。</li>
+</ul>
+
+</section>
+
+<article class="db-entry"><h3>课件例 · 比较 ANY 与 ALL：比信息系某一名/所有学生年龄小的外系学生</h3><p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span><strong>出处</strong> 第三章课件 P105–P109</span></p><p>Student(Sno, Sname, Ssex, Sage, Sdept)。分别写出：① 其他系中比信息系<strong>某一个</strong>学生年龄小的学生；② 其他系中比信息系<strong>所有</strong>学生年龄都小的学生。</p><div class="db-answer"><p><strong>解：</strong></p>
+<pre><code>-- ① 比 IS 系“某一个”学生小：只需比 IS 系最大年龄小（&gt; ANY / &lt; ANY）
+SELECT Sname, Sage
+FROM Student
+WHERE Sage &lt; ANY (SELECT Sage FROM Student WHERE Sdept = 'IS')
+  AND Sdept &lt;&gt; 'IS';
+-- 集函数等价写法（效率更高）
+SELECT Sname, Sage
+FROM Student
+WHERE Sage &lt; (SELECT MAX(Sage) FROM Student WHERE Sdept = 'IS')
+  AND Sdept &lt;&gt; 'IS';
+
+-- ② 比 IS 系“所有”学生都小：必须比 IS 系最小年龄还小（&lt; ALL）
+SELECT Sname, Sage
+FROM Student
+WHERE Sage &lt; ALL (SELECT Sage FROM Student WHERE Sdept = 'IS')
+  AND Sdept &lt;&gt; 'IS';
+-- 集函数等价写法
+SELECT Sname, Sage
+FROM Student
+WHERE Sage &lt; (SELECT MIN(Sage) FROM Student WHERE Sdept = 'IS')
+  AND Sdept &lt;&gt; 'IS';</code></pre>
+<p><strong>为什么“务必写上 <code>Sdept &lt;&gt; 'IS'</code>”</strong>：IS 系自己内部也有比本系最小年龄小或比某年龄小的人，若不加上“其他系（<code>Sdept &lt;&gt; 'IS'</code>）”限制，就会把本系学生也查进来！另外若子查询结果为空集（空表），<code>ANY</code> 条件恒假、<code>ALL</code> 条件恒真。</p></div></article>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P111–P131">
+<h3 id="ppt-c3-subquery-replace">EXISTS / NOT EXISTS 与 IN、自连接、集合运算的互换与 NULL 陷阱</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P111–P131</span></p>
+
+<p><strong>1. 替换能力口诀（课件 P116 原文结论）</strong>：<u class="review-rule">所有带 IN、比较运算符、ANY 和 ALL 的子查询都能用 EXISTS 等价替换；但带 EXISTS 或 NOT EXISTS 的子查询不一定能被其他形式（IN 等）等价替换</u>（典型例子就是“选了全部课程”的两层 <code>NOT EXISTS</code>，无法用单层 <code>IN</code> 等价写出）。</p>
+<p>例：查询与“刘晨”同系的学生，三种写法等价（注意三种写法都会包含刘晨本人！若题意排除本人要加 <code>Sname &lt;&gt; '刘晨'</code>）：</p>
+<pre data-language="sql"><code>-- 写法 A：不相关子查询（IN）
+SELECT Sno, Sname, Sdept FROM Student
+WHERE Sdept IN (SELECT Sdept FROM Student WHERE Sname = '刘晨');
+
+-- 写法 B：自身连接（同一表起 S1、S2 两个别名）
+SELECT S1.Sno, S1.Sname, S1.Sdept
+FROM Student S1, Student S2
+WHERE S1.Sdept = S2.Sdept AND S2.Sname = '刘晨';
+
+-- 写法 C：相关子查询（EXISTS）
+SELECT Sno, Sname, Sdept FROM Student S1
+WHERE EXISTS (
+  SELECT * FROM Student S2 WHERE S2.Sdept = S1.Sdept AND S2.Sname = '刘晨'
+);</code></pre>
+<p><strong>2. 集合查询（并 UNION、交 INTERSECT、差 MINUS/EXCEPT）三种语义对照</strong>：参加集合运算的两个查询块<strong>列数必须相同、对应列数据类型也必须兼容</strong>。<code>UNION</code> 会自动去掉重复行。课件 P128–131 强调：传统教材版本中交、差可用基本 SQL 间接实现（现代 SQL 标准直接支持 <code>INTERSECT</code> 和 <code>EXCEPT</code>，Oracle 差集关键字是 <code>MINUS</code>，SQL Server 是 <code>EXCEPT</code>）：</p>
+<pre data-language="sql"><code>-- 交：既选 1 号课又选 2 号课的学生（三个等价写法）
+SELECT Sno FROM SC WHERE Cno = '1'
+INTERSECT
+SELECT Sno FROM SC WHERE Cno = '2';
+
+SELECT Sno FROM SC WHERE Cno = '1'
+  AND Sno IN (SELECT Sno FROM SC WHERE Cno = '2');   -- IN 间接实现交
+
+-- 差：CS 系学生中年龄大于 19 岁的学生（即“CS 系学生”减去“年龄&lt;=19 学生”）
+SELECT * FROM Student WHERE Sdept = 'CS' AND Sage &gt; 19;
+
+-- 姓名差集：与任何教师都不同名的学生姓名（课件 P131）
+SELECT DISTINCT Sname FROM Student
+WHERE Sname NOT IN (SELECT Tname FROM Teacher);</code></pre>
+<div class="exam-callout is-warning">
+  <strong>两处高频踩坑（必看）：</strong>
+  <ul>
+    <li><strong>课件 P130 原片笔误勘正</strong>：该页求“CS 系学生与年龄不大于 19 岁学生的<strong>差集</strong>”，右侧文字写的是 <code>Sdept='CS' AND Sage &lt;= 19</code>（写成了交集条件）。差集应是“CS 系<strong>且年龄大于</strong> 19 岁”，即 <code>Sdept='CS' AND Sage &gt; 19</code>，已在上文按正确语义给出。</li>
+    <li><strong>NOT IN 遇 NULL 返回空集</strong>：若子查询结果里混有 <code>NULL</code>（例如 <code>Teacher.Tname</code> 有未填的空值），则 <code>x NOT IN (NULL, '张三')</code> 对任何 <code>x</code> 都变成 <code>UNKNOWN</code>，最终查询结果为空！因此写 <code>NOT IN (子查询)</code> 时务必确保子查询列非空（主码列 <code>Sno</code>、<code>Tname</code> 主码列安全），不保证非空就改写为 <code>NOT EXISTS</code>。</li>
+  </ul>
+</div>
+
+</section>
+
+<article class="db-entry"><h3>课件例 · 航班数据库综合训练（5 道完整大题）</h3><p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span><strong>出处</strong> 第三章课件 P133–P138</span></p><p>设有航班数据库包含三个关系模式：</p>
+<ul>
+  <li>航班表 <code>Flights(FlightID, Airline, Departure, Destination, DepartTime)</code>（航班编号、航空公司、出发地、目的地、起飞时间）</li>
+  <li>乘客表 <code>Passengers(PassengerID, Name, Mobile, VIPLevel)</code>（乘客编号、姓名、手机号、VIP 等级）</li>
+  <li>订票表 <code>Bookings(BookingID, FlightID, PassengerID, SeatClass, Price)</code>（订票编号、航班编号、乘客编号、舱位等级、票价）</li>
+</ul>
+<p>完成下列 5 个查询：① 统计每个航班的订票人数（航班 ID、航空公司、出发地、目的地、订票人数），按订票人数降序排列；② 找出每个 VIP 等级客户的最高订票价格；③ 查询没有订票记录的乘客（学号/编号、姓名、手机号）；④ 找出平均票价高于<strong>所有航班整体平均票价</strong>的航空公司（显示其平均票价）；⑤ 找出<strong>订过当前全部航班</strong>的乘客编号和姓名。</p><div class="db-answer"><p><strong>解（逐题拆解）</strong>：</p>
+<pre><code>-- ① 统计每个航班订票人数，按人数降序（注意：只订过票的航班才出现在 INNER JOIN 中）
+SELECT f.FlightID, f.Airline, f.Departure, f.Destination, COUNT(b.PassengerID) AS BookingCount
+FROM Flights f
+JOIN Bookings b ON f.FlightID = b.FlightID
+GROUP BY f.FlightID, f.Airline, f.Departure, f.Destination
+ORDER BY BookingCount DESC;</code></pre>
+<p>第 ① 题两点提醒：课件 P134 原片 <code>GROUP BY</code> 只写了 <code>FlightID</code>，在标准 SQL（如 SQL Server）中要求 SELECT 里非聚合列都在 <code>GROUP BY</code> 中，完整写法如上；若要<strong>连 0 人订票的航班也列出来</strong>，应改用 <code>LEFT OUTER JOIN</code> 并写 <code>COUNT(b.PassengerID)</code>（不能写 <code>COUNT(*)</code>，否则未订票航班会被计成 1 人！）。</p>
+<pre><code>-- ② 每个 VIP 等级的最高票价
+SELECT p.VIPLevel, MAX(b.Price) AS MaxPrice
+FROM Passengers p
+JOIN Bookings b ON p.PassengerID = b.PassengerID
+GROUP BY p.VIPLevel;
+
+-- ③ 没有订票记录的乘客（课件写法：NOT IN；下附更稳妥的 NOT EXISTS 等价写法）
+SELECT PassengerID, Name, Mobile
+FROM Passengers
+WHERE PassengerID NOT IN (SELECT DISTINCT PassengerID FROM Bookings);
+
+-- ④ 平均票价高于“所有航班平均票价”的航空公司：HAVING 中嵌子查询
+SELECT f.Airline, AVG(b.Price) AS AvgPrice
+FROM Flights f
+JOIN Bookings b ON f.FlightID = b.FlightID
+GROUP BY f.Airline
+HAVING AVG(b.Price) &gt; (SELECT AVG(Price) FROM Bookings);
+
+-- ⑤ 坐过全部航班的乘客：解法一（分组计数 = 总航班数，课件 P138 解法）
+SELECT p.PassengerID, p.Name
+FROM Passengers p
+JOIN Bookings b ON p.PassengerID = b.PassengerID
+GROUP BY p.PassengerID, p.Name
+HAVING COUNT(DISTINCT b.FlightID) = (SELECT COUNT(*) FROM Flights);</code></pre>
+<p><strong>第 ⑤ 题解法二（两层 <code>NOT EXISTS</code> 全称量词法，同样满分且思路更通用）</strong>：“没有一趟航班是他没订过票的”——</p>
+<pre><code>SELECT p.PassengerID, p.Name
+FROM Passengers p
+WHERE NOT EXISTS (
+  SELECT * FROM Flights f
+  WHERE NOT EXISTS (
+    SELECT * FROM Bookings b
+    WHERE b.PassengerID = p.PassengerID AND b.FlightID = f.FlightID
+  )
+);</code></pre>
+<p>第 ⑤ 题解法一必须使用 <code>COUNT(DISTINCT b.FlightID)</code>：如果同一乘客对同一航班有重复订票记录，不去重计数会虚高；并注意若 <code>Flights</code> 为空表（0 趟航班），计数法会误把所有乘客查出来，而 <code>NOT EXISTS</code> 按除法定义则正确。</p></div></article>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P140–P159">
+<h3 id="ppt-c3-dml-subquery">数据更新：带子查询的 INSERT / UPDATE / DELETE 与参照完整性</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P140–P159</span></p>
+
+<p>插入的两种形式：① <code>INSERT INTO 表(列1, 列2...) VALUES (值1, 值2...)</code>；② <strong>插入子查询结果</strong> <code>INSERT INTO 表(列...) SELECT ...</code>。列顺序可与建表顺序不同，但 <code>INTO</code> 指定的列必须与 <code>VALUES</code>（或子查询输出列）<strong>个数、顺序、类型对应</strong>；未在 <code>INTO</code> 中列出的列自动取 NULL（前提是没有 <code>NOT NULL</code> 约束），若省略全部列名则必须按表定义顺序给全所有列的值。</p>
+<pre data-language="sql"><code>-- 例 3.71：只给学号和课程号插入选课记录（Grade 未列出，自动取 NULL）
+INSERT INTO SC (Sno, Cno) VALUES ('201215128', '1');
+
+-- 例 3.72：插入子查询结果——先建表存各系平均年龄，再把聚合结果批量插入
+CREATE TABLE Dept_age (
+  Sdept   CHAR(15),
+  Avg_age SMALLINT
+);
+INSERT INTO Dept_age (Sdept, Avg_age)
+SELECT Sdept, AVG(Sage)
+FROM Student
+GROUP BY Sdept;
+
+-- 例 3.75：带子查询的修改——把计算机科学系全体学生的成绩置零
+UPDATE SC
+SET Grade = 0
+WHERE Sno IN (
+  SELECT Sno FROM Student WHERE Sdept = 'CS'
+);
+
+-- 例 3.78：带子查询的删除——删除计算机科学系所有学生的选课记录
+DELETE FROM SC
+WHERE Sno IN (
+  SELECT Sno FROM Student WHERE Sdept = 'CS'
+);</code></pre>
+<p><strong>三条铁律（简答/陷阱题）</strong>：</p>
+<ul>
+  <li><strong>WHERE 省略的代价</strong>：<code>UPDATE Student SET Sage = Sage + 1;</code> 不带 WHERE 会把<strong>全表</strong>学生年龄加 1；<code>DELETE FROM SC;</code> 会把 SC 表<strong>清空</strong>（表结构还在，不等于 <code>DROP TABLE</code>）。</li>
+  <li><strong>跨表一致性靠子查询 + 操作顺序</strong>：不能直接跨表更新多个表；删除学生时若 <code>SC</code> 有外码引用，应先删 <code>SC</code> 中该生的选课记录，再删 <code>Student</code> 中学生记录（否则违反参照完整性），多步操作需放在同一个<strong>事务</strong>中保证原子性。</li>
+  <li><strong>DBMS 自动做的完整性检查</strong>：插入和修改检查主码非空（实体完整性）、外码值在被参照表中存在（参照完整性）、<code>NOT NULL</code>、<code>UNIQUE</code> 及值域约束；<u class="review-rule">主码一般不允许直接修改</u>（改主码会同时破坏实体与外码参照）。</li>
+</ul>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P162–P186">
+<h3 id="ppt-c3-view-details">视图深化：DROP VIEW 链式失效、视图不可更新全清单与转换限制</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P162–P186</span></p>
+
+<p><strong>1. 定义视图时的语法细节</strong>：</p>
+<ul>
+  <li>子查询中通常<strong>不允许直接含 <code>ORDER BY</code></strong>；<code>DISTINCT</code> 短语在标准视图子查询中也不宜随意使用（含 DISTINCT 的视图通常不可更新）。</li>
+  <li><strong>必须显式给出全部视图列名</strong>的 4 种情况（课件 P163，比网页现有补充了第 2 条）：① 某目标列是<strong>集函数或列表达式</strong>；② 目标列使用了 <code>*</code>（或部分省略导致列数不确定）；③ 多表连接选出了<strong>同名列</strong>；④ 想为某列<strong>起新名字</strong>。</li>
+  <li><strong>为什么用 <code>SELECT *</code> 建视图后最好改成显式列名（课件 P172–173 对比）</strong>：用 <code>SELECT *</code> 定义的视图（如 <code>F_Student1</code>）是按<strong>列位置</strong>与基表列对应的，一旦基表 <code>ALTER TABLE</code> 增加了一列，视图映射就会错位；改成显式写出 <code>SELECT Sno, Sname, Ssex, Sage, Sdept</code>（<code>F_Student2</code>）则基表加列也不会破坏视图映象。</li>
+</ul>
+<p><strong>2. 删除视图 DROP VIEW 的特殊规则</strong>：</p>
+<pre><code>-- 删除视图只删数据字典中的定义，不动基本表数据
+DROP VIEW IS_S1;</code></pre>
+<p>由该视图导出的其他视图（例如基于 <code>IS_S1</code> 建的 <code>IS_S2</code>），其定义<strong>仍留在数据字典中，但已失效不能使用，必须显式删除</strong>（与删除基本表时连带处理不同，这点易考判断题）。</p>
+<p><strong>3. WITH CHECK OPTION 与视图消解的具体效果（课件 P167、P177–183）</strong>：</p>
+<ul>
+  <li>对带 <code>WITH CHECK OPTION</code> 的视图执行更新：DBMS 自动在 <code>UPDATE</code> / <code>DELETE</code> 上<strong>追加视图定义条件</strong>（如 <code>Sdept = 'IS'</code>）；执行 <code>INSERT</code> 时<strong>自动检查插入值是否满足该条件</strong>，不满足则拒绝；若插入语句<strong>未提供</strong>该条件列的值，则<strong>自动填入该视图条件值</strong>（例如向 <code>IS_Student</code> 插入学号、姓名、年龄而不给 <code>Sdept</code>，自动补上 <code>Sdept='IS'</code>）。</li>
+  <li><strong>分组视图的视图消解陷阱</strong>：若在分组视图 <code>S_G(Sno, Gavg)</code> 上写 <code>SELECT * FROM S_G WHERE Gavg &gt;= 90</code>，机械代入视图定义会生成非法 SQL <code>WHERE AVG(Grade) &gt;= 90</code>（WHERE 里不能用集函数），正确改写为 <code>GROUP BY Sno HAVING AVG(Grade) &gt;= 90</code>。因此<u class="review-rule">对非行列子集视图，查询条件中应尽量避免引用视图的“特殊属性”（集函数、表达式派生列）</u>。</li>
+</ul>
+<p><strong>4. 实际系统对“不允许更新视图”的完整清单（课件 P185–186，简答题直接背）</strong>：</p>
+<ol>
+  <li>视图的属性列<strong>来自集函数或属性表达式/常数</strong>：不允许 <code>UPDATE</code> 和 <code>INSERT</code>，但<strong>允许 <code>DELETE</code></strong>（常考！别以为连 DELETE 也不行）。</li>
+  <li>视图定义含有 <code>DISTINCT</code> 选项。</li>
+  <li>视图定义含有 <code>GROUP BY</code> 子句。</li>
+  <li>视图由<strong>两个或两个以上基本表导出</strong>（教材中行列子集要求从单个基表导出；注：部分现代 DBMS 放宽多表可更新条件，但按考试教材口径记“多表视图不可更新”）。</li>
+  <li>在一个<strong>本身不允许更新的视图</strong>上再定义的视图。</li>
+  <li>视图定义中有<strong>嵌套子查询</strong>，且内层查询 <code>FROM</code> 中的表<strong>也是导出该视图的基本表</strong>（例如课件 P186 的 <code>GOOD_SC</code>：从 <code>SC</code> 选成绩高于 <code>SC</code> 平均成绩的记录——更新它会影响子查询算出的平均分，造成循环不确定，故不允许更新）。</li>
+</ol>
+<pre data-language="sql"><code>-- 课件 P186：不可更新的典型例子 GOOD_SC（内外层 FROM 都是 SC）
+CREATE VIEW GOOD_SC
+AS
+SELECT Sno, Cno, Grade
+FROM SC
+WHERE Grade &gt; (SELECT AVG(Grade) FROM SC);</code></pre>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第三章课件 P192–P196">
+<h3 id="ppt-c3-quiz-supplement">第 3 章课件原题自测（附课件口径解析）</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第三章课件 P192–P196</span></p>
+
+<div class="quiz-container" data-correct="1" data-explain="S# 与 C# 均声明了 NOT NULL 约束，C 项 S# 为 NULL、D 项 C# 为 NULL 均违反非空约束；A 项字符串常量“必修”未加引号会被当作标识符报错；B 项仅 SCORE 与 NOTE 为 NULL，这两列允许为空，故可插入。">
+  <p class="quiz-q">按第三章课件练习原题（P194）：若用 SQL 建表 <code>CREATE TABLE SC (S# CHAR(6) NOT NULL, C# CHAR(3) NOT NULL, SCORE INTEGER, NOTE CHAR(20));</code>，向 SC 表插入下列哪一行数据可以成功？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c3-q1" value="0">( '201009', '111', 60, 必修 )（NOTE 未加单引号）</label>
+    <label><input type="radio" name="db-ppt-c3-q1" value="1">( '200823', '101', NULL, NULL )</label>
+    <label><input type="radio" name="db-ppt-c3-q1" value="2">( NULL, '103', 80, '选修' )</label>
+    <label><input type="radio" name="db-ppt-c3-q1" value="3">( '201132', NULL, 86, ' ' )</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="1" data-explain="视图是从基本表或其他视图导出的虚表，对应用户局部数据视图即外模式（P192 第 2 题答案为 A 外模式）。补充课件 P192 第 1 题口径：该题问“在视图上不能完成的操作”，课件屏幕标注答案为 C（在视图上定义新的表），因为建表应在模式空间 CREATE TABLE 而不存在“在某视图名下直接建物理表”的操作；同时 D“基于视图定义新视图”本身是 SQL 支持的（如课件 IS_S2 基于 IS_S1）。做题若遇原题按课件口径选“在视图上定义新的表”。">
+  <p class="quiz-q">按第三章课件练习原题（P192）：关于视图，下列说法最符合教材三级模式与定义规则的是哪一项？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c3-q2" value="0">视图在数据库中对应内模式（存储模式），保存实际物理数据</label>
+    <label><input type="radio" name="db-ppt-c3-q2" value="1">视图对应外模式，是虚表，数据库中只存放视图的定义</label>
+    <label><input type="radio" name="db-ppt-c3-q2" value="2">视图上既可以执行 SELECT，也能通过 CREATE TABLE 直接在视图名下建基本表</label>
+    <label><input type="radio" name="db-ppt-c3-q2" value="3">视图定义后不能在其上再定义新的视图</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="2" data-explain="A 错：含表达式/常数列的视图只是不允许 UPDATE 和 INSERT，但允许 DELETE；B 错：视图子查询通常不允许直接含 ORDER BY；D 错：DROP VIEW 后，由它导出的视图定义仍留在数据字典但已不可用，必须显式删除。C 正是 GOOD_SC 不允许更新的原因。">
+  <p class="quiz-q">根据 SQL 视图更新规则与第三章课件 P185–186，下列哪项说法正确？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c3-q3" value="0">视图含表达式或常数列时，既不能 UPDATE/INSERT，也绝对不能 DELETE</label>
+    <label><input type="radio" name="db-ppt-c3-q3" value="1">在视图定义子查询中可以自由使用 ORDER BY 保证查询顺序</label>
+    <label><input type="radio" name="db-ppt-c3-q3" value="2">带嵌套子查询且内层 FROM 与外层 FROM 引用同一基表（如 GOOD_SC）的视图不允许更新</label>
+    <label><input type="radio" name="db-ppt-c3-q3" value="3">DROP VIEW 删除某视图后，由它导出的其他视图定义会被自动彻底删除且不影响数据字典</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+</section>
+
 <!-- REPLAY_TOPICS:sql -->
 
 <h2 id="security">第 4 章 · 数据库安全性</h2>
@@ -793,10 +1563,10 @@ GRANT R1 TO U1 WITH ADMIN OPTION;</code></pre>
 <div class="quiz-container" data-correct="2" data-explain="MAC（强制存取控制）遵循「下读上写」原则：主体密级必须大于等于客体密级才能读，小于等于客体密级才能写，从而杜绝高密级信息向低密级泄漏。「机密」高于「秘密」，故可读不可写。">
   <p class="quiz-q">07　在强制存取控制（MAC）中，密级为「机密」的用户对密级为「秘密」的表具有什么权限？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q7" value="0" />可读可写</label>
-    <label><input type="radio" name="db-q7" value="1" />不可读，可写</label>
-    <label><input type="radio" name="db-q7" value="2" />可读，不可写</label>
-    <label><input type="radio" name="db-q7" value="3" />不可读，不可写</label>
+    <label><input type="radio" name="db-q7" value="0">可读可写</label>
+    <label><input type="radio" name="db-q7" value="1">不可读，可写</label>
+    <label><input type="radio" name="db-q7" value="2">可读，不可写</label>
+    <label><input type="radio" name="db-q7" value="3">不可读，不可写</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -805,14 +1575,183 @@ GRANT R1 TO U1 WITH ADMIN OPTION;</code></pre>
 <div class="quiz-container" data-correct="3" data-explain="REVOKE 的默认选项是 RESTRICT：若权限已被转授，则不能收回。指定 CASCADE 才级联收回。GRANT 的传播靠 WITH GRANT OPTION，REVOKE 的级联靠 CASCADE，两者不是同一个子句。">
   <p class="quiz-q">08　用户 U5 把对表 SC 的 INSERT 权限授给了 U6，U6 又转授给 U7。现要收回 U5 的该权限且连带收回 U6、U7，应写成？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q8" value="0" />REVOKE INSERT ON TABLE SC FROM U5;</label>
-    <label><input type="radio" name="db-q8" value="1" />REVOKE INSERT ON TABLE SC FROM U5 WITH GRANT OPTION;</label>
-    <label><input type="radio" name="db-q8" value="2" />REVOKE INSERT ON TABLE SC FROM U5 RESTRICT;</label>
-    <label><input type="radio" name="db-q8" value="3" />REVOKE INSERT ON TABLE SC FROM U5 CASCADE;</label>
+    <label><input type="radio" name="db-q8" value="0">REVOKE INSERT ON TABLE SC FROM U5;</label>
+    <label><input type="radio" name="db-q8" value="1">REVOKE INSERT ON TABLE SC FROM U5 WITH GRANT OPTION;</label>
+    <label><input type="radio" name="db-q8" value="2">REVOKE INSERT ON TABLE SC FROM U5 RESTRICT;</label>
+    <label><input type="radio" name="db-q8" value="3">REVOKE INSERT ON TABLE SC FROM U5 CASCADE;</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+
+<!-- PPT_SUPPLEMENT:ch4 -->
+<section class="ppt-supplement" data-ppt-source="第四章课件 P3–P14">
+<h3 id="ppt-c4-overview">数据库安全性定义、不安全因素与四层访问控制流程</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第四章课件 P3–P14</span></p>
+
+<p><strong>数据库安全性的精确定义</strong>（与第 5 章“完整性”区分，选择题常考）：保护数据库，<u class="review-rule">防止因用户非法使用数据库造成数据泄露、更改或破坏</u>。数据保护包含两大块：<strong>数据安全性</strong>（防非法存取）与<strong>数据完整性</strong>（保证正确有效相容，第 5 章讲约束）。</p>
+<p><strong>三大不安全因素</strong>（4.1.1）：① 非授权用户对数据库的恶意存取和破坏；② 数据库中重要或敏感数据被泄露；③ 安全环境的脆弱性。课件 P8 特别提示一类绕过 DBMS 的非法使用方式：用户编写合法程序<strong>绕过 DBMS 及其授权机制，直接通过操作系统存取、修改或备份物理数据库文件</strong>——单靠 SQL 层权限挡不住它，需要 OS 层保护、审计与加密。</p>
+<p><strong>DBMS 存取控制流程（课件 P10 原图流程，简答题必背顺序）</strong>：</p>
+<ol>
+  <li><strong>身份鉴别（最外层保护）</strong>：用户连入数据库时，先由 DBMS 鉴别身份，防止不可信用户使用系统。</li>
+  <li><strong>存取控制检查</strong>：在 SQL 处理层进行<strong>自主存取控制（DAC）和强制存取控制（MAC）</strong>（DAC 先查，通过后做 MAC 检查），进一步还可进行<strong>推理控制</strong>。</li>
+  <li><strong>审计与入侵检测</strong>：对用户访问行为和系统关键操作进行审计，对异常用户行为进行简单入侵检测。</li>
+</ol>
+<p><strong>四种身份鉴别方法（4.2.1）</strong>：① <strong>静态口令</strong>（用户名/口令，简单易行但易被窃取或字典攻击）；② <strong>动态口令</strong>（预先约定计算函数/算法，系统给一个随机数，用户用约定函数算出结果与系统核对，每次口令不同）；③ <strong>生物特征</strong>（指纹、人脸、声纹等）；④ <strong>智能卡</strong>（IC 卡硬件与口令结合）。</p>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第四章课件 P17–P19、P27–P28">
+<h3 id="ppt-c4-privileges-user">存取权限对象全表（表 4.3）与建库用户三级权限（表 4.6）</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第四章课件 P17–P19、P27–P28</span></p>
+
+<p><strong>1. 权限由两要素组成</strong>：<code>数据对象</code> + <code>操作类型</code>。授权规则存放于<strong>数据字典</strong>，用户请求存取时 DBMS 查数据字典做合法性检查。复习时别把“模式上的权限”和“数据上的权限”混淆（课件表 4.3）：</p>
+<table class="review-figure-table">
+  <thead><tr><th>对象类别</th><th>具体对象</th><th>可授予的操作权限（ON 后面跟的对象）</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3"><strong>模式层</strong></td><td>模式（SCHEMA）</td><td><code>CREATE SCHEMA</code></td></tr>
+    <tr><td>基本表</td><td><code>CREATE TABLE</code>、<code>ALTER TABLE</code></td></tr>
+    <tr><td>视图 / 索引</td><td><code>CREATE VIEW</code>、<code>CREATE INDEX</code></td></tr>
+    <tr><td rowspan="2"><strong>数据层</strong></td><td>基本表、视图（表级）</td><td><code>SELECT</code>、<code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code>、<code>REFERENCES</code>、<code>ALL PRIVILEGES</code></td></tr>
+    <tr><td>属性列（列级）</td><td><code>SELECT(列)</code>、<code>INSERT(列)</code>、<code>UPDATE(列)</code>、<code>REFERENCES(列)</code></td></tr>
+  </tbody>
+</table>
+<p>注意细节：在 SQL 中，给列级权限授权时 <code>ON TABLE 表名</code> 保持不变，把列名写在权限括号里，如 <code>GRANT SELECT(Sno), UPDATE(Grade) ON TABLE SC TO U1;</code>。此外 <code>REFERENCES</code>（引用某列作为外码的权限）在第六版教材中有讲，建外码引用别人的表时需要该权限，初学者容易漏掉。</p>
+<p><strong>2. 创建数据库用户与系统级权限（CREATE USER，课件表 4.6 精确还原）</strong>：只有 DBA（超级用户）有权创建新的数据库用户。语句格式：</p>
+<pre data-language="sql"><code>CREATE USER &lt;username&gt; [WITH] [DBA | RESOURCE | CONNECT];
+
+CREATE USER U_new WITH CONNECT;   -- 创建仅能登录的普通用户</code></pre>
+<table class="review-figure-table">
+  <thead><tr><th>授予用户的权限</th><th>能否 CREATE USER（再建用户）</th><th>能否 CREATE SCHEMA（建模式）</th><th>能否 CREATE TABLE（建表）</th><th>能否登录库并查询/操纵数据</th></tr></thead>
+  <tbody>
+    <tr><td><strong>DBA</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td><strong>RESOURCE</strong></td><td>✗</td><td>✗</td><td><strong>✓</strong></td><td>✓</td></tr>
+    <tr><td><strong>CONNECT</strong></td><td>✗</td><td>✗</td><td>✗</td><td>✓，但查询/操纵<strong>仍须被授予相应表权限</strong></td></tr>
+  </tbody>
+</table>
+<p><u class="review-rule">RESOURCE 权限 = 可以在数据库中建立基本表，但不能建用户、不能建模式；CONNECT 权限 = 只能连入数据库（拿“入场券”），能不能查表还要看有没有 SELECT 授权</u>。新创建的用户默认只有 CONNECT（不可建表）。</p>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第四章课件 P35–P42">
+<h3 id="ppt-c4-mac-rules">强制存取控制（MAC）深化：课件修正写规则与 DAC/MAC 双重检查</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第四章课件 P35–P42</span></p>
+
+<div class="exam-callout is-warning">
+  <strong>密级名称口径提醒（按本章课件作答）：</strong>本课件 P37 把四级密级写作：<strong>绝密（Top Secret）＞ 机密（Secret）＞ 可信（Confidential）＞ 公开（Public）</strong>。部分教材旧版把第 3 级译作“秘密（C）”。考试若按任课老师课件出题，密级名称顺序写<strong>绝密、机密、可信（秘密）、公开</strong>最稳妥；本质比较的是级别高低：<code>TS &gt; S &gt; C &gt; P</code>。
+</div>
+<p><strong>1. 两组术语别混</strong>：主体（用户、进程）身上的标记叫<strong>许可证级别（Clearance Level）</strong>；客体（文件、基本表、索引、视图）身上的标记叫<strong>密级（Classification Level）</strong>。每个值（元组/数据项）都可以有自己的密级标记，且<mark class="review-highlight">密级标记与数据绑定为一个不可分的整体，无论复制多少次标记都跟着数据走</mark>（这是 MAC 比 DAC 安全的核心原因——DAC 把数据拷出去副本不带权限控制）。</p>
+<p><strong>2. MAC 读规则与“写规则 + 修正规则”</strong>：课件 P39–P40 专门演示了从严格“同级写”修正为“下写（向下写）”的过程，这也是考试陷阱所在：</p>
+<ul>
+  <li><strong>初始严格规则（Bell-LaPadula 原始模型）</strong>：读要求 <code>主体许可证级别 ≥ 客体密级</code>；写要求 <code>主体许可证级别 = 客体密级</code>（同级写）。</li>
+  <li><strong>修正后的写规则（课件 P40 明确给出、也是当前网页采用的规则）</strong>：<u class="review-rule">主体许可证级别 ≤ 客体密级时，主体可以写客体（下写）</u>。即低级别人员可以向上提交报告（低写高）。</li>
+  <li><strong>修正规则的必然后果（易出判断/简答）</strong>：用户把数据写入<strong>高于自己许可证级别</strong>的客体后，由于读要求“许可证级别 ≥ 客体密级”，<u class="review-rule">一旦写入完成，该用户自己也不能再读这条数据了</u>！</li>
+  <li><strong>为什么不能允许“高密级主体向下写低密级客体”</strong>：假如绝密人员能写公开文件，就可以把绝密情报写进公开文件里，公开人员一读就泄密了（信息从高密级向低密级流动，称“高写低泄漏”）。所以写规则规定“只能平级或向上写”。</li>
+</ul>
+<table class="review-figure-table">
+  <thead><tr><th>主体许可证级别</th><th>客体密级</th><th>能否读（主体 ≥ 客体）</th><th>能否写（主体 ≤ 客体）</th></tr></thead>
+  <tbody>
+    <tr><td>机密</td><td>公开</td><td>✓ 能</td><td>✗ 不能</td></tr>
+    <tr><td>机密</td><td>机密</td><td>✓ 能</td><td>✓ 能</td></tr>
+    <tr><td>机密</td><td>绝密</td><td>✗ 不能</td><td>✓ 能（但写后自己也读不到）</td></tr>
+  </tbody>
+</table>
+<p><strong>3. DAC 与 MAC 是先后串联而非二选一（课件 P42）</strong>：系统先执行 <strong>DAC 检查</strong>（查数据字典里有没有 GRANT 权限），<u class="review-rule">通过 DAC 检查的数据对象，还必须再进行 MAC 检查</u>，两者都通过才真正执行数据操纵。在实行 MAC 的高安全系统中，用户仍然需要先通过 GRANT 拿到基本存取权限！</p>
+
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第四章课件 P30–P48">
+<h3 id="ppt-c4-role-view-audit">角色管理规则、视图配合授权、审计五要素与数据加密</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第四章课件 P30–P48</span></p>
+
+<p><strong>1. 角色（Role）两个子句与收回规则别混淆</strong>：</p>
+<ul>
+  <li><code>WITH ADMIN OPTION</code>（授予<strong>角色</strong>时）vs <code>WITH GRANT OPTION</code>（授予<strong>表数据权限</strong>时）：把角色 <code>R1</code> 授给用户/其他角色时若想允许其再转授角色，用 <code>GRANT R1 TO U1 WITH ADMIN OPTION;</code>（见例 4-4 第 ⑤ 小题）。</li>
+  <li>收回<strong>角色本身</strong>：<code>REVOKE R1 FROM 王平;</code>；收回<strong>角色身上的某项权限</strong>：<code>REVOKE SELECT ON TABLE Student FROM R1;</code>（注意标准写法是 <code>ON TABLE Student</code>，课件 P32 文字里的 TO 为笔误，按 <code>FROM</code> 记）。</li>
+  <li>谁有权力收回角色的权限？<strong>角色的创建者</strong>，或<strong>拥有该角色 ADMIN OPTION 的用户</strong>（课件 P32）。</li>
+  <li>给角色增删权限，所有拥有该角色的用户权限<strong>自动随之增减</strong>（例：给 R1 加 <code>GRANT DELETE</code> 后王平、张明立即都能 DELETE；收回 R1 的 <code>SELECT</code> 后两人立即失去对 Student 的 SELECT，除非他们个人另有单独授权）。</li>
+</ul>
+<p><strong>2. 视图机制 + 授权机制配合使用（4.3 节标准流程）</strong>：单独建视图只是隐藏列行，用户若能直接查基表 <code>Student</code> 就白搭了！<u class="review-rule">必须“先用视图屏蔽保密数据 → 只对该视图授予 SELECT 权限（不授基表权限）”</u>。这样间接实现了<strong>支持存取谓词（WHERE 行过滤）的权限定义</strong>（普通表级 GRANT 只能控制到列，不能精确控制“只能看本系行”）：</p>
+<pre data-language="sql"><code>-- 需求：王平只能检索计算机系学生的信息（看不到其他系学生）
+CREATE VIEW CS_Student
+AS
+SELECT Sno, Sname, Ssex, Sage, Sdept
+FROM Student
+WHERE Sdept = 'CS';
+
+GRANT SELECT ON TABLE CS_Student TO 王平;
+-- 注意：不要给王平授予 Student 基本表的 SELECT 权限！</code></pre>
+<p><strong>3. 审计（4.4）：为什么费时空、审计记录写什么</strong>：审计使用专用文件——<strong>跟踪审计记录（Audit Trail）</strong>。审计内容一般包含 <strong>5 项</strong>：① <strong>操作类型</strong>（查询、修改等）；② <strong>操作终端标识与操作者标识</strong>（谁、从哪台机器）；③ <strong>操作日期和时间</strong>；④ <strong>所涉及的数据</strong>（表、视图、记录、属性）；⑤ <strong>操作前的数据和操作后的数据</strong>。审计很费时间和存储空间，所以 DBMS 中审计通常是<strong>可选项</strong>，由 DBA 用 <code>AUDIT</code> 语句开启、<code>NOAUDIT</code> 语句关闭（例如 <code>AUDIT SELECT, UPDATE ON Student;</code>，仅对重点敏感表开启）。</p>
+<p><strong>4. 数据加密（4.5）与统计数据库安全见下一专题</strong>：加密的目的是防止数据<strong>在存储和传输中失密</strong>（明文 Plain text → 密文 Cipher text）。三种基本加密方法：① <strong>替换方法</strong>（用密钥把明文每个字符换成密文对应字符，如凯撒密码）；② <strong>置换方法</strong>（字符本身不变，但按不同顺序重新排列位置）；③ <strong>混合方法</strong>（替换 + 置换结合，如官方数据加密标准 <strong>DES</strong>）。加密解密<strong>占用大量系统资源、比较费时</strong>，因此 DBMS 常作为<strong>可选功能</strong>，只应对<strong>高度机密的数据</strong>加密，不宜全库无脑加密。</p>
+
+</section>
+
+<article class="db-entry"><h3>课件例 · 统计数据库的“隐蔽信息通道”与三条防御规则</h3><p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span><strong>出处</strong> 第四章课件 P49–P52</span></p><p>统计数据库允许用户查询聚集信息（如平均工资、合计），但不允许查询单个记录（如程序员张勇的工资）。公司只有 1 名“女高级程序员”时，攻击者先后查询：</p>
+<ul>
+  <li>查询 ①：本公司共有多少名女高级程序员？（结果为 1）</li>
+  <li>查询 ②：本公司女高级程序员的工资总额是多少？（结果为 S 元）</li>
+</ul>
+<p>请回答：① 这说明了什么问题？② 用户 A 已知自己工资为 Z，他查出“用户 A 和其他 N 个程序员工资总额 X”以及“用户 B 和其他 N 个程序员工资总额 Y”，如何算出 B 的工资？③ 教材提出哪三条规则防止这类推导？这三条规则有没有漏洞？</p><div class="db-answer"><p><strong>解：</strong></p>
+<p><strong>① 问题本质</strong>：统计数据库存在<strong>隐蔽的信息通道</strong>——攻击者可以通过两个或多个<strong>完全合法的聚集查询</strong>，推导出本不允许知道的<strong>个人敏感记录</strong>（例 ① 是“小样本集泄露”：聚集条件筛选后只剩 1 人，均值/总额就等于个人值）。</p>
+<p><strong>② 推导公式</strong>：第一个查询的集合是 <code>{A} ∪ S_N</code>（含自己加另外 N 人），工资总额 X = Z + S（其余 N 人工资之和），故 <code>S = X - Z</code>；第二个查询集合是 <code>{B} ∪ S_N</code>（换成 B 加同样的另外 N 人），工资总额 Y = B工资 + S，因此：</p>
+<p style="text-align:center"><strong>用户 B 的工资 = Y − (X − Z) = Y − X + Z</strong></p>
+<pre><code>-- 用户 B 工资 = Y - (X - Z)
+-- 举例：Z = 8千（A 自己工资），X = 58千（A 和其他 5 人总额）→ 其余 5 人总额 S = 58 - 8 = 50 千
+-- Y = 62千（B 和其他同样 5 人总额）→ B 工资 = 62 - 50 = 12 千 = Y - (X - Z)</code></pre>
+<p><strong>③ 三条规则与漏洞</strong>（课件 P50–P52，简答必考）：</p>
+<ol>
+  <li><strong>规则 1（最小规模限制）</strong>：任何查询涉及的记录数<strong>至少为 N（N 足够大）</strong>条以上，防止“只有 1 人”的小集合泄露。</li>
+  <li><strong>规则 2（交集限制）</strong>：任意两个查询的<strong>相交数据项不能超过 M 个</strong>——专门防上述例 ② 这种“两批人大面积重叠只换一个人”的差额攻击。</li>
+  <li><strong>规则 3（查询次数限制）</strong>：任一用户的查询次数不能超过 <code>1 + (N − 2) / M</code> 次。直觉理解：单次查询至少含 N 个不同人，接下来每次查询最多只能“换进”最多 M 个已知信息之外的新人，所以至多能拼出 1 + (N−2)/M 组独立信息去解方程。</li>
+</ol>
+<p><strong>这三条规则的致命漏洞</strong>：<u class="review-rule">如果两个用户合作查询（分别用各自的账号轮流发查询、共享结果），规则 3 的“单用户查询次数上限”就会失效</u>！这也是单靠规则限制难以彻底防住统计泄露的原因。</p></div></article>
+
+<section class="ppt-supplement" data-ppt-source="第四章课件 P55–P58">
+<h3 id="ppt-c4-quiz-supplement">第 4 章课件原题与必背简答模板</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第四章课件 P55–P58</span></p>
+
+<p><strong>简答题模板（课件思考题 P56–58 原题整理）</strong></p>
+<ul>
+  <li><strong>题：试述实现数据库安全性控制的常用方法和技术（P57 五点标准答案）。</strong>答：① <strong>用户身份鉴别</strong>（静态口令、动态口令、生物特征、智能卡）；② <strong>存取控制</strong>（自主存取控制 DAC 的 GRANT/REVOKE，与强制存取控制 MAC 的密级标记下读上写）；③ <strong>视图机制</strong>（通过视图隐藏敏感行/列，配合视图授权限制访问范围）；④ <strong>审计</strong>（跟踪审计记录操作者、时间、对象及修改前后数据，事后追责）；⑤ <strong>数据加密</strong>（对存储和传输中的敏感数据用替换、置换、混合方法加密为密文）。</li>
+  <li><strong>题：SQL 自主存取控制语句举例（P58 标准答案）。</strong>核心就是 <code>GRANT</code>（授予权限）和 <code>REVOKE</code>（收回权限）两句。例如 <code>GRANT SELECT, INSERT ON Student TO 王平 WITH GRANT OPTION;</code> 把 Student 表的查询和插入权限授给王平，且允许他再转授给他人；收回时用 <code>REVOKE INSERT ON Student FROM 王平 CASCADE;</code> 把插入权限从王平处收回，并连带收回他转授给其他人的插入权限（CASCADE 级联）。</li>
+</ul>
+<div class="quiz-container" data-correct="3" data-explain="课件 P55 原题正确答案为 D：出入机房登记和加防盗门属于物理环境安全保护措施（安全环境层面），不属于数据库管理系统内部提供的安全性技术（DBMS 主要技术是存取控制、视图、审计，另有用户鉴别、数据加密）。">
+  <p class="quiz-q">按第四章课件 P55 练习原题：以下哪一项<strong>不属于</strong>数据库系统安全性控制的技术和方法（DBMS 层面的安全机制）？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c4-q1" value="0">存取控制技术（GRANT / REVOKE）</label>
+    <label><input type="radio" name="db-ppt-c4-q1" value="1">视图技术</label>
+    <label><input type="radio" name="db-ppt-c4-q1" value="2">审计技术（AUDIT）</label>
+    <label><input type="radio" name="db-ppt-c4-q1" value="3">出入机房登记和加防盗门</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="1" data-explain="RESOURCE 权限允许用户在数据库中建立基本表（CREATE TABLE）并登录使用数据，但不能 CREATE USER（建用户）也不能 CREATE SCHEMA（建模式）。只有 DBA 权限的用户才拥有 CREATE USER 和 CREATE SCHEMA 权限。">
+  <p class="quiz-q">按第四章课件表 4.6（P28）：新建用户权限为 RESOURCE 时，下列哪组操作是该用户<strong>可以</strong>执行的？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c4-q2" value="0">CREATE USER 新用户 和 CREATE SCHEMA</label>
+    <label><input type="radio" name="db-ppt-c4-q2" value="1">CREATE TABLE 和 在获得授权后进行数据查询</label>
+    <label><input type="radio" name="db-ppt-c4-q2" value="2">DROP DATABASE 和 修改其他用户的口令</label>
+    <label><input type="radio" name="db-ppt-c4-q2" value="3">CREATE SCHEMA 和 给其他用户 GRANT ALL PRIVILEGES</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="1" data-explain="按课件修正写规则，写要求“主体许可证级别 ≤ 客体密级”（机密 ≤ 绝密），故可写（下写/向上提交）。但读要求“主体许可证级别 ≥ 客体密级”（机密 < 绝密，不满足），所以一旦写入，该用户自己也读不到这条数据。若按初始严格规则（同级写）才会拒绝，但课件 P40 明确给出修正规则为 ≤ 密级可写。">
+  <p class="quiz-q">按第四章课件 P39–P40 的 MAC 规则（许可证级别 ≥ 密级可读，许可证级别 ≤ 密级可写）：一名许可证级别为「机密」的用户向密级为「绝密」的表插入一行数据，结果如何？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c4-q3" value="0">系统拒绝插入，因为插入属于“读”操作</label>
+    <label><input type="radio" name="db-ppt-c4-q3" value="1">可以插入；插入成功后该用户自己也无法再 SELECT 出这行数据</label>
+    <label><input type="radio" name="db-ppt-c4-q3" value="2">可以插入；插入后这行数据自动降密级为「机密」，方便该用户继续修改</label>
+    <label><input type="radio" name="db-ppt-c4-q3" value="3">不能插入，因为 MAC 规定读写都必须同级</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+</section>
+
 <!-- REPLAY_TOPICS:security -->
 <h2 id="integrity">第 5 章 · 数据库完整性</h2>
 <p>
@@ -1046,10 +1985,10 @@ END;</code></pre>
 <div class="quiz-container" data-correct="1" data-explain="实体完整性要求主码中的所有主属性都不能为空值；在 SC(Sno, Cno, Grade) 中主码是 (Sno, Cno)，二者均不可为 NULL，而外码在非主码位置才允许为 NULL。">
   <p class="quiz-q">09　对于选课表 <code>SC(<u>Sno, Cno</u>, Grade)</code>，插入元组 <code>('2024001', NULL, 85)</code> 首先违反哪类完整性？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q9" value="0" />用户定义完整性</label>
-    <label><input type="radio" name="db-q9" value="1" />实体完整性</label>
-    <label><input type="radio" name="db-q9" value="2" />仅违反参照完整性</label>
-    <label><input type="radio" name="db-q9" value="3" />不违反任何完整性</label>
+    <label><input type="radio" name="db-q9" value="0">用户定义完整性</label>
+    <label><input type="radio" name="db-q9" value="1">实体完整性</label>
+    <label><input type="radio" name="db-q9" value="2">仅违反参照完整性</label>
+    <label><input type="radio" name="db-q9" value="3">不违反任何完整性</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -1058,10 +1997,10 @@ END;</code></pre>
 <div class="quiz-container" data-correct="0" data-explain="录音 09:48 明确指出「默认是拒绝」。拒绝执行（NO ACTION）一般设为默认策略；级联（CASCADE）与设置为空值（SET NULL）必须在创建参照表时显式说明。">
   <p class="quiz-q">10　参照完整性违约时，若创建表时未显式指定策略，DBMS 采用的默认处理是？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q10" value="0" />拒绝执行（NO ACTION）</label>
-    <label><input type="radio" name="db-q10" value="1" />级联删除（CASCADE）</label>
-    <label><input type="radio" name="db-q10" value="2" />设置为空值（SET NULL）</label>
-    <label><input type="radio" name="db-q10" value="3" />交由应用程序处理</label>
+    <label><input type="radio" name="db-q10" value="0">拒绝执行（NO ACTION）</label>
+    <label><input type="radio" name="db-q10" value="1">级联删除（CASCADE）</label>
+    <label><input type="radio" name="db-q10" value="2">设置为空值（SET NULL）</label>
+    <label><input type="radio" name="db-q10" value="3">交由应用程序处理</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -1070,14 +2009,159 @@ END;</code></pre>
 <div class="quiz-container" data-correct="2" data-explain="语句级触发器（FOR EACH STATEMENT）在触发语句执行完成后只执行一次动作体，且不能使用 NEW / OLD 引用，只能用 NEWTABLE / OLDTABLE；行级触发器影响多少行就触发多少次。默认是语句级。">
   <p class="quiz-q">11　关于 <code>FOR EACH STATEMENT</code> 语句级触发器，下列说法正确的是？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q11" value="0" />影响多少行就触发多少次</label>
-    <label><input type="radio" name="db-q11" value="1" />可在动作体中用 NEW 和 OLD 引用新旧元组</label>
-    <label><input type="radio" name="db-q11" value="2" />语句执行完成后只触发一次，且不能用 NEW / OLD</label>
-    <label><input type="radio" name="db-q11" value="3" />只能在视图上定义</label>
+    <label><input type="radio" name="db-q11" value="0">影响多少行就触发多少次</label>
+    <label><input type="radio" name="db-q11" value="1">可在动作体中用 NEW 和 OLD 引用新旧元组</label>
+    <label><input type="radio" name="db-q11" value="2">语句执行完成后只触发一次，且不能用 NEW / OLD</label>
+    <label><input type="radio" name="db-q11" value="3">只能在视图上定义</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+
+<!-- PPT_SUPPLEMENT:ch5 -->
+<section class="ppt-supplement" data-ppt-source="第五章课件 P32–P35">
+  <h3 id="ppt-c5-named-constraints">完整性约束命名子句 CONSTRAINT 与用 ALTER TABLE 修改约束</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第 5 章课件 P32–35</span></p>
+  <p>网页上文讲了 <code>PRIMARY KEY</code>、<code>CHECK</code>、<code>FOREIGN KEY</code> 怎么写，但课件专门单列了一节讲<strong>给约束起名字</strong>：在约束短语前面加 <code>CONSTRAINT &lt;约束名&gt;</code>。给约束命名的唯一目的，是为了以后能用 <code>ALTER TABLE … DROP CONSTRAINT</code> <u class="review-rule">按名字单独删掉或更换某条约束</u>，而不必删表重建。</p>
+  <p>课件原例（Student 表中一口气定义了 5 个带名字的约束）：</p>
+  <pre data-language="sql"><code>CREATE TABLE Student
+( Sno   NUMERIC(6)
+        CONSTRAINT C1 CHECK (Sno BETWEEN 90000 AND 99999),
+  Sname CHAR(20)
+        CONSTRAINT C2 NOT NULL,
+  Sage  NUMERIC(3)
+        CONSTRAINT C3 CHECK (Sage &lt; 30),
+  Ssex  CHAR(2)
+        CONSTRAINT C4 CHECK (Ssex IN ('男', '女')),
+  CONSTRAINT StudentKey PRIMARY KEY (Sno)    -- 表级主码也可命名
+);</code></pre>
+  <p><strong>业务需求变了怎么改</strong>：要求学号范围改为 <code>900000~999999</code>、年龄上限由小于 30 改为小于 40。SQL 标准做法是<strong>“先 DROP 旧约束，再 ADD 新约束”</strong>（没有直接修改 CHECK 表达式的 <code>ALTER CONSTRAINT</code>）：</p>
+  <pre><code>ALTER TABLE Student DROP CONSTRAINT C1;
+ALTER TABLE Student ADD CONSTRAINT C1 CHECK (Sno BETWEEN 900000 AND 999999);
+
+ALTER TABLE Student DROP CONSTRAINT C3;
+ALTER TABLE Student ADD CONSTRAINT C3 CHECK (Sage &lt; 40);</code></pre>
+  <ul class="db-points">
+    <li><strong>考试填空易错点</strong>：删除的是<strong>约束名（如 C1）</strong>，不是列名（不是 <code>DROP Sno</code>）；增加约束用 <code>ADD CONSTRAINT</code>，而不是再次写 <code>CHECK</code> 裸语句。</li>
+    <li><strong>列级约束与表级约束都能命名</strong>：上面 C1~C4 写在列定义后（列级），<code>CONSTRAINT StudentKey PRIMARY KEY(Sno)</code> 写在括号末尾（表级）。</li>
+  </ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第五章课件 P3–P10, P24–P31">
+  <h3 id="ppt-c5-bplus-index-unique">DBMS 完整性控制三大机制与 B+ 树唯一性检查</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第 5 章课件 P3、P8–10、P24–31</span></p>
+  <p>概念简答题常问“<strong>DBMS 的完整性控制机制由哪三部分组成</strong>”（课件 P3）：① <strong>完整性约束条件定义机制</strong>（允许用户定义规则，如 DDL 里的约束短语）；② <strong>完整性检查机制</strong>（检查用户发出的操作请求是否违背约束）；③ <strong>违约反应</strong>（发现违背时采取拒绝、级联或置空等动作保证完整性）。三者顺序为<u class="review-rule">先定义规则 → 再执行检查 → 违约后按策略处理</u>。</p>
+  <p><strong>为什么主码值重复检查很快？——B+ 树索引（课件 P9–10）</strong>：检查主码唯一性的最简单办法是“全表扫描”，表很大时极慢；数据库默认在主码上自动建立 <strong>B+ 树索引</strong>。课件给了一个直观例子：新插入记录主码值为 <code>25</code>，从 B+ 树根结点出发，只读取 3 个结点——根结点 <code>(51)</code>（25 比 51 小，走左分支）→ 中间结点 <code>(12, 30)</code>（25 落在 12 与 30 之间，走中间分支）→ 叶结点 <code>(15, 20, 25)</code>，发现 <code>25</code> 已存在，于是<u class="review-rule">拒绝插入这条记录</u>。</p>
+  <ul class="db-points">
+    <li><strong>UPDATE 主码同样检查</strong>：实体完整性不仅在 <code>INSERT</code> 时检查主码非空与唯一，<u class="review-rule">更新（UPDATE）主码列的值时同样按实体完整性规则检查</u>。</li>
+    <li><strong>表级主码隐含 NOT NULL</strong>：课件 P25 指出，如果在表级定义了 <code>PRIMARY KEY(Sno, Cno)</code>，就已经隐含了 Sno、Cno 不允许取空值，列定义里写不写 <code>NOT NULL</code> 效果一致（但显式写出更稳妥）。</li>
+    <li><strong>UNIQUE 与 PRIMARY KEY 的区别</strong>：课件 P26 例 5.6 建立部门表 <code>DEPT(Deptno, Dname, Location)</code> 要求 <code>Deptno</code> 为主码、<code>Dname</code> 列值唯一（<code>Dname CHAR(9) UNIQUE</code>）。<code>PRIMARY KEY</code> 一张表只能有一个且自动带非空约束；<code>UNIQUE</code> 可以在一张表的不同列上定义多个（用于 Dname 这类“不能重名但不是主码”的业务字段）。</li>
+  </ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第五章课件 P36–P38">
+  <h3 id="ppt-c5-assertion">断言 CREATE ASSERTION：跨表与聚集约束（区别于 CHECK）</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第 5 章课件 P36–38</span></p>
+  <p>普通 <code>CHECK</code> 子句写在某张表的内部，只能方便地约束本表元组的列值。如果要限制的是<strong>“涉及多个表的统计总数”</strong>，<code>CHECK</code> 就不够用了，SQL 提供了声明性断言 <code>CREATE ASSERTION</code>。</p>
+  <p><strong>课件例 5.18：限制“数据库”课程最多只能有 60 名学生选修</strong>：</p>
+  <pre data-language="sql"><code>CREATE ASSERTION ASSE_SC_DB_NUM
+CHECK (60 &gt;= (SELECT COUNT(*)
+              FROM Course, SC
+              WHERE SC.Cno = Course.Cno
+                AND Course.Cname = '数据库'));</code></pre>
+  <ul class="db-points">
+    <li><strong>执行时机</strong>：断言创建以后，任何对断言中所涉及关系（这里是 <code>Course</code> 或 <code>SC</code>）的修改操作，都会触发 DBMS 重新计算 <code>CHECK</code> 条件；任何使断言结果<strong>不为真值</strong>（变成假或未知）的操作都会被拒绝执行。</li>
+    <li><strong>为什么不能用普通列级 CHECK 替代</strong>：这门课能不能再进 1 个人，取决于 <code>SC</code> 表当前已有的选课人数（<code>COUNT(*)</code> 聚集）以及 <code>Course</code> 表里课名是不是“数据库”（跨表连接），超出了单行单列的范围。</li>
+    <li><strong>删除断言</strong>：<code>DROP ASSERTION ASSE_SC_DB_NUM;</code>（没有 <code>ALTER ASSERTION</code>，要改就先删后建）。</li>
+    <li><strong>为什么实际数据库里慎用断言</strong>（课件 P38）：如果断言很复杂（带多表连接和聚集），每次相关表增删改都要重算它，<u class="review-rule">系统检测和维护断言的开销较高</u>。这就是为什么课件小结强调“最重要的完整性约束一般由 SQL 的 DDL（表级约束）实现”，复杂跨表逻辑更多交给触发器在应用层精细控制。</li>
+  </ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第五章课件 P43–P49">
+  <h3 id="ppt-c5-trigger-chain-order">多触发器联动追踪：Teacher 工资修改后谁先执行、谁不执行</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第 5 章课件 P43–49</span></p>
+  <p>课件在触发器一节连用了一个“<code>Teacher</code> 表挂多个触发器”的综合例子，专门考<strong>多触发器执行顺序与触发条件</strong>。下面按标准 SQL 规范整理完整代码与执行推演：</p>
+  <p><strong>① 建日志表与三个触发器</strong>（修正了课件原文中 <code>NUMBEIC</code>、<code>CRRURNT_TIMESTAMP</code> 等拼写笔误）：</p>
+  <pre data-language="sql"><code>CREATE TABLE Sal_log
+( Eno      NUMERIC(4) REFERENCES Teacher(Eno),
+  Sal      NUMERIC(7,2),
+  Username CHAR(10),
+  Date     TIMESTAMP
+);
+
+-- 触发器 1：BEFORE INSERT OR UPDATE（教授工资不足 4000 自动改为 4000）
+CREATE TRIGGER Insert_Or_Update_Sal
+BEFORE INSERT OR UPDATE ON Teacher
+FOR EACH ROW
+BEGIN
+  IF (new.Job = '教授') AND (new.Sal &lt; 4000)
+  THEN new.Sal := 4000;
+  END IF;
+END;
+
+-- 触发器 2：AFTER INSERT（只在 INSERT 时触发，注意不是 UPDATE）
+CREATE TRIGGER Insert_Sal
+AFTER INSERT ON Teacher
+FOR EACH ROW
+BEGIN
+  INSERT INTO Sal_log VALUES (new.Eno, new.Sal, CURRENT_USER, CURRENT_TIMESTAMP);
+END;
+
+-- 触发器 3：AFTER UPDATE（工资真的发生变化才写日志）
+CREATE TRIGGER Update_Sal
+AFTER UPDATE ON Teacher
+FOR EACH ROW
+BEGIN
+  IF (new.Sal &lt;&gt; old.Sal)
+  THEN INSERT INTO Sal_log VALUES (new.Eno, new.Sal, CURRENT_USER, CURRENT_TIMESTAMP);
+  END IF;
+END;</code></pre>
+  <p><strong>② 执行推演（课件 P48 给出的场景）</strong>：执行 <code>UPDATE Teacher SET Sal = 800 WHERE Ename = '陈平';</code>，假设陈平是教授。按“BEFORE 触发器 → 触发 SQL 语句 → AFTER 触发器”的顺序逐步追踪：</p>
+  <ol>
+    <li><strong>先跑 BEFORE 触发器 <code>Insert_Or_Update_Sal</code></strong>：它是 <code>BEFORE INSERT OR UPDATE</code>，本次 UPDATE 会激活它。因为陈平是教授且 <code>800 &lt; 4000</code>，动作体直接把 <code>new.Sal</code> 改成 <code>4000</code>。因此真正落库的更新值已经是 <strong>4000</strong> 而不是 800！</li>
+    <li><strong>再执行触发 SQL 语句本身</strong>：把陈平的工资更新为 4000（数据库底层执行更新后的值）。</li>
+    <li><strong>最后跑 AFTER 触发器</strong>：<code>Update_Sal</code> 是 <code>AFTER UPDATE</code>，会被激活；此时 <code>new.Sal</code> 是 4000，<code>old.Sal</code> 是修改前的工资（若原工资 ≠ 4000，则 <code>new.Sal &lt;&gt; old.Sal</code> 为真），<u class="review-rule">写入一条 Sal_log 日志</u>。</li>
+  </ol>
+  <p class="db-points"><strong>避坑提醒</strong>：课件 P48 在演示顺序时把 <code>Insert_Sal</code> 也写进了同一张表的 AFTER 列表，但从严格触发事件匹配看，<code>Insert_Sal</code> 的事件是 <strong>INSERT</strong>，本次执行的是 <strong>UPDATE</strong>，<u class="review-rule">不会触发 <code>Insert_Sal</code>（不会额外写第二条日志）</u>。考试写“触发了哪几个触发器”时，一定要核对每个触发器声明的 <code>INSERT / UPDATE / DELETE</code> 事件类型！此外，删除触发器语法为 <code>DROP TRIGGER Insert_Sal ON Teacher;</code>（只能由有权限的用户删除已存在的触发器）。</p>
+</section>
+
+<div class="quiz-container" data-correct="2" data-explain="FOREIGN KEY 用来定义外码列，REFERENCES 指明所参照的被参照表主码；HAVING 是分组筛选短语，TRIGGER 是触发器，都不能定义外码参照关系。">
+  <p class="quiz-q">课件自测 · 在关系模型的参照完整性中，CREATE TABLE 里定义外码及指明参照主码所用的两个短语依次是（　）</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c5-q1" value="0">PRIMARY KEY 与 FOREIGN KEY</label>
+    <label><input type="radio" name="db-ppt-c5-q1" value="1">CHECK 与 ASSERTION</label>
+    <label><input type="radio" name="db-ppt-c5-q1" value="2">FOREIGN KEY 与 REFERENCES</label>
+    <label><input type="radio" name="db-ppt-c5-q1" value="3">TRIGGER 与 CONSTRAINT</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="3" data-explain="属性上的约束条件包括 NOT NULL、UNIQUE、CHECK；HAVING 短语用于 GROUP BY 分组后的筛选，不是建表时属性约束条件。">
+  <p class="quiz-q">课件自测 · 下列 SQL 短语中，不能用于定义属性上约束条件的是（　）</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c5-q2" value="0">NOT NULL 短语</label>
+    <label><input type="radio" name="db-ppt-c5-q2" value="1">UNIQUE 短语</label>
+    <label><input type="radio" name="db-ppt-c5-q2" value="2">CHECK 短语</label>
+    <label><input type="radio" name="db-ppt-c5-q2" value="3">HAVING 短语</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="限制多表聚集人数属于跨表复杂约束，用断言 CREATE ASSERTION。相关表操作时都会触发检查，断言复杂则检查与维护开销较高。">
+  <p class="quiz-q">课件自测 · 要限制“数据库”课程选课人数不超过 60 人，最符合课件定义的 SQL 机制及注意点是（　）</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c5-q3" value="0">列级 CHECK，维护开销最低且永远不会影响其他表</label>
+    <label><input type="radio" name="db-ppt-c5-q3" value="1">CREATE ASSERTION，涉及多表和聚集维护开销较高</label>
+    <label><input type="radio" name="db-ppt-c5-q3" value="2">CONSTRAINT C1 UNIQUE，限制课程名单列唯一即可</label>
+    <label><input type="radio" name="db-ppt-c5-q3" value="3">FOREIGN KEY，通过外码自动限制选课总人数</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
 <!-- REPLAY_TOPICS:integrity -->
 
 <h2 id="theory">第 6 章 · 关系数据理论</h2>
@@ -1126,30 +2210,30 @@ END;</code></pre>
 <figure class="review-figure" aria-labelledby="db-auto-fig-1"><figcaption id="db-auto-fig-1">图 6-1　函数依赖关系图：区分完全依赖、部分依赖与传递依赖</figcaption>
   <svg viewBox="0 0 960 430" role="img" aria-label="左图：学号到系名再到系主任的纵向传递依赖链与部分依赖；右图：学号和课程号共同汇聚决定成绩的完全依赖" style="max-width:100%;height:auto;display:block;margin:0 auto;font-family:'Segoe UI','Microsoft YaHei',sans-serif;">
   <!-- Left panel background tint (borderless) -->
-  <rect x="10" y="8" width="452" height="412" rx="12" fill="currentColor" fill-opacity="0.025"/>
-  <rect x="498" y="8" width="452" height="412" rx="12" fill="currentColor" fill-opacity="0.025"/>
+  <rect x="10" y="8" width="452" height="412" rx="12" fill="currentColor" fill-opacity="0.025"></rect>
+  <rect x="498" y="8" width="452" height="412" rx="12" fill="currentColor" fill-opacity="0.025"></rect>
 
   <g font-size="12" fill="currentColor">
     <!-- LEFT PANEL: linear chain -->
     <text x="236" y="38" text-anchor="middle" font-size="14" font-weight="700">A 组：链式依赖（部分依赖与传递依赖）</text>
 
-    <rect x="112" y="58" width="150" height="52" rx="8" fill="#e3f0fc"/>
+    <rect x="112" y="58" width="150" height="52" rx="8" fill="#e3f0fc"></rect>
     <text x="187" y="89" text-anchor="middle" font-size="14" font-weight="700">Sno 学号</text>
 
     <!-- vertical arrow Sno -> School -->
-    <line x1="187" y1="110" x2="187" y2="156" stroke="#1d6fb8" stroke-width="2"/>
-    <polygon points="187,160 182,151 192,151" fill="#1d6fb8"/>
+    <line x1="187" y1="110" x2="187" y2="156" stroke="#1d6fb8" stroke-width="2"></line>
+    <polygon points="187,160 182,151 192,151" fill="#1d6fb8"></polygon>
     <text x="196" y="138" font-size="12" fill="#1d6fb8" font-weight="600">Sno → School</text>
 
-    <rect x="112" y="164" width="150" height="52" rx="8" fill="#e2f4ec"/>
+    <rect x="112" y="164" width="150" height="52" rx="8" fill="#e2f4ec"></rect>
     <text x="187" y="195" text-anchor="middle" font-size="14" font-weight="700">School 系名</text>
 
     <!-- vertical arrow School -> Mname -->
-    <line x1="187" y1="216" x2="187" y2="262" stroke="#1d6fb8" stroke-width="2"/>
-    <polygon points="187,266 182,257 192,257" fill="#1d6fb8"/>
+    <line x1="187" y1="216" x2="187" y2="262" stroke="#1d6fb8" stroke-width="2"></line>
+    <polygon points="187,266 182,257 192,257" fill="#1d6fb8"></polygon>
     <text x="196" y="244" font-size="12" fill="#1d6fb8" font-weight="600">School → Mname</text>
 
-    <rect x="112" y="270" width="150" height="52" rx="8" fill="#fbf0d9"/>
+    <rect x="112" y="270" width="150" height="52" rx="8" fill="#fbf0d9"></rect>
     <text x="187" y="301" text-anchor="middle" font-size="14" font-weight="700">Mname 系主任</text>
 
     <!-- Right side of left panel: clean callout notes (no lines near them) -->
@@ -1164,23 +2248,23 @@ END;</code></pre>
     <!-- RIGHT PANEL: binary join convergence -->
     <text x="724" y="38" text-anchor="middle" font-size="14" font-weight="700">B 组：组合决定（完全函数依赖）</text>
 
-    <rect x="544" y="58" width="150" height="52" rx="8" fill="#e3f0fc"/>
+    <rect x="544" y="58" width="150" height="52" rx="8" fill="#e3f0fc"></rect>
     <text x="619" y="89" text-anchor="middle" font-size="14" font-weight="700">Sno 学号</text>
 
-    <rect x="754" y="58" width="150" height="52" rx="8" fill="#e3f0fc"/>
+    <rect x="754" y="58" width="150" height="52" rx="8" fill="#e3f0fc"></rect>
     <text x="829" y="89" text-anchor="middle" font-size="14" font-weight="700">Cno 课程号</text>
 
     <!-- Orthogonal convergence tree (no crossings, no text on lines) -->
-    <path d="M619 110 L619 150 L724 150" fill="none" stroke="#18805e" stroke-width="2"/>
-    <path d="M829 110 L829 150 L724 150" fill="none" stroke="#18805e" stroke-width="2"/>
-    <circle cx="724" cy="150" r="3.5" fill="#18805e"/>
-    <line x1="724" y1="150" x2="724" y2="210" stroke="#18805e" stroke-width="2.2"/>
-    <polygon points="724,214 719,205 729,205" fill="#18805e"/>
+    <path d="M619 110 L619 150 L724 150" fill="none" stroke="#18805e" stroke-width="2"></path>
+    <path d="M829 110 L829 150 L724 150" fill="none" stroke="#18805e" stroke-width="2"></path>
+    <circle cx="724" cy="150" r="3.5" fill="#18805e"></circle>
+    <line x1="724" y1="150" x2="724" y2="210" stroke="#18805e" stroke-width="2.2"></line>
+    <polygon points="724,214 719,205 729,205" fill="#18805e"></polygon>
 
     <!-- Label placed in clear right margin of vertical arrow (x 736..940, y 175) -->
     <text x="736" y="178" font-size="11.5" fill="#146e50" font-weight="700">组合键共同决定</text>
 
-    <rect x="649" y="218" width="150" height="52" rx="8" fill="#e2f4ec"/>
+    <rect x="649" y="218" width="150" height="52" rx="8" fill="#e2f4ec"></rect>
     <text x="724" y="249" text-anchor="middle" font-size="14" font-weight="700">Grade 成绩</text>
 
     <text x="520" y="352" font-size="12" fill="#146e50" font-weight="600">完全依赖：去掉 Cno 只剩 Sno 推不出成绩</text>
@@ -1196,23 +2280,23 @@ END;</code></pre>
 <figure class="review-figure" aria-labelledby="db-auto-fig-2"><figcaption id="db-auto-fig-2">图 6-2　范式包含阶梯与逐级消除的问题</figcaption>
   <svg viewBox="0 0 980 168" role="img" aria-label="范式阶梯 4NF 包含于 BCNF 包含于 3NF 包含于 2NF 包含于 1NF" style="max-width:100%;height:auto;">
     <g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="currentColor">
-      <rect x="8" y="34" width="180" height="68" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+      <rect x="8" y="34" width="180" height="68" rx="8" fill="#f1f5f9" stroke="#64748b"></rect>
       <text x="98" y="62" text-anchor="middle" font-size="19" font-weight="800">1NF</text>
       <text x="98" y="86" text-anchor="middle" font-size="11.5">每格是不可分的原子值</text>
 
-      <rect x="206" y="34" width="180" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+      <rect x="206" y="34" width="180" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7"></rect>
       <text x="296" y="62" text-anchor="middle" font-size="19" font-weight="800">2NF</text>
       <text x="296" y="86" text-anchor="middle" font-size="11.5">消非主属性的部分依赖</text>
 
-      <rect x="404" y="34" width="180" height="68" rx="8" fill="#ecfdf5" stroke="#059669"/>
+      <rect x="404" y="34" width="180" height="68" rx="8" fill="#ecfdf5" stroke="#059669"></rect>
       <text x="494" y="62" text-anchor="middle" font-size="19" font-weight="800">3NF</text>
       <text x="494" y="86" text-anchor="middle" font-size="11.5">消非主属性的传递依赖</text>
 
-      <rect x="602" y="34" width="180" height="68" rx="8" fill="#fef3c7" stroke="#d97706"/>
+      <rect x="602" y="34" width="180" height="68" rx="8" fill="#fef3c7" stroke="#d97706"></rect>
       <text x="692" y="62" text-anchor="middle" font-size="19" font-weight="800">BCNF</text>
       <text x="692" y="86" text-anchor="middle" font-size="11.5">每个决定因素都含码</text>
 
-      <rect x="800" y="34" width="172" height="68" rx="8" fill="#fce7f3" stroke="#db2777"/>
+      <rect x="800" y="34" width="172" height="68" rx="8" fill="#fce7f3" stroke="#db2777"></rect>
       <text x="886" y="62" text-anchor="middle" font-size="19" font-weight="800">4NF</text>
       <text x="886" y="86" text-anchor="middle" font-size="11.5">消非平凡多值依赖</text>
 
@@ -1305,6 +2389,165 @@ END;</code></pre>
       <tr><td><strong>第 3 步：去左部多余属性</strong></td><td>对左部多属性的 <code>XY→A</code>，尝试把左部换成 <code>X</code>，在当前集合下算 X 的闭包</td><td>若闭包含 A，说明 Y 多余，用 <code>X→A</code> 替换原依赖</td></tr>
     </tbody>
   </table>
+</div>
+
+
+
+<!-- PPT_SUPPLEMENT:ch6 -->
+<section class="ppt-supplement" data-ppt-source="第六章课件 P7–P8">
+  <h3 id="ppt-c6-formal-schema">关系模式的五元组形式化定义 R(U, D, DOM, F) 与关系实例 r</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第 6 章课件 P7–8</span></p>
+  <p>填空和名词解释偶尔会直接考关系模式的“五要素”，以及简化记号里各个符号分别代表什么：</p>
+  <ul class="db-points">
+    <li><strong>五元组 <code>R(U, D, DOM, F)</code></strong>：<code>R</code> 是关系名；<code>U</code> 是一组属性（属性集）；<code>D</code> 是属性组 U 中属性所来自的域；<code>DOM</code> 是属性到域的映象（即每个属性对应哪个取值域）；<code>F</code> 是属性组 U 上的一组数据依赖（函数依赖集）。</li>
+    <li><strong>简化表示 <code>R&lt;U, F&gt;</code></strong>：由于 D 和 DOM 只关系到属性的具体取值类型，对模式分解和范式判断不产生影响，所以通常省略为 <code>R&lt;U, F&gt;</code>。</li>
+    <li><strong>“模式”与“关系（实例）”的区别</strong>：<code>R&lt;U, F&gt;</code> 是模式（型）；当且仅当 U 上的一个关系 <code>r</code> <u class="review-rule">满足函数依赖集 F 中的所有约束</u>时，<code>r</code> 才称为关系模式 <code>R&lt;U, F&gt;</code> 的一个<strong>关系（实例）</strong>。</li>
+  </ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第六章课件 P51–P54, P73–P74">
+  <h3 id="ppt-c6-bcnf-shortcuts">3NF / BCNF 两条快判结论与规范化逐级消除流程（图 6.11）</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第 6 章课件 P51、P54、P73–74</span></p>
+  <ul class="db-points">
+    <li><strong>单候选码捷径（课件 P51，教材 6.2.6 定理）</strong>：如果关系模式 <code>R ∈ 3NF</code>，并且 R <u class="review-rule">只有一个候选码</u>，则 R 必属于 <strong>BCNF</strong>（教材以最小函数依赖集证明该定理）。<br><u class="review-rule">考场秒懂直觉</u>：3NF 之所以可能不是 BCNF，是因为 3NF 给“右边是主属性”开了后门；而这需要主属性“借壳”——属于另一个不同的候选码（典型反例 STJ 有两个相交候选码 (S,T) 与 (S,J)，T→J 右部 J 借的是另一候选码 (S,J) 里的主属性身份）。当 R 只有一个候选码 K 时，所有主属性都只在 K 里，后门失效，故 R 必然是 BCNF。答题遇到该条件可直接写出结论，无需现场反证。</li>
+    <li><strong>全主属性 / 全码特例</strong>：主属性为全部属性的关系自动满足 3NF；若连非平凡函数依赖都不存在（全码且无内部决定关系），则自动属于 <strong>BCNF</strong>（不一定属于 4NF，因为可能有非平凡多值依赖）。课件 BCNF 关系的三条性质：① 所有非主属性完全依赖于每个候选码；② 所有主属性完全依赖于每个不包含它的候选码；③ 没有任何属性完全依赖于非码的任何一组属性。</li>
+  </ul>
+  <div class="review-table-scroll" role="region" aria-label="规范化逐级消除流程">
+    <table class="review-figure-table">
+      <thead><tr><th>从哪一级升到哪一级</th><th>消除什么不合适的依赖（教材图 6.11 标准表述）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1NF → 2NF</strong></td><td>消除<strong>非主属性对码的部分函数依赖</strong></td></tr>
+        <tr><td><strong>2NF → 3NF</strong></td><td>消除<strong>非主属性对码的传递函数依赖</strong></td></tr>
+        <tr><td><strong>3NF → BCNF</strong></td><td>消除<strong>主属性对码的部分和传递函数依赖</strong>（等价于消除决定属性集非候选码的非平凡函数依赖）</td></tr>
+        <tr><td><strong>BCNF → 4NF</strong></td><td>消除<strong>非平凡且非函数依赖的多值依赖</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>辩证观点（课件 P74 简答可用）</strong>：规范化的基本思想是逐步消除数据依赖中不合适的部分，使模式达到某种程度的“分离”，即<u class="review-rule">概念单一化</u>。但规范化理论只是工具与指南，<u class="review-rule">并不是规范化程度越高模式就越好</u>——过度分解会增加连接查询开销，必须结合应用环境和现实世界的具体情况合理选择模式。</p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第六章课件 P59–P66">
+  <h3 id="ppt-c6-mvd-theory">多值依赖 MVD 的严格定义、6 条性质与函数依赖的 2 点区别</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第 6 章课件 P59–66</span></p>
+  <p>网页上文讲了多值依赖的直觉（仓库-保管员-商品配对），课件还系统讲了多值依赖的形式化定义与数学性质，这部分是选择题和判断题的理论来源：</p>
+  <p><strong>定义 6.9（严格定义）</strong>：设 <code>R(U)</code> 是属性集 U 上的关系模式，X、Y、Z 是 U 的子集，且 <strong><code>Z = U − X − Y</code></strong>。多值依赖 <code>X ↠ Y</code> 成立，当且仅当对 R 的任一关系 r，r 在 <code>(X, Z)</code> 上的每个值对应<strong>一组 Y 的值</strong>，并且这组 Y 的值<strong>仅仅决定于 X 值而与 Z 值无关</strong>。</p>
+  <p><strong>用 Teaching(C, T, B) 把定义拆开看</strong>（C 课程、T 教师、B 参考书）：取 X = C，Y = T，则剩余属性 Z = B。比如课程“物理”这门课，无论参考书 B 取“光学原理”还是“普通物理”，它所对应的教师集合都是同一组 <code>{李勇, 王军}</code>——教师组合不受选哪本参考书影响，这就是 <code>C ↠ T</code>。</p>
+  <ul class="db-points">
+    <li><strong>平凡多值依赖与非平凡多值依赖（课件 P61）</strong>：若 <code>X ↠ Y</code> 而剩余属性 <code>Z = U − X − Y = ∅</code>（即 X 和 Y 的并集已经占满整个 U，不再有第三方属性），则称 X↠Y 为<strong>平凡的多值依赖</strong>；只要 <code>Z ≠ ∅</code> 就是非平凡多值依赖。<br><u class="review-rule">秒懂考点：为什么 Teach(C,T,B) 拆成 CT(C,T) 和 CB(C,B) 两张两列小表后就变成了 4NF？</u>因为在两属性关系里，C 和 T 的并集已经等于全部属性 {C,T}，Z 变成空集，原来的非平凡多值依赖自动退化为<u class="review-rule">平凡多值依赖</u>，而 4NF 只禁止非平凡多值依赖！</li>
+  </ul>
+  <div class="review-table-scroll" role="region" aria-label="多值依赖的性质">
+    <table class="review-figure-table">
+      <thead><tr><th>性质</th><th>规则</th><th>与函数依赖类比 / 说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>（1）对称性</strong></td><td>若 <code>X ↠ Y</code>，则 <code>X ↠ Z</code>，其中 <code>Z = U − X − Y</code></td><td>MVD 特有！函数依赖没有对称性（X→Y 推不出 X→U−X−Y）</td></tr>
+        <tr><td><strong>（2）传递性</strong></td><td>若 <code>X ↠ Y</code>，<code>Y ↠ Z</code>，则 <code>X ↠ Z − Y</code></td><td>注意右部要<strong>减去 Y</strong>，不是直接写 X↠Z</td></tr>
+        <tr><td><strong>（3）FD 是 MVD 特例</strong></td><td>若 <code>X → Y</code>，则 <code>X ↠ Y</code></td><td>函数依赖是多值依赖的特殊情况（逆命题不成立）</td></tr>
+        <tr><td><strong>（4）合并律</strong></td><td>若 <code>X ↠ Y</code>、<code>X ↠ Z</code>，则 <code>X ↠ YZ</code></td><td>与 FD 合并律类似</td></tr>
+        <tr><td><strong>（5）交律</strong></td><td>若 <code>X ↠ Y</code>、<code>X ↠ Z</code>，则 <code>X ↠ Y ∩ Z</code></td><td>MVD 特有性质之一</td></tr>
+        <tr><td><strong>（6）差律</strong></td><td>若 <code>X ↠ Y</code>、<code>X ↠ Z</code>，则 <code>X ↠ Y − Z</code> 且 <code>X ↠ Z − Y</code></td><td>对称差方向都成立</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="review-table-scroll" role="region" aria-label="多值依赖与函数依赖的区别">
+    <table class="review-figure-table">
+      <thead><tr><th>对比点</th><th>多值依赖 X ↠ Y</th><th>函数依赖 X → Y</th></tr></thead>
+      <tbody>
+        <tr><td><strong>有效性是否受属性集范围影响</strong></td><td><strong>与属性集范围有关</strong>：在 U 上成立则在 W（X∪Y ⊆ W ⊆ U）上成立；但在 W 上成立<u class="review-rule">不一定</u>能在 U 上成立（因为剩余属性 Z 变了）</td><td><strong>与属性集范围无关</strong>：只取决于 X、Y 自身属性值；在 W（W ⊆ U）上成立，在更大集合 U 上也一定成立</td></tr>
+        <tr><td><strong>右部子集性质</strong></td><td><u class="review-rule">不能</u>由 X↠Y 断言对任意 Y′ ⊂ Y 都有 X↠Y′</td><td><u class="review-rule">可以</u>由 X→Y 推出对任意 Y′ ⊆ Y 都有 X→Y′（分解律）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<article class="db-entry">
+  <h3>课件例 · SJP 名次关系：为什么既属于 3NF 又属于 BCNF</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span><strong>出处</strong> 第 6 章课件 P53</span></p>
+  <p>关系模式 <code>SJP(S, J, P)</code> 中，S 表示学生，J 表示课程，P 表示名次。已知每一名学生选修每门课程的成绩都有一定的名次，且每门课程中每一个名次只有一位学生（没有并列名次）。判断 SJP 属于哪一级范式并给出理由。</p>
+  <div class="db-answer">
+    <ol>
+      <li><strong>写出函数依赖与候选码</strong>：由“每生每课一个名次”得 <code>(S, J) → P</code>；由“每门课每一名次只有一位学生”得 <code>(J, P) → S</code>。因此候选码有两个：<strong>(S, J)</strong> 和 <strong>(J, P)</strong>，每个候选码都由两个属性组成。</li>
+      <li><strong>查 2NF 与 3NF</strong>：主属性并集为 {S, J, P}，<strong>三个属性全部是主属性</strong>，不存在非主属性，因此既满足 2NF，也满足 <strong>3NF</strong>（不会因为缺“非主属性”而违反 3NF）。</li>
+      <li><strong>查 BCNF</strong>：除上述依赖外没有其他决定因素（S 单独不能定 J 或 P，J 单独不能定 S 或 P）。每条非平凡函数依赖（(S,J)→P、(J,P)→S）的左部 (S,J)、(J,P) <strong>都是候选码</strong>，故 <strong>SJP ∈ BCNF</strong>（自然也满足 3NF、2NF、1NF）。</li>
+    </ol>
+    <p><strong>与 STJ 对照记忆</strong>：STJ 多了一条“每教师只教一门课 <code>T→J</code>”，T 不是码才掉到“3NF 非 BCNF”；SJP 的名次和学号互相绑定，两个箭头左边都是候选码，所以能直接升到 BCNF。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>课件例 · 习题 1（课件 P77 补充题）：5 组函数依赖求候选码与最高范式</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span><strong>出处</strong> 第 6 章课件 P77（答案已用闭包脚本逐组验算）</span></p>
+  <p>考虑关系模式 <code>R(A, B, C, D)</code>，分别写出满足下列函数依赖时 R 的候选码，并给出 R 最高属于哪种范式（1NF、2NF、3NF 或 BCNF）：<br>
+  ① <code>B → D, AB → C</code>；② <code>A → B, A → C, D → A</code>；③ <code>BCD → A, A → C</code>；④ <code>B → C, B → D, CD → A</code>；⑤ <code>ABD → C</code>。</p>
+  <div class="db-answer">
+    <p><strong>① B→D, AB→C</strong>：候选码为 <strong>AB</strong>（AB⁺=ABCD；A⁺={A}、B⁺={B,D} 均 ≠ U）。非主属性 C、D 中，D 被 B（码的真子集）单独决定，存在<strong>部分依赖</strong> ⇒ 最高 <strong>1NF</strong>。</p>
+    <p><strong>② A→B, A→C, D→A</strong>：候选码为 <strong>D</strong>（D→A→BC 得全属性 U，D 单属性即极小）。码是单属性，故无非主属性部分依赖，满足 2NF；但非主属性 B、C 通过非超码 A 传递依赖于 D（D→A, A→B/C）⇒ 最高 <strong>2NF</strong>。</p>
+    <p><strong>③ BCD→A, A→C</strong>：候选码有两个，为 <strong>ABD</strong> 和 <strong>BCD</strong>。验证：ABD⁺ 由 A→C 得 C 凑成 ABCD（去掉 A 剩 BD⁺=BD，去 B 或 D 也无法推出对方）；BCD⁺ 由 BCD→A 得 A 凑成 ABCD（去 B、C、D 任一个都不能再推出它）⇒ 两码均极小。主属性并集为 {A,B,C,D}，<strong>没有非主属性</strong> ⇒ 满足 3NF；但依赖 <code>A→C</code> 的左部 A 不是超码（A⁺={A,C}）⇒ <strong>不属于 BCNF</strong>，最高 <strong>3NF</strong>。</p>
+    <p><strong>④ B→C, B→D, CD→A</strong>：候选码为 <strong>B</strong>（B→C、B→D 得 BCD，再由 CD→A 得 A，B⁺=ABCD）。单属性码自动满足 2NF；但 <code>CD → A</code> 左部 CD 不是超码且 A 为非主属性（由 B→CD→A 构成对 B 的传递依赖）⇒ 最高 <strong>2NF</strong>。</p>
+    <p><strong>⑤ ABD→C</strong>：唯一候选码为 <strong>ABD</strong>（C 在右部，其余属性闭包都推不出 C，ABD 极小）。非主属性只有 C，且完全依赖于超码 ABD；所有非平凡依赖的左部都是超码 ⇒ 最高 <strong>BCNF</strong>。</p>
+  </div>
+</article>
+
+<article class="db-entry">
+  <h3>课件例 · 习题 2（课件 P78 补充题）：在指定属性子集上的投影依赖集、最小覆盖与范式</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span><strong>出处</strong> 第 6 章课件 P78（全部子集闭包已脚本验证）</span></p>
+  <p>考虑属性集 <code>U = ABCDEF</code> 和函数依赖集 <code>F = { AB→C, B→D, BC→E, AC→D, E→F, CD→A }</code>。对下面每个属性集，回答两个问题：① 写出在该属性集上的投影函数依赖集，说明是否是最小覆盖；② 指出该子模式属于哪种范式（1NF、2NF、3NF 或 BCNF）。<br>
+  ① <code>ABC</code>　② <code>ABCD</code>　③ <code>BCDE</code>　④ <code>CDEF</code>　⑤ <code>CDF</code></p>
+  <div class="db-answer">
+    <p><strong>先回顾投影与最小覆盖算法</strong>：属性集 V 上的投影依赖集 F|V，是 F⁺ 中所有“左右两边属性都落在 V 内”的非平凡依赖。手写技巧：对 V 的每个子集 X 算原 F 下的闭包 X_F⁺，把落在 V 内但不在 X 里的属性收进来得到 V 上的依赖，再删去能被其余依赖推出来的多余项和左部冗余属性，即为最小覆盖（投影所得原始全集一般不是最小覆盖，须化简后说明）。</p>
+
+    <p><strong>① V = ABC</strong>：在原 F 下，A 不单独推 C，但 <code>AC→D, CD→A</code>？C⁺={C}，A⁺={A,B,C,D,E,F}? 计算单属性闭包：A⁺={A}（F 中无 A 开头依赖，仅 AB→C、AC→D 为双属性左部），B⁺={B,D}，C⁺={C}，AB⁺：AB→C 得 C，B→D 得 D，AC→D 得 D，BC→E 得 E，E→F 得 F ⇒ AB⁺=ABCDEF；BC⁺：BC→E 得 E，B→D 得 D，E→F 得 F，CD→A 得 A（C、D 已齐），AB→C 已有 ⇒ BC⁺=ABCDEF。</p>
+    <ul>
+      <li>落在 {A,B,C} 内的非平凡依赖为 <code>AB→C</code>、<code>BC→A</code>。这两条彼此不能互推，右部单属性、左部都极小 ⇒ <strong>{AB→C, BC→A} 是最小覆盖</strong>。</li>
+      <li>候选码为 <strong>AB、BC</strong>，主属性并集 {A,B,C} = 全属性 ⇒ <strong>BCNF</strong>。</li>
+    </ul>
+
+    <p><strong>② V = ABCD</strong>：在原 F 下各子集闭包与 V 的交集整理出最小覆盖（左部去冗余后）：<code>F|_{ABCD} 最小覆盖 = { B→D, AB→C, AC→D, CD→A }</code>。验证无多余依赖：去掉 CD→A 后 CD⁺ 只剩 {C,D}（无 B 得不出 D，也就无 A）；去掉 AC→D 后 AC⁺={A,C} 得不出 D；去掉 B→D 得不出 D；去掉 AB→C 后 AB⁺={A,B,D} 得不出 C。左部 AB 与 AC 去 A 后单 C、B 推不出 C/D，故该集合<strong>是最小覆盖</strong>。</p>
+    <ul>
+      <li>候选码为 <strong>AB、BC</strong>（AB⁺=ABCD，BC 经 B→D 和 CD→A 也得 ABCD，均极小），主属性 {A,B,C}，非主属性 <strong>D</strong>。</li>
+      <li><code>B → D</code> 中左部 B 是候选码（AB、BC）的真子集，右部 D 是非主属性 ⇒ 存在<strong>非主属性对码的部分函数依赖</strong> ⇒ 仅属于 <strong>1NF</strong>。</li>
+    </ul>
+
+    <p><strong>③ V = BCDE</strong>：在 {B,C,D,E} 上投影的最小覆盖为 <code>{ B→D, BC→E }</code>（B→D 来自原 F，BC→E 来自原 F；B→D 不可被 BC→E 替代，BC→E 也不能由 B→D 推出，两者互不多余，均为最小覆盖）。</p>
+    <ul>
+      <li>候选码只有 <strong>BC</strong>（BC⁺=BCDE，B⁺={B,D}、C⁺={C} 都不是全属性），非主属性为 <strong>D、E</strong>。</li>
+      <li>D 被码的真子集 B 推出（<code>B→D</code>），存在部分依赖 ⇒ <strong>不属于 2NF</strong>，仅属于 <strong>1NF</strong>。</li>
+    </ul>
+
+    <p><strong>④ V = CDEF</strong>：在原 F 下，C、D 凑一起能推出 A，但 A 不在 CDEF 中，也不会在 V 内引出其他新属性（A⁺ 若继续走 AB→C 需要 B，而 V 里没有 B）；真正能在 V 内产生作用的只有 <code>E→F</code>。所以最小覆盖就是 <code>{ E→F }</code>（本身就是最小覆盖）。</p>
+    <ul>
+      <li>候选码为 <strong>CDE</strong>（含 C、D 不触发左部，不含 E 就得不到 F，CDE⁺=CDEF；CD⁺={C,D}，CE⁺={C,E,F}，DE⁺={D,E,F} 均不含全集）⇒ 唯一码 CDE。</li>
+      <li>非主属性 F 被 CDE 的真子集 E 推出（部分依赖）⇒ 仅属于 <strong>1NF</strong>。</li>
+    </ul>
+
+    <p><strong>⑤ V = CDF</strong>：遍历 C、D、F 的所有子集在原 F 下的闭包（C⁺={C}、D⁺={D}、F⁺={F}、CD⁺={C,D,A}、CF⁺={C,F}、DF⁺={D,F}、CDF⁺={C,D,F,A}），所有闭包落在 {C,D,F} 内的非平凡新属性为<strong>空集</strong>。因此投影依赖集为 <code>F|_{CDF} = ∅</code>（空集自然是最小覆盖）。</p>
+    <ul>
+      <li>没有任何非平凡函数依赖，唯一候选码就是全部属性组成的<strong>全码 CDF</strong>，所有属性都是主属性且无左部非超码的依赖 ⇒ 属于 <strong>BCNF</strong>。</li>
+    </ul>
+  </div>
+</article>
+
+<div class="quiz-container" data-correct="1" data-explain="多值依赖特有的对称性：在 U 上若 X↠Y 成立，则 X 对剩余属性 Z=U−X−Y 同样成立 X↠Z；函数依赖不具有这种对称性。">
+  <p class="quiz-q">课件自测 · 设关系模式属性集为 U，X、Y ⊆ U，若 X ↠ Y 成立，根据多值依赖的对称性可直接推出（　）</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c6-q1" value="0">Y → X 必然成立</label>
+    <label><input type="radio" name="db-ppt-c6-q1" value="1">X ↠ Z 成立，其中 Z = U − X − Y</label>
+    <label><input type="radio" name="db-ppt-c6-q1" value="2">对任意 Y′ ⊂ Y 都有 X ↠ Y′ 成立</label>
+    <label><input type="radio" name="db-ppt-c6-q1" value="3">X → Y 必然成立</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="2" data-explain="3NF 且只有一个候选码 K 时，主属性全部只属于 K，不存在多个候选码之间的主属性交叉，因此非超码属性不可能推出主属性，故必属于 BCNF。STJ 反例恰好有两个候选码 (S,T) 与 (S,J)，主属性 J 在另一候选码中，才造成 3NF 而非 BCNF。">
+  <p class="quiz-q">课件自测 · 已知关系模式 R ∈ 3NF，在下列哪个附加条件下可以直接判定 R 一定属于 BCNF（　）</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c6-q2" value="0">R 有两个互不相同的候选码</label>
+    <label><input type="radio" name="db-ppt-c6-q2" value="1">R 的每个非主属性都直接依赖于码</label>
+    <label><input type="radio" name="db-ppt-c6-q2" value="2">R 只有一个候选码</label>
+    <label><input type="radio" name="db-ppt-c6-q2" value="3">R 是 2NF 关系模式</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
 </div>
 
 <!-- REPLAY_TOPICS:theory -->
@@ -1693,10 +2936,10 @@ END;</code></pre>
 <div class="quiz-container" data-correct="1" data-explain="结构冲突包含三类：① 同一对象在不同应用中抽象不同（实体 vs 属性）；② 同一实体在不同子系统的 E-R 图中属性个数和排列次序不同；③ 实体间联系在不同 E-R 图中类型不同。属性取值单位冲突属于属性冲突，「项目 / 课题 / 工程」属于命名冲突。">
   <p class="quiz-q">15　「同一实体在不同子系统的 E-R 图中属性个数和排列次序不完全相同」属于哪类冲突？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q15" value="0" />属性冲突</label>
-    <label><input type="radio" name="db-q15" value="1" />结构冲突</label>
-    <label><input type="radio" name="db-q15" value="2" />命名冲突</label>
-    <label><input type="radio" name="db-q15" value="3" />冗余冲突</label>
+    <label><input type="radio" name="db-q15" value="0">属性冲突</label>
+    <label><input type="radio" name="db-q15" value="1">结构冲突</label>
+    <label><input type="radio" name="db-q15" value="2">命名冲突</label>
+    <label><input type="radio" name="db-q15" value="3">冗余冲突</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -1705,14 +2948,131 @@ END;</code></pre>
 <div class="quiz-container" data-correct="3" data-explain="多对多（m:n）联系必须单独转换为一个关系模式，其属性为各实体码 + 联系属性，各实体码组成关系的码或码的一部分。1:1 可并入任意一端，1:n 可并入 n 端。">
   <p class="quiz-q">16　把 E-R 图转换为关系模型时，<strong>必须单独建表</strong>的是哪类联系？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q16" value="0" />1 : 1 联系</label>
-    <label><input type="radio" name="db-q16" value="1" />1 : n 联系</label>
-    <label><input type="radio" name="db-q16" value="2" />实体型自身的属性</label>
-    <label><input type="radio" name="db-q16" value="3" />m : n 联系</label>
+    <label><input type="radio" name="db-q16" value="0">1 : 1 联系</label>
+    <label><input type="radio" name="db-q16" value="1">1 : n 联系</label>
+    <label><input type="radio" name="db-q16" value="2">实体型自身的属性</label>
+    <label><input type="radio" name="db-q16" value="3">m : n 联系</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+
+
+<!-- PPT_SUPPLEMENT:ch7 -->
+<section class="ppt-supplement" data-ppt-source="第七章课件 P5–P6, P18–P47">
+<h3 id="ppt-c7-foundation-data">数据库建设规律与“结构 + 行为”结合</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第七章课件 P5–P6</span></p>
+<ul>
+  <li><strong>数据库建设基本规律</strong>：<u class="review-rule">三分技术，七分管理，十二分基础数据</u>（课件 P5）。数据收集、整理、组织与不断完善的工作量远大于单纯编码。</li>
+  <li><strong>结构（数据）与行为（处理）相结合</strong>：结构（数据）设计是设计数据库框架或结构；行为（处理）设计是设计应用程序与事务处理。两者在各阶段同时进行、相互参照、相互补充。</li>
+  <li><strong>常见设计方法</strong>：新奥尔良方法、基于 E-R 模型的设计方法、3NF 设计方法、面向对象设计方法、UML 方法。</li>
+  <li><strong>设计队伍分工</strong>：数据库分析设计人员（核心）、用户（主要参与需求分析与运行维护，积极参与能加速并提高质量）、程序员（实施阶段编制程序）、操作员（实施阶段准备软硬件环境）。</li>
+</ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第七章课件 P20–P47">
+<h3 id="ppt-c7-requirement-dd">需求分析难点、调查方法与数据字典五要素</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第七章课件 P20–P47</span></p>
+<p><strong>需求分析三项用户要求</strong>：① 信息要求（保存与处理哪些数据）；② 处理要求（完成什么功能、频度与响应时间）；③ 安全与完整性要求。设计时必须<strong>充分考虑今后扩充和改变</strong>。</p>
+<ul>
+  <li><strong>需求分析难点</strong>：用户缺少计算机知识（不清楚计算机能做什么，需求常变）；设计人员缺少用户专业知识（易误解用户真实需求）；新技术出现使用户需求变化。</li>
+  <li><strong>常用调查方法</strong>：跟班作业、开调查会、请专人介绍、询问、设计调查表、查阅原系统资料。核心原则是确定<strong>新系统边界</strong>（哪些由计算机完成，哪些由人工完成）。</li>
+  <li><strong>SA 方法（结构化分析）</strong>：自顶向下、逐层分解处理功能与数据，形成多层<strong>数据流图 DFD</strong>；处理逻辑用<strong>判定表或判定树</strong>描述；数据用<strong>数据字典</strong>描述。</li>
+</ul>
+<table>
+  <thead><tr><th>数据字典成分</th><th>描述内容（考试填空 / 简答）</th><th>课件实例</th></tr></thead>
+  <tbody>
+    <tr><td><strong>数据项</strong>（不可再分）</td><td>名称、含义、别名、类型、长度、取值范围、取值含义、与其他数据项的逻辑关系</td><td>“学号”：字符型，长 8，前两位代表年级</td></tr>
+    <tr><td><strong>数据结构</strong></td><td>名称、含义说明、组成（由数据项/子结构组成）</td><td>“学生” = {学号, 姓名, 性别, 年龄, 所在系, 年级}</td></tr>
+    <tr><td><strong>数据流</strong>（传输路径）</td><td>名称、说明、来源（来自哪个处理）、去向（到哪个处理）、组成、平均流量、高峰期流量</td><td>“体检结果”：来源“体检”，去向“批准”</td></tr>
+    <tr><td><strong>数据存储</strong>（停留保存处）</td><td>名称、说明、编号、流入/流出数据流、组成、数据量、存取方式（批/联机、检索/更新、顺序/随机）</td><td>“学生登记表”：每年 3000 张，随机存取</td></tr>
+    <tr><td><strong>处理过程</strong></td><td>名称、说明、输入数据流、输出数据流、简要处理说明（功能、频度、响应时间）</td><td>“分配宿舍”：同性别、人均 ≥ 3 m²、15 分钟内完成</td></tr>
+  </tbody>
+</table>
+<p><u class="review-rule">数据字典是元数据（对数据的描述），是设计数据库的依据；处理要求是物理结构设计与性能评价的输入标准。</u></p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第七章课件 P52–P62">
+<h3 id="ppt-c7-abstraction-attr">三种数据抽象与“实体 vs 属性”两条判定准则</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第七章课件 P52–P62</span></p>
+<table>
+  <thead><tr><th>数据抽象</th><th>抽象语义</th><th>在 E-R 模型中的体现</th></tr></thead>
+  <tbody>
+    <tr><td><strong>分类</strong> Classification</td><td>is member of（对象值与型之间）</td><td>实体型就是分类抽象（如“学生”型包含张三、李四）</td></tr>
+    <tr><td><strong>聚集</strong> Aggregation</td><td>is part of（类型与组成成分之间）</td><td>定义某类型的组成成分（如“班级”由学生组成）</td></tr>
+    <tr><td><strong>概括</strong> Generalization</td><td>is subset of（子集与超集之间）</td><td>扩充 E-R 模型中的超类与子类（原 E-R 不含概括）</td></tr>
+  </tbody>
+</table>
+<p><strong>分 E-R 图层次选择</strong>：通常选<strong>中层数据流图</strong>设计分 E-R 图（高层太概略、低层过细）。</p>
+<p><strong>实体与属性的两条准则</strong>：① 属性必须是<strong>不可分割的数据项</strong>；② 属性<strong>不可与其他实体有联系</strong>。能作属性的尽量作属性，但若满足不了两条准则就必须升级为实体：</p>
+<ul>
+  <li><strong>“系别”不能简单当学生属性</strong>：若系还有系名、系地址、系主任等属性（违背准则 1，系别可再分），“系”应作独立实体。</li>
+  <li><strong>“病房”在医生管理病人时不能当病人属性</strong>：一位医生负责几个病房，“病房号”还要与“医生”实体发生联系（违背准则 2），病房必须作实体；若只看住院病人床位，病房号仅作简单值时可作属性。</li>
+  <li><strong>“课程”在某视图当实体、另一视图当属性</strong>：合并冲突时，必须回到上述两条准则判断该对象在该应用中应作实体还是属性。</li>
+</ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第七章课件 P72–P80">
+<h3 id="ppt-c7-eliminate-redundancy">消除 E-R 图冗余：分析方法与函数依赖最小覆盖差集法</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第七章课件 P72–P80</span></p>
+<p><strong>冗余的两种形式</strong>：冗余数据（可由基本数据导出，如成绩单上的“总绩分”可由各门课绩分算出）、冗余联系（可由其他联系导出）。</p>
+<ul>
+  <li><strong>冗余不是绝对不能保留</strong>：为提高查询效率可有意保留少量冗余，但应在数据字典中写明关联规则作为<strong>完整性约束</strong>，更好的做法是把冗余数据定义在<strong>视图</strong>中，需要时计算生成。</li>
+  <li><strong>方法一：分析方法</strong>：依据数据字典和数据流图中数据项的逻辑关系直接判断可导出的数据或联系。</li>
+  <li><strong>方法二：规范化理论（函数依赖形式化消冗余）</strong>：① 用实体码之间的函数依赖写出各联系依赖集 $F_L$（如 1:n 班级—学生写 $	ext{学号} 
+ightarrow 	ext{班级号}$；m:n 选课写 $(	ext{学号}, 	ext{课程号}) 
+ightarrow 	ext{成绩}$）；② 求 $F_L$ 的<strong>最小覆盖 $G_L$</strong>；③ 算差集 $D = F_L - G_L$，逐一考察 $D$ 中的依赖是否属于冗余联系并去掉。</li>
+</ul>
+<p><u class="review-rule">两个易错点：① 冗余联系一定在 D 中，但 D 中的联系不一定是冗余的；② 实体间存在多种联系时必须形式化区分（如“负责人.职工号 → 部门号”与“部门号 → 负责人.职工号”含义不同）。</u></p>
+<p><strong>整体 E-R 图验证三条件</strong>：内部一致无矛盾；准确反映原各分视图结构（实体、属性、联系）；满足需求分析阶段确定的全部需求。</p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第七章课件 P87–P100">
+<h3 id="ppt-c7-self-join-efficiency">E-R 转换进阶：自联系、1:1 合并效率与同码模式合并</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第七章课件 P89–P100</span></p>
+<ul>
+  <li><strong>1:n 合并优先</strong>：1:n 联系独立建表时<strong>码为 n 端实体的码</strong>；并入 n 端可减少关系个数（一般更倾向合并），合并后 n 端码不变。</li>
+  <li><strong>1:1 合并到关联最紧密的一端</strong>：理论上可独立成表（双方码都是候选码）或并入任一端；实际应选择<strong>经常需要一起查询</strong>的一端，因为连接操作最费时。例如“班主任管理班级”，若经常查某班级班主任姓名，把“管理”并入班级表只需直接查到教师职工号。</li>
+  <li><strong>自联系（同一实体集内部联系）</strong>：按 1:1、1:n、m:n 三类同样处理。如教师内部的“领导—被领导”1:n 自联系并入教师表，<u class="review-rule">同一属性域在表中多次出现时必须起不同属性名区分</u>：教师（<u>职工号</u>, 姓名, 性别, 职称, <strong>系主任</strong>），其中“系主任”也是职工号，作外码参照本表主码职工号。</li>
+  <li><strong>同码模式合并</strong>：具有相同码的关系模式可合并，方法是把一个模式的全部属性加入另一个并去掉同义属性（同名或异名同义），再调整顺序。</li>
+</ul>
+<article class="db-entry">
+  <h3>课件例 · IT 公司部门—员工—经理 E-R 转关系模型（含主外码与完整性）</h3>
+  <p class="db-meta"><span class="db-tag db-tag--ppt">课件例题</span><span>出处：第七章课件 P104–P106 课堂练习</span></p>
+  <p>某 IT 公司：部门（部门编号、部门名称、办公地点）；员工（员工编号、姓名、级别）。员工只在一个部门工作，每个部门有部门经理。要求：① 画概念模型（文字说明 E-R 结构）；② 转换为关系模型并写明主码与外码。</p>
+  <div class="db-answer">
+    <p><strong>解：</strong></p>
+    <ol>
+      <li><strong>E-R 结构</strong>：两个实体——部门（部门编号、部门名称、办公地点）、员工（员工编号、姓名、级别）；两条联系：部门与员工间“工作”为 1:n（一个部门多名员工，一名员工只属于一个部门）；部门与员工间“担任经理”为 1:1（部门经理从员工中产生）。</li>
+      <li><strong>关系模式</strong>（下划线表示主码）：部门（<u>部门编号</u>, 部门名称, 办公地点, 经理编号）、员工（<u>员工编号</u>, 姓名, 级别, 部门编号）。</li>
+      <li><strong>完整性约束</strong>：员工.部门编号 为外码，参照 部门.部门编号（“工作”1:n 并入 n 端员工表）；部门.经理编号 为外码，参照 员工.员工编号（“担任经理”1:1 并入部门表）。</li>
+    </ol>
+  </div>
+</article>
+<div class="quiz-container" data-correct="1" data-explain="属性必须不可分割且不能与其他实体有联系；病房号还需与医生发生联系时，病房就不能仅作属性。">
+  <p class="quiz-q">课件补充：根据实体与属性划分准则，下列哪种情况“病房”应抽象为独立实体而不是属性？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c7-q1" value="0">只记录病人住在哪间房，病房号是纯字符串</label>
+    <label><input type="radio" name="db-ppt-c7-q1" value="1">病房号还需要与负责查房的医生实体建立联系</label>
+    <label><input type="radio" name="db-ppt-c7-q1" value="2">所有属性都只能是字符型</label>
+    <label><input type="radio" name="db-ppt-c7-q1" value="3">病房只出现在一个局部应用中</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="2" data-explain="规范化方法消冗余时，冗余联系一定在差集 D = FL - GL 中，但 D 中的联系不一定是冗余的，需要逐一根据语义考察。">
+  <p class="quiz-q">课件补充：用函数依赖最小覆盖消除冗余联系，令 $D = F_L - G_L$，下列说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c7-q2" value="0">D 中的联系全都是冗余联系，应直接删除</label>
+    <label><input type="radio" name="db-ppt-c7-q2" value="1">G_L 中的联系全都是冗余联系</label>
+    <label><input type="radio" name="db-ppt-c7-q2" value="2">冗余联系一定在 D 中，但 D 中的联系不一定是冗余的</label>
+    <label><input type="radio" name="db-ppt-c7-q2" value="3">D 为空说明 E-R 图不能合并</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+</section>
 
 <h2 id="programming">第 8 章 · 数据库编程</h2>
 <p>
@@ -2018,10 +3378,10 @@ END;</code></pre>
 <div class="quiz-container" data-correct="1" data-explain="游标四步为声明（DECLARE）→ 打开（OPEN）→ 推进取数（FETCH）→ 关闭（CLOSE）。DECLARE 只是说明性语句不执行 SELECT，OPEN 才真正执行查询并把结果取到缓冲区。">
   <p class="quiz-q">17　使用游标处理多行查询结果的正确顺序是？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q17" value="0" />OPEN → DECLARE → FETCH → CLOSE</label>
-    <label><input type="radio" name="db-q17" value="1" />DECLARE → OPEN → FETCH → CLOSE</label>
-    <label><input type="radio" name="db-q17" value="2" />DECLARE → FETCH → OPEN → CLOSE</label>
-    <label><input type="radio" name="db-q17" value="3" />FETCH → DECLARE → OPEN → CLOSE</label>
+    <label><input type="radio" name="db-q17" value="0">OPEN → DECLARE → FETCH → CLOSE</label>
+    <label><input type="radio" name="db-q17" value="1">DECLARE → OPEN → FETCH → CLOSE</label>
+    <label><input type="radio" name="db-q17" value="2">DECLARE → FETCH → OPEN → CLOSE</label>
+    <label><input type="radio" name="db-q17" value="3">FETCH → DECLARE → OPEN → CLOSE</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -2030,10 +3390,10 @@ END;</code></pre>
 <div class="quiz-container" data-correct="2" data-explain="存储函数与存储过程的关键区别是存储函数必须用 RETURNS 指定返回类型；存储过程不需要返回类型，改用 OUT / INOUT 参数输出结果。">
   <p class="quiz-q">18　存储函数与存储过程在定义上的<strong>关键区别</strong>是？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q18" value="0" />存储函数不能带参数</label>
-    <label><input type="radio" name="db-q18" value="1" />存储函数必须使用 INOUT 参数模式</label>
-    <label><input type="radio" name="db-q18" value="2" />存储函数必须用 RETURNS 指定返回类型</label>
-    <label><input type="radio" name="db-q18" value="3" />存储函数不能用游标</label>
+    <label><input type="radio" name="db-q18" value="0">存储函数不能带参数</label>
+    <label><input type="radio" name="db-q18" value="1">存储函数必须使用 INOUT 参数模式</label>
+    <label><input type="radio" name="db-q18" value="2">存储函数必须用 RETURNS 指定返回类型</label>
+    <label><input type="radio" name="db-q18" value="3">存储函数不能用游标</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
@@ -2042,10 +3402,243 @@ END;</code></pre>
 <div class="quiz-container" data-correct="3" data-explain="java.sql.CallableStatement 是存储过程语句执行类，用于执行存储过程；Statement 执行静态 SQL，PreparedStatement 执行含参动态 SQL（可预编译、防 SQL 注入），ResultSet 处理结果集。">
   <p class="quiz-q">19　JDBC 中用于执行<strong>存储过程</strong>的类是？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="db-q19" value="0" /><code>java.sql.Statement</code></label>
-    <label><input type="radio" name="db-q19" value="1" /><code>java.sql.PreparedStatement</code></label>
-    <label><input type="radio" name="db-q19" value="2" /><code>java.sql.ResultSet</code></label>
-    <label><input type="radio" name="db-q19" value="3" /><code>java.sql.CallableStatement</code></label>
+    <label><input type="radio" name="db-q19" value="0"><code>java.sql.Statement</code></label>
+    <label><input type="radio" name="db-q19" value="1"><code>java.sql.PreparedStatement</code></label>
+    <label><input type="radio" name="db-q19" value="2"><code>java.sql.ResultSet</code></label>
+    <label><input type="radio" name="db-q19" value="3"><code>java.sql.CallableStatement</code></label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+
+
+<!-- PPT_SUPPLEMENT:ch8 -->
+<section class="ppt-supplement" data-ppt-source="第八章课件 P3–P25, P76–P80">
+<h3 id="ppt-c8-esql-comm">嵌入式 SQL（ESQL）：宿主语言、预编译与三种通信机制</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第八章课件 P3–P25（课件 8.1 节，复习课录音未展开但课件单列大节）</span></p>
+<p><strong>两种使用方式</strong>：交互式 SQL 与嵌入式 SQL（ESQL）。嵌入高级语言（C 等）时，高级语言称为<strong>宿主语言</strong>。分工：<strong>SQL 负责操纵数据库（数据查询与管理），高级语言负责数据处理、控制程序流程与 I/O</strong>。ESQL 通常采用<strong>预编译方法</strong>处理。</p>
+<ul>
+  <li><strong>嵌入格式与分类</strong>：所有嵌入 SQL 语句加前缀 <code>EXEC SQL</code>（以分号结束），如删除表写 <code>EXEC SQL DROP TABLE Student;</code>。嵌入 SQL 分<strong>说明性语句</strong>与<strong>可执行语句</strong>（DDL、DCL、DML）。</li>
+  <li><strong>为什么需要通信机制</strong>：SQL 是<strong>描述性、面向集合</strong>的语言；宿主语言是<strong>过程性、面向记录</strong>的语言（一组主变量一次只能存一条记录）。数据库工作单元与源程序工作单元靠三样东西通信：</li>
+</ul>
+<table>
+  <thead><tr><th>通信机制</th><th>作用</th><th>关键规则</th></tr></thead>
+  <tbody>
+    <tr><td><strong>SQL 通信区 SQLCA</strong></td><td>DBMS 向主语言传递 SQL 执行状态（成功、空集、错误、删除行数、警告）</td><td>用 <code>EXEC SQL INCLUDE SQLCA;</code> 定义；核心变量 <strong>SQLCODE</strong>（等于预定义常量 SUCCESS 表示成功；课件约定查询结果为空集时 SQLCODE = 100）</td></tr>
+    <tr><td><strong>主变量 Host Variable</strong></td><td>双向传递数据：输入主变量提供参数（插入值、WHERE 条件）；输出主变量接收查询结果</td><td>在 <code>EXEC SQL BEGIN DECLARE SECTION;</code> 与 <code>EXEC SQL END DECLARE SECTION;</code> 之间说明；SQL 语句中主变量前加<strong>冒号 <code>:</code></strong> 与表名/列名区分；SQL 语句之外直接引用（不加冒号）</td></tr>
+    <tr><td><strong>指示变量 Indicator Variable</strong></td><td>附带在主变量后传递/检测 NULL 或截断</td><td>整型变量，前面同样加冒号且<strong>紧跟主变量之后</strong>；<u class="review-rule">指示变量前加负值向数据库赋 NULL；查询结果为 NULL 时自动把指示变量置为负值，主变量保持原值不变</u></td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第八章课件 P26–P42">
+<h3 id="ppt-c8-esql-nocursor">不用游标的嵌入式 SQL：适用语句、DDL 禁主变量与 SQLCODE=100</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第八章课件 P26–P42</span></p>
+<p><strong>不用游标的五类语句</strong>：① 说明性语句；② 数据定义语句（DDL）；③ 数据控制语句（DCL）；④ <strong>查询结果为单记录</strong>的 SELECT 语句；⑤ <strong>非 CURRENT 形式</strong>（面向集合）的增删改语句。</p>
+<ul>
+  <li><u class="review-rule">数据定义语句（DDL）中不允许使用主变量</u>（课件 P28 明确考点，易出判断题！）。</li>
+  <li><strong>指示变量在 SELECT 中只能出现在 INTO 子句</strong>；在 UPDATE 中可用于 SET 子句，在 INSERT 中可用于 VALUES 子句，<strong>不能用于 WHERE 条件判断 NULL</strong>（判断条件写 <code>IS NULL</code>）。</li>
+  <li><strong>非 CURRENT 语句数据操作规模</strong>：UPDATE、DELETE 是非 CURRENT（面向集合），可一次操作<strong>多条元组</strong>；INSERT 非 CURRENT 语句一次只能输入<strong>一条元组</strong>。</li>
+  <li><strong>单记录 SELECT 的风险</strong>：若查询返回空集，DBMS 置 <code>SQLCODE = 100</code>；若返回多条记录则<strong>程序出错</strong>。因此为保持数据独立性，只有明确只返回一行时才可不用游标。</li>
+</ul>
+<pre data-language="sql"><code>-- 1) 主变量与指示变量说明及插入带 NULL 的成绩
+EXEC SQL BEGIN DECLARE SECTION;
+  char stdno[6], couno[6];
+  int gr, gradeid;
+EXEC SQL END DECLARE SECTION;
+
+gradeid = -1;   -- 指示变量为负 → 插入 NULL 成绩
+EXEC SQL INSERT INTO SC(Sno, Cno, Grade)
+         VALUES(:stdno, :couno, :gr :gradeid);
+
+-- 2) 查询单学生成绩，带指示变量检测 NULL
+EXEC SQL SELECT Sno, Cno, Grade
+         INTO :Hsno, :Hcno, :Hgrade:Gradeid
+         FROM SC
+         WHERE Sno = :givensno AND Cno = :givencno;
+/* 若 Gradeid &lt; 0，说明 Grade 为 NULL（未考试），此时 Hgrade 仍是旧值不可读 */
+
+-- 3) UPDATE 中用指示变量置 NULL（指示变量必须在 SET 中紧跟主变量）
+Sageid = -1;
+EXEC SQL UPDATE Student SET Sage = :Hage :Sageid WHERE Sdept = 'CS';
+/* 等价于 EXEC SQL UPDATE Student SET Sage = NULL WHERE Sdept = 'CS'; */</code></pre>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第八章课件 P43–P69">
+<h3 id="ppt-c8-esql-current">嵌入式 SQL 游标与 CURRENT 形式的 UPDATE / DELETE</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第八章课件 P43–P69</span></p>
+<p><strong>必须使用游标的两类 SQL</strong>：① 查询结果为<strong>多记录</strong>的 SELECT；② <strong>CURRENT 形式</strong>（定位当前记录）的 UPDATE / DELETE。</p>
+<ol>
+  <li><strong>游标四步（加 EXEC SQL 前缀，FETCH 目标为主变量）</strong>：DECLARE（说明性，不执行查询）→ OPEN（执行查询放入缓冲区）→ 循环 FETCH INTO 主变量（配合 SQLCA 中 SQLCODE 非 SUCCESS 时 break 退出）→ CLOSE（释放资源，关闭后可重新 OPEN 关联新查询结果）。</li>
+  <li><strong>先查后改/删（CURRENT）六步思路</strong>：用带游标的 SELECT 逐行查出候选元组 → 用主语言判断该行是否满足用户要求 → 若满足则执行带 <code>WHERE CURRENT OF 游标名</code> 的 UPDATE 或 DELETE（操作的是该游标<strong>最近一次 FETCH 取出</strong>的记录）。</li>
+  <li><strong>声明游标时的并发控制短语</strong>：为 UPDATE 说明游标须加 <code>FOR UPDATE OF &lt;列名&gt;</code>；为 DELETE 说明游标须加 <code>FOR UPDATE</code>（提示 DBMS 加锁并发控制）。</li>
+</ol>
+<p><u class="review-rule">禁用 CURRENT UPDATE / DELETE 的三种游标查询：① SELECT 带 UNION；② 带 ORDER BY；③ SELECT 相当于定义了一个不可更新的视图。</u></p>
+<pre data-language="sql"><code>/* 课件例 3：对指定系学生按需修改年龄（WHERE CURRENT OF SX） */
+EXEC SQL INCLUDE SQLCA;
+EXEC SQL BEGIN DECLARE SECTION;
+  char depname[15], HSno[6], HSname[20], Hsex[2];
+  int HSage, NEWAge;
+EXEC SQL END DECLARE SECTION;
+
+EXEC SQL DECLARE SX CURSOR FOR
+    SELECT Sno, Sname, Ssex, Sage FROM Student
+    WHERE SDept = :depname
+    FOR UPDATE OF Sage;          /* 指明可修改列，供并发控制 */
+EXEC SQL OPEN SX;
+
+while (1) {
+    EXEC SQL FETCH SX INTO :HSno, :HSname, :Hsex, :HSage;
+    if (sqlca.sqlcode != SUCCESS) break;  /* 所有行处理完或出错即退出 */
+    /* 若用户确认修改该学生： */
+    EXEC SQL UPDATE Student
+             SET Sage = :NEWAge
+             WHERE CURRENT OF SX;        /* 只改刚取出的这一行 */
+}
+EXEC SQL CLOSE SX;</code></pre>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第八章课件 P70–P75">
+<h3 id="ppt-c8-dynamic-sql">静态嵌入式 SQL vs 动态嵌入式 SQL</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第八章课件 P70–P75</span></p>
+<ul>
+  <li><strong>静态嵌入式 SQL</strong>：SQL 语句结构在预编译时固定（主变量个数与类型确定），<strong>主变量的值</strong>可在运行时输入改变（如用户输入不同系名 deptname 查询）。局限：查询条件结构、SELECT 列、表名都固定。例如任课教师查成绩、班主任查某生选课、学生查单课成绩三种角色需求不同，静态 SQL 需分别写多条固定语句。</li>
+  <li><strong>动态嵌入式 SQL</strong>：允许在<strong>程序运行过程中临时“组装”SQL 语句</strong>。可变形式分三种：① 语句可变（整条 SQL 文本不同）；② 条件可变（仅 WHERE / HAVING 条件不同）；③ 数据库对象与查询条件均可变（SELECT 列名、FROM 表名/视图名都可变）。</li>
+  <li><strong>四个常用动态 SQL 语句</strong>：<code>EXECUTE IMMEDIATE</code>（立即执行）、<code>PREPARE</code>（准备/预编译）、<code>EXECUTE</code>（执行已准备语句）、<code>DESCRIBE</code>（描述返回列信息）。</li>
+</ul>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第八章课件 P85–P101, P104–P106">
+<h3 id="ppt-c8-tsql-vs-plsql">课件 T-SQL 与标准过程化 SQL 方言差异（写代码前看清要求）</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第八章课件 P85–P101</span></p>
+<p>第八章课件同时给出了人大金仓/标准过程化 SQL 语法与 Microsoft SQL Server 的 <strong>T-SQL</strong> 语法。考试写编程题若题目未指定 T-SQL，优先使用网页上方的标准过程化 SQL 格式；若明确要求 SQL Server / T-SQL，按下表区分，切勿混写：</p>
+<table>
+  <thead><tr><th>语法要素</th><th>标准过程化 SQL（本课课本 / 人大金仓）</th><th>T-SQL（SQL Server，课件 P85–P101）</th></tr></thead>
+  <tbody>
+    <tr><td>变量定义</td><td><code>变量名 数据类型 := 初值;</code>（DECLARE 块内）</td><td>局部变量以 <code>@</code> 开头，如 <code>DECLARE @avg INT</code></td></tr>
+    <tr><td>全局/系统变量</td><td>游标状态属性如 <code>游标名%NOTFOUND</code></td><td>以 <code>@@</code> 开头，如 <code>@@error</code>、<code>@@cursor_rows</code>（游标结果集行数）</td></tr>
+    <tr><td>赋值语句</td><td><code>变量名 := 表达式;</code></td><td><code>SET @变量 = 值</code> 或 <code>SELECT @变量 = 表达式 FROM ...</code></td></tr>
+    <tr><td>条件分支</td><td><code>IF ... THEN ... ELSEIF ... ELSE ... END IF;</code></td><td><code>IF ... BEGIN ... END ELSE BEGIN ... END</code>（无 END IF），或 <code>CASE WHEN</code></td></tr>
+    <tr><td>循环语句</td><td>LOOP … END LOOP；WHILE … LOOP；FOR … IN [REVERSE] …</td><td><u class="review-rule">T-SQL 中循环语句只有 WHILE</u>；用 BREAK 跳出循环、CONTINUE 跳过本次进入下次</td></tr>
+    <tr><td>其他跳转/控制</td><td>EXIT WHEN 游标%NOTFOUND;</td><td>GOTO 标签、RETURN 跳出批处理/存储过程、WAITFOR 延时执行</td></tr>
+    <tr><td>输出</td><td><code>RAISE NOTICE '%', 变量;</code></td><td><code>PRINT '文本'</code></td></tr>
+  </tbody>
+</table>
+<p><strong>游标声明的可选属性</strong>（课件 P104）：<code>DECLARE 游标名 [(参数...)] [local|global] [forward_only|scroll] [static|dynamic] [read_only] CURSOR FOR SELECT ...</code>。FETCH 也支持方向参数 <code>[next|prior|first|last|absolute n|relative n]</code>。变量与 SELECT 目标列必须<strong>一一对应</strong>（数量、顺序、类型兼容）。</p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第八章课件 P114, P119–P130">
+<h3 id="ppt-c8-named-block-spj">匿名块 vs 命名块、SPJ 存储过程练习与函数 return</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第八章课件 P114–P130</span></p>
+<ul>
+  <li><strong>命名块 vs 匿名块</strong>：命名块编译后<strong>保存在数据库中</strong>，可反复调用且运行快，存储过程和存储函数都是命名块；匿名块（前面例 8-1 那种不带名字的 DECLARE…BEGIN…END）每次执行都要重新编译，不存入数据库，也不能被其他过程化 SQL 块调用。</li>
+  <li><strong>DROP PROCEDURE 注意</strong>：课件 P128 给出的删除格式带括号 <code>DROP PROCEDURE 过程名();</code>，部分 DBMS 要求带参数列表，按具体 DBMS 语法写。</li>
+  <li><strong>存储函数核心</strong>：函数体里必须用 <code>RETURN 表达式</code> 把结果交回调用者（如 T-SQL 函数 <code>return @count</code>），而存储过程主要通过 OUT 参数输出。</li>
+</ul>
+<div class="db-answer" style="margin-top:8px">
+  <p><strong>课件 P119 SPJ 练习题订正版（修正原课件表名笔误）：</strong></p>
+  <p>课件 P121 原文把“按零件名统计用量”的子查询误写成了 <code>FROM S WHERE PNAME = ...</code>（PNAME 在零件表 P 中，不在供应商表 S 中）。下面给出修正后的标准 SQL，答题时不要照抄课件笔误：</p>
+</div>
+<pre data-language="sql"><code>-- ① 给定供应商名称 SNAME，统计该供应商供应零件总量 QTY
+CREATE OR REPLACE PROCEDURE sum_QTY_byS (IN insname CHAR(10), OUT totalQ INT)
+AS
+BEGIN
+  SELECT SUM(QTY) INTO totalQ
+  FROM SPJ
+  WHERE SNO = (SELECT SNO FROM S WHERE SNAME = insname);
+END;
+
+-- ② 给定零件名称 PNAME，统计该零件的使用（供应）总量
+-- 注意：PNAME 属于零件表 P，故子查询表名为 P（修正课件 P121 误写为 S 的笔误）
+CREATE OR REPLACE PROCEDURE sum_QTY_byP (IN inpname CHAR(10), OUT totalQ INT)
+AS
+BEGIN
+  SELECT SUM(QTY) INTO totalQ
+  FROM SPJ
+  WHERE PNO IN (SELECT PNO FROM P WHERE PNAME = inpname);
+END;
+
+-- ③ 存储函数：按学生姓名查询所选课程门数（标准过程化 SQL 写法）
+CREATE OR REPLACE FUNCTION lesson_count (sname_in CHAR(8))
+RETURNS INT
+AS
+DECLARE
+  c INT;
+BEGIN
+  SELECT COUNT(*) INTO c FROM SC
+  WHERE Sno IN (SELECT Sno FROM Student WHERE Sname = sname_in);
+  RETURN c;
+END;</code></pre>
+<p><strong>另两处课件原稿笔误提醒</strong>：① 课件 P125 的 GPA 分段误写了 <code>ELSIF grade BETWEEN 70 AND 72 THEN courseGPA := 2.0</code>，课本例 8.5（即本页上方例 8-2）正确区间是 <strong>70 AND 79</strong>；② 课件 P120/P121 两个存储过程同名都叫 <code>sum_QTY</code>，同一数据库中应改成不同过程名（如 <code>sum_QTY_byS</code> 和 <code>sum_QTY_byP</code>）或用不同参数签名重载。</p>
+</section>
+
+<section class="ppt-supplement" data-ppt-source="第八章课件 P132–P158">
+<h3 id="ppt-c8-jdbc-deep">JDBC 体系结构、三 URL 端口、SQL 注入与结果集遍历/资源释放</h3>
+<p class="db-meta"><span class="db-tag db-tag--ppt">课件补充</span><span><strong>来源</strong> 第八章课件 P132–P158</span></p>
+<ul>
+  <li><strong>JDBC 三层应用体系结构</strong>：用户应用程序 → <strong>JDBC 驱动程序管理器（DriverManager）</strong> → 各数据库厂商的数据源驱动程序。JDBC 是 JDK 提供的访问数据库 API，同时约束应用开发方（只调 JDBC 接口而非厂商专有接口）与 RDBMS 厂商（必须实现全部 JDBC 接口）。</li>
+  <li><strong>驱动装载与连接 URL（含默认端口）</strong>：MySQL 驱动类名课件写 <code>com.mysql.jdbc.Driver</code>，URL <code>jdbc:mysql://host:port/database</code>（默认端口 3306）；SQL Server 驱动 <code>com.microsoft.sqlserver.jdbc.SQLServerDriver</code>（新版写法），URL <code>jdbc:sqlserver://localhost:1433;DatabaseName=S-T</code>。Kingbase、Oracle、SQL Server 默认端口分别为 <strong>54321、1521、1433</strong>。</li>
+  <li><strong>SQL 数据类型与 Java 类型映射</strong>：<code>VARCHAR/CHAR → String</code>、<code>INT → int</code>、<code>NUMERIC/DECIMAL → BigDecimal</code>、<code>DATE → java.sql.Date</code>、<code>BIT/BOOLEAN → boolean</code>，由驱动程序完成与 JDBC 标准类型的映射。结果集列号从 <strong>1</strong> 开始（不是 0）。</li>
+  <li><strong>三个执行方法对比</strong>（课件 P154 备注强调）：<code>executeQuery</code> 返回 ResultSet 只能查；<code>executeUpdate</code> 返回 int（受影响行数），处理增删改与 DDL，<u class="review-rule">不能执行 SELECT 查询</u>；<code>execute</code> 返回 <strong>boolean</strong>（true 表示结果是查询结果集，可用 getResultSet() 取出；false 表示是更新计数或无结果），可处理存储过程或动态 SQL。</li>
+  <li><strong>SQL 注入防御</strong>：首选<strong>预编译（PreparedStatement 占位符 ?）</strong>，配合正则过滤、输入合法性验证与安全框架。</li>
+  <li><strong>ResultSet 游标机制与资源释放标准顺序</strong>：遍历用 <code>while (rs.next())</code> 推进游标，<code>rs.getString("列名")</code> 等价于 <code>rs.getString(列序号)</code>；释放资源严格按 <strong>① ResultSet.close() → ② Statement.close() → ③ Connection.close()</strong>（先开的后关）。Connection 稀缺，应<strong>“晚创建、早释放”</strong>，推荐放在 <strong>finally</strong> 块中确保异常时也释放。</li>
+</ul>
+<pre data-language="java"><code>// 课件例 8.12 订正：遍历教师职工号 19950018、教学班号 81001-01 的学生评价详情
+// （列名 Tno / TCo 与 SELECT 保持一致，getString 参数用查询结果的真实列名）
+String sql = "SELECT Sno, Assess, CAtype, Feedback FROM ClassAssess WHERE Tno = ? AND TCo = ?";
+PreparedStatement stmt = conn.prepareStatement(sql);
+stmt.setString(1, "19950018");
+stmt.setString(2, "81001-01");
+ResultSet rs = null;
+try {
+    rs = stmt.executeQuery(); // PreparedStatement 使用无参 executeQuery()，参数已通过 setString 绑定
+    while (rs.next()) {
+        String sno = rs.getString("Sno");        // 等价于 rs.getString(1)
+        String assess = rs.getString(2);         // Assess
+        boolean caType = rs.getBoolean("CAtype");
+        String feedback = rs.getString(4);       // Feedback
+        System.out.printf("[%s, %s, %b, %s]%n", sno, assess, caType, feedback);
+    }
+} catch (SQLException e) {
+    e.printStackTrace();
+} finally {
+    if (rs != null) try { rs.close(); } catch (SQLException ignore) {}
+    if (stmt != null) try { stmt.close(); } catch (SQLException ignore) {}
+    if (conn != null) try { conn.close(); } catch (SQLException ignore) {}
+}</code></pre>
+<p><strong>课件代码细节提醒</strong>：① 例 8.12 的 SQL 中手误写了不存在的列 <code>Assess, TCo</code> 与字符串引号混用（中文弯引号 ‘19950018’），运行时 Java 字符串必须用英文直引号 <code>"</code>；② 对 <code>PreparedStatement</code> 执行已用 <code>?</code> 占位的 SQL 时应调用<strong>无参</strong> <code>stmt.executeQuery()</code>。③ SQLException 不是接口而是<strong>异常类</strong>（课件 P143 把 SQLException 与 Driver/Connection 等并列写成“接口”，答题写“处理数据库访问错误的异常类”最稳妥）。</p>
+</section>
+
+<div class="quiz-container" data-correct="3" data-explain="数据定义语句 DDL 中不允许使用主变量；INSERT 一次插入一条元组；单条 SELECT 空集时课件规定 SQLCODE 置为 100，故 D 正确。">
+  <p class="quiz-q">课件补充：关于嵌入式 SQL（不用游标）的说法，正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c8-q1" value="0">CREATE TABLE 语句的列定义中可以自由使用主变量</label>
+    <label><input type="radio" name="db-ppt-c8-q1" value="1">非 CURRENT 形式的 INSERT 一次可插入任意多条元组</label>
+    <label><input type="radio" name="db-ppt-c8-q1" value="2">指示变量可以直接写在 WHERE 子句里判断主变量是否为 NULL</label>
+    <label><input type="radio" name="db-ppt-c8-q1" value="3">单记录 SELECT 查询结果为空集时，课件约定 SQLCODE 置为 100</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="1" data-explain="CURRENT 形式的 UPDATE/DELETE 只修改游标最近一次 FETCH 取出的记录，DECLARE 游标时需加 FOR UPDATE OF 列名 短语。">
+  <p class="quiz-q">课件补充：嵌入式 SQL 中使用 CURRENT 形式的 UPDATE 修改当前行时，下面哪项是必要的？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c8-q2" value="0">游标定义中的 SELECT 必须带有 ORDER BY 子句</label>
+    <label><input type="radio" name="db-ppt-c8-q2" value="1">声明游标带 FOR UPDATE OF 列名，且 UPDATE 语句用 WHERE CURRENT OF 游标名</label>
+    <label><input type="radio" name="db-ppt-c8-q2" value="2">游标定义中的 SELECT 必须带 UNION</label>
+    <label><input type="radio" name="db-ppt-c8-q2" value="3">无需 FETCH 即可直接更新整张表</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<div class="quiz-container" data-correct="0" data-explain="资源释放顺序与创建顺序相反：先 ResultSet.close()，再 Statement.close()，最后 Connection.close()。">
+  <p class="quiz-q">课件补充：JDBC 操作完成后释放资源的标准先后顺序是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="db-ppt-c8-q3" value="0">ResultSet.close() → Statement.close() → Connection.close()</label>
+    <label><input type="radio" name="db-ppt-c8-q3" value="1">Connection.close() → Statement.close() → ResultSet.close()</label>
+    <label><input type="radio" name="db-ppt-c8-q3" value="2">Statement.close() → Connection.close() → ResultSet.close()</label>
+    <label><input type="radio" name="db-ppt-c8-q3" value="3">只需关闭 Connection，其他对象自动永久保留</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
