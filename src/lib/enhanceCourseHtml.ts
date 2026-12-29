@@ -406,6 +406,7 @@ export function enhanceCourseDom(root: HTMLElement): CourseTocItem[] {
   wrapCodeBlocks(root)
   applyContentComponents(root)
   applyDatabasePptFolding(root)
+  wrapCodeBlocks(root)
   return collectToc(root)
 }
 

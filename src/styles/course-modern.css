@@ -526,12 +526,7 @@ html[data-theme='light'] .code-block .tok-f { color: #795e26; }
 html[data-theme='light'] .code-block .tok-v { color: #af00db; }
 html[data-theme='light'] .code-block .tok-op { color: #795e26; }
 
-.course-content pre.code-plain {
-  background: var(--color-paper-2);
-  color: var(--color-ink-2);
-  border: 1px solid var(--color-rule);
-  border-radius: 10px;
-}
+.course-content pre.code-plain { background: transparent; border: 0; color: inherit; }
 
 /* Side-by-side question / solution layout on wide layouts */
 .example-pane-label {
@@ -589,10 +584,7 @@ html[data-theme='light'] .code-block .tok-op { color: #795e26; }
   background: transparent;
 }
 
-.db-entry-stem pre.code-plain {
-  font-size: 0.74rem;
-  white-space: pre-wrap;
-}
+.db-entry-stem pre.code-plain { font-size: 0.84rem; white-space: pre-wrap; }
 
 @media (min-width: 1180px) {
   .db-entry-grid {

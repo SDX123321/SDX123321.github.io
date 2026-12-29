@@ -10,7 +10,8 @@ const C_HINT =
   /(?:#include\s*[<"]|\b(?:int|void|double|float|char|struct|return|for|while)\s+(?:[A-Za-z_]\w*\s*\(|main\b))/
 const JAVA_HINT =
   /\b(?:Class\.forName|String\s+[A-Za-z_]|DriverManager|PreparedStatement|Connection\s+[A-Za-z_]|ResultSet)\b/
-const SQL_HINT = /\b(?:SELECT|INSERT|UPDATE|DELETE|CREATE|GRANT|REVOKE|DECLARE|FETCH)\b/i
+const SQL_HINT =
+  /\b(?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|GRANT|REVOKE|DECLARE|FETCH|CALL|TRUNCATE|MERGE|SET\s+CONSTRAINTS|CREATE\s+ASSERTION)\b/i
 
 export function detectCodeLanguage(text: string): CodeLanguage {
   const trimmed = text.trim()

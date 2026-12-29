@@ -466,7 +466,6 @@ html body .course-main .course-content .code-block pre,
 html body .course-main .course-content .code-block pre code {
   background: transparent !important;
   color: #d4d4d4 !important;
-  -webkit-text-fill-color: #d4d4d4 !important;
 }
 html body .course-main .code-copy-btn {
   border: 1px solid #3c3c3c !important;
@@ -494,7 +493,6 @@ html[data-theme='light'] body .course-main .course-content .code-block .code-blo
 html[data-theme='light'] body .course-main .course-content .code-block pre,
 html[data-theme='light'] body .course-main .course-content .code-block pre code {
   color: #1e1e1e !important;
-  -webkit-text-fill-color: #1e1e1e !important;
 }
 html[data-theme='light'] body .course-main .code-block-lang { color: #0451a5 !important; }
 html[data-theme='light'] body .course-main .code-block-lang::before { background: #007acc !important; }
@@ -511,3 +509,41 @@ html[data-theme='light'] body .code-block .token.operator { color: #000000 !impo
 html[data-theme='light'] body .code-block .token.punctuation { color: #1e1e1e !important; }
 html[data-theme='light'] body .code-block .token.table { color: #267f99 !important; font-weight: 700; }
 html[data-theme='light'] body .code-block .token.attr { color: #001080 !important; }
+
+
+/* Unified Chinese font inside code blocks (ASCII mono first, Chinese uses site body font) */
+html body .course-main .course-content .code-block pre,
+html body .course-main .course-content .code-block pre code,
+html body .course-main .course-content .code-block .token {
+  font-family: 'Cascadia Code', 'Consolas', var(--font-body) !important;
+}
+/* Chinese comments must NOT be slanted (synthetic italic breaks CJK readability); use regular upright green/brown comment color */
+html body .course-main .course-content .code-block .token.comment,
+html body .course-main .course-content .code-block .token.prolog {
+  font-style: normal !important;
+}
+
+/* Crisp SVG text: never draw white stroke halos on small Chinese labels */
+html body .course-content figure svg text {
+  stroke: none !important;
+  stroke-width: 0 !important;
+  paint-order: normal !important;
+  font-family: var(--font-body) !important;
+  font-style: normal;
+  text-rendering: optimizeLegibility;
+}
+html body .course-content figure svg {
+  font-family: var(--font-body) !important;
+}
+
+html body .course-main .course-content .code-block pre code,
+html body .course-main .course-content .code-block .token {
+  -webkit-text-fill-color: currentColor !important;
+}
+
+html[data-theme='light'] .course-main .course-content .db-entry .code-block,
+html[data-theme='light'] .course-main .course-content .code-block {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-color: #d4d4d4 !important;
+}

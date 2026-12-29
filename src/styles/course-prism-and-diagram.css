@@ -131,10 +131,11 @@ html .course-main .course-content .review-figure svg rect {
 }
 
 .course-content svg text {
-  paint-order: stroke fill;
-  stroke: var(--color-paper-2, #fff);
-  stroke-width: 3px;
-  stroke-linejoin: round;
+  stroke: none !important;
+  paint-order: normal !important;
+  font-family: var(--font-body) !important;
+  font-style: normal;
+  text-rendering: geometricPrecision;
 }
 
 
@@ -158,8 +159,7 @@ html .course-main .course-content pre[class*='language-'] {
   background: transparent !important;
   background-color: transparent !important;
   color: #d4d4d4 !important;
-  -webkit-text-fill-color: #d4d4d4 !important;
-  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace !important;
+  font-family: 'Cascadia Code', 'Consolas', var(--font-body) !important;
   font-size: 0.84rem !important;
   line-height: 1.6 !important;
 }
@@ -202,7 +202,6 @@ html[data-theme='light'] .course-main .course-content pre.code-plain,
 html[data-theme='light'] .course-main .course-content pre.code-plain code,
 html[data-theme='light'] .course-main .course-content pre[class*='language-'] {
   color: #1e1e1e !important;
-  -webkit-text-fill-color: #1e1e1e !important;
   background: transparent !important;
 }
 html[data-theme='light'] .course-main .code-block-lang {
