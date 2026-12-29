@@ -2,7 +2,7 @@ import type { NavLink } from '../types/course'
 
 const SKIP_HEADING_SELECTOR = '.course-replay-topics, .quiz-container, script, style'
 const EXAMPLE_HEADING_SELECTOR = '.db-entry, .cg-entry, .se-book-card'
-const MAX_AUTO_CHILDREN = 24
+const MAX_AUTO_CHILDREN = 80
 
 const labelCache = new Map<string, string>()
 export function formatNavLabel(label: string): string {
@@ -155,10 +155,42 @@ function elementInScope(
   return el
 }
 
-interface ChildCandidate {
-  id: string
-  label: string
-  pos: number
+function isExampleCardElement(el: Element): el is HTMLElement {
+  return (
+    el instanceof HTMLElement &&
+    (el.matches('article.db-entry, div.db-entry, article.se-book-card, article.cg-entry') ||
+      (el.matches('.card[id], .card') &&
+        Boolean(el.querySelector('.card-title, h3')) &&
+        !el.classList.contains('stat-card') &&
+        !el.closest('.stats, .quiz-container')))
+  )
+}
+
+function exampleCardLabel(card: HTMLElement): string {
+  const raw =
+    card.querySelector<HTMLElement>(
+      ':scope > .db-entry-head h3, :scope > h3, .se-card-title, .card-title, h3, h4',
+    )?.textContent ??
+    card.dataset.tocCardLabel ??
+    card.id
+  let label = cleanNavLabel(raw)
+    .replace(/【[^】]{6,}】/g, '')
+    .replace(/（(?:录音|课本|教材|习题)[^）]*）/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (label.length > 30) label = label.slice(0, 30) + '…'
+  return label
+}
+
+function belongsToScope(
+  el: HTMLElement,
+  h2: HTMLHeadingElement,
+  nextH2?: HTMLHeadingElement,
+): boolean {
+  if (el === h2 || (nextH2 && el === nextH2)) return false
+  if (!(h2.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) return false
+  if (!nextH2) return true
+  return Boolean(el.compareDocumentPosition(nextH2) & Node.DOCUMENT_POSITION_FOLLOWING)
 }
 
 function collectSectionChildren(
@@ -168,118 +200,140 @@ function collectSectionChildren(
   curatedChildren: NavLink[],
   used: Set<string>,
 ): NavLink[] {
-  const allInScope = <T extends HTMLElement>(selector: string) =>
-    Array.from(doc.querySelectorAll<T>(selector)).filter((el) =>
-      belongsToSection(el, h2, nextH2, doc),
-    )
-
   const result: NavLink[] = []
   const usedIds = new Set<string>()
-  const pushChild = (id: string, label: string) => {
+  const inScope = (el: HTMLElement) => belongsToScope(el, h2, nextH2)
+
+  const pushChild = (id: string, label: string, children?: NavLink[]) => {
     const clean = cleanNavLabel(label)
     if (!clean || usedIds.has(id) || result.length >= MAX_AUTO_CHILDREN) return
     usedIds.add(id)
-    result.push({ id, label: clean })
+    result.push({ id, label: clean, ...(children?.length ? { children } : {}) })
   }
 
+  // 1. SE appendix page-notes: use top-level page chapter sections as second-level children (no inner h3 ids)
+  if (h2.id === 'page-notes') {
+    const chapters = Array.from(
+      doc.querySelectorAll<HTMLElement>('section.se-page-chapter[id]'),
+    ).filter(inScope)
+    chapters.forEach((sec) => {
+      const title =
+        sec.querySelector<HTMLElement>('.se-page-chapter-head h3')?.textContent ?? sec.id
+      pushChild(sec.id, cleanNavLabel(title))
+    })
+    for (const child of curatedChildren) {
+      if (elementInScope(child.id, h2, nextH2, doc))
+        pushChild(child.id, child.label, child.children)
+    }
+    return result
+  }
+
+  // 2. Candidate sub-section h3s: outside cards/quizzes/interactive headers
+  const h3Nodes = Array.from(doc.querySelectorAll<HTMLHeadingElement>('h3')).filter(
+    (h3) =>
+      inScope(h3) &&
+      !isSkippableHeading(h3) &&
+      !h3.closest(
+        'section.se-page-chapter, article.db-entry, div.db-entry, article.se-book-card, article.cg-entry, .card, .quiz-container, .course-replay-topics, .ppt-collapse-head, .card-header',
+      ),
+  )
+
+  const cardNodes = Array.from(
+    doc.querySelectorAll<HTMLElement>(
+      'article.db-entry, div.db-entry, article.se-book-card, article.cg-entry, div.card, section.card',
+    ),
+  ).filter(
+    (card) => inScope(card) && isExampleCardElement(card) && !card.closest('.course-replay-topics'),
+  )
+
+  type StreamItem = { el: HTMLElement; isCard: boolean }
+  const stream: StreamItem[] = [
+    ...h3Nodes.map((el) => ({ el: el as HTMLElement, isCard: false })),
+    ...cardNodes.map((el) => ({ el, isCard: true })),
+  ]
+  const cmpDoc = (a: Element, b: Element) => {
+    if (a === b) return 0
+    return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+  }
+  stream.sort((a, b) => cmpDoc(a.el, b.el))
+
+  // Include curated non-card links in stream (e.g. custom subtopic banners)
   for (const child of curatedChildren) {
-    if (elementInScope(child.id, h2, nextH2, doc)) pushChild(child.id, child.label)
+    const el = elementInScope(child.id, h2, nextH2, doc)
+    if (!el || stream.some((s) => s.el === el || el.contains(s.el) || s.el.contains(el))) continue
+    if (isExampleCardElement(el)) continue
+    stream.push({ el, isCard: false })
+  }
+  stream.sort((a, b) => cmpDoc(a.el, b.el))
+
+  let currentSub: NavLink | null = null
+  const ungroupedCards: HTMLElement[] = []
+  let seq = 0
+
+  const attachCard = (card: HTMLElement) => {
+    if (!card.id) card.id = uniqueId(slugifyHeading(exampleCardLabel(card), 'card'), used)
+    const leaf: NavLink = { id: card.id, label: exampleCardLabel(card) }
+    if (currentSub && !ungroupedCards.length) {
+      currentSub.children ??= []
+      if (!currentSub.children.some((c) => c.id === leaf.id)) currentSub.children.push(leaf)
+    } else if (currentSub) {
+      // Once a dedicated card group has started, keep loose cards together? No: attach to currentSub normally
+      currentSub.children ??= []
+      if (!currentSub.children.some((c) => c.id === leaf.id)) currentSub.children.push(leaf)
+    } else {
+      ungroupedCards.push(card)
+    }
   }
 
-  const candidates: ChildCandidate[] = []
-  let order = 0
-
-  const h3s = allInScope<HTMLHeadingElement>('h3').filter(
-    (el) => !isSkippableHeading(el) && !el.closest('article.db-entry') && el.closest('h3') === el,
-  )
-
-  for (const h3 of h3s) {
-    const card = h3.closest<HTMLElement>(
-      'article.cg-entry[id], article.se-book-card[id], section.se-page-chapter[id], .card[id], [data-toc-anchor]',
-    )
-    const target = card ?? h3
-    if (!target.id)
-      target.id = uniqueId(slugifyHeading(cleanNavLabel(h3.textContent ?? ''), 'topic'), used)
-    candidates.push({
-      id: target.id,
-      label: cleanNavLabel(h3.textContent ?? ''),
-      pos: order++,
-    })
+  for (const item of stream) {
+    if (item.isCard) {
+      attachCard(item.el)
+      continue
+    }
+    const el = item.el
+    const label = cleanNavLabel(el.textContent ?? '')
+    if (!label) continue
+    if (!el.id) el.id = uniqueId(slugifyHeading(label, `topic-${++seq}`), used)
+    if (usedIds.has(el.id)) {
+      currentSub = result.find((r) => r.id === el.id) ?? currentSub
+      continue
+    }
+    pushChild(el.id, label)
+    currentSub = result[result.length - 1] ?? null
   }
 
-  // Parallel example blocks (.db-entry): include concise example titles in sub-TOC
-  const exampleCards = allInScope<HTMLElement>('article.db-entry[id], div.db-entry[id]').filter(
-    (el) => !el.classList.contains('se-book-card'),
-  )
-  for (const card of exampleCards) {
-    const h3 = card.querySelector<HTMLElement>(':scope > .db-entry-head h3, :scope > h3, h3')
-    if (!h3) continue
-    let label = cleanNavLabel(h3.textContent ?? '')
-    // Keep concise label (strip long parenthetical lecture-note tails)
-    label = label.replace(/（(?:录音|课本|教材|习题)[^）]*）/g, '').trim()
-    if (label.length > 32) label = label.slice(0, 32) + '…'
-    candidates.push({ id: card.id, label, pos: order++ })
-  }
+  // Group cards that have no owning h3 under a second-level "例题与习题精讲" group
+  if (ungroupedCards.length) {
+    const anchorId = uniqueId(`${h2.id}-example-group`, used)
+    // Insert anchor span INSIDE the first card so external sibling relationships (toggle -> card) stay intact
+    const firstCard = ungroupedCards[0]
+    const span = doc.createElement('span')
+    span.id = anchorId
+    span.className = 'toc-group-anchor'
+    span.setAttribute('aria-hidden', 'true')
+    firstCard.prepend(span)
 
-  // Soft-eng book cards not already covered by curated subtopics (e.g. remaining PPT cards)
-  const bookCards = allInScope<HTMLElement>('article.se-book-card[id]')
-  for (const card of bookCards) {
-    const title =
-      card.querySelector<HTMLElement>('.se-card-title, h3, h4')?.textContent ??
-      card.querySelector<HTMLElement>('.se-book-page')?.textContent ??
-      card.id
-    candidates.push({ id: card.id, label: cleanNavLabel(title), pos: order++ })
+    const groupEntry: NavLink = {
+      id: anchorId,
+      label: ungroupedCards.every((c) => c.classList.contains('cg-entry'))
+        ? '本章考点与条目'
+        : '例题与习题精讲',
+      children: ungroupedCards.map((card) => ({
+        id: card.id,
+        label: exampleCardLabel(card),
+      })),
+    }
+    // Place group by document order relative to second-level entries
+    let insertAt = result.length
+    for (let i = 0; i < result.length; i++) {
+      const el = doc.getElementById(result[i].id)
+      if (el && cmpDoc(el, firstCard) > 0) {
+        insertAt = i
+        break
+      }
+    }
+    result.splice(insertAt, 0, groupEntry)
   }
-
-  // SE appendix chapter sections (292-page ledger)
-  const pageChapters = allInScope<HTMLElement>('section.se-page-chapter[id]')
-  for (const sec of pageChapters) {
-    const title = sec.querySelector<HTMLElement>('h3')?.textContent ?? sec.id
-    candidates.push({ id: sec.id, label: cleanNavLabel(title), pos: order++ })
-  }
-
-  // Mapping tables (textbook map / PPT map): one sub-entry per chapter row
-  if (result.length === 0 && candidates.length === 0) {
-    const rows = allInScope<HTMLTableRowElement>('table.se-map-table tbody tr')
-    rows.forEach((row, index) => {
-      const firstCell = cleanNavLabel(row.querySelector('td')?.textContent ?? '')
-      const chapterNo = firstCell.match(/Ch\s*(\d+)/i)?.[1] ?? String(index + 1)
-      const anchorId = row.id || uniqueId(`${h2.id}-ch${chapterNo}`, used)
-      row.id = anchorId
-      candidates.push({
-        id: anchorId,
-        label: firstCell ? `${firstCell} 页码与重点` : `条目 ${index + 1}`,
-        pos: index,
-      })
-    })
-  }
-
-  // Fallback A: h4 card headings (e.g. exam-intel key reminders)
-  if (result.length === 0 && candidates.length === 0) {
-    const h4s = allInScope<HTMLHeadingElement>('h4').filter((el) => !isSkippableHeading(el))
-    h4s.forEach((h4, index) => {
-      if (!h4.id)
-        h4.id = uniqueId(slugifyHeading(cleanNavLabel(h4.textContent ?? ''), `note-${index}`), used)
-      candidates.push({ id: h4.id, label: cleanNavLabel(h4.textContent ?? ''), pos: index })
-    })
-  }
-
-  // Fallback B: quiz items or standalone cards (drills, maogai materials)
-  if (result.length === 0 && candidates.length === 0) {
-    const boxes = allInScope<HTMLElement>('.quiz-container, .card').filter((el) =>
-      el.querySelector('.quiz-q, .card-title'),
-    )
-    boxes.slice(0, 12).forEach((box, index) => {
-      const labelSource = box.querySelector<HTMLElement>('.card-title, .quiz-q')
-      const raw = cleanNavLabel(labelSource?.textContent ?? `练习 ${index + 1}`)
-      const label = raw.length > 30 ? `${raw.slice(0, 30)}…` : raw
-      if (!box.id) box.id = uniqueId(`${h2.id}-item-${index + 1}`, used)
-      candidates.push({ id: box.id, label, pos: index })
-    })
-  }
-
-  candidates.sort((a, b) => a.pos - b.pos)
-  for (const c of candidates) pushChild(c.id, c.label)
 
   return result
 }

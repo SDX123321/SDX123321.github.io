@@ -463,3 +463,146 @@ html body .course-shell aside#course-sidebar .chapter-nav button.nav-link.active
   ) !important;
   background-repeat: no-repeat !important;
 }
+
+
+/* ==========================================================================
+   Sticky stem + wider solution, non-squished quizzes and third-level sub-blocks
+   ========================================================================== */
+
+html .course-main .course-content .db-entry.has-side-solution {
+  overflow: visible !important;
+  align-self: start;
+}
+
+html .course-main .course-content .db-entry.has-side-solution .db-entry-grid {
+  align-items: start !important;
+  gap: clamp(24px, 2.6vw, 40px) !important;
+}
+
+@media (min-width: 1180px) {
+  html .course-main:not(.layout-double) .course-content .db-entry.has-side-solution .db-entry-grid {
+    grid-template-columns: minmax(0, 34fr) minmax(0, 66fr) !important;
+  }
+
+  html .course-main:not(.layout-double) .course-content .db-entry.has-side-solution .db-entry-stem {
+    position: sticky !important;
+    top: 78px !important;
+    z-index: 2 !important;
+    align-self: start !important;
+    max-height: calc(100vh - 108px) !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+  }
+}
+
+/* Inside double-pair rows, give stem/solution 38/62 split with sticky stem when viewport is very wide */
+@media (min-width: 1600px) {
+  html .course-main.layout-double .course-content .double-pair-row.pair-kind-db {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: clamp(28px, 2.6vw, 48px) !important;
+  }
+
+  html .course-main.layout-double .course-content .double-pair-row .db-entry-grid {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr) !important;
+  }
+
+  html .course-main.layout-double .course-content .double-pair-row .db-entry-stem {
+    position: sticky !important;
+    top: 78px !important;
+    align-self: start !important;
+    max-height: calc(100vh - 108px) !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+  }
+
+  html .course-main.layout-double .course-content .double-pair-row .db-entry-solution {
+    margin-top: 0 !important;
+    padding-left: 0 !important;
+    padding-top: 0.4rem !important;
+    border-top: 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+/* Keep db-entry-solution padding-left override clean for single column */
+@media (min-width: 1180px) {
+  html .course-main:not(.layout-double) .course-content .db-entry-solution {
+    padding-left: 0 !important;
+  }
+}
+
+/* Self-test quizzes: clean reading layout and comfortable option spacing */
+html .course-main .course-content .quiz-container {
+  max-width: 880px !important;
+  padding: 1.35rem 0 1.5rem !important;
+  margin: 1.8rem 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  background: transparent !important;
+}
+
+html .course-main .course-content .quiz-container .quiz-q {
+  font-size: 1rem !important;
+  font-weight: 650 !important;
+  line-height: 1.65 !important;
+  margin: 0 0 0.95rem !important;
+  color: var(--color-ink) !important;
+  text-wrap: pretty;
+}
+
+html .course-main .course-content .quiz-options {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.45rem !important;
+  margin: 0 0 1rem !important;
+}
+
+html .course-main .course-content .quiz-options label {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--color-paper-2) 72%, transparent) !important;
+  color: var(--color-ink-2) !important;
+  font-size: 0.93rem !important;
+  line-height: 1.55 !important;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+html .course-main .course-content .quiz-options label:hover {
+  border-color: var(--color-accent) !important;
+  background: color-mix(in srgb, var(--color-accent) 6%, var(--color-paper-2)) !important;
+}
+
+html .course-main .course-content .quiz-options label:has(input:checked) {
+  border-color: var(--color-accent) !important;
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-paper-2)) !important;
+}
+
+html .course-main .course-content .quiz-options input[type='radio'] {
+  margin: 0.32em 0 0 !important;
+  accent-color: var(--color-accent) !important;
+}
+
+html .course-main .course-content .quiz-container .quiz-btn {
+  min-height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 8px !important;
+  font-size: 0.88rem !important;
+}
+
+/* Third-level anchor targets: scroll offset and soft flash highlight */
+html .course-main .course-content :is(.db-entry-stem, .se-exam-answer, .se-copy-line, .db-subqa-stem h4, p, li)[id*="-sub-"],
+html .course-main .course-content .se-margin-note[id*="-sub-"] {
+  scroll-margin-top: 96px;
+}
+
+html .course-main .course-content :is(p, li, .se-exam-answer, .se-copy-line).is-current-reading:not(.db-entry) {
+  /* Do not tint every highlighted leaf when card itself is also highlighted */
+}

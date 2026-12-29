@@ -14,6 +14,8 @@ const props = defineProps<{
   isDesktop: boolean
   activeSection: string
   activeHeading: string
+  activeLeafId?: string
+  expandedLeaves?: Record<string, boolean>
   peerHeadingIds?: string[]
   navQuery: string
   expandedNav: Record<string, boolean>
@@ -38,9 +40,19 @@ const filteredNav = computed(() => {
   if (!q) return nav
   return nav
     .map((link) => {
-      const matchedChildren = (link.children ?? []).filter((c) =>
-        (c.label + ' ' + link.id + ' ' + c.id).toLowerCase().includes(q),
-      )
+      const matchedChildren = (link.children ?? [])
+        .map((c) => {
+          const leafMatches = (c.children ?? []).filter((l) =>
+            (l.label + ' ' + c.label + ' ' + link.label).toLowerCase().includes(q),
+          )
+          const childMatch = (c.label + ' ' + link.id + ' ' + c.id).toLowerCase().includes(q)
+          if (!childMatch && !leafMatches.length) return null
+          return {
+            ...c,
+            children: childMatch ? c.children : leafMatches,
+          }
+        })
+        .filter((c): c is NonNullable<typeof c> => Boolean(c))
       const selfMatch = (link.label + ' ' + (link.keywords ?? '') + ' ' + link.id)
         .toLowerCase()
         .includes(q)
@@ -90,6 +102,8 @@ const filteredNav = computed(() => {
         :force-open="Boolean(navQuery.trim())"
         :active-section="activeSection"
         :active-heading="activeHeading"
+        :active-leaf-id="activeLeafId"
+        :expanded-leaves="expandedLeaves"
         :peer-heading-ids="peerHeadingIds"
         @navigate="emit('navigate', $event)"
         @toggle-group="emit('toggleGroup', $event)"
@@ -251,5 +265,97 @@ html
     color-mix(in srgb, var(--eds-sys-primary) 7%, var(--eds-sys-surface-elevated)) 100%
   ) !important;
   background-repeat: no-repeat !important;
+}
+</style>
+
+<style>
+.course-toc-sidebar .nav-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.course-toc-sidebar .nav-sub-row .nav-sublink {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.course-toc-sidebar .nav-sub-toggle {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--eds-sys-on-surface-muted);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.course-toc-sidebar .nav-sub-toggle svg {
+  transition: transform 150ms ease;
+}
+
+.course-toc-sidebar .nav-sub-item.expanded > .nav-sub-row .nav-sub-toggle svg {
+  transform: rotate(180deg);
+}
+
+.course-toc-sidebar .nav-leaf-children {
+  margin-left: 14px;
+  padding-left: 6px;
+  border-left: 1px solid var(--eds-sys-outline-subtle);
+}
+
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-leaf {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 26px;
+  padding: 3px 8px 3px 10px;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: var(--eds-comp-toc-item-radius);
+  background: transparent;
+  color: var(--eds-sys-on-surface-muted) !important;
+  font-size: 0.73rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-leaf:hover {
+  background-color: var(--eds-comp-toc-item-hover-bg) !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-leaf.active {
+  background-color: color-mix(
+    in srgb,
+    var(--eds-sys-primary) 12%,
+    var(--eds-sys-surface-elevated)
+  ) !important;
+  color: var(--eds-sys-on-surface) !important;
+  font-weight: 650 !important;
+}
+
+.course-toc-sidebar .nav-leaf > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+</style>
+
+<style>
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-leaf.active-peer {
+  background-color: color-mix(
+    in srgb,
+    var(--eds-sys-primary) 11%,
+    var(--eds-sys-surface-elevated)
+  ) !important;
+  color: var(--eds-sys-on-surface) !important;
+  font-weight: 600 !important;
 }
 </style>

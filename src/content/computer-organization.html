@@ -1,0 +1,16 @@
+<h1>计算机组成原理</h1>
+<p class="subtitle">数据机器级表示与补码速算笔记，以及第 2 章等核心章节课件 PDF（共 8 份）。</p>
+<h2 id="co-notes">数据表示与运算速算笔记</h2>
+<h3 id="co-note-1">第2章 数据的机器级表示与运算（IEEE 754 与补码）</h3>
+<div class="material-note-body"><p>IEEE 754 $(-1)^{s}(1.M)2^{E-127}$<br> <em>非754</em> $(-1)^{s}(1.M)2^{E-128}$<br> 求最大/最小正数</p>
+<p><strong>补码快速求法</strong><br>符号位：0正1负<br>其余位：</p>
+<ul>
+<li>负数：从右到左依次扫描至出现第一个1后，之后取反，之前（包含1）保留原数</li>
+<li>正数：各位不变</li>
+</ul>
+<p>补码加减法舍去高位数<br>减法： 原码-&gt;正补码-&gt;负补码</p>
+</div><h3 id="co-cheatsheet">补码与浮点数速查清单</h3>
+<div class="material-note-body"><ul><li><strong>补码符号位</strong>：0 表示正数，1 表示负数。</li><li><strong>负数补码快求</strong>：从右往左扫描到第一个 1，该位及其右侧保持不变，左侧各位取反。</li><li><strong>补码加减法</strong>：运算结果直接舍去最高进位；减法先转负数的补码再做加法。</li><li><strong>IEEE 754 单精度</strong>：$(-1)^s \times (1.M)_2 \times 2^{E-127}$，尾数隐藏最高有效位 1。</li></ul></div><h2 id="co-slides">分章节课件 PDF</h2>
+<h3 id="co-slides-1">第 2 章课件（前半部分）</h3>
+<ul class="material-file-list"><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f102.pdf" target="_blank" rel="noopener">组成原理课件 · 2.1课件</a><span class="material-link-meta">课件讲义 · 3.3 MB</span></div></li><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f103.pdf" target="_blank" rel="noopener">组成原理课件 · computer organization02-1</a><span class="material-link-meta">课件讲义 · 3.3 MB</span></div></li><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f104.pdf" target="_blank" rel="noopener">组成原理课件 · computer organization02-2</a><span class="material-link-meta">课件讲义 · 2.7 MB</span></div></li><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f105.pdf" target="_blank" rel="noopener">组成原理课件 · computer organization02-3</a><span class="material-link-meta">课件讲义 · 1.4 MB</span></div></li></ul><h3 id="co-slides-2">后续小节与综合课件</h3>
+<ul class="material-file-list"><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f106.pdf" target="_blank" rel="noopener">组成原理课件 · computer organization02-4</a><span class="material-link-meta">课件讲义 · 2.0 MB</span></div></li><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f107.pdf" target="_blank" rel="noopener">组成原理课件 · computer organization03-3</a><span class="material-link-meta">课件讲义 · 1.3 MB</span></div></li><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f108.pdf" target="_blank" rel="noopener">组成原理课件 · computer organization04-1</a><span class="material-link-meta">课件讲义 · 928 KB</span></div></li><li><div class="material-link-main"><a href="https://r2.zzzzcx.cn/files/grade-materials/co/grade-materials-co-f109.pdf" target="_blank" rel="noopener">第 1 章 计算机系统概述课件</a><span class="material-link-meta">课件讲义 · 2.8 MB</span></div></li></ul>

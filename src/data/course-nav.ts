@@ -1,5 +1,128 @@
 import type { NavLink } from '../types/course'
 export const COURSE_NAV: Record<string, NavLink[]> = {
+  'data-structures': [
+    {
+      id: 'ds-basics',
+      label: '线性表、栈队列与数组矩阵',
+    },
+    {
+      id: 'ds-trees-search',
+      label: '树、集合、查找与散列表',
+    },
+    {
+      id: 'ds-graph-sort',
+      label: '图与内部排序',
+    },
+    {
+      id: 'ds-pdfs',
+      label: '课堂课件与习题答案 PDF',
+    },
+  ],
+  'computer-organization': [
+    {
+      id: 'co-notes',
+      label: '数据表示与运算速算笔记',
+    },
+    {
+      id: 'co-slides',
+      label: '分章节课件 PDF',
+    },
+  ],
+  'computer-networks': [
+    {
+      id: 'cn-notes',
+      label: '重点章节速记笔记',
+    },
+    {
+      id: 'cn-slides',
+      label: '第 1–6 章课件 PDF',
+    },
+  ],
+  'university-physics': [
+    {
+      id: 'phys1',
+      label: '大学物理（上）复习讲义与答案',
+    },
+    {
+      id: 'phys2',
+      label: '大学物理（下）振动与光学课件',
+    },
+  ],
+  'physics-lab': [
+    {
+      id: 'lab-projects',
+      label: '实验项目课件',
+    },
+    {
+      id: 'lab-theory',
+      label: '理论复习与真题题库',
+    },
+  ],
+  discrete: [
+    {
+      id: 'discrete-ch1',
+      label: '第 1 章课堂讲义',
+    },
+    {
+      id: 'discrete-ch2',
+      label: '第 2 章课堂讲义',
+    },
+    {
+      id: 'discrete-ch3',
+      label: '第 3 章课堂讲义',
+    },
+    {
+      id: 'discrete-ch4',
+      label: '第 4 章课堂讲义',
+    },
+  ],
+  'modern-history': [
+    {
+      id: 'history-method',
+      label: '题型分布与答题方法',
+    },
+    {
+      id: 'history-terms',
+      label: '名词解释高频词条',
+    },
+    {
+      id: 'history-pdfs',
+      label: '真题与参考答案 PDF',
+    },
+  ],
+  cet6: [
+    {
+      id: 'cet6-listening',
+      label: '六级听力真题在线播放',
+    },
+    {
+      id: 'cet6-papers-2023',
+      label: '2023 年六级真题解析',
+    },
+    {
+      id: 'cet6-papers-more',
+      label: '2024 年六级真题解析',
+    },
+    {
+      id: 'cet6-biz-notes-1',
+      label: '商务英语综合与词汇',
+    },
+    {
+      id: 'cet6-biz-notes-2',
+      label: '商务英语期末与案例框架',
+    },
+  ],
+  culture: [
+    {
+      id: 'culture-outline',
+      label: '复习大纲与纲要整理',
+    },
+    {
+      id: 'culture-exams',
+      label: '期末试卷与参考答案',
+    },
+  ],
+
   algorithm: [
     {
       id: 'home',

@@ -10,6 +10,8 @@ const props = defineProps<{
   expanded: boolean
   activeSection: string
   activeHeading: string
+  activeLeafId?: string
+  expandedLeaves?: Record<string, boolean>
   peerHeadingIds?: string[]
   forceOpen?: boolean
 }>()
@@ -26,10 +28,24 @@ const label = computed(() => formatNavLabel(props.link.label))
 const childActive = computed(
   () =>
     props.activeSection === props.link.id ||
-    children.value.some((c) => c.id === props.activeHeading),
+    children.value.some(
+      (c) =>
+        c.id === props.activeHeading ||
+        c.id === props.activeLeafId ||
+        Boolean(c.children?.some((leaf) => leaf.id === props.activeLeafId)),
+    ),
 )
-</script>
 
+function isLeafGroupOpen(childId: string) {
+  return Boolean(props.forceOpen || props.expandedLeaves?.[childId])
+}
+
+function isLeafActiveUnder(child: NavLink) {
+  return Boolean(
+    props.activeLeafId && child.children?.some((leaf) => leaf.id === props.activeLeafId),
+  )
+}
+</script>
 <template>
   <div class="nav-item" :class="{ 'has-children': hasChildren, expanded: isOpen }">
     <div class="nav-row">
@@ -54,17 +70,52 @@ const childActive = computed(
       </button>
     </div>
     <div v-if="hasChildren" v-show="isOpen" class="nav-children">
-      <CourseTocLink
-        v-for="child in children"
-        :id="child.id"
-        :key="child.id"
-        :label="child.label"
-        variant="sub"
-        :active="activeHeading === child.id"
-        :peer="peerHeadingIds?.includes(child.id)"
-        :current="activeHeading === child.id"
-        @navigate="emit('navigate', $event)"
-      />
+      <template v-for="child in children" :key="child.id">
+        <div
+          class="nav-sub-item"
+          :class="{ 'has-leaves': child.children?.length, expanded: isLeafGroupOpen(child.id) }"
+        >
+          <div class="nav-sub-row">
+            <CourseTocLink
+              :id="child.id"
+              :label="child.label"
+              variant="sub"
+              :active="activeHeading === child.id"
+              :peer="peerHeadingIds?.includes(child.id)"
+              :current="activeHeading === child.id || activeLeafId === child.id"
+              :has-active-child="isLeafActiveUnder(child)"
+              @navigate="emit('navigate', $event)"
+            />
+            <button
+              v-if="child.children?.length"
+              type="button"
+              class="nav-sub-toggle"
+              :aria-expanded="isLeafGroupOpen(child.id)"
+              :aria-label="`展开或收起 ${child.label} 的子目录`"
+              @click="emit('toggleGroup', child.id)"
+            >
+              <ChevronDown :size="12" />
+            </button>
+          </div>
+          <div
+            v-if="child.children?.length"
+            v-show="isLeafGroupOpen(child.id)"
+            class="nav-leaf-children"
+          >
+            <CourseTocLink
+              v-for="leaf in child.children"
+              :id="leaf.id"
+              :key="leaf.id"
+              :label="leaf.label"
+              variant="leaf"
+              :active="activeLeafId === leaf.id"
+              :peer="peerHeadingIds?.includes(leaf.id)"
+              :current="activeLeafId === leaf.id"
+              @navigate="emit('navigate', $event)"
+            />
+          </div>
+        </div>
+      </template>
     </div>
   </div>
 </template>

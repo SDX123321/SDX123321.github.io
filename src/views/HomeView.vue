@@ -29,6 +29,40 @@ const searchableCourses = universityCourses.map((course) => ({
     .toLocaleLowerCase('zh-CN'),
 }))
 const query = ref('')
+const courseCategory = ref<'all' | 'freshman' | 'sophomore'>('all')
+const NEW_COURSE_CATEGORY = {
+  freshman: [
+    'calculus',
+    'university-physics',
+    'physics-lab',
+    'discrete',
+    'modern-history',
+    'cet6',
+    'culture',
+    'probability',
+    'marxism',
+    'maogai',
+  ],
+  sophomore: [
+    'data-structures',
+    'computer-organization',
+    'computer-networks',
+    'signals',
+    'os',
+    'algorithm',
+    'dsp',
+    'software-engineering',
+    'database',
+    'graphics',
+    'image',
+    'machine-learning',
+  ],
+}
+const courseCategoryOptions = [
+  { value: 'all' as const, label: '全部' },
+  { value: 'freshman' as const, label: '大一公共与基础' },
+  { value: 'sophomore' as const, label: '大二专业与核心' },
+]
 const searchInput = ref<HTMLInputElement | null>(null)
 const resultsHeading = ref<HTMLElement | null>(null)
 const examPlan = ref<ExamPlanItem[]>(getCoursePlan().plan)
@@ -54,9 +88,24 @@ const coursePlanMap = computed(() => {
 
 const filteredCourses = computed(() => {
   const keyword = query.value.trim().toLocaleLowerCase('zh-CN')
+  const categoryFiltered =
+    courseCategory.value === 'all'
+      ? universityCourses
+      : universityCourses.filter((course) =>
+          (courseCategory.value === 'freshman'
+            ? NEW_COURSE_CATEGORY.freshman
+            : NEW_COURSE_CATEGORY.sophomore
+          ).includes(course.id),
+        )
   const base = keyword
-    ? searchableCourses.filter((item) => item.keywords.includes(keyword)).map((item) => item.course)
-    : universityCourses
+    ? searchableCourses
+        .filter(
+          (item) =>
+            categoryFiltered.some((c) => c.id === item.course.id) &&
+            item.keywords.includes(keyword),
+        )
+        .map((item) => item.course)
+    : categoryFiltered
 
   if (!examPlan.value.length) return base
   const now = Date.now()
@@ -350,6 +399,18 @@ function selectHighSchool() {
               </label>
             </div>
           </div>
+        </div>
+        <div class="courses-category-bar" role="group" aria-label="按学习阶段筛选课程">
+          <button
+            v-for="opt in courseCategoryOptions"
+            :key="opt.value"
+            type="button"
+            :class="{ active: courseCategory === opt.value }"
+            :aria-pressed="courseCategory === opt.value"
+            @click="courseCategory = opt.value"
+          >
+            {{ opt.label }}
+          </button>
         </div>
         <div v-if="visibleCourses.length" class="home-course-grid ember-course-list">
           <RouterLink

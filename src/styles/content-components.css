@@ -547,3 +547,122 @@ html[data-theme='light'] .course-main .course-content .code-block {
   background-color: #ffffff !important;
   border-color: #d4d4d4 !important;
 }
+
+
+/* Online note bodies, downloadable file lists and embedded audio for new subjects */
+html .course-main .course-content .material-file-list {
+  list-style: none !important;
+  margin: 0.4rem 0 1.2rem !important;
+  padding: 0 !important;
+  border-top: 1px solid var(--color-rule, var(--eds-sys-outline-subtle)) !important;
+}
+
+html .course-main .course-content .material-file-list li {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.7rem 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--color-rule, var(--eds-sys-outline-subtle)) !important;
+  background: transparent !important;
+}
+
+html .course-main .course-content .material-link-main {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 0.4rem 1.2rem !important;
+  width: 100% !important;
+}
+
+html .course-main .course-content .material-link-main a {
+  color: var(--color-ink, var(--eds-sys-on-surface)) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  text-decoration: none !important;
+  overflow-wrap: anywhere !important;
+}
+
+html .course-main .course-content .material-link-main a:hover {
+  color: var(--color-accent-strong, var(--eds-sys-primary-ink)) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+}
+
+html .course-main .course-content .material-link-meta {
+  color: var(--color-muted, var(--eds-sys-on-surface-muted)) !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap;
+}
+
+html .course-main .course-content .material-note-body {
+  max-width: 74ch;
+  margin: 0.4rem 0 1.5rem;
+}
+
+html .course-main .course-content .material-note-body p {
+  margin: 0.55rem 0 !important;
+  line-height: 1.8 !important;
+}
+
+html .course-main .course-content .material-note-body ul,
+html .course-main .course-content .material-note-body ol {
+  padding-left: 1.3rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+html .course-main .course-content .material-note-body li {
+  margin: 0.3rem 0 !important;
+  line-height: 1.75 !important;
+}
+
+html .course-main .course-content .material-note-subheading {
+  margin: 1.25rem 0 0.5rem !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--color-accent-strong, var(--eds-sys-primary-ink)) !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html .course-main .course-content .material-note-body mark {
+  background: color-mix(in srgb, #f2cd98 45%, transparent) !important;
+  color: inherit !important;
+  padding: 0 3px !important;
+  border-radius: 3px !important;
+}
+
+html .course-main .course-content .material-audio-item {
+  margin: 0.9rem 0 !important;
+  padding: 0.8rem 0 1rem !important;
+  border-bottom: 1px solid var(--color-rule, var(--eds-sys-outline-subtle)) !important;
+  background: transparent !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+}
+
+html .course-main .course-content .material-audio-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  gap: 1rem !important;
+  margin-bottom: 0.45rem !important;
+}
+
+html .course-main .course-content .material-audio-head strong {
+  font-size: 0.95rem !important;
+}
+
+html .course-main .course-content .material-audio-head span {
+  color: var(--color-muted, var(--eds-sys-on-surface-muted));
+  font-size: 0.78rem;
+}
+
+html .course-main .course-content .material-audio-item audio {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: 40px;
+}

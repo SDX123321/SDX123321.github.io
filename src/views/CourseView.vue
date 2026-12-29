@@ -50,6 +50,8 @@ const {
   navQuery,
   activeSection,
   activeHeading,
+  activeLeafId,
+  expandedLeaves,
   peerHeadingIds,
   activeLabel,
   showBackTop,
@@ -71,6 +73,7 @@ const enhancer = useCourseContentEnhancer({
   },
   onCardHover: (id) => toc.setHoverCard(id),
   onCardFocus: (id) => toc.pinCard(id),
+  onCardLeave: () => toc.clearHoverCard(),
 })
 
 watch(
@@ -298,6 +301,8 @@ onBeforeUnmount(() => {
       :is-desktop="isDesktop"
       :active-section="activeSection"
       :active-heading="activeHeading"
+      :active-leaf-id="activeLeafId"
+      :expanded-leaves="expandedLeaves"
       :peer-heading-ids="peerHeadingIds"
       :nav-query="navQuery"
       :expanded-nav="expandedNav"

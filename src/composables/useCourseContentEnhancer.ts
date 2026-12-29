@@ -29,6 +29,7 @@ interface EnhancerOptions {
   onNavReady: () => void
   onCardHover?: (id: string) => void
   onCardFocus?: (id: string) => void
+  onCardLeave?: () => void
 }
 
 export function useCourseContentEnhancer(options: EnhancerOptions) {
@@ -154,7 +155,15 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     if (!enabled || window.innerWidth < 1440) return
     const cardSelector =
       '.db-entry:not(.has-subqa-layout), .cg-entry, .quiz-container, .se-book-card, .se-template'
+    const kindOf = (el: Element) => {
+      if (el.matches('.quiz-container')) return 'quiz'
+      if (el.matches('.db-entry')) return 'db'
+      if (el.matches('.cg-entry')) return 'cg'
+      if (el.matches('.se-book-card')) return 'se'
+      return 'other'
+    }
     let group: Element[] = []
+    let groupKind = ''
     const flush = () => {
       if (group.length < 2) {
         group = []
@@ -162,16 +171,24 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
       }
       for (let i = 0; i < group.length; i += 2) {
         const chunk = group.slice(i, i + 2)
+        if (chunk.length < 2) continue
         const wrapper = document.createElement('div')
-        wrapper.className = 'double-pair-row'
+        wrapper.className = `double-pair-row pair-kind-${groupKind}`
         chunk[0].parentNode?.insertBefore(wrapper, chunk[0])
         chunk.forEach((node) => wrapper.appendChild(node))
       }
       group = []
     }
     for (const el of [...root.children]) {
-      if (el.matches(cardSelector)) group.push(el)
-      else flush()
+      if (!el.matches(cardSelector)) {
+        flush()
+        groupKind = ''
+        continue
+      }
+      const kind = kindOf(el)
+      if (group.length && kind !== groupKind) flush()
+      groupKind = kind
+      group.push(el)
     }
     flush()
   }
@@ -196,6 +213,7 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     el.addEventListener('click', onBubbleClick)
     el.addEventListener('change', onChange)
     el.addEventListener('mouseover', onCardMouseOver, true)
+    el.addEventListener('mouseleave', onContentMouseLeave)
     el.addEventListener('keydown', onFoldKeydown)
     el.addEventListener('click', onCardClickPin, true)
     boundRoot = el
@@ -207,6 +225,7 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
     boundRoot.removeEventListener('click', onBubbleClick)
     boundRoot.removeEventListener('change', onChange)
     boundRoot.removeEventListener('mouseover', onCardMouseOver, true)
+    boundRoot.removeEventListener('mouseleave', onContentMouseLeave)
     boundRoot.removeEventListener('keydown', onFoldKeydown)
     boundRoot.removeEventListener('click', onCardClickPin, true)
     boundRoot = null
@@ -367,6 +386,10 @@ export function useCourseContentEnhancer(options: EnhancerOptions) {
 
   const PARALLEL_CARD_SELECTOR =
     '.double-pair-row > [id], .db-entry[id], .cg-entry[id], .se-book-card[id], .se-template[id]'
+
+  function onContentMouseLeave() {
+    options.onCardLeave?.()
+  }
 
   function onCardMouseOver(event: MouseEvent) {
     const card = (event.target as HTMLElement).closest<HTMLElement>(PARALLEL_CARD_SELECTOR)

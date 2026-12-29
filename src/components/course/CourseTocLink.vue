@@ -6,7 +6,7 @@ const props = withDefaults(
   defineProps<{
     id: string
     label: string
-    variant?: 'top' | 'sub'
+    variant?: 'top' | 'sub' | 'leaf'
     active?: boolean
     peer?: boolean
     current?: boolean
@@ -24,7 +24,7 @@ const cleanLabel = computed(() => formatNavLabel(props.label))
   <button
     type="button"
     :class="[
-      variant === 'top' ? 'nav-link' : 'nav-sublink',
+      variant === 'top' ? 'nav-link' : variant === 'leaf' ? 'nav-leaf' : 'nav-sublink',
       { active, 'active-peer': peer, 'has-active-child': hasActiveChild },
     ]"
     :aria-current="current ? 'location' : undefined"

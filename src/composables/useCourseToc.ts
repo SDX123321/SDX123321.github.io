@@ -14,6 +14,9 @@ interface TrackedAnchor {
   rowTop: number
   rowBottom: number
   isParallel: boolean
+  isLeaf: boolean
+  parentCardId: string
+  anchorMarker?: boolean
 }
 
 export function useCourseToc(
@@ -24,6 +27,8 @@ export function useCourseToc(
   const navQuery = ref('')
   const activeSection = ref('')
   const activeHeading = ref('')
+  const activeLeafId = ref('')
+  const expandedLeaves = ref<Record<string, boolean>>({})
   const peerHeadingIds = ref<string[]>([])
   const progressBar = ref<HTMLElement | null>(null)
   const progressText = ref<HTMLElement | null>(null)
@@ -47,13 +52,19 @@ export function useCourseToc(
 
   function initExpanded() {
     const map: Record<string, boolean> = {}
+    const leafMap: Record<string, boolean> = {}
     course.value?.nav.forEach((link) => {
       if (link.children?.length) map[link.id] = true
+      for (const child of link.children ?? []) {
+        if (child.children?.length) leafMap[child.id] = true
+      }
     })
     expandedNav.value = map
+    expandedLeaves.value = leafMap
     navQuery.value = ''
     activeSection.value = ''
     activeHeading.value = ''
+    activeLeafId.value = ''
     peerHeadingIds.value = []
     lastHighlighted = []
 
@@ -64,6 +75,14 @@ export function useCourseToc(
 
   const activeLabel = computed(() => {
     const nav = course.value?.nav ?? []
+    if (activeLeafId.value) {
+      for (const link of nav) {
+        for (const child of link.children ?? []) {
+          const leaf = child.children?.find((l) => l.id === activeLeafId.value)
+          if (leaf) return formatPlain(leaf.label)
+        }
+      }
+    }
     if (activeHeading.value) {
       for (const link of nav) {
         const child = link.children?.find((c) => c.id === activeHeading.value)
@@ -112,14 +131,13 @@ export function useCourseToc(
       item.rowBottom = rowBottom
     }
 
-    // Finalize row heights and mark parallel rows (more than 1 member)
-    for (let r = 0; r <= currentRow; r++) {
+    for (const r of new Set(list.map((it) => it.rowIndex))) {
       const members = list.filter((it) => it.rowIndex === r)
       if (!members.length) continue
-      const top = members[0].top
+      const top = Math.min(...members.map((m) => m.top))
       const bottom = Math.max(...members.map((m) => m.bottom))
       const parallel =
-        members.length > 1 && members[0].parentId === members[members.length - 1].parentId
+        members.length > 1 && members.every((m) => m.parentId === members[0].parentId)
       for (const m of members) {
         m.rowTop = top
         m.rowBottom = bottom
@@ -137,10 +155,17 @@ export function useCourseToc(
     const root = contentElement.value
     if (!root || !course.value) return
     const parentById = new Map<string, string>()
+    const cardOfLeaf = new Map<string, string>()
+    const leafIdSet = new Set<string>()
     for (const link of course.value.nav) {
       parentById.set(link.id, link.id)
       for (const child of link.children ?? []) {
         if (!parentById.has(child.id)) parentById.set(child.id, link.id)
+        for (const leaf of child.children ?? []) {
+          leafIdSet.add(leaf.id)
+          cardOfLeaf.set(leaf.id, child.id)
+          parentById.set(leaf.id, link.id)
+        }
       }
     }
 
@@ -150,7 +175,8 @@ export function useCourseToc(
     for (const el of root.querySelectorAll<HTMLElement>('[id]')) {
       const parentId = parentById.get(el.id)
       if (!parentId || el.tagName === 'A' || seen.has(el.id)) continue
-      if (el.closest('[data-appendix-loading="true"]')) continue
+      if (el.closest('[data-appendix-loading="true"]') || el.classList.contains('toc-group-anchor'))
+        continue
       const rect = el.getBoundingClientRect()
       if (rect.width === 0 && rect.height === 0) continue
       seen.add(el.id)
@@ -166,10 +192,17 @@ export function useCourseToc(
         rowTop: rect.top + scrollY,
         rowBottom: rect.bottom + scrollY,
         isParallel: false,
+        isLeaf: leafIdSet.has(el.id),
+        parentCardId: cardOfLeaf.get(el.id) ?? (parentById.get(el.id) !== el.id ? el.id : ''),
       })
     }
 
     buildVisualRows(next)
+    if (pinnedId) {
+      const still = next.find((t) => t.id === pinnedId)
+      pinnedRowIndex = still ? still.rowIndex : -1
+      if (!still) pinnedId = ''
+    }
     tracked = next
     tocBtnCache.clear()
     clearTocProgressBars()
@@ -212,7 +245,9 @@ export function useCourseToc(
       navVisibleRaf = 0
       const sidebar = document.getElementById('course-sidebar')
       if (!sidebar) return
-      const active = sidebar.querySelector<HTMLElement>('.nav-sublink.active, .nav-link.active')
+      const active = sidebar.querySelector<HTMLElement>(
+        '.nav-leaf.active, .nav-sublink.active, .nav-link.active',
+      )
       if (!active) return
       const list = sidebar.querySelector<HTMLElement>('.toc-nav-list')
       if (!list) return
@@ -280,58 +315,88 @@ export function useCourseToc(
       members = [tracked[0]]
     }
 
-    const activeTop = members[0].parentId
-    const parallel = members.length > 1
-
-    // Choose primary card in this row: pinned click > hovered card > leftmost card
-    let primary = members[0]
-    if (pinnedId && pinnedRowIndex !== primary.rowIndex) {
+    const rowItems = members.length ? members : [tracked[0]]
+    if (pinnedId) {
+      const pinItem = tracked.find((t) => t.id === pinnedId)
+      if (pinItem && (line < pinItem.top - 80 || line > pinItem.bottom + 120)) {
+        pinnedId = ''
+        pinnedRowIndex = -1
+      }
+    }
+    let primary = rowItems[0]
+    if (
+      pinnedId &&
+      pinnedRowIndex !== rowItems[0]?.rowIndex &&
+      pinnedRowIndex !== primary.rowIndex
+    ) {
       pinnedId = ''
       pinnedRowIndex = -1
     }
-    const pinnedInRow = pinnedId ? members.find((m) => m.id === pinnedId) : undefined
+    const pinnedInRow = pinnedId ? rowItems.find((m) => m.id === pinnedId) : undefined
     if (pinnedInRow && pinnedRowIndex === primary.rowIndex) {
       primary = pinnedInRow
     } else if (hoverId) {
-      const hovered = members.find((m) => m.id === hoverId)
+      const hovered = rowItems.find((m) => m.id === hoverId)
       if (hovered) primary = hovered
+    } else if (rowItems.length > 1) {
+      let bestDist = Infinity
+      for (const cand of rowItems) {
+        const dist =
+          line >= cand.top && line <= cand.bottom
+            ? 0
+            : Math.min(Math.abs(line - cand.top), Math.abs(line - cand.bottom))
+        if (dist < bestDist) {
+          bestDist = dist
+          primary = cand
+        }
+      }
     }
 
-    // When hovering a parallel card, show it as primary; otherwise default to leftmost
-    let activeSub = activeTop
-    let peers: string[] = []
-    if (parallel) {
-      activeSub = primary.id
-      peers = members.filter((m) => m.id !== primary.id).map((m) => m.id)
-    } else {
-      activeSub = primary.id
-      // For non-parallel rows, keep pinned card only while its own block is in view
-      if (pinnedId && pinnedInRow && pinnedRowIndex === primary.rowIndex) activeSub = pinnedInRow.id
-    }
+    const activeTop = primary.parentId
+    const parallel = rowItems.length > 1
+    const peers: string[] = parallel
+      ? rowItems.filter((m) => m.id !== primary.id).map((m) => m.id)
+      : []
+
+    const isPrimaryLeaf = primary.isLeaf
+    const activeSub = isPrimaryLeaf ? primary.parentCardId || activeTop : primary.id
+    const leafSub = isPrimaryLeaf ? primary.id : ''
 
     if (bottomReached && course.value?.nav.length) {
       const lastNav = course.value.nav[course.value.nav.length - 1]
+      const lastChild = lastNav.children?.length
+        ? lastNav.children[lastNav.children.length - 1]
+        : undefined
+      const lastLeaf = lastChild?.children?.length
+        ? lastChild.children[lastChild.children.length - 1].id
+        : ''
       activeSection.value = lastNav.id
-      activeHeading.value = lastNav.children?.length
-        ? lastNav.children[lastNav.children.length - 1].id
-        : lastNav.id
+      activeHeading.value = lastChild ? lastChild.id : lastNav.id
+      activeLeafId.value = lastLeaf
       peerHeadingIds.value = []
       return
     }
 
     activeSection.value = activeTop
     activeHeading.value = activeSub
+    activeLeafId.value = leafSub
     peerHeadingIds.value = parallel ? peers : []
 
-    const rowKey = `${primary.rowIndex}:${activeSub}:${peers.join(',')}`
+    if (activeTop && !expandedNav.value[activeTop]) {
+      expandedNav.value = { ...expandedNav.value, [activeTop]: true }
+    }
+    if (activeSub && isPrimaryLeaf && !expandedLeaves.value[activeSub]) {
+      expandedLeaves.value = { ...expandedLeaves.value, [activeSub]: true }
+    }
+
+    const rowKey = `${primary.rowIndex}:${activeSub}:${leafSub}:${peers.join(',')}`
     if (rowKey !== lastActiveRowKey) {
       lastActiveRowKey = rowKey
-      applyReadingHighlight([activeSub, ...(parallel ? peers : [])])
-      updateTocProgressBars(activeTop, members, primary, line)
+      applyReadingHighlight([primary.id, ...peers])
+      updateTocProgressBars(activeTop, rowItems, primary, line, isPrimaryLeaf, activeSub)
       keepActiveNavVisible()
     } else {
-      // Update progress bars continuously while scrolling within the same row
-      updateProgressValuesOnly(members, primary, line)
+      updateProgressValuesOnly(rowItems, primary, line, isPrimaryLeaf)
     }
   }
 
@@ -368,22 +433,34 @@ export function useCourseToc(
     members: TrackedAnchor[],
     primary: TrackedAnchor,
     line: number,
+    isPrimaryLeaf = false,
+    groupId = '',
   ) {
     lastProgressBtns.forEach(clearBarOn)
     lastProgressBtns = []
 
-    const rowBottom = members[0].rowBottom
     const isParallelRow = members.length > 1
-
-    // Show progress on all parallel cards of the row (peers get lighter CSS fill via .active-peer)
     const targets = isParallelRow ? members : [primary]
     for (const m of targets) {
       const btn = findTocButton(m.id)
       if (!btn) continue
-      const end = isParallelRow ? rowBottom : Math.max(m.bottom, rowBottom)
       btn.classList.add('toc-progress-item')
-      btn.style.setProperty('--toc-progress', spanPct(m.top, end, line).toFixed(1) + '%')
+      btn.style.setProperty('--toc-progress', spanPct(m.top, m.rowBottom, line).toFixed(1) + '%')
       lastProgressBtns.push(btn)
+    }
+
+    if (isPrimaryLeaf && groupId) {
+      const groupBtn = findTocButton(groupId)
+      if (groupBtn) {
+        const leafInGroup = tracked.filter((t) => t.parentCardId === groupId)
+        if (leafInGroup.length) {
+          const start = Math.min(...leafInGroup.map((l) => l.top))
+          const end = Math.max(...leafInGroup.map((l) => l.bottom))
+          groupBtn.classList.add('toc-progress-item')
+          groupBtn.style.setProperty('--toc-progress', spanPct(start, end, line).toFixed(1) + '%')
+          lastProgressBtns.push(groupBtn)
+        }
+      }
     }
 
     updateChapterProgress(activeTopId, line)
@@ -393,16 +470,27 @@ export function useCourseToc(
     members: TrackedAnchor[],
     primary: TrackedAnchor,
     line: number,
+    isPrimaryLeaf = false,
   ) {
     const isParallelRow = members.length > 1
     const targets = isParallelRow ? members : [primary]
     for (const m of targets) {
       const btn = findTocButton(m.id)
       if (!btn || !btn.classList.contains('toc-progress-item')) continue
-      const end = isParallelRow ? m.rowBottom : Math.max(m.bottom, m.rowBottom)
-      btn.style.setProperty('--toc-progress', spanPct(m.top, end, line).toFixed(1) + '%')
+      btn.style.setProperty('--toc-progress', spanPct(m.top, m.rowBottom, line).toFixed(1) + '%')
     }
-    updateChapterProgress(members[0].parentId, line)
+    if (isPrimaryLeaf && primary.parentCardId) {
+      const groupBtn = findTocButton(primary.parentCardId)
+      if (groupBtn && groupBtn.classList.contains('toc-progress-item')) {
+        const leafInGroup = tracked.filter((t) => t.parentCardId === primary.parentCardId)
+        if (leafInGroup.length) {
+          const start = Math.min(...leafInGroup.map((l) => l.top))
+          const end = Math.max(...leafInGroup.map((l) => l.bottom))
+          groupBtn.style.setProperty('--toc-progress', spanPct(start, end, line).toFixed(1) + '%')
+        }
+      }
+    }
+    updateChapterProgress(primary.parentId, line)
   }
 
   function updateChapterProgress(activeTopId: string, line: number) {
@@ -447,6 +535,10 @@ export function useCourseToc(
   }
 
   function scrollTargetIntoView(target: HTMLElement) {
+    if (target.classList.contains('toc-group-anchor')) {
+      const card = target.closest<HTMLElement>('article.db-entry, .se-book-card, .cg-entry')
+      if (card) target = card
+    }
     expandParentPptSections(target)
     const detailsAncestors: HTMLDetailsElement[] = []
     let p = target.parentElement
@@ -465,7 +557,9 @@ export function useCourseToc(
 
     // For cards inside a parallel wrapper, align to the row top so neither side is clipped
     const rowContainer = target.closest<HTMLElement>('.double-pair-row')
-    const anchorEl = rowContainer ?? target
+    const isGroupAnchor = target.classList.contains('toc-group-anchor')
+    const isLeafAnchor = !isGroupAnchor
+    const anchorEl = rowContainer && !isLeafAnchor ? rowContainer : target
     const offset = window.innerWidth <= 768 ? 74 : 78
     const top = Math.max(0, anchorEl.getBoundingClientRect().top + window.scrollY - offset)
     const htmlEl = document.documentElement
@@ -486,14 +580,35 @@ export function useCourseToc(
     target.classList.add('anchor-flash')
     window.setTimeout(() => target.classList.remove('anchor-flash'), 1300)
 
-    const parentEntry = course.value?.nav.find(
-      (link) => link.id === target.id || link.children?.some((c) => c.id === target.id),
-    )
-    const parentId = parentEntry?.id ?? target.id
+    let ownerParentId = ''
+    let ownerChildId = ''
+    let isLeafTarget = false
+    for (const link of course.value?.nav ?? []) {
+      if (link.id === target.id) ownerParentId = link.id
+      for (const child of link.children ?? []) {
+        if (child.id === target.id) {
+          ownerParentId = link.id
+          ownerChildId = child.id
+        }
+        if (child.children?.some((l) => l.id === target.id)) {
+          ownerParentId = link.id
+          ownerChildId = child.id
+          isLeafTarget = true
+        }
+      }
+    }
+    const parentId = ownerParentId || target.id
     activeSection.value = parentId
-    activeHeading.value = target.id
-    if (parentId && parentEntry?.children?.length) {
+    activeHeading.value = ownerChildId || target.id
+    activeLeafId.value = isLeafTarget ? target.id : ''
+    if (
+      parentId &&
+      (ownerParentId || course.value?.nav.some((l) => l.id === parentId && l.children?.length))
+    ) {
       expandedNav.value = { ...expandedNav.value, [parentId]: true }
+    }
+    if (isLeafTarget && ownerChildId) {
+      expandedLeaves.value = { ...expandedLeaves.value, [ownerChildId]: true }
     }
 
     // Pin this target so scroll-spy doesn't immediately snap to its parallel sibling
@@ -506,7 +621,18 @@ export function useCourseToc(
     keepActiveNavVisible()
   }
 
+  function clearHoverCard() {
+    if (!hoverId) return
+    hoverId = ''
+    lastActiveRowKey = ''
+    scheduleScrollUpdate()
+  }
+
   function setHoverCard(id: string) {
+    if (id === '') {
+      clearHoverCard()
+      return
+    }
     if (hoverId === id) return
     hoverId = id
     lastActiveRowKey = ''
@@ -542,7 +668,12 @@ export function useCourseToc(
   }
 
   function toggleGroup(id: string) {
-    expandedNav.value = { ...expandedNav.value, [id]: !expandedNav.value[id] }
+    if (id in expandedNav.value) {
+      expandedNav.value = { ...expandedNav.value, [id]: !expandedNav.value[id] }
+    }
+    if (id in expandedLeaves.value) {
+      expandedLeaves.value = { ...expandedLeaves.value, [id]: !expandedLeaves.value[id] }
+    }
   }
 
   function resetTracking() {
@@ -573,6 +704,8 @@ export function useCourseToc(
     navQuery,
     activeSection,
     activeHeading,
+    activeLeafId,
+    expandedLeaves,
     peerHeadingIds,
     activeLabel,
     progressBar,
@@ -585,6 +718,7 @@ export function useCourseToc(
     scrollToAnchor,
     scrollTargetIntoView,
     setHoverCard,
+    clearHoverCard,
     pinCard,
     toggleGroup,
     resetTracking,
