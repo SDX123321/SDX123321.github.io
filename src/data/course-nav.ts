@@ -1321,24 +1321,49 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
   ],
   'machine-learning': [
     {
+      id: 'exam-blueprint',
+      label: '考情总览与分值地图',
+      keywords: '选择 填空 判断 简答 计算 算法设计 分值 50分 时间',
+    },
+    {
+      id: 'algorithm-design',
+      label: '算法设计 10分 · 图像搜索平台',
+      keywords: '框图 伪代码 预处理 特征提取 相似度 检索流程 CNN',
+    },
+    {
+      id: 'kmeans-calc',
+      label: '计算题 10分 · K-Means 手算',
+      keywords: 'K均值 聚类 初始中心 欧氏距离 绝对距离 迭代收敛',
+    },
+    {
+      id: 'essay-exam',
+      label: '简答 30分 · 5 道背诵模板',
+      keywords: '过拟合欠拟合 GRU 门控 Bagging Boosting EM M步 自编码器',
+    },
+    {
       id: 'foundations',
-      label: '学习任务、数据与模型选择',
+      label: '小题速记一 · 范式/泛化/KNN/优化',
+      keywords: '监督无监督强化 泛化 超参数 mini-batch KNN回归 L1 L2 学习率',
     },
     {
       id: 'optimization',
-      label: '线性模型、回归与优化',
+      label: '小题速记二 · 梯度/解析解/指标/MLE',
+      keywords: '梯度方向 线性回归解析解 Sigmoid Tanh ReLU Precision Recall F1 最大似然 L1范数',
     },
     {
       id: 'neighbors',
-      label: 'K 近邻与推荐系统',
+      label: '小题速记三 · SVM/决策树/PCA',
+      keywords: '支持向量机 最大间隔 核函数 ID3 信息增益 CART 基尼指数 PCA 主成分方差',
     },
     {
       id: 'networks',
-      label: '感知机、神经网络与反向传播',
+      label: '小题速记四 · RNN/激活/BP/CNN基础',
+      keywords: 'RNN 隐藏状态 激活函数 非线性 反向传播 BP 权重共享 最大池化 CNN',
     },
     {
       id: 'cnn',
-      label: '深度学习与卷积神经网络',
+      label: '小题速记五 · 概率图模型/HMM/FM 与自测',
+      keywords: 'HMM 隐藏状态 贝叶斯网络 有向无环图 因子分解机 隐向量 综合自测',
     },
   ],
 }

@@ -1,291 +1,714 @@
 <header class="replay-review-intro">
-  <h1>机器学习期末复习</h1>
-  <p>从监督信号、偏差–方差权衡与梯度优化出发，贯通线性回归、分类评估、K 近邻与协同过滤、感知机与反向传播链式法则，一直到卷积神经网络尺寸/参数量计算、Adam 与 Dropout。每章均配有图解、数值手算例题与带解析自测。</p>
-  <nav class="image-practice" aria-label="机器学习核心考点速查">
-    <a href="#ml-bias-variance">欠拟合与过拟合</a>
-    <a href="#ml-gd-calc">梯度下降手算</a>
-    <a href="#ml-metrics">混淆矩阵与 F1</a>
-    <a href="#ml-knn-cf">KNN 与协同过滤</a>
-    <a href="#ml-bp-calc">XOR 与反向传播手算</a>
-    <a href="#ml-cnn-calc">CNN 尺寸与参数量</a>
+  <h1>机器学习期末复习（12·30 复习课最新考纲）</h1>
+  <p>依据 <strong>2026-12-30 上午 09:50 课堂复习录音原文</strong>完整重做。老师现场明确：<strong>大题 50 分</strong>（简答 5 题 30 分 + 计算题 10 分 + 算法设计题 10 分）是拿分基本盘；<strong>小题 50 分</strong>（选择 10 题 20 分 + 填空 10 题 20 分 + 判断 10 题 10 分）覆盖约 30 个具体考点。本页按老师“倒着从大题开始复习”的顺序编排，直接按目录逐项背诵与手算。</p>
+  <nav class="image-practice" aria-label="机器学习大题与高频考点速查">
+    <a href="#exam-blueprint">分值结构</a>
+    <a href="#algorithm-design">算法设计·图像搜索</a>
+    <a href="#kmeans-calc">计算·K-Means 手算</a>
+    <a href="#essay-exam">简答·5 道模板</a>
+    <a href="#foundations">小题考点</a>
+    <a href="#ml-quiz-all">综合自测</a>
   </nav>
   <!-- REPLAY_LINK -->
 </header>
 
-<h2 id="foundations">学习任务、数据与模型选择</h2>
-<p>先写<mark class="review-highlight">输入、输出与可用监督信息</mark>，再选择损失和评价指标。</p>
+<h2 id="exam-blueprint">考情总览与分值地图（50 分大题 + 50 分小题）</h2>
+<p>老师在复习课开头（00:34–02:19）反复强调：<strong>题量很少、大题范围非常明确</strong>，目标不是为难大家。先锁定 50 分大题，再回头扫小题即可。</p>
+
 <table class="review-figure-table">
   <thead>
-    <tr><th>学习范式</th><th>监督信号</th><th>典型任务与算法</th></tr>
+    <tr><th>题型</th><th>题量与单题分值</th><th>合计</th><th>答题形式与老师原话要求</th></tr>
   </thead>
   <tbody>
-    <tr><td>监督学习</td><td>成对样本 \((x_i, y_i)\)</td><td><strong>回归</strong>（连续值：房价预测、线性回归）；<strong>分类</strong>（离散标签：逻辑回归、KNN、神经网络）</td></tr>
-    <tr><td>无监督学习</td><td>仅有输入 \(x_i\)，无标签</td><td>聚类（K-Means）、降维（PCA）、密度估计</td></tr>
-    <tr><td>强化学习</td><td>环境状态与延迟奖励信号</td><td>策略学习、Q-Learning、路径/游戏决策</td></tr>
+    <tr><td>选择题</td><td>10 题 × 2 分</td><td>20 分</td><td>概念、名称、基本判断（如最大池化、贝叶斯网络、基尼指数等）</td></tr>
+    <tr><td>填空题</td><td>10 题 × 2 分</td><td>20 分</td><td>填核心术语或关键词（如隐向量内积、信息增益、拉索/岭回归等）</td></tr>
+    <tr><td>判断题</td><td>10 题 × 1 分</td><td>10 分</td><td>辨析基本概念对错（如隐藏状态能否直接观测、梯度方向等）</td></tr>
+    <tr><td><strong>简答题</strong></td><td>5 题 × 6 分</td><td><strong>30 分</strong></td><td><strong>纯文字回答！老师原话：“没有计算，也没有公式……回答问题就可以了”</strong></td></tr>
+    <tr><td><strong>计算题</strong></td><td>1 题</td><td><strong>10 分</strong></td><td><strong>围绕 K-Means（K 均值聚类）</strong>展开手算（一维样本、指定 K 与初始中心）</td></tr>
+    <tr><td><strong>算法设计题</strong></td><td>1 题</td><td><strong>10 分</strong></td><td><strong>不要求写任何代码</strong>：画完整流程框图或写伪代码，配文字说明即可</td></tr>
   </tbody>
 </table>
-<!-- REPLAY_FIGURE:ml-data -->
 
-<h3 id="ml-bias-variance">欠拟合 vs 过拟合（偏差–方差权衡）与防数据泄漏</h3>
-<figure class="review-figure" aria-labelledby="ml-bias-variance-caption">
-  <figcaption id="ml-bias-variance-caption">模型复杂度升高时，训练误差与验证误差的典型分化曲线</figcaption>
-  <svg viewBox="0 0 520 205" role="img" aria-label="训练误差单调下降而验证误差呈 U 型先降后升，左侧为欠拟合高偏差区，右侧为过拟合高方差区">
-    <g stroke="currentColor" stroke-opacity="0.3" stroke-width="1.3">
-      <line x1="56" y1="168" x2="466" y2="168" />
-      <line x1="56" y1="22" x2="56" y2="168" />
-    </g>
-    <line x1="256" y1="26" x2="256" y2="168" stroke="#0f766e" stroke-dasharray="5 4" stroke-width="1.4" />
-    <!-- Training error curve -->
-    <path d="M 70 46 Q 170 118 265 142 T 450 156" fill="none" stroke="#2563eb" stroke-width="2.4" />
-    <!-- Validation error U-curve -->
-    <path d="M 70 38 Q 168 110 256 108 T 450 42" fill="none" stroke="#d97706" stroke-width="2.4" />
-    <circle cx="256" cy="108" r="5" fill="#0f766e" />
-    <g font-size="11.5" fill="currentColor">
-      <text x="148" y="42" text-anchor="middle" font-weight="700">欠拟合（高偏差）</text>
-      <text x="148" y="58" text-anchor="middle" font-size="10">训练/验证误差均高</text>
-      <text x="366" y="42" text-anchor="middle" font-weight="700">过拟合（高方差）</text>
-      <text x="366" y="58" text-anchor="middle" font-size="10">训练误差低，验证误差回升</text>
-      <text x="256" y="186" text-anchor="middle">模型复杂度 / 训练轮数 →</text>
-      <text x="44" y="96" text-anchor="end">误差</text>
-      <text x="415" y="148" fill="#2563eb" font-weight="700">训练误差</text>
-      <text x="415" y="76" fill="#d97706" font-weight="700">验证误差</text>
-      <text x="266" y="96" text-anchor="start" fill="#0f766e" font-weight="700">最佳泛化点</text>
+<figure class="review-figure" aria-labelledby="ml-exam-map-caption">
+  <figcaption id="ml-exam-map-caption">考试 100 分构成与复习投入优先级（依据 12·30 复习课 00:34–02:19 整理）</figcaption>
+  <svg viewBox="0 0 720 150" role="img" aria-label="考试分值条形图：选择20分、填空20分、判断10分、简答30分、计算10分、算法设计10分，后三项共50分为明确必背大题">
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="currentColor">
+      <rect x="20" y="24" width="128" height="46" rx="6" fill="#e0f2fe" />
+      <text x="84" y="43" text-anchor="middle" font-size="12" font-weight="700">选择 20 分</text>
+      <text x="84" y="60" text-anchor="middle" font-size="10">10 题 × 2 分</text>
+      <rect x="152" y="24" width="128" height="46" rx="6" fill="#e0f2fe" />
+      <text x="216" y="43" text-anchor="middle" font-size="12" font-weight="700">填空 20 分</text>
+      <text x="216" y="60" text-anchor="middle" font-size="10">10 题 × 2 分</text>
+      <rect x="284" y="24" width="64" height="46" rx="6" fill="#e0f2fe" />
+      <text x="316" y="43" text-anchor="middle" font-size="11" font-weight="700">判断</text>
+      <text x="316" y="60" text-anchor="middle" font-size="10">10 分</text>
+      <rect x="352" y="24" width="192" height="46" rx="6" fill="#99f6e4" />
+      <text x="448" y="43" text-anchor="middle" font-size="12" font-weight="700">简答 30 分（5×6）</text>
+      <text x="448" y="60" text-anchor="middle" font-size="10">纯文字作答 · 5 个固定主题</text>
+      <rect x="548" y="24" width="70" height="46" rx="6" fill="#fef08a" />
+      <text x="583" y="43" text-anchor="middle" font-size="11" font-weight="700">计算</text>
+      <text x="583" y="60" text-anchor="middle" font-size="10">10 分 K均值</text>
+      <rect x="622" y="24" width="78" height="46" rx="6" fill="#fde68a" />
+      <text x="661" y="43" text-anchor="middle" font-size="11" font-weight="700">设计 10 分</text>
+      <text x="661" y="60" text-anchor="middle" font-size="10">框图/伪代码</text>
+      <text x="20" y="104" font-size="12" font-weight="700" fill="#0f766e">复习顺序建议（与老师课堂一致）：先 ①算法设计 → ②K-Means 计算 → ③5 道简答（合计 50 分） → 再 ④扫小题点冲高分</text>
+      <text x="20" y="128" font-size="11" opacity="0.75">考试时间提示（录音 38:31）：安排在第 20 周周一，距上一门课还有几天缓冲时间。参考教材：《动手学机器学习》（老师鼓励多动手实践）。</text>
     </g>
   </svg>
-  <p><strong>缓解策略：</strong>欠拟合 → 增特征、提高模型容量、减小正则化；过拟合 → 增加训练数据、数据增强、<strong>L1/L2 正则化</strong>（L1 促稀疏特征选择，L2 权重衰减平滑参数）、<strong>早停（Early Stopping）</strong>、Dropout。预处理（如标准化均值与方差）<strong>只能用训练集统计量拟合</strong>，严禁混入验证/测试集导致数据泄漏。</p>
 </figure>
 
-<div class="quiz-container" data-correct="2" data-explain="特征缩放的均值与标准差属于训练期估计的参数；若用全体数据计算，会把测试集分布信息泄漏给训练过程，导致评估结果虚高。">
-  <p class="quiz-q">01　对数值特征做 Z-Score 标准化时，均值和标准差应该在哪个数据集上计算？</p>
+<div class="quiz-container" data-correct="2" data-explain="老师在 01:26 明确说明简答题用文字回答，“没有计算，也没有公式”，把逻辑和采分点写清楚即可。">
+  <p class="quiz-q">01　【题型辨析】关于本次考试的简答题，老师明确要求的作答形式是什么？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="ml-q1" value="0" />训练集 + 验证集 + 测试集合并后统一计算</label>
-    <label><input type="radio" name="ml-q1" value="1" />测试集单独计算自己的均值和标准差</label>
-    <label><input type="radio" name="ml-q1" value="2" />仅在训练集上计算，并直接复用到验证集和测试集</label>
-    <label><input type="radio" name="ml-q1" value="3" />只在验证集上计算</label>
+    <label><input type="radio" name="ml-q-exam-1" value="0" />需要写出完整 Python 代码实现</label>
+    <label><input type="radio" name="ml-q-exam-1" value="1" />必须列出详细数学公式并代入数值计算</label>
+    <label><input type="radio" name="ml-q-exam-1" value="2" />直接用文字把概念、原因和作用说清楚即可，不需要计算和公式</label>
+    <label><input type="radio" name="ml-q-exam-1" value="3" />只写几个英文缩写，不需要解释</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+<h2 id="algorithm-design">算法设计题（10 分）· 图像搜索平台完整设计</h2>
+<p>老师原话（02:19–05:21）：题目虽然叫“算法设计”，但<strong>不要求写任何代码</strong>。给的是一个具体应用背景——<strong>一个存储大量图片的素材管理平台，要你设计“以图搜图 / 图像搜索”整个平台的工作流程</strong>。把<strong>图像预处理、特征提取、图像相似度计算</strong>三个环节选好算法并串成流程即可，<strong>是开放题</strong>：用第一学期或本学期学过的传统机器学习算法可以，用 CNN 神经网络也可以！</p>
+
+<h3 id="ml-design-rubric">题目要求与评分采分点（拿稳这 10 分必写 4 件事）</h3>
+<ul>
+  <li><strong>背景与输入输出</strong>：平台已有海量图像库；输入一张查询图片，输出最相似的前 K 张候选图片（Top-K）。</li>
+  <li><strong>三个核心环节都要有明确算法选型</strong>：①<strong>图像预处理</strong>（统一尺寸缩放、像素归一化、去光照差异）；②<strong>特征提取</strong>（传统：颜色直方图、SIFT/HOG 特征、PCA 降维；或深度学习：CNN / ResNet 提取特征向量）；③<strong>相似度计算</strong>（余弦相似度或欧氏距离）。</li>
+  <li><strong>呈现形式二选一</strong>：画一个完整的<strong>流程框图</strong>（推荐，直观清晰），或者写<strong>伪代码 / 步骤流程</strong>（如“输入图像 → 格式判断 → 预处理 → 特征提取 → 遍历比对 → 排序输出”）。最好配几句文字说明。</li>
+  <li><strong>说清“离线建库”与“在线查询”两条线</strong>：平台里的图片预先提取特征存好，查询时只需算一次查询特征再批量比对，流程更完整。</li>
+</ul>
+
+<h3 id="ml-design-flowchart">可直接参考画到试卷上的系统流程框图</h3>
+<figure class="review-figure" aria-labelledby="ml-image-search-caption">
+  <figcaption id="ml-image-search-caption">图像搜索平台总体框图（左：离线图像库预处理建库；右：在线查询图像处理与相似检索）</figcaption>
+  <svg viewBox="0 0 760 310" role="img" aria-label="图像搜索系统框图：平台图像库经预处理和CNN特征提取后存入特征数据库；用户上传查询图像经同样预处理和CNN特征提取得到查询向量，与库中特征计算余弦相似度并排序，输出Top-K相似图片">
+    <defs>
+      <marker id="ml-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e" />
+      </marker>
+      <marker id="ml-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb" />
+      </marker>
+      <marker id="ml-arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706" />
+      </marker>
+    </defs>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="currentColor" font-size="12">
+      <text x="155" y="24" text-anchor="middle" font-weight="700" fill="#0f766e">① 离线阶段：平台图像库建库</text>
+      <rect x="50" y="40" width="210" height="38" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3" />
+      <text x="155" y="64" text-anchor="middle" font-weight="600">素材平台海量原始图片集</text>
+      <rect x="50" y="104" width="210" height="38" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3" />
+      <text x="155" y="128" text-anchor="middle">图像预处理：缩放尺寸 / 归一化</text>
+      <rect x="50" y="168" width="210" height="38" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3" />
+      <text x="155" y="192" text-anchor="middle">特征提取：CNN（或 SIFT/直方图）</text>
+      <rect x="50" y="232" width="210" height="38" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3" />
+      <text x="155" y="256" text-anchor="middle" font-weight="600">存入特征库（图像 ID ↔ 特征向量）</text>
+      <line x1="155" y1="78" x2="155" y2="102" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ml-arrow)" />
+      <line x1="155" y1="142" x2="155" y2="166" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ml-arrow)" />
+      <line x1="155" y1="206" x2="155" y2="230" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ml-arrow)" />
+
+      <text x="560" y="24" text-anchor="middle" font-weight="700" fill="#1d4ed8">② 在线阶段：用户查询与检索</text>
+      <rect x="455" y="40" width="210" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" />
+      <text x="560" y="64" text-anchor="middle">输入查询图像 q（以图搜图）</text>
+      <rect x="455" y="104" width="210" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" />
+      <text x="560" y="128" text-anchor="middle">相同预处理：尺寸对齐 + 归一化</text>
+      <rect x="455" y="168" width="210" height="38" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" />
+      <text x="560" y="192" text-anchor="middle">同一特征提取模型 → 向量 f(q)</text>
+
+      <rect x="262" y="232" width="240" height="38" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" />
+      <text x="382" y="256" text-anchor="middle" font-weight="600">相似度计算：余弦相似度 / 欧氏距离</text>
+      <line x1="560" y1="78" x2="560" y2="102" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ml-arrow-blue)" />
+      <line x1="560" y1="142" x2="560" y2="166" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ml-arrow-blue)" />
+      <line x1="560" y1="206" x2="450" y2="238" stroke="#d97706" stroke-width="1.5" marker-end="url(#ml-arrow-gold)" />
+      <line x1="260" y1="251" x2="260" y2="251" stroke="none" />
+      <path d="M 260 251 L 262 251" stroke="none" />
+      <line x1="260" y1="251" x2="262" y2="251" stroke="none" />
+      <path d="M 200 270 L 200 294 L 360 294 L 360 272" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#ml-arrow)" />
+
+      <rect x="520" y="228" width="190" height="46" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3" />
+      <text x="615" y="256" text-anchor="middle" font-weight="700">按相似度排序 → 输出 Top-K</text>
+      <line x1="502" y1="251" x2="518" y2="251" stroke="#16a34a" stroke-width="1.5" />
+    </g>
+  </svg>
+</figure>
+
+<h3 id="ml-design-options">各环节算法选型对照表（任选一套自洽组合写上即可，也可混用）</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>环节</th><th>传统机器学习方案</th><th>深度学习方案（老师明确说可以用）</th><th>选型说明（写一句即可）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. 图像预处理</strong></td><td>尺寸统一缩放（如 224×224）、像素值归一化到 [0,1]、直方图均衡化</td><td>Resize + 中心裁剪 + 标准化</td><td>消除图像尺寸和亮度尺度差异，使特征可比</td></tr>
+    <tr><td><strong>2. 特征提取</strong></td><td>SIFT / HOG 特征、颜色直方图、PCA 降维</td><td>预训练 CNN / ResNet 去掉最后分类层，取特征层输出作为特征向量</td><td>把高维原始像素转换成低维、有判别力的特征表示</td></tr>
+    <tr><td><strong>3. 相似度计算</strong></td><td>余弦相似度或欧氏距离</td><td>余弦相似度 $s(a,b)=\frac{a\cdot b}{\|a\|\|b\|}$</td><td>余弦值越接近 1（或欧氏距离越小）说明两图越相似</td></tr>
+    <tr><td><strong>4. 检索与输出</strong></td><td>与库中所有向量遍历比对，按相似度降序取前 K 个</td><td>特征向量预先入库索引，快速检索最近邻</td><td>返回最相似的前 K 张图片及其 ID 供用户查看</td></tr>
+  </tbody>
+</table>
+
+<h3 id="ml-design-pseudocode">考场直接套用的作答模板（框图 + 文字说明 + 伪代码流程）</h3>
+<details class="image-example" open>
+  <summary>参考作答 · 基于 CNN 特征 + 余弦相似度的图像搜索系统设计（直接按此结构写卷面）</summary>
+  <p><strong>设计思路：</strong>采用“离线特征建库 + 在线向量匹配”架构。先用预处理统一图像规格，再用 CNN 提取特征向量，通过余弦相似度度量图像间距离，返回最相似的前 K 张图像。</p>
+  <ol>
+    <li><strong>离线建库阶段</strong>：读取平台图像库中的每张图片 $I_i$，统一缩放至 $224\times224$ 并做像素归一化；送入预训练的卷积神经网络 CNN 提取特征向量 $v_i$；将所有（图像 ID，$v_i$）存入特征数据库。</li>
+    <li><strong>在线查询阶段</strong>：接收用户输入的查询图像 $q$，执行与离线阶段<strong>完全相同</strong>的预处理；用同一个 CNN 模型提取查询特征向量 $v_q$。</li>
+    <li><strong>相似度比对</strong>：计算 $v_q$ 与特征库中每个向量 $v_i$ 的余弦相似度 $\mathrm{sim}(v_q, v_i)=\frac{v_q\cdot v_i}{\|v_q\|\|v_i\|}$（或计算欧氏距离，距离越近越相似）。</li>
+    <li><strong>排序与返回</strong>：按相似度从高到低排序，取出排名前 $K$（如 $K=10$）的图片 ID，从平台原图库调取原图返回展示给用户。</li>
+  </ol>
+  <p><strong>伪代码流程（若选伪代码代替框图可照此格式写）：</strong></p>
+  <pre><code>功能 ImageSearch(查询图像 q, 图像库 DB, 参数 K):
+  # 若首次运行（离线建库）：对 DB 中每张图执行相同的 Extract 流程存入 VectorDB
+  q_proc = Preprocess(q)              # 缩放至统一尺寸、像素归一化
+  f_q    = CNN_Feature(q_proc)        # 提取查询特征向量
+  scores = 空列表
+  对 VectorDB 中的每一个 (图片ID, f_i):
+      sim = CosineSimilarity(f_q, f_i)  # 相似度计算（也可用欧氏距离）
+      将 (图片ID, sim) 加入 scores
+  将 scores 按 sim 从大到小排序
+  返回前 K 个图片ID对应的原始图片</code></pre>
+  <p><strong>为什么这样设计（补一句作用解释）：</strong>预处理保证不同尺寸图像输入一致；CNN 相比原始像素能提取更鲁棒的特征，减少旋转或光照微小变化的影响；余弦相似度聚焦特征方向的一致性；预先提取特征存入向量库避免了每次查询都重复处理整个图库，提高了检索效率。</p>
+</details>
+
+<div class="quiz-container" data-correct="1" data-explain="离线预计算特征向量并入库，在线查询只需对查询图做一次特征提取再进行向量相似度匹配，避免对海量原图重复计算。">
+  <p class="quiz-q">02　【算法设计考点】在设计“图像搜索平台”时，将平台内所有图片预先提取特征向量存入特征库的主要好处是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-design" value="0" />可以让图片颜色变得更鲜艳</label>
+    <label><input type="radio" name="ml-q-design" value="1" />查询时无需对图库每张原图重复做特征提取，只需计算一次查询特征即可直接比对向量，大幅提升检索速度</label>
+    <label><input type="radio" name="ml-q-design" value="2" />可以彻底省去查询阶段的相似度计算步骤</label>
+    <label><input type="radio" name="ml-q-design" value="3" />会把所有图片的像素尺寸强行缩小为零</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<h2 id="kmeans-calc">计算题（10 分）· K-Means（K 均值）聚类手算</h2>
+<p>老师原话（05:21–07:53）：计算题<strong>就考 K-Means 聚类</strong>。题目会告诉你：<strong>①一组一维简单数字样本；②聚成几类（指定 K 值）；③初始的聚类中心在哪里；④用哪种距离计算方法</strong>。特别注意：<strong>看清楚题目要求用“欧氏距离”还是“绝对距离”（曼哈顿距离）</strong>！</p>
+
+<h3 id="ml-kmeans-rules">考前必须分清的两个规则</h3>
+<ul>
+  <li><strong>1. 距离度量看清题干：</strong>
+    <ul>
+      <li><strong>欧氏距离（Euclidean Distance）</strong>：多维空间距离 $d(x, \mu)=\sqrt{\sum_j (x_j-\mu_j)^2}$，一维时就是两点差的绝对值。</li>
+      <li><strong>绝对距离（曼哈顿距离 / L1 距离）</strong>：各维相减取<strong>绝对值</strong>再相加，一维即 $|x-\mu|$，多维 $d(x,\mu)=\sum_j |x_j-\mu_j|$。多维题中二者算出的距离大小和最近的中心可能不同！</li>
+    </ul>
+  </li>
+  <li><strong>2. 聚类中心更新与停止条件：</strong>每轮先把每个样本分给<strong>距离最近的中心</strong>所属的类；然后<strong>重新计算每一类样本的算术平均值</strong>作为新中心；当<strong>所有中心位置不再变化</strong>（或样本所属类别不再变化）时迭代停止。</li>
+</ul>
+
+<h3 id="ml-kmeans-worked">标准手算示范（一维样本，含逐轮距离表与中心更新过程）</h3>
+<details class="image-example" open>
+  <summary>例题 · 给定一维样本 D = {1, 2, 4, 8, 9, 10}，K = 2，初始聚类中心 μ₁⁽⁰⁾ = 1，μ₂⁽⁰⁾ = 9，采用欧氏距离，求最终聚类结果与中心</summary>
+  <p><strong>第 1 轮分配（按初始中心 $\mu_1=1$，$\mu_2=9$）：</strong></p>
+  <table class="review-figure-table">
+    <thead>
+      <tr><th>样本 x</th><th>到 μ₁=1 的距离 |x−1|</th><th>到 μ₂=9 的距离 |x−9|</th><th>本轮分配类别</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>0</td><td>8</td><td>第 1 类</td></tr>
+      <tr><td>2</td><td>1</td><td>7</td><td>第 1 类</td></tr>
+      <tr><td>4</td><td>3</td><td>5</td><td>第 1 类</td></tr>
+      <tr><td>8</td><td>7</td><td>1</td><td>第 2 类</td></tr>
+      <tr><td>9</td><td>8</td><td>0</td><td>第 2 类</td></tr>
+      <tr><td>10</td><td>9</td><td>1</td><td>第 2 类</td></tr>
+    </tbody>
+  </table>
+  <p><strong>第 1 轮中心更新：</strong>第 1 类样本为 $\{1,2,4\}$，新中心 $\mu_1' = \frac{1+2+4}{3} = \frac{7}{3} \approx 2.33$；第 2 类样本为 $\{8,9,10\}$，新中心 $\mu_2' = \frac{8+9+10}{3} = \frac{27}{3} = 9$。中心发生变化，继续迭代！</p>
+  <p><strong>第 2 轮分配与更新（用 $\mu_1' \approx 2.33,\ \mu_2' = 9$）：</strong></p>
+  <ul>
+    <li>样本 1：$|1-2.33|=1.33 < 8$ → 第 1 类；样本 2：$0.33 < 7$ → 第 1 类；样本 4：$|4-2.33|=1.67 < |4-9|=5$ → 第 1 类。</li>
+    <li>样本 8：$5.67 > 1$ → 第 2 类；样本 9（$0$ 对 $6.67$）、样本 10（$1$ 对 $7.67$）也都归第 2 类。</li>
+    <li>本轮类别与第 1 轮<strong>完全一致</strong>，重算均值仍为 $\mu_1 = \frac{7}{3} \approx 2.33$、$\mu_2 = 9$。<strong>中心不再改变，迭代收敛，算法终止！</strong></li>
+  </ul>
+  <p><strong>最终答案（写到答题纸上收尾）：</strong>聚类结果 $C_1 = \{1,2,4\}$（簇中心 $\mu_1 = 7/3 \approx 2.33$），$C_2 = \{8,9,10\}$（簇中心 $\mu_2 = 9$），迭代 2 轮后收敛。
+  </details>
+
+<figure class="review-figure" aria-labelledby="ml-kmeans-axis-caption">
+  <figcaption id="ml-kmeans-axis-caption">一维 K-Means 在数轴上的簇划分与中心收敛位置</figcaption>
+  <svg viewBox="0 0 700 115" role="img" aria-label="一维数轴上标出样本点1、2、4和8、9、10，左侧中心μ1=2.33，右侧中心μ2=9，决策分界线在中间">
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="currentColor">
+      <line x1="60" y1="62" x2="620" y2="62" stroke="currentColor" stroke-width="1.5" />
+      <line x1="292" y1="36" x2="292" y2="82" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.4" />
+      <text x="292" y="28" text-anchor="middle" font-size="11" fill="#dc2626">两中心中点分界（约 x=5.67）</text>
+      <g fill="#0f766e">
+        <circle cx="60" cy="62" r="6" />
+        <text x="60" y="88" text-anchor="middle" fill="currentColor" font-size="12">1</text>
+        <circle cx="112" cy="62" r="6" />
+        <text x="112" y="88" text-anchor="middle" fill="currentColor" font-size="12">2</text>
+        <circle cx="216" cy="62" r="6" />
+        <text x="216" y="88" text-anchor="middle" fill="currentColor" font-size="12">4</text>
+        <path d="M 154 52 L 162 62 L 154 72 L 146 62 Z" />
+        <text x="154" y="42" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">μ₁ = 2.33</text>
+      </g>
+      <g fill="#2563eb">
+        <circle cx="424" cy="62" r="6" />
+        <text x="424" y="88" text-anchor="middle" fill="currentColor" font-size="12">8</text>
+        <circle cx="476" cy="62" r="6" />
+        <text x="476" y="88" text-anchor="middle" fill="currentColor" font-size="12">9</text>
+        <circle cx="528" cy="62" r="6" />
+        <text x="528" y="88" text-anchor="middle" fill="currentColor" font-size="12">10</text>
+        <path d="M 476 52 L 484 62 L 476 72 L 468 62 Z" />
+        <text x="476" y="42" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">μ₂ = 9</text>
+      </g>
+    </g>
+  </svg>
+</figure>
+
+<div class="quiz-container" data-correct="1" data-explain="K-Means 标准两步循环：按最近中心分配样本，再用各簇样本均值更新聚类中心，直到中心不再变化。">
+  <p class="quiz-q">03　【计算题考点】在 K-Means 聚类算法中，每一轮“把样本分配给最近中心”之后，紧接着必须执行的步骤是什么？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-kmeans" value="0" />立刻结束算法并输出结果</label>
+    <label><input type="radio" name="ml-q-kmeans" value="1" />根据当前每个簇内的所有样本重新计算新的聚类中心（均值）</label>
+    <label><input type="radio" name="ml-q-kmeans" value="2" />随机重新生成新的 K 个中心替换旧中心</label>
+    <label><input type="radio" name="ml-q-kmeans" value="3" />把样本数量减少一半以加快计算</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<h2 id="essay-exam">简答题（30 分）· 5 道纯文字背诵模板（每题约 6 分）</h2>
+<p>老师圈定的 5 个简答方向非常明确（07:53–14:46）：<strong>①欠拟合与过拟合；②GRU 门控；③Bagging 与 Boosting 比较；④EM 算法的 M 步；⑤自编码器</strong>。每题给出可直接背诵的纯文字模板，点击按钮核对采分点。</p>
+
+<h3 id="essay-overfit">简答 1 · 什么是欠拟合与过拟合？举例说明并分析产生原因</h3>
+<p><strong>答题逻辑链</strong>：先分别给概念（训练集与测试集表现如何）→ 各举一个直观例子 → 分析成因（模型复杂度与数据量的失衡）。</p>
+<div class="quiz-container" data-type="essay" id="essay-a1">
+  <p class="quiz-q">题目预测：解释欠拟合和过拟合的概念，各举一个例子，并分析导致它们产生的原因。</p>
+  <button class="quiz-btn" type="button">查看参考作答模板</button>
+  <div class="essay-answer" style="display:none">
+<p><strong>采分点 1：</strong><strong>欠拟合概念与例子</strong>：模型过于简单或训练不充分，连训练集本身的规律都没学好，表现为训练误差和测试误差都很高。例如用一条直线去拟合呈明显曲线关系的数据点，或者只用极少特征预测房价。</p>
+<p><strong>采分点 2：</strong><strong>过拟合概念与例子</strong>：模型过于复杂，把训练数据里的噪声和个别细节也死记了下来，表现为训练集上效果极好（误差很低），但在没见过的测试集上效果差（误差升高）。例如用非常高次的多项式曲线强行穿过每一个含噪训练点。</p>
+<p><strong>采分点 3：</strong><strong>产生原因与缓解（一句收尾加分）</strong>：欠拟合通常因模型容量不足、特征表达力不够或训练迭代轮数太少；过拟合通常因模型复杂度过高、训练样本太少或训练时间过长。可通过调整模型复杂度、增加数据、正则化或早停来改善泛化。</p>
+  </div>
+</div>
+
+<h3 id="essay-gru">简答 2 · GRU 中更新门与重置门的作用，以及 RNN 引入门控机制的意义</h3>
+<p><strong>重点强调</strong>（09:02–09:55）：老师要求从两个层面回答——先讲 GRU 内部<strong>两个门（更新门、重置门）各自干什么</strong>，再<strong>上升到广义 RNN 层面回答“为什么要引入门控（gating）机制”</strong>。</p>
+<div class="quiz-container" data-type="essay" id="essay-a2">
+  <p class="quiz-q">题目预测：说明 GRU 中更新门和重置门的作用，并解释在 RNN 中引入门控机制的意义。</p>
+  <button class="quiz-btn" type="button">查看参考作答模板</button>
+  <div class="essay-answer" style="display:none">
+<p><strong>采分点 1：</strong><strong>重置门（Reset Gate）作用</strong>：控制计算当前候选隐藏状态时，在多大程度上参考过去的隐藏状态（历史记忆）。重置门越接近 0，过去的信息被遗忘得越多，当前状态越像从头计算。</p>
+<p><strong>采分点 2：</strong><strong>更新门（Update Gate）作用</strong>：控制当前时刻的新隐藏状态里，有多大比例直接沿用上一时刻的旧状态、有多大比例采用刚算出的新候选状态，相当于在“保留旧记忆”和“吸收新信息”之间做权衡。</p>
+<p><strong>采分点 3：</strong><strong>门控机制对 RNN 的整体意义</strong>：传统 RNN 在序列很长时难以保留较早的信息，容易出现长期依赖丢失并伴随梯度消失或梯度爆炸。引入门控相当于给信息流动加上可控“阀门”，能选择性保留重要长期信息、丢弃无关信息，有效缓解长序列中的梯度消失；同时 GRU 只有 2 个门，相比 LSTM（3 个门）参数更少、训练更高效。</p>
+  </div>
+</div>
+
+<h3 id="essay-ensemble">简答 3 · Bagging 与 Boosting 的比较（基学习器训练方式 + 结果组合方式）</h3>
+<p><strong>老师指定比较维度</strong>（10:35–11:22）：必须从两个角度对比——<strong>①基学习器的训练方式；②结果组合的方式</strong>，并说明各自的主要作用。</p>
+<div class="quiz-container" data-type="essay" id="essay-a3">
+  <p class="quiz-q">题目预测：从基学习器的训练方式和结果组合方式两个角度，比较 Bagging 与 Boosting，并说明各自的作用。</p>
+  <button class="quiz-btn" type="button">查看参考作答模板</button>
+  <div class="essay-answer" style="display:none">
+<p><strong>采分点 1：</strong><strong>基学习器训练方式不同</strong>：Bagging 通过对原始数据集有放回抽样（Bootstrap 自助采样）得到多个子集，基学习器之间<strong>相互独立、并行训练</strong>；Boosting 是<strong>串行顺序训练</strong>，后一个学习器重点学习前面学习器分错的样本（提高错分样本权重或拟合残差），不断针对性纠错。</p>
+<p><strong>采分点 2：</strong><strong>结果组合方式不同</strong>：Bagging 对各基学习器的预测采用<strong>等权投票（分类）或简单平均（回归）</strong>汇总；Boosting 采用<strong>加权组合</strong>，表现好的弱学习器获得更大权重，把所有弱学习器加权串成强学习器。</p>
+<p><strong>采分点 3：</strong><strong>各自主要作用</strong>：Bagging 的核心作用是<strong>降低模型方差、减少过拟合、提升泛化稳定性</strong>（代表：随机森林 Random Forest）；Boosting 的核心作用是<strong>降低偏差、把多个弱学习器提升为预测精度很高的强学习器</strong>（代表：AdaBoost、GBDT）。</p>
+  </div>
+</div>
+
+<h3 id="essay-em">简答 4 · EM 算法的 M 步任务、迭代停止条件及初始参数对结果的影响</h3>
+<p><strong>老师指定细节</strong>（12:21–13:32）：重点考 <strong>M 步</strong>——任务是什么、迭代停止依据是什么、为什么不同初始参数会导致不同结果。（同时记住 <strong>E 步</strong>应对小题：估计隐变量的后验概率/期望。）</p>
+<div class="quiz-container" data-type="essay" id="essay-a4">
+  <p class="quiz-q">题目预测：说明 EM 算法中 M 步的任务、迭代停止的条件，以及为什么不同的初始参数可能导致不同的估计结果。</p>
+  <button class="quiz-btn" type="button">查看参考作答模板</button>
+  <div class="essay-answer" style="display:none">
+<p><strong>采分点 1：</strong><strong>M 步（最大化步，Maximization Step）的任务</strong>：在 E 步已经算好隐变量的期望（软归属概率）之后，<strong>固定这些隐变量期望不变，重新估计并更新模型参数</strong>（如各分量的均值、方差、混合比例权重），使得期望似然函数（完全数据对数似然的期望 Q 函数）达到最大化。</p>
+<p><strong>采分点 2：</strong><strong>迭代停止条件</strong>：交替执行 E 步和 M 步，直到相邻两次迭代的<strong>似然函数值（或对数似然值）增加幅度小于预设阈值</strong>不再明显增长，或<strong>参数变化量小于收敛阈值</strong>，或达到预设最大迭代次数时停止。</p>
+<p><strong>采分点 3：</strong><strong>初始参数为何影响结果</strong>：EM 算法只能保证目标似然单调不减地收敛到<strong>局部极大值点</strong>，不能保证收敛到全局最优。因为似然曲面通常是非凸多峰的，不同的初始参数会让迭代落入不同的吸引域，收敛到不同的局部极值点，最终估计出的参数和聚类结果也就不同（实践中常多次随机初始化取似然最大的一组）。</p>
+  </div>
+</div>
+
+<h3 id="essay-ae">简答 5 · 自编码器的编码器/解码器作用，以及为什么能用于数据压缩</h3>
+<p><strong>老师指定细节</strong>（13:32–14:46）：说清 <strong>Encoder 做什么、Decoder 做什么</strong>，再解释<strong>为什么中间表示可以用来压缩数据</strong>。</p>
+<div class="quiz-container" data-type="essay" id="essay-a5">
+  <p class="quiz-q">题目预测：说明自编码器（Autoencoder）中编码器和解码器的作用，并解释为什么可以利用中间表示进行数据压缩。</p>
+  <button class="quiz-btn" type="button">查看参考作答模板</button>
+  <div class="essay-answer" style="display:none">
+<p><strong>采分点 1：</strong><strong>编码器（Encoder）的作用</strong>：接收原始高维输入数据，通过变换把它压缩、映射成一个<strong>维度更低、更紧凑的中间表示（隐向量 / 编码向量 (z)）</strong>，提取数据中最关键的特征。</p>
+<p><strong>采分点 2：</strong><strong>解码器（Decoder）的作用</strong>：接收这个中间向量 (z)，执行逆向映射，<strong>尽可能重建（还原）出与原始输入接近的数据 (hat{x})</strong>，训练目标是最小化重构误差。</p>
+<p><strong>采分点 3：</strong><strong>为什么能做数据压缩</strong>：因为中间瓶颈层（bottleneck）隐向量的维度被刻意设计得小于原始输入维度，而解码器仅凭这个低维向量就能恢复出数据的主要内容。这说明原始数据中存在大量冗余，核心信息被浓缩到了少数隐变量维度里，因此只需存储或传输低维编码就能大幅节省空间与带宽。</p>
+  </div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="Bagging 采用 Bootstrap 重采样并行独立训练基学习器，最后等权投票或取平均，主要作用是降低方差。">
+  <p class="quiz-q">04　【简答自测】在 Bagging 集成方法中，各个基学习器的训练方式与结果组合方式分别是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-essay-check" value="0" />串行顺序训练；结果按表现加权累加</label>
+    <label><input type="radio" name="ml-q-essay-check" value="1" />基于重采样相互独立并行训练；结果等权投票或平均</label>
+    <label><input type="radio" name="ml-q-essay-check" value="2" />只训练一个模型然后重复输出它的结果</label>
+    <label><input type="radio" name="ml-q-essay-check" value="3" />后一个模型专门学习前一个模型的错误样本</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<h2 id="foundations">小题速记一（选择/填空/判断）· 学习范式、泛化性、超参数与正则化</h2>
+<p>以下进入小题 50 分考点。老师建议“能选、会判断对错、能填关键词即可”（15:37 起）。</p>
+
+<h3 id="ml-basic-paradigms">1. 监督学习、无监督学习与强化学习分别做什么？（15:59）</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>学习方式</th><th>数据特点（监督信号）</th><th>主要完成的任务</th><th>典型算法举例</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>监督学习（有监督）</strong></td><td>训练样本带有明确的标签 $(x, y)$</td><td>学习输入到标签的映射：<strong>分类</strong>（离散类别）或<strong>回归</strong>（连续数值）</td><td>线性回归、逻辑回归、SVM、决策树、KNN</td></tr>
+    <tr><td><strong>无监督学习</strong></td><td>只有输入样本 (x)，<strong>没有人工标签</strong></td><td>发现数据内在结构：<strong>聚类</strong>、<strong>降维</strong>、密度估计与特征表示学习</td><td>K-Means 聚类、PCA 降维、自编码器</td></tr>
+    <tr><td><strong>强化学习</strong></td><td>智能体与环境交互获得<strong>奖励（Reward）信号</strong></td><td>通过与环境不断试错互动，学习使<strong>长期累积奖励最大化</strong>的决策策略</td><td>Q-Learning、策略梯度方法</td></tr>
+  </tbody>
+</table>
+
+<h3 id="ml-generalization">2. 模型泛化性、超参数与正则化（23:27、25:58、34:49）</h3>
+<ul>
+  <li><strong>模型泛化性（Generalization）是什么</strong>（23:27）：指模型不仅在训练集上表现好，<strong>还能对从未见过的新数据（测试数据）做出准确预测</strong>的能力。泛化能力强说明模型学到了通用规律而不是死记训练样本。</li>
+  <li><strong>超参数（Hyperparameter）是什么</strong>（25:58）：在训练开始之前就需要<strong>人为设定、不能通过模型训练直接从数据中学到的参数</strong>（区别于权重 (w)、偏置 (b) 这类模型内部参数）。作用：控制模型结构复杂度和训练过程行为，一般通过在验证集上试验来调节。典型例子：学习率 (eta)、正则化系数 (lambda)、KNN 的邻居数 K、K-Means 的簇数 K、决策树最大深度。</li>
+  <li><strong>L1 与 L2 正则化的名字（必背填空！）</strong>（34:49–35:35）：
+    <ul>
+      <li><strong>L1 正则化 → 拉索回归（Lasso）</strong>：惩罚权重绝对值之和 $\lambda\sum|w_j|$，能把不重要特征的权重压成 <strong>0</strong>，起到<strong>特征选择、产生稀疏解</strong>的作用。</li>
+      <li><strong>L2 正则化 → 岭回归（Ridge）</strong>：惩罚权重平方和 $\lambda\sum w_j^2$，把权重整体收缩得更小更平滑，抑制过拟合（也叫<strong>权重衰减 Weight Decay</strong>）。</li>
+    </ul>
+  </li>
+</ul>
 <!-- REPLAY_TOPICS:foundations -->
 
-<h2 id="optimization">线性模型、回归与优化</h2>
-<p>手算训练时列出预测表达式、平均损失、每个参数的导数与更新方向。分类题进一步区分<mark class="review-highlight">分数、概率与阈值决策</mark>。</p>
-<ul>
-  <li><strong>判别模型 vs 生成模型：</strong><strong>判别模型</strong>直接建模条件概率 \(P(y\mid x)\) 或决策边界（逻辑回归、SVM、神经网络）；<strong>生成模型</strong>先建模联合分布 \(P(x,y)=P(x\mid y)P(y)\) 再用贝叶斯公式推后验（朴素贝叶斯、高斯混合模型）。</li>
-  <li><strong>逻辑回归与概率输出：</strong>用 Sigmoid 函数 \(\sigma(z)=\frac{1}{1+e^{-z}}\) 将线性打分 \(z=w^\top x+b\) 映射到 \((0,1)\)，多分类推广为 Softmax \(p_k = \frac{e^{z_k}}{\sum_j e^{z_j}}\)，配合<strong>交叉熵损失</strong>训练。</li>
-</ul>
-<!-- REPLAY_FIGURE:ml-gradient -->
+<h2 id="optimization">小题速记二 · 梯度与优化、解析解、学习率、Mini-batch 与最大似然</h2>
 
-<h3 id="ml-gd-calc">手算例题 · 线性回归 MSE 梯度下降一步更新</h3>
-<details class="image-example" open>
-  <summary>已知样本 (1,3)、(2,5)、(3,7)，初值 w=1, b=0，学习率 η=0.1，完成一次梯度更新</summary>
-  <p>设模型 \(\hat{y}_i = w x_i + b\)，均方误差损失 \(L(w,b)=\frac{1}{2n}\sum_{i=1}^{n}(\hat{y}_i-y_i)^2\)（\(n=3\)）：</p>
-  <ol>
-    <li><strong>前向预测与误差：</strong>\(\hat{y}=(1,2,3)\)，误差 \(e_i=\hat{y}_i-y_i=(-2,-3,-4)\)，当前损失 \(L=\frac{1}{6}(4+9+16)=\frac{29}{6}\approx 4.833\)。</li>
-    <li><strong>求偏导：</strong>
-      \(\frac{\partial L}{\partial w} = \frac{1}{3}\sum e_i x_i = \frac{(-2)(1)+(-3)(2)+(-4)(3)}{3} = -\frac{20}{3}\approx -6.667\)；
-      \(\frac{\partial L}{\partial b} = \frac{1}{3}\sum e_i = \frac{-2-3-4}{3} = -3\)。</li>
-    <li><strong>同步更新：</strong>
-      \(w \leftarrow 1 - 0.1\times(-6.667) = \mathbf{1.667}\)，
-      \(b \leftarrow 0 - 0.1\times(-3) = \mathbf{0.3}\)。</li>
-    <li><strong>验证下降：</strong>新预测 \((1.967, 3.633, 5.300)\)，新损失 \(L'\approx 0.971 \ll 4.833\)，明显向真实参数 \((w=2, b=1)\) 收敛。</li>
-  </ol>
-</details>
-
-<h3 id="ml-metrics">二分类评估 · 混淆矩阵、Precision / Recall 与 F1 计算</h3>
-<details class="image-example" open>
-  <summary>算例 · 某疾病筛查模型 TP=40、FP=10、FN=20、TN=30，求准确率、精确率、召回率与 F1</summary>
-  <ul>
-    <li><strong>准确率（Accuracy）：</strong>\(\frac{TP+TN}{TP+FP+FN+TN} = \frac{40+30}{100} = \mathbf{70\%}\)（类别严重不平衡时易失真）。</li>
-    <li><strong>精确率 / 查准率（Precision）：</strong>\(P = \frac{TP}{TP+FP} = \frac{40}{40+10} = \mathbf{0.80}\)（判为正例中真正为正的比例）。</li>
-    <li><strong>召回率 / 查全率（Recall）：</strong>\(R = \frac{TP}{TP+FN} = \frac{40}{40+20} = \frac{2}{3} \approx \mathbf{0.667}\)（所有真实正例被找出的比例，漏诊代价高时优先提高 \(R\)）。</li>
-    <li><strong>F1 分数（调和平均）：</strong>\(F_1 = \frac{2PR}{P+R} = \frac{2\times 0.8\times \frac{2}{3}}{0.8+\frac{2}{3}} = \frac{8}{11} \approx \mathbf{0.727}\)。</li>
-  </ul>
-</details>
-
-<div class="quiz-container" data-correct="1" data-explain="学习率过大时，单步跨过极小值点并落在另一侧更高的位置，导致损失在谷底来回震荡甚至发散；过小则收敛极慢。">
-  <p class="quiz-q">02　梯度下降训练过程中，损失值剧烈来回震荡甚至越来越大，最直接的原因通常是？</p>
-  <div class="quiz-options">
-    <label><input type="radio" name="ml-q2" value="0" />学习率 η 设置过小</label>
-    <label><input type="radio" name="ml-q2" value="1" />学习率 η 设置过大</label>
-    <label><input type="radio" name="ml-q2" value="2" />使用了 L2 正则化</label>
-    <label><input type="radio" name="ml-q2" value="3" />训练集样本过多</label>
-  </div>
-  <button class="quiz-btn" type="button">检查答案</button>
-  <div class="quiz-result" role="status"></div>
+<h3 id="ml-gradient-descent-basics">1. 梯度干什么用？学习率干什么用？Mini-batch 怎么做？（16:25、25:13、35:35）</h3>
+<div class="keypoint">
+  <strong>梯度（Gradient）在训练中的作用</strong>：梯度是由损失函数对各参数偏导数组成的向量，<strong>指向函数值增大最快的方向</strong>。因此我们训练时沿<strong>梯度的反方向（负梯度方向）</strong>更新参数，使损失函数值不断减小，公式为 (w leftarrow w - eta 
+abla_w L)。
 </div>
+<ul>
+  <li><strong>学习率 (eta) 的作用</strong>（35:35）：控制每一次梯度下降参数更新的<strong>步长大小</strong>。学习率太小会导致收敛太慢；学习率太大会导致在最优点附近来回震荡，甚至越过极小值点使损失发散增大。</li>
+  <li><strong>Mini-batch（小批量）梯度下降怎么做</strong>（25:13）：每次迭代<strong>不拿全部训练集、也不只拿 1 个样本</strong>，而是从训练集中随机抽取一小批（如 32、64 个）样本，计算这批样本上的<strong>平均损失与梯度</strong>，再用这个梯度更新一次参数，直到遍历完所有批次（完成 1 个 epoch）。它兼顾了矩阵并行计算效率和梯度估计的稳定性（不像单样本 SGD 那样剧烈抖动）。</li>
+</ul>
+
+<h3 id="ml-linear-closed-form">2. 线性回归什么时候可以直接用公式求“解析解”？（17:18–18:04）</h3>
+<p>线性回归有两种求解方式：一种是梯度下降等迭代优化方法，另一种是不迭代、直接用公式一步算出结果的方法——<strong>解析解（闭式解）</strong>，公式为 $w^* = (X^\top X)^{-1}X^\top y$。</p>
+<div class="keypoint">
+  <strong>能直接求普通解析解的条件</strong>：特征矩阵 $X$ 必须<strong>列满秩</strong>（各特征列之间<strong>不存在线性相关/多重共线性</strong>），等价于方阵 $X^\top X$ <strong>可逆（非奇异，行列式不为 0）</strong>。如果 $X^\top X$ 不可逆（特征线性相关），则无法直接求普通逆矩阵，需用伪逆或加 L2 正则化。</div>
+
+<h3 id="ml-mle">3. 最大似然估计的名称与含义（34:02）</h3>
+<p>通过<strong>最大化似然函数</strong>来估计模型参数的方法叫做<strong>最大似然估计（Maximum Likelihood Estimation，MLE）</strong>。直观含义是：<strong>给定已经观测到的数据，调整模型参数 $\theta$，使得这批观测数据出现的概率（似然）最大</strong>，即 $\hat{\theta} = \arg\max_\theta L(\theta \mid D) = \arg\max_\theta \prod_i P(x_i \mid \theta)$。</p>
 <!-- REPLAY_TOPICS:optimization -->
 
-<h2 id="neighbors">K 近邻与推荐系统</h2>
-<p>从特征表示出发检查距离是否合理，再排序、选择邻居并合并结果。推荐场景额外区分<u class="review-rule">未观察到的评分</u>、实际低分与新用户冷启动。</p>
+<h2 id="neighbors">小题速记三 · KNN、距离范数、SVM、决策树与 PCA</h2>
 
-<h3 id="ml-knn-cf">距离度量、K 值选择与基于用户的协同过滤（User-CF）</h3>
+<h3 id="ml-knn-all">1. KNN 训练与预测方式、KNN 回归与向量 L1 范数（24:26、36:09、37:15）</h3>
 <ul>
-  <li><strong>常用距离与相似度：</strong>欧氏距离 \(d_2(x,z)=\sqrt{\sum (x_j-z_j)^2}\)；曼哈顿距离 \(d_1=\sum|x_j-z_j|\)；余弦相似度 \(\cos(u,v)=\frac{u\cdot v}{\|u\|\|v\|}\)（对向量长度不敏感，适合文本和评分向量）。类别特征需先做<strong>独热编码（One-Hot）</strong>，数值特征必须先<strong>尺度归一化</strong>，否则量纲大的特征会主导距离。</li>
-  <li><strong>超参数 \(K\) 的影响：</strong>\(K\) 过小（如 \(K=1\)）决策边界极不平滑，容易<strong>过拟合</strong>且对噪声点敏感；\(K\) 过大则决策边界过于平滑，容易<strong>欠拟合</strong>并受多数类支配。</li>
+  <li><strong>KNN 分类怎么“训练”和怎么预测</strong>（24:26）：KNN 属于<strong>惰性学习（Lazy Learning）</strong>——它的“训练”阶段<strong>几乎不做参数拟合，只是把训练样本和标签保存下来</strong>。到了<strong>预测阶段</strong>才做计算：计算新样本与所有训练样本的距离，找出<strong>距离最近的 $K$ 个邻居</strong>，对它们的类别进行<strong>多数投票</strong>，把票数最多的类别作为预测类别。</li>
+  <li><strong>KNN 回归给近邻相同权重，预测值是什么？</strong>（36:09）：就是这 $K$ 个近邻真实目标值的<strong>算术平均值（平均值）</strong>，即 $\hat{y} = \frac{1}{K}\sum_{i \in N_K(x)} y_i$。</li>
+  <li><strong>$n$ 维向量各分量绝对值之和是什么？</strong>（37:15–37:59）：这是向量的 <strong>L1 范数（一范数，曼哈顿距离对应的范数）</strong>，记作 $\|x\|_1 = \sum_{j=1}^{n} |x_j|$。注意与 L2 范数（平方和开根号）区分。</li>
 </ul>
 
-<details class="image-example" open>
-  <summary>算例 · 基于用户的协同过滤（User-Based CF）预测评分</summary>
-  <p>目标用户 \(U\) 尚未给电影 \(i\) 打分。按共同看过的电影计算余弦相似度后，最相近的 2 位邻居为 \(A\)（相似度 \(s_{U,A}=0.8\)，对电影 \(i\) 评分 \(5\)）和 \(B\)（相似度 \(s_{U,B}=0.4\)，对电影 \(i\) 评分 \(2\)）。</p>
-  <p><strong>相似度加权预测：</strong>
-    \[\hat{r}_{U,i} = \frac{s_{U,A} r_{A,i} + s_{U,B} r_{B,i}}{s_{U,A} + s_{U,B}} = \frac{0.8\times 5 + 0.4\times 2}{0.8 + 0.4} = \frac{4.8}{1.2} = \mathbf{4.0}\]
-  </p>
-  <p><strong>注意：</strong>计算相似度时<strong>切勿把未评分条目当成 0 分</strong>（0 分表示极度讨厌，而缺失表示未观测）；对零历史的新用户/新物品存在<strong>冷启动</strong>问题，常借助内容特征、热门榜单或双线性矩阵分解缓解。</p>
-</details>
+<h3 id="ml-svm-tree-pca">2. SVM 基本原理与核函数、ID3 与 CART 决策树、PCA 方向依据</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>考点（时间点）</th><th>老师考察的问题</th><th>标准填空/选择答案与一句话解释</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>SVM 基本目标</strong>（20:16）</td><td>SVM 是线性模型，选择分类超平面的基本依据/目标是什么？</td><td><strong>最大间隔原则</strong>：在能把两类样本正确分开的超平面中，选择<strong>离两类最近样本点（支持向量）距离最远、分类间隔（Margin）最大</strong>的超平面，泛化能力最好。</td></tr>
+    <tr><td><strong>SVM 核函数</strong>（28:01）</td><td>SVM 中核函数（Kernel）的作用是什么？</td><td><strong>把低维线性不可分的数据隐式映射到高维特征空间，使其线性可分</strong>；同时利用核技巧直接在原空间算内积结果，<strong>避免显式计算高维映射的巨大开销</strong>。</td></tr>
+    <tr><td><strong>ID3 决策树</strong>（21:07）</td><td>ID3 做属性划分时主要考虑什么？</td><td><strong>信息增益（Information Gain）最大化</strong>：选划分后使<strong>信息熵下降最多（纯度提升最大）</strong>的属性作为当前分裂节点。</td></tr>
+    <tr><td><strong>CART 分类树</strong>（29:42 后）</td><td>CART 分类树常用的节点不纯度指标叫什么名称？</td><td><strong>基尼指数（基尼不纯度，Gini Index）</strong>。注意区分：ID3 用信息增益，CART 分类树用基尼指数。</td></tr>
+    <tr><td><strong>PCA 主成分</strong>（21:52）</td><td>PCA 选择主成分方向的依据是什么？</td><td>选择<strong>数据投影后方差最大（信息保留最多）的方向</strong>作为主成分方向；数学上对应<strong>样本协方差矩阵最大特征值对应的特征向量</strong>。</td></tr>
+  </tbody>
+</table>
 
-<div class="quiz-container" data-correct="0" data-explain="K=1 时每个测试点只看最近的一个训练样本，决策边界贴合所有局部噪声点，训练误差为 0 但方差高、易过拟合。">
-  <p class="quiz-q">03　在 K 近邻（KNN）分类中，将邻居数 \(K\) 设为 1 相比设为 15，更容易出现什么现象？</p>
+<figure class="review-figure" aria-labelledby="ml-svm-margin-caption">
+  <figcaption id="ml-svm-margin-caption">SVM 最大间隔超平面（实线）与支持向量间隔走廊（两侧虚线）</figcaption>
+  <svg viewBox="0 0 520 185" role="img" aria-label="两组散点由三条平行线分隔，中间粗实线为SVM最优超平面，两侧虚线之间距离为最大分类间隔，落在虚线上的样本为支持向量">
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="currentColor">
+      <line x1="160" y1="158" x2="270" y2="22" stroke="#0f766e" stroke-width="2.4" />
+      <line x1="128" y1="158" x2="238" y2="22" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.3" />
+      <line x1="192" y1="158" x2="302" y2="22" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.3" />
+      <g fill="#2563eb">
+        <circle cx="65" cy="65" r="6" /><circle cx="95" cy="42" r="6" /><circle cx="102" cy="112" r="6" /><circle cx="145" cy="132" r="6" />
+      </g>
+      <circle cx="133" cy="120" r="8" fill="#bfdbfe" stroke="#d97706" stroke-width="2.5" />
+      <g fill="#e11d48">
+        <circle cx="330" cy="42" r="6" /><circle cx="395" cy="60" r="6" /><circle cx="365" cy="118" r="6" /><circle cx="445" cy="128" r="6" />
+      </g>
+      <circle cx="286" cy="60" r="8" fill="#fecdd3" stroke="#d97706" stroke-width="2.5" />
+      <line x1="145" y1="105" x2="252" y2="62" stroke="#d97706" stroke-width="1.5" />
+      <text x="200" y="99" font-size="12" font-weight="700" fill="#b45309">最大间隔 Margin</text>
+      <text x="185" y="176" text-anchor="middle" font-size="11" fill="#0f766e">最优分类超平面（最大间隔）</text>
+      <text x="390" y="24" font-size="11" fill="#b45309">橙圈点 = 支持向量</text>
+    </g>
+  </svg>
+</figure>
+
+<div class="quiz-container" data-correct="0" data-explain="信息增益等于划分前的信息熵减去划分后的条件熵，信息增益越大代表纯度提升越多、不确定性减少最多。">
+  <p class="quiz-q">05　【小题自测】ID3 决策树优先选择信息增益最大的属性进行划分，其主要目的是什么？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="ml-q3" value="0" />决策边界过于复杂，对噪声敏感、容易过拟合</label>
-    <label><input type="radio" name="ml-q3" value="1" />训练误差升高、容易欠拟合</label>
-    <label><input type="radio" name="ml-q3" value="2" />完全不再依赖特征尺度归一化</label>
-    <label><input type="radio" name="ml-q3" value="3" />预测速度显著变慢</label>
+    <label><input type="radio" name="ml-q-id3" value="0" />让划分后的子节点类别纯度尽可能提高（信息熵下降最多）</label>
+    <label><input type="radio" name="ml-q-id3" value="1" />让树的节点数量越多越好</label>
+    <label><input type="radio" name="ml-q-id3" value="2" />让所有属性的取值数量变得一样多</label>
+    <label><input type="radio" name="ml-q-id3" value="3" />把训练样本的标签全部改成同一个类别</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
 <!-- REPLAY_TOPICS:neighbors -->
 
-<h2 id="networks">感知机、神经网络与反向传播</h2>
-<p>检查每层的尺寸，按线性组合、激活、损失依次计算。反向按<mark class="review-highlight">链式法则</mark>逐层传递，<u class="review-rule">统一更新后再比较新旧损失</u>。</p>
+<h2 id="networks">小题速记四 · 激活函数、RNN 状态记忆、BP 算法与二分类指标</h2>
 
-<h3 id="ml-bp-calc">XOR 线性不可分、激活函数与反向传播手算</h3>
-<figure class="review-figure" aria-labelledby="ml-xor-bp-caption">
-  <figcaption id="ml-xor-bp-caption">左：XOR 问题无法用单条直线划分；右：两层网络前向与反向传播数据流</figcaption>
-  <svg viewBox="0 0 560 185" role="img" aria-label="左图展示 XOR 四个点 (0,0)(1,1) 为负、(0,1)(1,0) 为正无法单线划分；右图展示 x=2 经 w1=0.5、ReLU、w2=1.5 得到输出 1.5 的前向与链式反向传播">
-    <g font-family="Segoe UI, sans-serif" font-size="11" fill="currentColor">
-      <!-- Left: XOR -->
-      <text x="115" y="18" text-anchor="middle" font-weight="700">XOR 线性不可分</text>
-      <line x1="45" y1="145" x2="185" y2="145" stroke="currentColor" stroke-opacity="0.35" />
-      <line x1="45" y1="35" x2="45" y2="145" stroke="currentColor" stroke-opacity="0.35" />
-      <circle cx="65" cy="128" r="7" fill="#2563eb" /><text x="65" y="160" text-anchor="middle">(0,0) → 0</text>
-      <circle cx="155" cy="52" r="7" fill="#2563eb" /><text x="155" y="40" text-anchor="middle">(1,1) → 0</text>
-      <rect x="58" y="45" width="14" height="14" fill="#d97706" /><text x="65" y="40" text-anchor="middle">(0,1) → 1</text>
-      <rect x="148" y="121" width="14" height="14" fill="#d97706" /><text x="155" y="160" text-anchor="middle">(1,0) → 1</text>
-      <line x1="48" y1="72" x2="175" y2="112" stroke="#dc2626" stroke-dasharray="4 3" />
-      <text x="115" y="176" text-anchor="middle" font-size="10">单层感知机失败 → 需隐藏层 + 非线性激活</text>
-
-      <line x1="226" y1="16" x2="226" y2="172" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 3" />
-
-      <!-- Right: 2-layer BP -->
-      <text x="395" y="18" text-anchor="middle" font-weight="700">两层网络前向 / 反向传播示例</text>
-      <circle cx="268" cy="84" r="20" fill="#0f766e" fill-opacity="0.14" stroke="#0f766e" />
-      <text x="268" y="88" text-anchor="middle" font-weight="700">x = 2</text>
-      <circle cx="380" cy="84" r="24" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" />
-      <text x="380" y="81" text-anchor="middle" font-weight="700">ReLU</text>
-      <text x="380" y="96" text-anchor="middle" font-size="10">h = 1.0</text>
-      <circle cx="502" cy="84" r="24" fill="#d97706" fill-opacity="0.14" stroke="#d97706" />
-      <text x="502" y="81" text-anchor="middle" font-weight="700">ŷ = 1.5</text>
-      <text x="502" y="96" text-anchor="middle" font-size="10">y = 1</text>
-
-      <line x1="288" y1="78" x2="354" y2="78" stroke="#0f766e" stroke-width="1.6" />
-      <text x="321" y="69" text-anchor="middle" fill="#0f766e" font-weight="700">w₁ = 0.5</text>
-      <line x1="404" y1="78" x2="476" y2="78" stroke="#0f766e" stroke-width="1.6" />
-      <text x="440" y="69" text-anchor="middle" fill="#0f766e" font-weight="700">w₂ = 1.5</text>
-
-      <line x1="476" y1="95" x2="404" y2="95" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
-      <text x="440" y="116" text-anchor="middle" fill="#dc2626" font-size="10">∂L/∂w₂ = 0.5</text>
-      <line x1="354" y1="95" x2="288" y2="95" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
-      <text x="321" y="116" text-anchor="middle" fill="#dc2626" font-size="10">∂L/∂w₁ = 1.5</text>
-      <text x="395" y="154" text-anchor="middle" font-size="10.5">η = 0.1 同步更新：w₁: 0.5 → 0.35，w₂: 1.5 → 1.45</text>
-      <text x="395" y="172" text-anchor="middle" font-size="10" fill="#0f766e">损失由 0.125 骤降至 0.0001125</text>
-    </g>
-  </svg>
-  <p><strong>非线性激活不可或缺：</strong>若多层网络不加非线性激活函数，多层线性矩阵相乘 \(W_2(W_1 x) = (W_2 W_1)x\) 会退化为单层线性模型，依然无法解决 XOR 问题。</p>
-</figure>
-
+<h3 id="ml-activation-spec">1. Sigmoid / Tanh / ReLU 定义域、值域与激活函数的作用（18:24–19:33）</h3>
 <table class="review-figure-table">
   <thead>
-    <tr><th>激活函数</th><th>表达式</th><th>导数与核心特点</th></tr>
+    <tr><th>激活函数</th><th>数学表达式</th><th>定义域（输入范围）</th><th>值域（输出范围，重点！）</th><th>一句话特点</th></tr>
   </thead>
   <tbody>
-    <tr><td>Sigmoid</td><td>\(\sigma(z)=\frac{1}{1+e^{-z}}\)</td><td>\(\sigma'(z)=\sigma(1-\sigma)\le 0.25\)；输入过大/过小时<strong>饱和</strong>，深层易出现<strong>梯度消失</strong></td></tr>
-    <tr><td>Tanh</td><td>\(\tanh(z)=\frac{e^z-e^{-z}}{e^z+e^{-z}}\)</td><td>输出零中心 \((-1,1)\)，但两端仍有饱和与梯度消失</td></tr>
-    <tr><td>ReLU</td><td>\(\max(0, z)\)</td><td>正区间导数恒为 1，大幅缓解梯度消失且计算快；负区间导数为 0（存在“神经元死亡”现象）</td></tr>
+    <tr><td><strong>Sigmoid</strong>（逻辑 S 型）</td><td>$\sigma(x) = \frac{1}{1+e^{-x}}$</td><td>$(-\infty, +\infty)$ 全体实数</td><td><strong>$(0, 1)$ 开区间</strong></td><td>平滑压缩到 0–1，常用作概率输出或门控信号</td></tr>
+    <tr><td><strong>Tanh</strong>（双曲正切）</td><td>$\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}$</td><td>$(-\infty, +\infty)$</td><td><strong>$(-1, 1)$ 开区间</strong></td><td>零中心对称输出（RNN 隐藏状态常用）</td></tr>
+    <tr><td><strong>ReLU</strong>（线性整流）</td><td>$f(x) = \max(0, x)$</td><td>$(-\infty, +\infty)$</td><td><strong>$[0, +\infty)$ 半开区间（含 0）</strong></td><td>负数输出 0，正数原样通过，计算简单且缓解梯度消失</td></tr>
+  </tbody>
+</table>
+<p><strong>神经网络中引入激活函数的作用是什么？</strong>（19:02）<strong>引入非线性变换！</strong>单纯的线性层无论叠加多少层，复合起来仍是一个线性变换（矩阵连乘还是矩阵），无法拟合复杂非线性规律；有了非线性激活函数，多层神经网络才具备强大的<strong>非线性拟合与特征表达能力</strong>。</p>
+
+<h3 id="ml-rnn-memory">2. RNN 通过什么机制传递和记忆之前时刻的信息？（19:33）</h3>
+<p>RNN 能记住之前的信息，靠的是<strong>隐藏状态（Hidden State，$h_t$）沿时间步循环传递</strong>的机制：当前时刻计算隐藏状态时，同时接收<strong>当前输入 $x_t$</strong> 和<strong>上一时刻的隐藏状态 $h_{t-1}$</strong>，按 $h_t = f(W_{xh} x_t + W_{hh} h_{t-1} + b)$ 更新。历史信息通过共享权重矩阵在隐藏状态链条中逐级往后传递，赋予网络“记忆”能力。</p>
+
+<h3 id="ml-bp-and-metrics">3. 神经网络训练算法名称（BP）与二分类四大指标（26:19、32:11）</h3>
+<p><strong>神经网络训练用什么算法？</strong>（32:11）<strong>反向传播算法（Backpropagation，简称 BP 算法）</strong>：先前向计算预测与损失，再从输出层往输入层用链式法则逐层反传梯度来更新权重（常配合梯度下降）。</p>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>指标</th><th>英文名称</th><th>计算公式</th><th>通俗含义（判断/选择题常考）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>准确率</strong></td><td>Accuracy</td><td>$\frac{TP+TN}{TP+FP+FN+TN}$</td><td>所有样本中<strong>被预测正确</strong>的比例</td></tr>
+    <tr><td><strong>精确率 / 查准率</strong></td><td>Precision</td><td>$\frac{TP}{TP+FP}$</td><td>在<strong>被预测为正例</strong>的样本里，真正是正例的比例（“报得准不准”）</td></tr>
+    <tr><td><strong>召回率 / 查全率</strong></td><td>Recall</td><td>$\frac{TP}{TP+FN}$</td><td>在<strong>所有真实正例</strong>里，被模型找出来的比例（“漏没漏”）</td></tr>
+    <tr><td><strong>F1 分数</strong></td><td>F1-score</td><td>$\frac{2 \times P \times R}{P + R}$</td><td>精确率与召回率的<strong>调和平均数</strong>，兼顾查准与查全</td></tr>
+  </tbody>
+</table>
+<!-- REPLAY_TOPICS:networks -->
+
+<h2 id="cnn">小题速记五 · CNN 组件、概率图模型、HMM、FM 与综合自测</h2>
+
+<h3 id="ml-cnn-pool-weight">1. CNN 中的权重共享与“局部窗口取最大值”操作（27:19、31:15）</h3>
+<ul>
+  <li><strong>CNN 权重共享（Weight Sharing）如何体现</strong>（27:19）：<strong>同一个卷积核（同一组卷积权重）在特征图的所有空间位置（每个局部感受野）上滑动复用</strong>。好处：大幅减少可学习参数量，并使模型具备<strong>平移等变性</strong>（同一局部特征出现在图像哪里都能被识别）。注意：同一层中<strong>不同卷积核之间权重不共享</strong>（各自学不同特征）。</li>
+  <li><strong>在 CNN 局部窗口内取最大值叫什么操作？</strong>（31:15）：叫<strong>最大池化（Max Pooling，最大汇聚）</strong>操作，属于池化层，作用是缩小特征图尺寸、减少计算量并增强局部平移不变性，<strong>没有可学习参数</strong>。</li>
+</ul>
+
+<h3 id="ml-prob-graph-models">2. HMM 隐藏状态、有向无环图模型、因子分解机与 EM 的 E 步</h3>
+<table class="review-figure-table">
+  <thead>
+    <tr><th>模型 / 术语</th><th>老师点名的问题（时间点）</th><th>必背标准答案</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>HMM 隐藏状态</strong></td><td>它的隐藏状态在外面能直接看得到吗？（28:37–29:34）</td><td><strong>不能直接观测（看不到）</strong>！HMM 的状态是隐藏的，我们只能直接观测到由隐藏状态发射出来的<strong>观测状态序列</strong>。</td></tr>
+    <tr><td><strong>有向无环图（DAG）模型</strong></td><td>用有向无环图（DAG）描述随机变量之间概率依赖关系的模型叫什么？（29:42）</td><td><strong>贝叶斯网络（Bayesian Network，又称信念网络）</strong>，属于有向概率图模型。（无向图对应马尔可夫随机场/马尔可夫网络。）</td></tr>
+    <tr><td><strong>因子分解机（FM）</strong></td><td>FM 用什么方式表示特征交互系数？（33:01）</td><td>用对应特征<strong>隐向量（潜在向量）的内积</strong>表示交叉特征的交互系数：$w_{ij} = v_i^\top v_j$。</td></tr>
+    <tr><td><strong>EM 的 E 步</strong></td><td>E 步主要完成什么任务？（22:27–23:27）</td><td><strong>期望步（Expectation Step）</strong>：固定当前参数不变，计算<strong>隐变量在当前观测数据下的条件后验概率（或关于隐变量的期望 Q 函数）</strong>，通俗说就是估计“每个样本属于各隐含类别的概率（软分配）”。</td></tr>
   </tbody>
 </table>
 
-<details class="image-example" open>
-  <summary>手算演示 · 上图两层网络前向、链式法则反向与同步更新全过程</summary>
-  <ol>
-    <li><strong>前向传播：</strong>\(z_1 = w_1 x = 0.5 \times 2 = 1.0\)，\(h = \mathrm{ReLU}(1.0)=1.0\)，\(\hat{y}=w_2 h = 1.5\times 1.0 = 1.5\)，损失 \(L=\frac{1}{2}(\hat{y}-y)^2=\frac{1}{2}(0.5)^2=0.125\)。</li>
-    <li><strong>反向传播（链式法则）：</strong>
-      <ul>
-        <li>\(\frac{\partial L}{\partial \hat{y}} = \hat{y}-y = 0.5\)；</li>
-        <li>\(\frac{\partial L}{\partial w_2} = \frac{\partial L}{\partial \hat{y}}\cdot \frac{\partial \hat{y}}{\partial w_2} = 0.5 \times h = \mathbf{0.5}\)；</li>
-        <li>\(\frac{\partial L}{\partial h} = \frac{\partial L}{\partial \hat{y}}\cdot w_2 = 0.5 \times 1.5 = 0.75\)；</li>
-        <li>因 \(z_1=1.0&gt;0\)，\(\mathrm{ReLU}'(z_1)=1\)，故 \(\frac{\partial L}{\partial w_1} = \frac{\partial L}{\partial h}\cdot \mathrm{ReLU}'(z_1)\cdot x = 0.75\times 1\times 2 = \mathbf{1.5}\)。</li>
-      </ul>
-    </li>
-    <li><strong>同步更新（取旧权重算完所有梯度后再一起改）：</strong>\(w_2' = 1.5 - 0.1\times 0.5 = 1.45\)，\(w_1' = 0.5 - 0.1\times 1.5 = 0.35\)。新输出 \(\hat{y}'=1.45\times 0.7=1.015\)，新损失 \(L'=0.0001125\)。</li>
-  </ol>
-</details>
+<figure class="review-figure" aria-labelledby="ml-dag-hmm-caption">
+  <figcaption id="ml-dag-hmm-caption">左：贝叶斯网络用 DAG 表达概率依赖；右：HMM 隐藏状态不可直接观测，只能看到观测序列</figcaption>
+  <svg viewBox="0 0 700 185" role="img" aria-label="左图展示A指向B和C、B和C共同指向D的有向无环图；右图展示隐藏状态z1到z2到z3相连并各自向下发出观测x1到x3，隐藏层被虚线框标记为不可直接观测">
+    <defs>
+      <marker id="ml-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="currentColor" />
+      </marker>
+    </defs>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="currentColor" font-size="12">
+      <text x="150" y="22" text-anchor="middle" font-weight="700" fill="#0f766e">贝叶斯网络（DAG）</text>
+      <circle cx="150" cy="50" r="20" fill="#e6fffa" stroke="#0f766e" stroke-width="1.5" />
+      <text x="150" y="55" text-anchor="middle" font-weight="700">A</text>
+      <circle cx="95" cy="115" r="20" fill="#e6fffa" stroke="#0f766e" stroke-width="1.5" />
+      <text x="95" y="120" text-anchor="middle" font-weight="700">B</text>
+      <circle cx="205" cy="115" r="20" fill="#e6fffa" stroke="#0f766e" stroke-width="1.5" />
+      <text x="205" y="120" text-anchor="middle" font-weight="700">C</text>
+      <circle cx="150" cy="166" r="18" fill="#e6fffa" stroke="#0f766e" stroke-width="1.5" />
+      <text x="150" y="170" text-anchor="middle" font-weight="700">D</text>
+      <line x1="139" y1="68" x2="106" y2="97" stroke="currentColor" marker-end="url(#ml-arr2)" />
+      <line x1="161" y1="68" x2="194" y2="97" stroke="currentColor" marker-end="url(#ml-arr2)" />
+      <line x1="106" y1="132" x2="138" y2="152" stroke="currentColor" marker-end="url(#ml-arr2)" />
+      <line x1="194" y1="132" x2="162" y2="152" stroke="currentColor" marker-end="url(#ml-arr2)" />
 
-<div class="quiz-container" data-correct="2" data-explain="Sigmoid 导数最大仅为 0.25，在绝对值较大的饱和区导数趋近于 0；反向传播多层连乘后，浅层梯度指数级衰减至近零，导致浅层参数几乎不更新。">
-  <p class="quiz-q">04　深层神经网络若全部使用 Sigmoid 激活函数，最容易引发什么训练难题？</p>
+      <text x="510" y="22" text-anchor="middle" font-weight="700" fill="#2563eb">隐马尔可夫模型（HMM）</text>
+      <rect x="340" y="34" width="340" height="54" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4 3" />
+      <text x="510" y="44" text-anchor="middle" font-size="10" fill="#2563eb">隐藏状态序列（不可直接观测）</text>
+      <circle cx="395" cy="66" r="16" fill="#dbeafe" stroke="#2563eb" />
+      <text x="395" y="70" text-anchor="middle" font-size="11">z₁</text>
+      <circle cx="510" cy="66" r="16" fill="#dbeafe" stroke="#2563eb" />
+      <text x="510" y="70" text-anchor="middle" font-size="11">z₂</text>
+      <circle cx="625" cy="66" r="16" fill="#dbeafe" stroke="#2563eb" />
+      <text x="625" y="70" text-anchor="middle" font-size="11">z₃</text>
+      <line x1="411" y1="66" x2="490" y2="66" stroke="#2563eb" marker-end="url(#ml-arr2)" />
+      <line x1="526" y1="66" x2="605" y2="66" stroke="#2563eb" marker-end="url(#ml-arr2)" />
+
+      <circle cx="395" cy="138" r="16" fill="#fef3c7" stroke="#d97706" />
+      <text x="395" y="142" text-anchor="middle" font-size="11">x₁</text>
+      <circle cx="510" cy="138" r="16" fill="#fef3c7" stroke="#d97706" />
+      <text x="510" y="142" text-anchor="middle" font-size="11">x₂</text>
+      <circle cx="625" cy="138" r="16" fill="#fef3c7" stroke="#d97706" />
+      <text x="625" y="142" text-anchor="middle" font-size="11">x₃</text>
+      <line x1="395" y1="82" x2="395" y2="120" stroke="#d97706" marker-end="url(#ml-arr2)" />
+      <line x1="510" y1="82" x2="510" y2="120" stroke="#d97706" marker-end="url(#ml-arr2)" />
+      <line x1="625" y1="82" x2="625" y2="120" stroke="#d97706" marker-end="url(#ml-arr2)" />
+      <text x="510" y="172" text-anchor="middle" font-size="11">观测序列 x₁, x₂, x₃（能直接看到的部分）</text>
+    </g>
+  </svg>
+</figure>
+
+<div class="quiz-container" data-correct="1" data-explain="HMM 名称中的“隐”就是指内部马尔可夫链状态不可直接观测，外界只能通过观测序列反推隐藏状态。">
+  <p class="quiz-q">06　【判断辨析】“在隐马尔可夫模型（HMM）中，隐藏状态序列是可以直接被外部观测到的。”这个说法正确吗？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="ml-q4" value="0" />网络退化为单层线性模型</label>
-    <label><input type="radio" name="ml-q4" value="1" />无法计算输出概率</label>
-    <label><input type="radio" name="ml-q4" value="2" />两端饱和导致反向传播梯度消失</label>
-    <label><input type="radio" name="ml-q4" value="3" />卷积核参数量翻倍</label>
+    <label><input type="radio" name="ml-q-hmm" value="0" />正确：隐藏状态像普通表格数据一样完全公开可见</label>
+    <label><input type="radio" name="ml-q-hmm" value="1" />错误：隐藏状态不可直接观测，我们只能观测到由它生成的观测状态序列</label>
+    <label><input type="radio" name="ml-q-hmm" value="2" />正确：HMM 没有任何隐藏变量</label>
+    <label><input type="radio" name="ml-q-hmm" value="3" />错误：HMM 中既看不到观测值也看不到状态</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<!-- REPLAY_TOPICS:networks -->
 
-<h2 id="cnn">深度学习与卷积神经网络</h2>
-<p>由<u class="review-rule">输入尺寸、核、填充与步幅</u>计算特征图大小，检查每层参数量和感受野。区分卷积改变的空间表示、Adam 改变的更新方式与 Dropout 的训练期行为。</p>
+<h3 id="ml-quiz-all">综合自测（覆盖老师点名的高频小题概念）</h3>
 
-<h3 id="ml-cnn-calc">CNN 输出尺寸、参数量公式与核心组件对比</h3>
-<ul>
-  <li><strong>特征图输出尺寸公式：</strong>
-    \[O = \left\lfloor \frac{W - K + 2P}{S} \right\rfloor + 1\]
-    其中 \(W\) 为输入宽/高，\(K\) 为卷积核尺寸，\(P\) 为零填充（Padding），\(S\) 为步幅（Stride）。</li>
-  <li><strong>卷积层参数量公式（含偏置）：</strong>
-    \[\text{Params} = (K_h \times K_w \times C_{\text{in}} + 1) \times C_{\text{out}}\]
-    相比全连接层，卷积层依靠<strong>局部连接</strong>与<strong>权值共享</strong>极大减少参数量，并保留空间平移等变性。</li>
-  <li><strong>池化层（Max / Average Pooling）：</strong>对局部区域降采样以减小特征图尺寸、扩大后续层<strong>感受野</strong>并增强局部平移不变性，<strong>不含可学习参数</strong>。</li>
-  <li><strong>优化器（SGD vs Adam）：</strong>SGD 使用固定步长沿当前梯度更新；<strong>Adam</strong> 结合了一阶动量（平滑梯度方向）和二阶自适应学习率（按各参数历史梯度平方缩放步长）并做偏差修正，通常收敛更快、对初始学习率更稳健。</li>
-  <li><strong>Dropout（训练期 vs 推理期）：</strong>训练时以概率 \(p\) 随机将部分神经元置零，防止神经元共适应并起到隐式集成正则化作用；<strong>推理（测试）时关闭随机失活</strong>，使用全部神经元（Inverted Dropout 在训练期除以 \(1-p\)，从而测试期无需额外缩放）。</li>
-</ul>
-
-<details class="image-example" open>
-  <summary>必考连算 · 输入 32×32×3 经过 Conv(16 个 3×3, P=1, S=1) → MaxPool(2×2, S=2) → Conv(32 个 5×5, P=0, S=1)</summary>
-  <table class="review-figure-table">
-    <thead>
-      <tr><th>网络层</th><th>配置</th><th>输出特征图尺寸</th><th>可学习参数量（含偏置）</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>输入层</td><td>RGB 图像</td><td>\(32 \times 32 \times 3\)</td><td>0</td></tr>
-      <tr><td>Conv1</td><td>16 个 \(3\times 3\)，\(P=1, S=1\)</td><td>\(\lfloor\frac{32-3+2}{1}\rfloor+1=32 \Rightarrow \mathbf{32\times 32\times 16}\)</td><td>\((3\times 3\times 3 + 1)\times 16 = \mathbf{448}\)</td></tr>
-      <tr><td>MaxPool1</td><td>\(2\times 2\)，\(S=2\)</td><td>\(\lfloor\frac{32-2}{2}\rfloor+1=16 \Rightarrow \mathbf{16\times 16\times 16}\)</td><td><strong>0</strong>（池化层无参数）</td></tr>
-      <tr><td>Conv2</td><td>32 个 \(5\times 5\)，\(P=0, S=1\)</td><td>\(\lfloor\frac{16-5+0}{1}\rfloor+1=12 \Rightarrow \mathbf{12\times 12\times 32}\)</td><td>\((5\times 5\times 16 + 1)\times 32 = \mathbf{12\,832}\)</td></tr>
-    </tbody>
-  </table>
-</details>
-
-<div class="quiz-container" data-correct="1" data-explain="代入公式 O = floor((28 - 5 + 2*0)/1) + 1 = 24，输出为 24×24×8；参数量 = (5×5×1 + 1)×8 = 208。">
-  <p class="quiz-q">05　输入 \(28\times 28\times 1\) 灰度图，经过 8 个 \(5\times 5\) 卷积核（\(P=0,\ S=1\)，含偏置），输出尺寸与参数量分别为？</p>
+<div class="quiz-container" data-correct="1" data-explain="梯度是偏导数组成的向量，指向函数值增大最快的方向，因此最小化损失时必须沿负梯度方向更新参数。">
+  <p class="quiz-q">01　在梯度下降训练中，损失函数在某点的梯度向量指向哪个方向？实际更新参数时又沿哪个方向走？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="ml-q5" value="0" />28×28×8 与 200</label>
-    <label><input type="radio" name="ml-q5" value="1" />24×24×8 与 208</label>
-    <label><input type="radio" name="ml-q5" value="2" />24×24×8 与 200</label>
-    <label><input type="radio" name="ml-q5" value="3" />14×14×8 与 208</label>
+    <label><input type="radio" name="ml-q-all-1" value="0" />梯度指向函数值减小最快的方向；沿梯度正方向更新</label>
+    <label><input type="radio" name="ml-q-all-1" value="1" />梯度指向函数值增大最快的方向；实际沿负梯度方向更新以减小损失</label>
+    <label><input type="radio" name="ml-q-all-1" value="2" />梯度与函数增减无关；随机方向更新</label>
+    <label><input type="radio" name="ml-q-all-1" value="3" />梯度指向样本标签变化的方向；保持不变</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<div class="quiz-container" data-correct="2" data-explain="Dropout 仅在训练阶段随机置零部分神经元；测试/推理阶段关闭失活以保证输出确定且充分利用完整网络容量。">
-  <p class="quiz-q">06　关于深度网络中的 Dropout，下列说法正确的是？</p>
+
+<div class="quiz-container" data-correct="0" data-explain="Sigmoid 输出在 (0,1) 开区间，Tanh 在 (-1,1) 开区间，ReLU 把负数截断为 0 所以是 [0,+∞)。">
+  <p class="quiz-q">02　下列哪一组激活函数的值域（输出范围）完全对应正确？</p>
   <div class="quiz-options">
-    <label><input type="radio" name="ml-q6" value="0" />只在测试推理阶段随机丢弃神经元</label>
-    <label><input type="radio" name="ml-q6" value="1" />会大幅增加网络的可学习参数数量</label>
-    <label><input type="radio" name="ml-q6" value="2" />仅在训练阶段随机置零神经元以防过拟合，推理阶段关闭失活</label>
-    <label><input type="radio" name="ml-q6" value="3" />专门用于解决欠拟合问题</label>
+    <label><input type="radio" name="ml-q-all-2" value="0" />Sigmoid: (0,1)；Tanh: (-1,1)；ReLU: [0,+∞)</label>
+    <label><input type="radio" name="ml-q-all-2" value="1" />Sigmoid: [-1,1]；Tanh: [0,1]；ReLU: (-∞,+∞)</label>
+    <label><input type="radio" name="ml-q-all-2" value="2" />Sigmoid: (0,1]；Tanh: (-1,1)；ReLU: (0,1)</label>
+    <label><input type="radio" name="ml-q-all-2" value="3" />三者值域都是全体实数 R</label>
   </div>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
+
+<div class="quiz-container" data-correct="1" data-explain="解析解 w* = (XᵀX)⁻¹Xᵀy 要求矩阵 XᵀX 可逆，即特征矩阵 X 列满秩且无多重共线性。">
+  <p class="quiz-q">03　对于普通最小二乘线性回归，能够通过解析公式直接一步求出闭式解的条件是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-3" value="0" />样本数量必须为无穷大</label>
+    <label><input type="radio" name="ml-q-all-3" value="1" />特征矩阵满足列满秩，使 XᵀX 可逆（特征间无线性相关）</label>
+    <label><input type="radio" name="ml-q-all-3" value="2" />学习率必须设置为 0</label>
+    <label><input type="radio" name="ml-q-all-3" value="3" />所有特征必须都是离散字符串</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="等权重 KNN 回归就是取最近 K 个邻居目标值的算术平均；分类则对应多数投票。">
+  <p class="quiz-q">04　在 KNN 回归中，如果对所有选出的 K 个近邻赋予完全相同的权重，预测结果是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-4" value="0" />距离最远那个邻居的标签值</label>
+    <label><input type="radio" name="ml-q-all-4" value="1" />K 个近邻目标值的算术平均值</label>
+    <label><input type="radio" name="ml-q-all-4" value="2" />训练集中所有样本的总和</label>
+    <label><input type="radio" name="ml-q-all-4" value="3" />随机挑一个邻居的目标值</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="0" data-explain="Recall = TP/(TP+FN) = 30/(30+20) = 60%；Precision = TP/(TP+FP) = 30/(30+10) = 75%。">
+  <p class="quiz-q">05　某医疗筛查模型检测 100 人，TP=30、FP=10、FN=20、TN=40。它的召回率（Recall）和精确率（Precision）分别是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-5" value="0" />召回率 60%，精确率 75%</label>
+    <label><input type="radio" name="ml-q-all-5" value="1" />召回率 75%，精确率 60%</label>
+    <label><input type="radio" name="ml-q-all-5" value="2" />召回率 70%，精确率 70%</label>
+    <label><input type="radio" name="ml-q-all-5" value="3" />召回率 30%，精确率 50%</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="PCA 是无监督降维方法，不使用标签，目标是保留原始数据中变化最剧烈（投影方差最大）的信息。">
+  <p class="quiz-q">06　PCA（主成分分析）选择第一主成分方向的核心依据是什么？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-6" value="0" />使类别标签交叉熵损失最小</label>
+    <label><input type="radio" name="ml-q-all-6" value="1" />选择数据投影后样本方差最大的方向（协方差矩阵最大特征值对应特征向量）</label>
+    <label><input type="radio" name="ml-q-all-6" value="2" />选择样本点之间欧氏距离之和为零的方向</label>
+    <label><input type="radio" name="ml-q-all-6" value="3" />随机选择任意一个坐标轴方向</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="老师 35:35 原话强调：L2 是岭回归（Ridge），L1 是拉索（Lasso），Lasso 有特征稀疏选择效果。">
+  <p class="quiz-q">07　关于 L1 与 L2 正则化，下列名称与作用对应正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-7" value="0" />L1 称为岭回归（Ridge）；L2 称为拉索回归（Lasso）</label>
+    <label><input type="radio" name="ml-q-all-7" value="1" />L1 称为拉索回归（Lasso），可产生稀疏权重；L2 称为岭回归（Ridge），收缩权重幅度</label>
+    <label><input type="radio" name="ml-q-all-7" value="2" />L1 和 L2 都不属于正则化方法</label>
+    <label><input type="radio" name="ml-q-all-7" value="3" />L1 只能用于聚类算法，不能用于回归</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="0" data-explain="有向无环图（DAG）对应的是贝叶斯网络（有向概率图模型）；无向图对应马尔可夫随机场。">
+  <p class="quiz-q">08　用有向无环图（DAG）来描述随机变量之间概率依赖关系的概率图模型称为？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-8" value="0" />贝叶斯网络（Bayesian Network）</label>
+    <label><input type="radio" name="ml-q-all-8" value="1" />K-Means 聚类模型</label>
+    <label><input type="radio" name="ml-q-all-8" value="2" />无向马尔可夫随机场</label>
+    <label><input type="radio" name="ml-q-all-8" value="3" />线性判别分析</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="CART 分类树用基尼指数衡量不纯度；FM 用两个特征各自隐向量 v_i 和 v_j 的内积表示二阶交互权重。">
+  <p class="quiz-q">09　CART 分类树在评估节点不纯度时最常用的指标是？而因子分解机（FM）用什么表示特征交互系数？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-9" value="0" />信息增益；特征值之和</label>
+    <label><input type="radio" name="ml-q-all-9" value="1" />基尼指数（Gini Index）；对应隐向量的内积</label>
+    <label><input type="radio" name="ml-q-all-9" value="2" />方差；学习率大小</label>
+    <label><input type="radio" name="ml-q-all-9" value="3" />交叉熵；样本标签平均值</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="0" data-explain="权重共享指同一卷积核在同一层各空间位置复用参数；在局部窗口内取最大值即为最大池化（Max Pooling）。">
+  <p class="quiz-q">10　关于 CNN 中的权重共享与最大池化，下列说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-10" value="0" />同一个卷积核在不同空间位置滑动时共享同一组权重；局部窗口取最大值的操作叫最大池化</label>
+    <label><input type="radio" name="ml-q-all-10" value="1" />每一个像素位置都分配一套完全独立的卷积权重；局部取最大值叫线性回归</label>
+    <label><input type="radio" name="ml-q-all-10" value="2" />权重共享会成倍增加参数量；最大池化有大量可学习参数</label>
+    <label><input type="radio" name="ml-q-all-10" value="3" />最大池化是指对整幅图像求平均灰度值</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="0" data-explain="L1 范数 = |3| + |-4| + |2| = 3 + 4 + 2 = 9。">
+  <p class="quiz-q">11　向量 x = (3, -4, 2) 的 L1 范数（各分量绝对值之和）是多少？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-11" value="0" />9</label>
+    <label><input type="radio" name="ml-q-all-11" value="1" />5</label>
+    <label><input type="radio" name="ml-q-all-11" value="2" />√29</label>
+    <label><input type="radio" name="ml-q-all-11" value="3" />1</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="通过最大化似然函数来估计参数的方法称为最大似然估计（MLE）。">
+  <p class="quiz-q">12　在因子分解机（FM）与参数估计中，通过最大化似然函数（让观测数据出现概率最大）来估计参数的方法称为？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-q-all-12" value="0" />最小二乘法</label>
+    <label><input type="radio" name="ml-q-all-12" value="1" />最大似然估计（Maximum Likelihood Estimation, MLE）</label>
+    <label><input type="radio" name="ml-q-all-12" value="2" />拉格朗日插值法</label>
+    <label><input type="radio" name="ml-q-all-12" value="3" />主成分分析法</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
 <!-- REPLAY_TOPICS:cnn -->
