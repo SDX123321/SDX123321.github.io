@@ -1,12 +1,16 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { ArrowLeft, Moon, PanelLeftClose, PanelLeftOpen, Sun } from 'lucide-vue-next'
 import CommunityPanel from '../../features/annotation/CommunityPanel.vue'
 import type { Course } from '../../types/course'
 import UiSegmentedControl from '../ui/UiSegmentedControl.vue'
-import AccountWidget from '../../features/account/AccountWidget.vue'
+import { UserRound } from 'lucide-vue-next'
+import { useAuth } from '../../composables/useAuth'
 import { useTheme } from '../../composables/useTheme'
 
 const { isDark, toggleTheme } = useTheme()
+const auth = useAuth()
+const displayLabel = computed(() => auth.user?.displayName || auth.user?.username || '登录 / 注册')
 
 defineProps<{
   course: Course
@@ -63,7 +67,16 @@ const LAYOUT_OPTIONS = [
         </button>
       </div>
       <div class="topbar-actions">
-        <AccountWidget />
+        <button
+          class="account-entry eds-account-entry course-topbar-account-btn"
+          type="button"
+          aria-haspopup="dialog"
+          :title="auth.user ? '打开账号中心' : '登录或注册账号（用于同步进度与批注）'"
+          @click="auth.accountOpen = true"
+        >
+          <UserRound :size="15" aria-hidden="true" />
+          <span>{{ displayLabel }}</span>
+        </button>
         <CommunityPanel :resource="'course/' + course.id" :source="contentElement" />
         <UiSegmentedControl
           class="layout-switch eds-layout-segmented"

@@ -23,9 +23,9 @@ h4{font-size:1.05em;color:var(--os-orange);margin:20px 0 8px}
 .card{background:var(--os-card);border-radius:12px;padding:24px 28px;margin:16px 0;border:1px solid var(--os-border);transition:border-color .2s}
 .card:hover{border-color:var(--os-accent)}
 .card-title{font-weight:600;color:var(--os-accent2);margin-bottom:12px;font-size:1.08em}
-.highlight{background:var(--os-card2);border-left:3px solid var(--os-orange);padding:14px 18px;border-radius:0 12px 12px 0;margin:12px 0}
+.highlight{background:var(--os-card2);border-left: 0;padding:14px 18px;border-radius:0 12px 12px 0;margin:12px 0}
 .key-point{background:rgba(108,92,231,.1);border:1px dashed var(--os-accent);padding:14px 18px;border-radius:12px;margin:12px 0}
-.warning{background:rgba(255,107,107,.1);border-left:3px solid var(--os-red);padding:14px 18px;border-radius:0 12px 12px 0;margin:12px 0}
+.warning{background:rgba(255,107,107,.1);border-left: 0;padding:14px 18px;border-radius:0 12px 12px 0;margin:12px 0}
 
 /* TABLES */
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.93em}

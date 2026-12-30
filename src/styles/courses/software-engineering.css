@@ -729,7 +729,7 @@
   grid-template-columns: 74px minmax(0, 1fr) minmax(210px, 268px);
   overflow: hidden;
   border: 1px solid var(--se-paper-edge);
-  border-left: 3px solid transparent;
+  border-left: 0;
   border-radius: 12px;
   background: var(--se-paper);
   color: var(--se-paper-text);
@@ -836,7 +836,7 @@
 
 .course-main.software-engineering .se-page-note {
   padding: 15px 16px 14px;
-  border-left: 1px dashed var(--se-paper-edge);
+  border-left: 0;
   background: rgba(23, 79, 184, 0.045);
   color: #3b3d42;
   font-size: 0.79rem;

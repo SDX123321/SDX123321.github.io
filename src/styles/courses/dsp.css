@@ -32,17 +32,17 @@ h4 { font-size: 16px; font-weight: 600; color: var(--accent3); margin: 20px 0 8p
 .card-title { font-size: 16px; font-weight: 600; color: var(--accent2); margin-bottom: 12px; }
 
 /* Formula box */
-.formula { background: var(--formula-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin: 12px 0; overflow-x: auto; font-size: 16px; }
+.formula { background: var(--formula-bg); border: 1px solid var(--border); border-left: 0; border-radius: 8px; padding: 16px 20px; margin: 12px 0; overflow-x: auto; font-size: 16px; }
 .formula-tag { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; font-weight: 600; }
 
 /* Key point box */
-.keypoint { background: rgba(46,204,113,0.08); border: 1px solid rgba(46,204,113,0.3); border-left: 4px solid var(--green); border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
+.keypoint { background: rgba(46,204,113,0.08); border: 1px solid rgba(46,204,113,0.3); border-left: 0; border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
 .keypoint::before { content: "重点"; display: inline-block; background: var(--green); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; font-weight: 600; }
 
-.warning { background: rgba(243,156,18,0.08); border: 1px solid rgba(243,156,18,0.3); border-left: 4px solid var(--orange); border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
+.warning { background: rgba(243,156,18,0.08); border: 1px solid rgba(243,156,18,0.3); border-left: 0; border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
 .warning::before { content: "注意"; display: inline-block; background: var(--orange); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; font-weight: 600; }
 
-.example { background: rgba(108,99,255,0.06); border: 1px solid rgba(108,99,255,0.3); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
+.example { background: rgba(108,99,255,0.06); border: 1px solid rgba(108,99,255,0.3); border-left: 0; border-radius: 8px; padding: 16px 20px; margin: 12px 0; }
 .example::before { content: "例题"; display: inline-block; background: var(--accent); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; font-weight: 600; }
 
 /* Table */
@@ -55,7 +55,7 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
 .collapsible { cursor: pointer; user-select: none; }
 .collapsible::before { content: "▸ "; color: var(--accent); }
 .collapsible.open::before { content: "▾ "; }
-.collapsible-content { display: none; padding-left: 16px; border-left: 2px solid var(--border); margin-left: 8px; }
+.collapsible-content { display: none; padding-left: 16px; border-left: 0; margin-left: 8px; }
 .collapsible-content.show { display: block; }
 
 /* Quiz */
@@ -92,8 +92,7 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
 .light table th{background:rgba(79,70,229,.1);color:#4f46e5;border-color:#e2e8f0}
 .light table td{border-color:#e2e8f0}
 .light tr:nth-child(even){background:rgba(0,0,0,.02)}
-.light .collapsible-content{border-left-color:#e2e8f0}
-.light .quiz-container{background:#fff;border-color:#e2e8f0}
+.light .collapsible-content{border-left-color: transparent;border-color:#e2e8f0}
 .light .quiz-correct{background:rgba(5,150,105,.1);border-color:rgba(5,150,105,.2)}
 .light .quiz-wrong{background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.2)}
 .light .back-top{background:#4f46e5}

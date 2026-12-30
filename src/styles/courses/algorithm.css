@@ -48,7 +48,7 @@ a { color:var(--primary); text-decoration:none; }
 .card-body ul, .card-body ol { padding-left:20px; margin:8px 0; }
 .card-body li { margin-bottom:4px; }
 /* Key points */
-.keypoint { background:#eef2ff; border-left:4px solid var(--primary); padding:12px 16px; border-radius:0 8px 8px 0; margin:12px 0; font-size:14px; }
+.keypoint { background:#eef2ff; border-left: 0; padding:12px 16px; border-radius:0 8px 8px 0; margin:12px 0; font-size:14px; }
 .keypoint strong { color:var(--primary-dark); }
 .warn { background:#fef3c7; border-left-color:var(--warning); }
 .warn strong { color:#92400e; }

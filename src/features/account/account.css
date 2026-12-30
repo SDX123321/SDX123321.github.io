@@ -22,7 +22,6 @@ body:has(.course-main) .theme-switch {
   display: none !important;
 }
 
-
 .eds-account-entry {
   position: fixed !important;
   top: 13px !important;
@@ -384,4 +383,16 @@ body:has(.course-main) .theme-switch {
   .eds-account-panel {
     display: none !important;
   }
+}
+
+html body .course-topbar-component .course-topbar-account-btn {
+  position: static !important;
+  min-height: 30px !important;
+  height: 30px !important;
+  padding: 4px 11px !important;
+  border: 0 !important;
+  border-radius: var(--eds-ref-radius-sm) !important;
+  background: var(--eds-sys-surface-sunken) !important;
+  box-shadow: none !important;
+  color: var(--eds-sys-on-surface-secondary) !important;
 }

@@ -1,5 +1,3 @@
-
-
 /* Shared editorial layout overrides for ALL courses (applied via component layer) */
 html .course-main .course-content > h2 {
   border-bottom: 0 !important;
@@ -128,14 +126,20 @@ html .course-toc-sidebar.is-desktop {
     background: var(--color-paper-2) !important;
     transform: none !important;
   }
-  html .course-main { width: 100% !important; margin-left: 0 !important; }
-  .course-topbar-component { left: 0 !important; }
+  html .course-main {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .course-topbar-component {
+    left: 0 !important;
+  }
 }
 
 html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active,
-html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active, html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-link.active,
+html .course-shell .course-toc-sidebar .chapter-nav button.nav-sublink.active {
   background-color: var(--eds-comp-toc-active-bg) !important;
-  
+
   color: var(--color-ink) !important;
   font-weight: 700 !important;
   box-shadow: none !important;
@@ -202,7 +206,6 @@ html .course-toc-sidebar.is-desktop {
   box-shadow: none !important;
 }
 
-
 /* EDS component polish: code blocks, inline chips, buttons, tables and glossary terms */
 html .course-main .course-content .code-block {
   border: 0 !important;
@@ -254,7 +257,6 @@ html .course-main .course-content .code-block-bar {
   padding: 0 2px;
 }
 
-
 /* Final EDS borderless polish: no stray outlines on current block, filter box or tables */
 .course-toc-sidebar .nav-filter,
 .course-toc-sidebar .nav-filter .eds-filter-input {
@@ -294,7 +296,10 @@ html .course-main .course-content .code-block-bar {
   border: 0 !important;
 }
 
-html .course-main .course-content :is(.kb, .section, .section-body, .table-wrap, .table-responsive) {
+html
+  .course-main
+  .course-content
+  :is(.kb, .section, .section-body, .table-wrap, .table-responsive) {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -307,7 +312,6 @@ html .course-main .course-content :is(table, .se-table-wrap) {
   border-left: 0 !important;
   border-right: 0 !important;
 }
-
 
 @media (min-width: 1024px) {
   html .course-shell .topbar-nav-btn,
@@ -324,7 +328,6 @@ html .course-main .course-content :is(table, .se-table-wrap) {
 html .course-toc-sidebar[style*='display: none'] {
   display: none !important;
 }
-
 
 /* Unified borderless EDS controls in sidebar and topbar */
 .course-toc-sidebar .sidebar-tools {
@@ -369,13 +372,13 @@ html .course-toc-sidebar[style*='display: none'] {
   color: var(--eds-sys-on-surface-secondary) !important;
 }
 
-
 /* Long-section TOC item: background acts as a live reading progress bar */
 html .course-toc-sidebar .chapter-nav button.toc-progress-item.active {
   background-image: linear-gradient(
     to right,
     color-mix(in srgb, var(--eds-sys-primary) 32%, var(--eds-sys-surface-elevated)) 0%,
-    color-mix(in srgb, var(--eds-sys-primary) 32%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 32%, var(--eds-sys-surface-elevated))
+      var(--toc-progress, 0%),
     var(--eds-comp-toc-active-bg) var(--toc-progress, 0%),
     var(--eds-comp-toc-active-bg) 100%
   ) !important;
@@ -383,7 +386,6 @@ html .course-toc-sidebar .chapter-nav button.toc-progress-item.active {
   background-size: 100% 100% !important;
   transition: background-image 80ms linear;
 }
-
 
 /* Fix first heading hidden behind the fixed 54px top bar on every course page */
 .course-topbar-component + .course-topbar-spacer,
@@ -399,7 +401,6 @@ html .course-toc-sidebar .chapter-nav button.toc-progress-item.active {
 .course-main .course-content :is(h1, h2, h3, [id]) {
   scroll-margin-top: 84px;
 }
-
 
 /* 1. Hierarchy: top-level chapter links darker, sub-links lighter */
 html .course-shell .course-toc-sidebar .chapter-nav button.nav-link {
@@ -427,7 +428,8 @@ html .course-shell .course-toc-sidebar .chapter-nav button.toc-progress-item.act
   background-image: linear-gradient(
     to right,
     color-mix(in srgb, var(--eds-sys-primary) 30%, var(--eds-sys-surface-elevated)) 0%,
-    color-mix(in srgb, var(--eds-sys-primary) 30%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 30%, var(--eds-sys-surface-elevated))
+      var(--toc-progress, 0%),
     var(--eds-comp-toc-active-bg) var(--toc-progress, 0%),
     var(--eds-comp-toc-active-bg) 100%
   ) !important;
@@ -436,13 +438,18 @@ html .course-shell .course-toc-sidebar .chapter-nav button.toc-progress-item.act
   transition: background-image 90ms linear;
 }
 
-
-html body .course-shell aside#course-sidebar .chapter-nav button.nav-sublink.active.toc-progress-item,
+html
+  body
+  .course-shell
+  aside#course-sidebar
+  .chapter-nav
+  button.nav-sublink.active.toc-progress-item,
 html body .course-shell aside#course-sidebar .chapter-nav button.nav-link.active.toc-progress-item {
   background-image: linear-gradient(
     to right,
     color-mix(in srgb, var(--eds-sys-primary) 34%, var(--eds-sys-surface-elevated)) 0%,
-    color-mix(in srgb, var(--eds-sys-primary) 34%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 34%, var(--eds-sys-surface-elevated))
+      var(--toc-progress, 0%),
     var(--eds-comp-toc-active-bg) var(--toc-progress, 0%),
     var(--eds-comp-toc-active-bg) 100%
   ) !important;
@@ -450,20 +457,24 @@ html body .course-shell aside#course-sidebar .chapter-nav button.nav-link.active
   background-size: 100% 100% !important;
 }
 
-
 /* Chapter (一级单元标题) progress bar background: distinct layered fill */
 html body .course-shell aside#course-sidebar .chapter-nav button.nav-link.active.toc-progress-item {
-  background-color: color-mix(in srgb, var(--eds-sys-primary) 10%, var(--eds-sys-surface-elevated)) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--eds-sys-primary) 10%,
+    var(--eds-sys-surface-elevated)
+  ) !important;
   background-image: linear-gradient(
     to right,
     color-mix(in srgb, var(--eds-sys-primary) 28%, var(--eds-sys-surface-elevated)) 0%,
-    color-mix(in srgb, var(--eds-sys-primary) 28%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
-    color-mix(in srgb, var(--eds-sys-primary) 10%, var(--eds-sys-surface-elevated)) var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 28%, var(--eds-sys-surface-elevated))
+      var(--toc-progress, 0%),
+    color-mix(in srgb, var(--eds-sys-primary) 10%, var(--eds-sys-surface-elevated))
+      var(--toc-progress, 0%),
     color-mix(in srgb, var(--eds-sys-primary) 10%, var(--eds-sys-surface-elevated)) 100%
   ) !important;
   background-repeat: no-repeat !important;
 }
-
 
 /* ==========================================================================
    Sticky stem + wider solution, non-squished quizzes and third-level sub-blocks
@@ -572,7 +583,9 @@ html .course-main .course-content .quiz-options label {
   color: var(--color-ink-2) !important;
   font-size: 0.93rem !important;
   line-height: 1.55 !important;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 html .course-main .course-content .quiz-options label:hover {
@@ -598,11 +611,104 @@ html .course-main .course-content .quiz-container .quiz-btn {
 }
 
 /* Third-level anchor targets: scroll offset and soft flash highlight */
-html .course-main .course-content :is(.db-entry-stem, .se-exam-answer, .se-copy-line, .db-subqa-stem h4, p, li)[id*="-sub-"],
-html .course-main .course-content .se-margin-note[id*="-sub-"] {
+html
+  .course-main
+  .course-content
+  :is(.db-entry-stem, .se-exam-answer, .se-copy-line, .db-subqa-stem h4, p, li)[id*='-sub-'],
+html .course-main .course-content .se-margin-note[id*='-sub-'] {
   scroll-margin-top: 96px;
 }
 
-html .course-main .course-content :is(p, li, .se-exam-answer, .se-copy-line).is-current-reading:not(.db-entry) {
+html
+  .course-main
+  .course-content
+  :is(p, li, .se-exam-answer, .se-copy-line).is-current-reading:not(.db-entry) {
   /* Do not tint every highlighted leaf when card itself is also highlighted */
+}
+
+/* ==========================================================================
+   Remove duplicate floating account button space & all block left dividers
+   (site-wide course content, all courses and all block types)
+   ========================================================================== */
+
+/* Top bar no longer reserves 172px for a floating account/theme button on course pages */
+html .course-topbar-bar.course-topbar-component {
+  padding-right: clamp(20px, 3.5vw, 56px) !important;
+}
+
+html .course-topbar-component .course-topbar-inner {
+  padding-right: 0 !important;
+}
+
+@media (max-width: 768px) {
+  html .course-topbar-bar.course-topbar-component {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+  }
+}
+
+/* Strip left vertical lines from every content container block (not table cells or TOC) */
+html
+  .course-main
+  .course-content
+  :is(
+    .collapsible-content,
+    .keypoint,
+    .key-point,
+    .highlight,
+    .warning,
+    .tip,
+    .tip-box,
+    .note,
+    .note-box,
+    .info-box,
+    .callout,
+    .formula,
+    .formula-box,
+    .example,
+    .image-example,
+    .image-tip,
+    .card,
+    .section,
+    .exam-banner,
+    .quiz-container,
+    .quiz-result,
+    .db-entry,
+    .db-answer,
+    .db-subqa-stem,
+    .db-subqa-ans,
+    .cg-entry,
+    .cg-answer,
+    .se-callout,
+    .se-margin-note,
+    .se-exam-answer,
+    .material-audio-item,
+    blockquote
+  ),
+html
+  .course-main
+  .course-content
+  :is(.collapsible-content, .formula, .keypoint, .warning, .example, blockquote)::before,
+html
+  .course-main
+  .course-content
+  :is(.collapsible-content, .formula, .keypoint, .warning, .example, blockquote)::after {
+  border-left: 0 !important;
+  border-left-width: 0 !important;
+  border-left-style: none !important;
+}
+
+/* Ensure left border remains clean even when hover/active rules try to add one */
+html .course-main .course-content .collapsible-content.show,
+html .course-main .course-content .collapsible-content,
+html .course-main .course-content .card:hover,
+html .course-main .course-content .formula:hover {
+  border-left: 0 !important;
+}
+
+
+/* Course pages render the account trigger inside CourseTopBar only; hide App-level floating trigger */
+html body:has(.course-main) #app > .account-entry,
+html body:has(.course-main) #app > .eds-account-entry {
+  display: none !important;
 }
