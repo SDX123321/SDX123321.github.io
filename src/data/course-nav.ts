@@ -1073,88 +1073,39 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
       id: 'design',
       label: '第 7 章 数据库设计',
       keywords:
-        '六阶段 E-R 图 三类冲突 属性冲突 命名冲突 结构冲突 关系模型转换 数据字典 数据流 DFD 数据项 分类 聚集 概括 自联系 消除冗余 最小覆盖',
+        '六阶段 E-R 图 三类冲突 属性冲突 命名冲突 结构冲突 关系模型转换 例7.1 例7.2 例7.3 高校本科教务管理 学生学籍 教师教学 视图集成 习题7 数据字典 数据流 DFD',
       children: [
-        {
-          id: 'design-phases',
-          label: '数据库设计六阶段与各级模式',
-        },
-        {
-          id: 'db-conflict',
-          label: '分 E-R 图合并的三类冲突',
-        },
-        {
-          id: 'db-er-mapping',
-          label: 'E-R 图向关系模型的转换规则',
-        },
-        {
-          id: 'ppt-c7-requirement-dd',
-          label: '需求分析调查与数据字典五要素',
-        },
-        {
-          id: 'ppt-c7-abstraction-attr',
-          label: '三种数据抽象与实体属性划分两准则',
-        },
-        {
-          id: 'ppt-c7-eliminate-redundancy',
-          label: '消除 E-R 冗余的最小覆盖差集法',
-        },
-        {
-          id: 'ppt-c7-self-join-efficiency',
-          label: '自联系与 1:1 合并效率',
-        },
+        { id: 'design-phases', label: '数据库设计六阶段与各级模式' },
+        { id: 'db-conflict', label: '分 E-R 图合并的三类冲突（小题）' },
+        { id: 'db-er-mapping', label: 'E-R 图向关系模型的转换规则' },
+        { id: 'ch7-examples', label: '课本例题全解（例 7.1–7.3）' },
+        { id: 'ch7-book-exercises', label: '课本习题 7 精选全解（E-R 设计与范式）' },
+        { id: 'ppt-c7-requirement-dd', label: '课件补充：需求分析调查与数据字典五要素' },
+        { id: 'ppt-c7-abstraction-attr', label: '课件补充：三种数据抽象与实体属性准则' },
+        { id: 'ppt-c7-eliminate-redundancy', label: '课件补充：消除冗余的最小覆盖差集法' },
+        { id: 'ppt-c7-self-join-efficiency', label: '课件补充：自联系与 1:1 合并效率' },
       ],
     },
     {
       id: 'programming',
       label: '第 8 章 数据库编程',
       keywords:
-        '游标 存储过程 存储函数 JDBC CallableStatement 习题8第2题 嵌入式 SQL ESQL EXEC SQL SQLCA SQLCODE 指示变量 CURRENT OF 动态 SQL T-SQL ODBC 默认端口 54321 1521 1433',
+        '例8.1 例8.2 例8.3 例8.4 例8.5 例8.6 例8.7 例8.8 例8.9 例8.10 例8.11 例8.12 例8.13 例8.14 WITH RECURSIVE 递归查询 内置函数 游标 存储过程 存储函数 JDBC CallableStatement PreparedStatement MVC 连接池 DAO ORM 习题8 嵌入式 SQL ESQL SQLCA SQLCODE CURRENT OF T-SQL 54321 1521 1433',
       children: [
-        {
-          id: 'plsql-blocks',
-          label: '过程化 SQL 块结构与流程控制',
-        },
-        {
-          id: 'db-cursor',
-          label: '游标四步（录音点名）',
-        },
-        {
-          id: 'db-procedure',
-          label: '存储过程与存储函数',
-        },
-        {
-          id: 'db-jdbc',
-          label: 'JDBC 常用类与工作流程',
-        },
-        {
-          id: 'ppt-c8-esql-comm',
-          label: '嵌入式 SQL：SQLCA、主变量与指示变量',
-        },
-        {
-          id: 'ppt-c8-esql-nocursor',
-          label: 'ESQL 不用游标的语句与 SQLCODE=100',
-        },
-        {
-          id: 'ppt-c8-esql-current',
-          label: 'ESQL 游标与 CURRENT 形式更新删除',
-        },
-        {
-          id: 'ppt-c8-dynamic-sql',
-          label: '静态 vs 动态嵌入式 SQL',
-        },
-        {
-          id: 'ppt-c8-tsql-vs-plsql',
-          label: 'T-SQL 与标准过程化 SQL 方言对照',
-        },
-        {
-          id: 'ppt-c8-named-block-spj',
-          label: '命名块/匿名块与 SPJ 存储过程订正',
-        },
-        {
-          id: 'ppt-c8-jdbc-deep',
-          label: 'JDBC 端口、SQL 注入与结果集资源释放',
-        },
+        { id: 'plsql-blocks', label: '过程化 SQL 块结构与流程控制' },
+        { id: 'db-cursor', label: '游标四步（录音点名）' },
+        { id: 'db-procedure', label: '存储过程与存储函数' },
+        { id: 'db-jdbc', label: 'JDBC 常用类与工作流程' },
+        { id: 'ch8-examples', label: '课本例题全解（例 8.1–8.14）' },
+        { id: 'ch8-book-exercises', label: '课本习题 8 全解（1–4 题）' },
+        { id: 'ch8-knowledge-cards', label: '简答与补充知识卡（存储函数/JDBC 类）' },
+        { id: 'ppt-c8-esql-comm', label: '课件补充：嵌入式 SQL 通信机制' },
+        { id: 'ppt-c8-esql-nocursor', label: '课件补充：ESQL 不用游标语句与 SQLCODE' },
+        { id: 'ppt-c8-esql-current', label: '课件补充：ESQL 游标与 CURRENT 更新删除' },
+        { id: 'ppt-c8-esql-comm', label: '课件补充：嵌入式 SQL 通信机制' },
+        { id: 'ppt-c8-tsql-vs-plsql', label: '课件补充：T-SQL 与标准过程化 SQL 对照' },
+        { id: 'ppt-c8-named-block-spj', label: '课件补充：命名块与存储过程练习' },
+        { id: 'ppt-c8-jdbc-deep', label: '课件补充：JDBC 体系、端口、注入与资源释放' },
       ],
     },
     {

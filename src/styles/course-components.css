@@ -712,3 +712,125 @@ html body:has(.course-main) #app > .account-entry,
 html body:has(.course-main) #app > .eds-account-entry {
   display: none !important;
 }
+
+
+/* Textbook examples (database Ch7/Ch8) and textbook figure layout */
+html .course-main .course-content :is(.chapter-examples-group, .chapter-group-h3) {
+  margin-top: 3rem !important;
+  padding-top: 1.4rem !important;
+  border-top: 1.5px solid var(--eds-sys-outline) !important;
+  font-size: 1.32rem !important;
+  font-weight: 750 !important;
+  color: var(--eds-sys-on-surface) !important;
+}
+
+html .course-main .course-content :is(.book-textbook-entry, .book-exercise-entry) {
+  margin: 2.2rem 0 !important;
+  padding: 1.4rem 0 1.6rem !important;
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule, var(--eds-sys-outline-subtle)) !important;
+  background: transparent !important;
+  border-left: 0 !important;
+  overflow: visible !important;
+}
+
+html .course-main .course-content :is(.book-textbook-entry, .book-exercise-entry) h3 {
+  font-size: 1.12rem !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  margin: 0 0 0.6rem !important;
+  color: var(--color-ink, var(--eds-sys-on-surface)) !important;
+}
+
+html .course-main .course-content .db-errata-note {
+  font-size: 0.85rem !important;
+  color: var(--color-muted, var(--eds-sys-on-surface-muted)) !important;
+  padding: 0.45rem 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html .course-main .course-content figure.book-example-figure {
+  margin: 1.25rem auto !important;
+  padding: 14px 16px 10px !important;
+  max-width: 100% !important;
+  background: #ffffff !important;
+  border: 1px solid var(--color-rule, #d8d2c6) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  break-inside: avoid;
+}
+
+html .course-main .course-content figure.book-example-figure img {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: 580px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  background: #ffffff !important;
+}
+
+html .course-main .course-content figure.book-example-figure figcaption {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #ece8e0 !important;
+  color: #4b5563 !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+}
+
+html .course-main .course-content :is(.book-textbook-entry, .book-exercise-entry) .code-block {
+  margin: 0.9rem 0 1.1rem !important;
+  border-radius: 10px !important;
+}
+
+html .course-main .course-content .book-textbook-entry pre code {
+  line-height: 1.65 !important;
+  font-size: 0.85rem !important;
+}
+
+@media (max-width: 768px) {
+  html .course-main .course-content figure.book-example-figure {
+    padding: 8px 8px 6px !important;
+    margin: 1rem 0 !important;
+  }
+  html .course-main .course-content figure.book-example-figure img {
+    max-height: none !important;
+    width: 100% !important;
+  }
+}
+
+
+/* Refined reading flow for textbook examples: avoid triple-column squishing on half-width cards */
+html .course-main.layout-double .course-content :is(.book-textbook-entry, .book-exercise-entry).has-side-solution .db-entry-grid {
+  grid-template-columns: 1fr !important;
+}
+
+html .course-main.layout-double .course-content :is(.book-textbook-entry, .book-exercise-entry) .db-entry-stem {
+  position: static !important;
+  max-height: none !important;
+}
+
+html .course-main.layout-double .course-content :is(.book-textbook-entry, .book-exercise-entry) .db-entry-solution {
+  margin-top: 0.8rem !important;
+  padding-top: 0.8rem !important;
+  border-top: 1px dashed var(--color-rule, #d8d2c6) !important;
+}
+
+/* Tables inside textbook examples: clean word wrapping for code/class identifiers */
+html .course-main .course-content :is(.book-textbook-entry, .book-exercise-entry) table td,
+html .course-main .course-content :is(.book-textbook-entry, .book-exercise-entry) table th {
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+html .course-main .course-content :is(.book-textbook-entry, .book-exercise-entry) table td code {
+  overflow-wrap: anywhere !important;
+  font-size: 0.82rem !important;
+  white-space: normal !important;
+}

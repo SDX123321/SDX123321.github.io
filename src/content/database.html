@@ -2829,7 +2829,22 @@ END;</code></pre>
       </td>
     </tr>
   </tbody>
-</table>
+</table><article class="db-entry book-exercise-entry">
+  <h3>简答精讲 · 分 E-R 图合并的三类冲突及表现（录音点名）</h3>
+  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>出处</strong> 7.3.5 · P224–225（非课本编号例题，独立简答整理）</span></p>
+  <div class="db-answer">
+    <p><strong>答</strong>：共<strong>三类冲突</strong>。</p>
+    <ol>
+      <li><strong>属性冲突</strong>：① 属性域冲突（类型、取值范围、取值集合不同，如教学班号整数 vs 字符型）；② 属性取值单位冲突（出生日期精确到年 / 月 / 日）。解决靠各部门讨论协商。</li>
+      <li><strong>命名冲突</strong>：① 同名异义（不同意义的对象同名）；② 异名同义 / 一义多名（同一对象不同名，如「项目 / 课题 / 工程」）。可发生在实体、联系、属性一级，<strong>属性的命名冲突更常见</strong>。</li>
+      <li><strong>结构冲突</strong>：① 同一对象在不同应用中抽象不同（实体 vs 属性）→ 变换使抽象一致；② 同一实体属性个数和排列次序不同 → 取<strong>并集</strong>并调整次序；③ 实体间联系类型不同（m:n vs 1:n；二元 vs 三元）→ 按应用语义综合或调整。
+        <ul>
+          <li>教材实例：「学生选课管理」中「学生」与「教学班」是 m:n 的「选课」；「教师教学管理」中「学生」「教学班」「教师」是 m:n 的「课程评价」。两个联系互不包含，合并时须<strong>综合起来</strong>（图 7.28）。</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</article>
 
 <h3 id="db-er-mapping">E-R 图向关系模型的转换规则</h3>
 <table class="review-figure-table">
@@ -2848,44 +2863,227 @@ END;</code></pre>
 <p><strong>数据模型的优化</strong>（P230–231）：① 确定数据依赖；② 极小化处理消除冗余联系；③ 逐一分析各模式属于第几范式；④ 按处理要求决定合并或分解。<strong>规范化程度不是越高越好</strong>（连接运算代价高）；可用<strong>水平分解</strong>（按元组子集）或<strong>垂直分解</strong>（按属性子集，需保证无损连接与保持函数依赖）。</p>
 <!-- REPLAY_FIGURE:database-enrollment -->
 
-<article class="db-entry">
-  <h3>例 7-1　分 E-R 图合并的三类冲突（录音点名小题）</h3>
-  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 14:27</span><span><strong>出处</strong> 7.3.5 · P224–225</span></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h3 id="ch7-examples" class="chapter-examples-group">第 7 章课本例题全解（例 7.1–7.3 · 对齐第 6 版原书编号）</h3>
+<p class="chapter-lead">本章课本正文中正式编号的例题共 <strong>3 道</strong>（例 7.1、例 7.2、例 7.3），全部围绕贯穿全书的“高校本科教务管理”系统展开：先设计分 E-R 图 → 再集成成基本 E-R 图 → 最后转换为关系模型。原书插图已同步附上，看图背结构效率最高。</p>
+
+<article class="db-entry book-textbook-entry" id="ex-7-1-book">
+<h3>例 7.1　“教师教学管理”子系统的分 E-R 图的设计</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 7.1</span><span><strong>出处</strong> 7.3.5 · P221–224</span></p>
+<p><strong>题干：</strong>某高校教务处开发“高校本科教务管理”信息系统，经过可行性分析，详细调查确定该系统由<strong>“学生学籍管理”“教师教学管理”“学生选课管理”</strong>等子系统组成。每个子系统均成立了开发小组，设计该子系统的分 E-R 图。已知“学生选课管理”子系统的分 E-R 图如下图所示，要求设计“教师教学管理”子系统的分 E-R 图。</p>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-4">
+  <img src="/materials/database/book-examples/fig7-22-teachingclass.png" alt="图 7.22 “学生选课管理”子系统的分 E-R 图（原书 P222）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-4">图 7.22 “学生选课管理”子系统的分 E-R 图（原书 P222）</figcaption>
+</figure>
   <div class="db-answer">
-    <p><strong>答</strong>：共<strong>三类冲突</strong>。</p>
+    <p><strong>第一步 · 明确子系统的 3 项核心功能需求（P222）：</strong></p>
     <ol>
-      <li><strong>属性冲突</strong>：① 属性域冲突（类型、取值范围、取值集合不同，如教学班号整数 vs 字符型）；② 属性取值单位冲突（出生日期精确到年 / 月 / 日）。解决靠各部门讨论协商。</li>
-      <li><strong>命名冲突</strong>：① 同名异义（不同意义的对象同名）；② 异名同义 / 一义多名（同一对象不同名，如「项目 / 课题 / 工程」）。可发生在实体、联系、属性一级，<strong>属性的命名冲突更常见</strong>。</li>
-      <li><strong>结构冲突</strong>：① 同一对象在不同应用中抽象不同（实体 vs 属性）→ 变换使抽象一致；② 同一实体属性个数和排列次序不同 → 取<strong>并集</strong>并调整次序；③ 实体间联系类型不同（m:n vs 1:n；二元 vs 三元）→ 按应用语义综合或调整。
+      <li>为每个教学班<strong>安排授课教师</strong>（讲授关系）。</li>
+      <li>为每个教学班<strong>排课</strong>，设置教室、上课时间（排课关系）。</li>
+      <li>针对学生对教学班的<strong>课程评价</strong>，授课教师需要对学生的意见进行<strong>反馈</strong>（三元课程评价关系）。</li>
+    </ol>
+    <p><strong>第二步 · 确定 5 个实体型及其属性（注意“时间片”为什么独立成实体！）：</strong></p>
+    <table class="review-figure-table">
+      <thead><tr><th>实体型</th><th>属性（主码加粗）</th><th>建模细节说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>教师</strong></td><td><strong>职工号</strong>、姓名、出生日期、职称</td><td>为方便讨论，这里把“职称”作为教师属性（不作为独立实体）</td></tr>
+        <tr><td><strong>教学班</strong></td><td><strong>教学班号</strong>、人数上限、开课学期</td><td>图 7.22(b) 已明确：一门课程开设多个教学班，所以“教学班”是独立实体而非选课属性</td></tr>
+        <tr><td><strong>学生</strong></td><td><strong>学号</strong>、姓名、性别、出生日期</td><td>学生可针对其选择的教学班中的任一位教师进行评价</td></tr>
+        <tr><td><strong>教室</strong></td><td><strong>教室号</strong>、教学楼号、联系人、联系方式</td><td>教室号已包含楼号（如“003101”表示教 3 楼 101 教室）</td></tr>
+        <tr><td><strong>时间片</strong></td><td><strong>时间片编码</strong>、星期几、开始时间、截止时间</td><td>同一个教学班一周内可在相同教室、不同时间段多次上课，故“时间片”单独作为实体</td></tr>
+      </tbody>
+    </table>
+    <p><strong>第三步 · 确定 3 个实体间联系的基数与属性：</strong></p>
+    <ul>
+      <li><strong>讲授（教师 : 教学班 = m : n）</strong>：一个教学班可安排多个教师讲授，一个教师也可讲授多个教学班；联系属性为<strong>“是否为主讲教师”</strong>（每个教学班设一名主讲）。</li>
+      <li><strong>课程评价（教师 : 学生 : 教学班 = m : n : p 三元多对多联系）</strong>：学生针对其选课教学班中的某位老师评价，老师对该教学班每位学生的评价一一回复。联系属性：<strong>评价内容、评价类型（正面/负面）、教师反馈</strong>。</li>
+      <li><strong>排课（教学班 : 教室 : 时间片 = m : 1 : n → 见下方语义说明）</strong>：给定一个<strong>教学班、某个时间片</strong>，则教室可以唯一确定（一个教室在同一时间段只能安排一门课程）。注意图 7.26 中标注的基数：教学班端为 m（在“排课”整体连线上），教室端为 1、时间片端为 n（即同一教室在不同时间片可排多门课，而同一教学班+时间片唯一确定一个教室）。</li>
+    </ul>
+  </div>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-5">
+  <img src="/materials/database/book-examples/fig7-26-teacher-er.png" alt="图 7.26 “教师教学管理”子系统的分 E-R 图答案（原书 P224）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-5">图 7.26 “教师教学管理”子系统的分 E-R 图答案（原书 P224）</figcaption>
+</figure>
+  <p><strong>考试画图得分要点：</strong>三个子系统的实体集合有公共部分——<strong>“学生”和“教学班”在三个子系统都出现</strong>，合并时同名同义实体要归并成一个，联系基数（m、n、p）不能漏标，多元联系的菱形连接三条线（教师、学生、教学班）。</p>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-7-2-book">
+<h3>例 7.2　“高校本科教务管理”信息系统的视图集成</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 7.2</span><span><strong>出处</strong> 7.3.5 · P228（输入图 7.11、7.22(b)、7.26，输出图 7.30）</span></p>
+<p><strong>题干：</strong>图 7.11、图 7.22(b)、图 7.26 分别给出了“学生学籍管理”“学生选课管理”和“教师教学管理”子系统的分 E-R 图。请将这三个分 E-R 图集成，画出“高校本科教务管理”信息系统的<strong>基本 E-R 图</strong>（实体型属性可从略，重点画出实体与联系及基数）。</p>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-6">
+  <img src="/materials/database/book-examples/fig7-11-status-er.png" alt="输入 ① · 图 7.11 “学生学籍管理”子系统的分 E-R 图（原书 P214）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-6">输入 ① · 图 7.11 “学生学籍管理”子系统的分 E-R 图（原书 P214）</figcaption>
+</figure>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-7">
+  <img src="/materials/database/book-examples/fig7-27-integration-steps.png" alt="集成方法依据 · 图 7.27 E-R 图的集成示意图：合并（消除冲突）→ 修改与重构（消除不必要冗余）（原书 P224）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-7">集成方法依据 · 图 7.27 E-R 图的集成示意图：合并（消除冲突）→ 修改与重构（消除不必要冗余）（原书 P224）</figcaption>
+</figure>
+  <div class="db-answer">
+    <p><strong>解 · 视图集成按“先合并消除冲突、再消除冗余”两步进行：</strong></p>
+    <ol>
+      <li><strong>合并阶段（消除冲突）</strong>：三个分图共有的实体型是<strong>“学生”</strong>和<strong>“教学班”</strong>（教学班也连接课程“开课”），把它们作为公共连接点合并。
         <ul>
-          <li>教材实例：「学生选课管理」中「学生」与「教学班」是 m:n 的「选课」；「教师教学管理」中「学生」「教学班」「教师」是 m:n 的「课程评价」。两个联系互不包含，合并时须<strong>综合起来</strong>（图 7.28）。</li>
+          <li><strong>属性冲突检查</strong>：同一属性在不同分图中属性域或取值单位不一致（如年龄用出生日期表示 vs 用整数表示），按全局约定统一。</li>
+          <li><strong>命名冲突检查</strong>：同名异义或异名同义（如某子图称“课题”，另一子图称“项目”），统一命名。</li>
+          <li><strong>结构冲突检查（难点）</strong>：同一对实体在不同局部应用中的联系基数或参与实体数不同。例如原书图 7.28 展示的结构冲突示例——“学生”与“教学班”在选课子图中是 m:n“选课”联系，而在教师教学子图中，若只看到“学生选某老师的教学班”则可能抽象成 1:n 或不同基数，需根据全局业务语义统一为正确的联系结构（如下图所示）。</li>
+        </ul>
+      </li>
+      <li><strong>修改与重构阶段（消除不必要的冗余）</strong>：识别是否存在可由其他联系推导出的<strong>冗余联系</strong>或<strong>冗余属性</strong>（例如“学生—课程”的“已修”联系若可由“选课→开课”推出则需分析去除；若“已修课程学分”冗余属性保留用于加速查询，则必须在数据字典写明完整性约束，当选课成绩从低于 60 改为不小于 60 时同步更新）。</li>
+    </ol>
+  </div>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-8">
+  <img src="/materials/database/book-examples/fig7-28-merge-views.png" alt="结构冲突与合并示例 · 图 7.28 合并两个 E-R 图示例（原书 P226）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-8">结构冲突与合并示例 · 图 7.28 合并两个 E-R 图示例（原书 P226）</figcaption>
+</figure>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-9">
+  <img src="/materials/database/book-examples/fig7-29-remove-redundancy.png" alt="冗余分析参考 · 图 7.29 消除冗余示例（原书 P227，注意冗余属性“已修课程学分”与选课成绩的完整性联动）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-9">冗余分析参考 · 图 7.29 消除冗余示例（原书 P227，注意冗余属性“已修课程学分”与选课成绩的完整性联动）</figcaption>
+</figure>
+  <p><strong>最终集成结果（图 7.30）速读：</strong>全局基本 E-R 图共包含 <strong>9 个实体型</strong>（学生、课程、教学班、教师、教室、时间片、学院、专业、系）和 <strong>12 个实体间联系</strong>。三个子系统在全局图中分区清晰，公共实体“学生、教学班”被共用。</p>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-10">
+  <img src="/materials/database/book-examples/fig7-30-global-er.png" alt="图 7.30 “高校本科教务管理”信息系统的基本 E-R 图（原书 P228 · 例 7.2 标准答案）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-10">图 7.30 “高校本科教务管理”信息系统的基本 E-R 图（原书 P228 · 例 7.2 标准答案）</figcaption>
+</figure>
+  <table class="review-figure-table">
+    <thead><tr><th>子系统来源</th><th>融入图 7.30 的实体与联系</th><th>基数要点</th></tr></thead>
+    <tbody>
+      <tr><td>学生选课管理</td><td>先修（课程自联系）、开课（课程—教学班）、选课（学生—教学班，属性“成绩”）</td><td>课程 1 : n 教学班；学生 m : n 教学班</td></tr>
+      <tr><td>教师教学管理</td><td>排课（教学班—教室—时间片）、讲授（教学班—教师，属性“是否为主讲教师”）、课程评价（教师—学生—教学班三元联系）</td><td>讲授 m : n；课程评价 m : n : p（教师侧为 p，学生侧为 n 按图 7.30 标注）</td></tr>
+      <tr><td>学生学籍管理</td><td>就读（学生—学院）、设置系（学院—系）、开设（系—专业）、担任院长（学院—教师，1:1）、担任系主任（系—教师，1:1）、工作（教师—系）、选修专业（学生—专业，属性“是否主修”）</td><td>院长/系主任均为 1:1（并入实体端，见例 7.3）</td></tr>
+    </tbody>
+  </table>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-7-3-book">
+<h3>例 7.3　把图 7.30 中“学生学籍管理”子系统的分 E-R 图转换为关系模型</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 7.3 · 录音点名</span><span><strong>出处</strong> 7.4.1 · P229–230（录音 14:27 强调“224、229 记住就行了”）</span></p>
+<p><strong>题干：</strong>把图 7.30 中“学生学籍管理”子系统的分 E-R 图（即图 7.11）转换为关系模型，关系的码用下划线标出，并说明主码与外码的参照关系。</p>
+  <p><strong>用到的输入子图</strong>（同图 7.11，上方已展示高清图）：实体为<strong>学院、系、专业、教师、学生</strong>；联系有“工作”(m:1)、“担任系主任”(1:1)、“担任院长”(1:1)、“设置系”(1:n)、“开设”(1:n)、“就读”(1:n)、“选修专业”(m:n，含属性“是否主修”)。</p>
+  <div class="db-answer">
+    <p><strong>转换依据：</strong>① 每个实体型 → 一个关系模式；② <strong>1:1 联系合并到某一端</strong>（担任院长并入学院、担任系主任并入系，用职工号作外码）；③ <strong>1:n 联系并入 n 端</strong>（设置系/工作/就读并入系/教师/学生端，加入 1 端主码作外码）；④ <strong>m:n 联系“选修专业”独立成关系模式</strong>，码为两端主码的组合。</p>
+    <table class="review-figure-table">
+      <thead><tr><th>序号</th><th>关系模式（下划线项为主码）</th><th>主码与参照完整性（外码）说明</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td><strong>学院</strong>（<u>学院编号</u>，学院名，建院时间，院长）</td><td>主码：学院编号（“担任院长”1:1 已并入，不再单列）；外码：院长 → 参照<strong>教师.职工号</strong></td></tr>
+        <tr><td>②</td><td><strong>系</strong>（<u>系编号</u>，系名，联系人，联系方式，系主任，所在学院）</td><td>主码：系编号（“担任系主任”与“设置系”已并入）；外码：系主任 → <strong>教师.职工号</strong>；所在学院 → <strong>学院.学院编号</strong></td></tr>
+        <tr><td>③</td><td><strong>专业</strong>（<u>专业编码</u>，专业名，类别，年限，开设系）</td><td>主码：专业编码（“开设”1:n 并入 n 端）；外码：开设系 → <strong>系.系编号</strong></td></tr>
+        <tr><td>④</td><td><strong>教师</strong>（<u>职工号</u>，姓名，职称，出生日期，所在系）</td><td>主码：职工号（“工作”1:n 并入 n 端）；外码：所在系 → <strong>系.系编号</strong></td></tr>
+        <tr><td>⑤</td><td><strong>学生</strong>（<u>学号</u>，姓名，性别，出生日期，所在学院）</td><td>主码：学号（“就读”1:n 并入 n 端）；外码：所在学院 → <strong>学院.学院编号</strong></td></tr>
+        <tr><td>⑥</td><td><strong>选修专业</strong>（<u>学号</u>，<u>专业编码</u>，是否主修）</td><td>主码：<strong>（学号，专业编码）组合主码</strong>；外码：学号 → <strong>学生.学号</strong>，专业编码 → <strong>专业.专业编码</strong></td></tr>
+      </tbody>
+    </table>
+    <p><strong>易错提醒</strong>：原书例 7.3 正文第④、⑤条末尾印有一处重印残留字样（把教师、学生写成了“所在系/所在学院参照…主码…”），按上面表格写标准关系代数外码引用即可；共有 <strong>6 个关系模式</strong>，其中 5 个实体各 1 个 + 唯一 m:n 联系“选修专业”1 个，两个 1:1 和四个 1:n 联系全部合并不单独建表。</p>
+  </div>
+</article>
+
+<h3 id="ch7-book-exercises" class="chapter-group-h3">课本习题 7 精选全解（E-R 图设计、转换与范式分析）</h3>
+<article class="db-entry book-exercise-entry">
+  <h3>习题 7 第 1 题 · 试述数据库设计过程</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本习题 7.1</span><span><strong>出处</strong> 习题 7 第 1 题 · P238（答案依据 7.1.3 · P204–206）</span></p>
+  <ol class="db-points">
+    <li><strong>需求分析</strong>：通过详细调查现实世界要处理的对象，明确用户的各种需求（数据需求与处理需求）。是整个设计的基础，也是最困难、最耗时间的一步。</li>
+    <li><strong>概念结构设计</strong>：把用户需求综合、归纳、抽象成独立于具体 DBMS 的概念模型（E-R 图）。是整个数据库设计的关键。</li>
+    <li><strong>逻辑结构设计</strong>：按转换规则把概念结构转换成 DBMS 支持的数据模型（如关系模型），并进行优化。</li>
+    <li><strong>物理结构设计</strong>：为逻辑数据模型选取最适合应用环境的物理结构（存储结构、存取方法）。</li>
+    <li><strong>数据库实施</strong>：用 DBMS 提供的语言和高级语言创建数据库、编写调试应用程序、组织数据入库并试运行。</li>
+    <li><strong>数据库运行与维护</strong>：投入正式运行后不断评估、调整与修改（性能监测、转储 / 恢复、重组和重构）。</li>
+  </ol>
+</article>
+<article class="db-entry book-exercise-entry" id="q7-ex-7-er">
+<h3>习题 7 第 7 题 · 学院（系—班级—教研室—教师—研究生—学生—课程）画 E-R 图</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本习题 7.7 · 网页曾缺失</span><span><strong>出处</strong> 习题 7 第 7 题 · P239</span></p>
+<p><strong>题干：</strong>某学院有若干个系，每个系有若干班级和教研室，每个教研室有若干教师，其中有的教授和副教授每人各带若干研究生，每个班有若干学生，每个学生选修若干课程，每门课可由若干学生选修，某学生选修某一门课程有一个成绩。请用 E-R 图画出此应用场景的概念模型。</p>
+  <figure class="review-figure eds-k-figure er-self-drawn-figure" aria-labelledby="db-book-fig-cap-11">
+<figcaption id="db-book-fig-cap-11">习题 7 第 7 题参考 E-R 图（实体矩形、联系菱形、基数连线，研究生与教师/学生的关联按教务常见语义标注）</figcaption>
+<svg viewBox="0 0 860 540" role="img" aria-label="习题7第7题E-R图：系包含班级与教研室，教研室有教师，教授副教授带研究生，班有学生，学生选修课程且选课联系有成绩属性">
+  <defs><g id="er7-none"></g></defs>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="currentColor" stroke="currentColor" stroke-width="1.2">
+    <!-- entities -->
+    <rect x="50" y="70" width="70" height="32" fill="#f0fdfa" stroke="#0f766e"></rect><text x="85" y="90" text-anchor="middle" stroke="none">系</text>
+    <rect x="50" y="200" width="70" height="32" fill="#f0fdfa" stroke="#0f766e"></rect><text x="85" y="220" text-anchor="middle" stroke="none">班级</text>
+    <rect x="220" y="70" width="76" height="32" fill="#f0fdfa" stroke="#0f766e"></rect><text x="258" y="90" text-anchor="middle" stroke="none">教研室</text>
+    <rect x="220" y="200" width="70" height="32" fill="#f0fdfa" stroke="#0f766e"></rect><text x="255" y="220" text-anchor="middle" stroke="none">教师</text>
+    <rect x="410" y="200" width="80" height="32" fill="#f0fdfa" stroke="#0f766e"></rect><text x="450" y="220" text-anchor="middle" stroke="none">研究生</text>
+    <rect x="50" y="360" width="70" height="32" fill="#f0fdfa" stroke="#0f766e"></rect><text x="85" y="380" text-anchor="middle" stroke="none">学生</text>
+    <rect x="410" y="360" width="70" height="32" fill="#f0fdfa" stroke="#0f766e"></rect><text x="445" y="380" text-anchor="middle" stroke="none">课程</text>
+    <rect x="630" y="200" width="86" height="32" fill="#fef3c7" stroke="#d97706"></rect><text x="673" y="220" text-anchor="middle" stroke="none">教授/副教授</text>
+
+    <!-- diamonds -->
+    <polygon points="140,86 185,104 140,122 95,104" fill="#eff6ff" stroke="#2563eb"></polygon><text x="140" y="109" text-anchor="middle" stroke="none" font-size="12">下设</text>
+    <polygon points="140,216 185,234 140,252 95,234" fill="#eff6ff" stroke="#2563eb"></polygon><text x="140" y="239" text-anchor="middle" stroke="none" font-size="12">设有</text>
+    <polygon points="335,216 385,234 335,252 285,234" fill="#eff6ff" stroke="#2563eb"></polygon><text x="335" y="239" text-anchor="middle" stroke="none" font-size="12">拥有</text>
+    <polygon points="160,376 215,396 160,416 105,396" fill="#eff6ff" stroke="#2563eb"></polygon><text x="160" y="401" text-anchor="middle" stroke="none" font-size="12">属于</text>
+    <polygon points="325,376 385,396 325,416 265,396" fill="#eff6ff" stroke="#2563eb"></polygon><text x="325" y="401" text-anchor="middle" stroke="none" font-size="12">选修</text>
+    <polygon points="545,216 595,234 545,252 495,234" fill="#eff6ff" stroke="#2563eb"></polygon><text x="545" y="239" text-anchor="middle" stroke="none" font-size="12">指导</text>
+
+    <!-- lines and cardinalities -->
+    <g stroke-width="1.3">
+      <line x1="120" y1="86" x2="140" y2="86"></line><line x1="185" y1="104" x2="220" y2="90"></line><text x="205" y="96" stroke="none">n</text><text x="124" y="80" stroke="none">1</text>
+      <line x1="120" y1="216" x2="95" y2="234"></line><line x1="120" y1="200" x2="120" y2="108"></line><text x="125" y="168" stroke="none">1</text>
+      <line x1="185" y1="234" x2="220" y2="216"></line><text x="198" y="229" stroke="none">n</text><text x="138" y="212" stroke="none">1</text>
+      <line x1="290" y1="216" x2="286" y2="234"></line><line x1="185" y1="234" x2="285" y2="234"></line><text x="235" y="228" stroke="none">n</text>
+      <line x1="85" y1="232" x2="85" y2="360"></line><text x="91" y="300" stroke="none">1 : n</text>
+      <line x1="85" y1="392" x2="105" y2="396"></line><line x1="215" y1="396" x2="265" y2="396"></line><text x="238" y="390" stroke="none">m</text><text x="96" y="390" stroke="none">n</text>
+      <line x1="385" y1="396" x2="410" y2="380"></line><text x="395" y="390" stroke="none">m</text>
+      <line x1="490" y1="216" x2="495" y2="234"></line><line x1="595" y1="234" x2="630" y2="220"></line><text x="610" y="220" stroke="none">1</text><text x="488" y="208" stroke="none">n</text>
+      <line x1="545" y1="252" x2="450" y2="200"></line><text x="505" y="276" stroke="none">导师(教授/副教授) : 研究生 = 1 : n</text>
+    </g>
+    <!-- grade oval -->
+    <ellipse cx="325" cy="466" rx="36" ry="16" fill="#f0fdfa" stroke="#0f766e"></ellipse><text x="325" y="470" text-anchor="middle" stroke="none" font-size="12">成绩</text>
+    <line x1="325" y1="416" x2="325" y2="450" stroke="#0f766e"></line>
+    <text x="450" y="490" font-size="12" stroke="none" fill="#0f766e">注：码——系(系编号)、班级(班号)、教研室(室编号)、教师(工号)、研究生(学号)、学生(学号)、课程(课号)</text>
+    <text x="450" y="512" font-size="12" stroke="none" fill="#0f766e">“有的教授和副教授每人各带若干研究生”：研究生不强制人人有导师也可（或按题设全带，用双/单线注明总参与约束）。</text>
+  </g>
+</svg>
+</figure>
+  <div class="db-answer">
+    <p><strong>实体与联系清单（画 E-R 图按此核对不漏项）：</strong></p>
+    <ol>
+      <li><strong>实体 7 个</strong>：系、班级、教研室、教师、研究生、学生、课程（若题目允许把教授/副教授作为教师子集，也可画成“教师”的子类型；最常见的考场简洁画法是把“教授/副教授”当作带职称的教师，单独用“指导”联系连到研究生）。</li>
+      <li><strong>联系与基数</strong>：
+        <ul>
+          <li>系 —<strong>包含</strong>— 班级：<code>1 : n</code>（一个系若干班级，每班属于一个系）</li>
+          <li>系 —<strong>下设</strong>— 教研室：<code>1 : n</code></li>
+          <li>教研室 —<strong>配备/拥有</strong>— 教师：<code>1 : n</code>（每个教研室若干教师，每位教师隶属一个教研室）</li>
+          <li>班级 —<strong>由…组成</strong>— 学生：<code>1 : n</code>（若同时保留“系”和“班级”，则学生挂在班级下即可，不必再重复连系，避免冗余联系）</li>
+          <li>教授/副教授（教师）—<strong>指导</strong>— 研究生：<code>1 : n</code>（一个导师带若干研究生，一个研究生对应一位导师）</li>
+          <li>学生 —<strong>选修</strong>— 课程：<code>m : n</code>，联系自带属性<strong>“成绩”</strong>！</li>
         </ul>
       </li>
     </ol>
   </div>
 </article>
-
-<article class="db-entry">
-  <h3>例 7-2　把「学生学籍管理」分 E-R 图转换为关系模型</h3>
-  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 14:27</span><span><strong>出处</strong> 例 7.3 · P229–230</span></p>
-  <p>E-R 图（教材图 7.11）：学院 —设置系— 系 —开设— 专业；学院 —担任院长— 教师；系 —担任系主任— 教师；系 —工作— 教师；学院 —就读— 学生；专业 —选修专业（是否主修）— 学生。</p>
+<article class="db-entry book-exercise-entry" id="q7-ex-8-factory">
+<h3>习题 7 第 8 题 · 工厂（产品—零件—原材料—仓库）画 E-R 图</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本习题 7.8 · 网页曾缺失</span><span><strong>出处</strong> 习题 7 第 8 题 · P239</span></p>
+<p><strong>题干：</strong>某工厂生产若干产品，每种产品由不同的零件组成，有的零件可用在不同的产品上。这些零件由不同的原材料制成，不同零件所用的材料可以相同。这些零件按所属的不同产品分别放在仓库中，原材料按照类别放在若干仓库中。请用 E-R 图画出此工厂产品、零件、材料、仓库的概念模型。</p>
   <div class="db-answer">
-    <p><strong>转换结果</strong>（关系码用下划线标出）：</p>
-    <ol>
-      <li><strong>学院</strong>（<u>学院编号</u>，学院名，建院时间，<strong>院长</strong>）——「担任院长」是 1:1，与「学院」合并；「院长」参照「教师.职工号」。</li>
-      <li><strong>系</strong>（<u>系编号</u>，系名，联系人，联系方式，<strong>系主任</strong>，<strong>所在学院</strong>）——「担任系主任」（1:1）与「设置系」（1:n）都并入「系」；「系主任」参照「教师.职工号」，「所在学院」参照「学院.学院编号」。</li>
-      <li><strong>专业</strong>（<u>专业编码</u>，专业名，类别，年限，<strong>开设系</strong>）——「开设」是 1:n，与 n 端「专业」合并；「开设系」参照「系.系编号」。</li>
-      <li><strong>教师</strong>（<u>职工号</u>，姓名，职称，出生日期，<strong>所在系</strong>）——「工作」是 1:n，与 n 端「教师」合并；「所在系」参照「系.系编号」。</li>
-      <li><strong>学生</strong>（<u>学号</u>，姓名，性别，出生日期，<strong>所在学院</strong>）——「就读」是 1:n，与 n 端「学生」合并；「所在学院」参照「学院.学院编号」。</li>
-      <li><strong>选修专业</strong>（<u>学号</u>，<u>专业编码</u>，是否主修）——「选修专业」是 <strong>m:n，必须单独建表</strong>，码为「学号 + 专业编码」。</li>
-    </ol>
-    <p><strong>规则小结</strong>：<code>1:1</code> → 独立成表或并入任一端；<code>1:n</code> → 独立成表或并入 <strong>n 端</strong>；<code>m:n</code> → <strong>必须单独建表</strong>，码为双方码的组合。</p>
+    <p><strong>实体与联系分析（注意区分两个仓库联系！）：</strong></p>
+    <ul>
+      <li><strong>4 个实体</strong>：产品（产品号）、零件（零件号）、原材料（材料号）、仓库（仓库号）。可附加属性如数量/用量。</li>
+      <li><strong>“组成”联系（产品 : 零件 = m : n）</strong>：每种产品由不同零件组成，有的零件可用于不同产品 → 多对多，联系属性可加<strong>“每产品所需零件数（用量）”</strong>。</li>
+      <li><strong>“制造/用料”联系（零件 : 原材料 = m : n）</strong>：零件由不同原材料制成、不同零件可用相同材料 → 多对多（若简化按主材画 1:n 也行，但按“不同原材料”措辞写 m:n 最稳，可加用量属性）。</li>
+      <li><strong>“存放零件”联系（零件/产品所属零件 : 仓库）</strong>：“零件按所属的不同产品分别放在仓库中”——同一仓库可放某产品的多种零件，同一种零件若按所属产品分存，核心三元或复合建模题标准解法是把<strong>“零件存放”看作仓库与零件之间的 m : n 联系（并记录产品归属/数量）</strong>，或把产品引入构成<strong>仓库—产品—零件的三元存放联系</strong>（三元联系更严谨地表达“按产品分别放在仓库”，码为三者组合）。</li>
+      <li><strong>“存放原材料”联系（原材料类别 : 仓库）</strong>：原材料按类别放在若干仓库中 → 多对多（一个仓库放多类材料，一类材料分布在若干仓库），可加“库存量”属性。</li>
+    </ul>
   </div>
 </article>
-
-<article class="db-entry">
-  <h3>例 7-3　医院住院管理信息系统 · 画 E-R 图</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 习题 7 第 9 题 · P239</span></p>
+<article class="db-entry book-exercise-entry">
+  <h3>习题 7 第 9 题 · 医院住院管理信息系统 E-R 图设计</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本习题 7.9</span><span><strong>出处</strong> 习题 7 第 9 题 · P239</span></p>
   <p>
     <strong>信息</strong>：科室（科室名，科室地址，科室电话）；病房（病房号，床位号，科室名）；医生（工作证号，姓名，职称，科室名，性别，年龄）；住院病人（姓名，性别，身份证号）。<br>
     <strong>约束</strong>：一个科室有多位医生，有且仅有一个科室主任，一个医生只属于一个科室；一个病房只属于一个科室，一个科室有多个病房；一个医生可治疗多位病人，一位病人可同时由多名医生诊治，其中有一位为主治医生。
@@ -2917,10 +3115,9 @@ END;</code></pre>
     <p><strong>两个易错点</strong>：① 「有且仅有一个科室主任」是科室与医生之间的 <strong>1:1 联系</strong>，与「属于」的 1:n 是<strong>两条不同的联系</strong>，不能合并；② 「有一位为主治医生」是<strong>治疗联系的属性</strong>，不是独立联系。</p>
   </div>
 </article>
-
-<article class="db-entry">
-  <h3>例 7-4　医院住院管理 · E-R 图转关系模型</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 习题 7 第 11 题（承第 9 题）· P239</span></p>
+<article class="db-entry book-exercise-entry">
+  <h3>习题延伸 · 医院住院管理 E-R 图转关系模型（承习题 7 第 9 题）</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">习题 7 第 9 题配套转换练习</span><span><strong>出处</strong> 承习题 7 第 9 题 · 按 7.4.1 转换规则（P229）换算</span></p>
   <div class="db-answer">
     <ol>
       <li><strong>科室</strong>（<u>科室名</u>，科室地址，科室电话，<strong>主任工作证号</strong>）——「领导」1:1 并入「科室」；「主任工作证号」参照「医生.工作证号」。</li>
@@ -2930,33 +3127,44 @@ END;</code></pre>
       <li><strong>治疗</strong>（<u>工作证号</u>，<u>身份证号</u>，是否为主治医生）——「治疗」m:n <strong>必须单独建表</strong>，码为「工作证号 + 身份证号」。</li>
     </ol>
   </div>
+<p class="db-errata-note"><strong>题号勘正</strong>：旧版网页把此题标成了“习题 7 第 11 题”。核对原书 P239 后确认：课本习题 7 第 11 题原文是<strong>“试把第 7 题和第 8 题中的 E-R 图转换为关系模型”</strong>，并不是医院题。医院题本身是第 9 题，这里把它转关系模型的完整解法作为配套练习给出。</p></article>
+<article class="db-entry book-exercise-entry" id="q7-ex-11-12-mapping">
+<h3>习题 7 第 11、12 题 · 把第 7 题 E-R 图转关系模型并分析候选码、范式与更新异常</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本习题 7.11 / 7.12 · 网页曾缺失</span><span><strong>出处</strong> 习题 7 第 11、12 题 · P239</span></p>
+<p><strong>题干（原书 11、12 题连考）</strong>：11. 试把第 7 题和第 8 题中的 E-R 图转换为关系模型。12. 试用规范化理论中有关范式的概念分析第 7 题设计的关系模型中各个关系模式的候选码，它们属于第几范式？会产生什么更新异常？</p>
+  <div class="db-answer">
+    <p><strong>第 11 题解（以第 7 题学院 E-R 模型为例转换关系模式，括号外下划线文字表示主码，外码注明参照）：</strong></p>
+    <table class="review-figure-table">
+      <thead><tr><th>关系模式（<u>主码</u>加下划线，外码标 →）</th><th>来源规则</th></tr></thead>
+      <tbody>
+        <tr><td><strong>系</strong>（<u>系编号</u>，系名，系主任…）</td><td>实体型直接转换</td></tr>
+        <tr><td><strong>教研室</strong>（<u>教研室编号</u>，室名，系编号 → 系.系编号）</td><td>1:n“下设”并入 n 端（教研室）</td></tr>
+        <tr><td><strong>教师</strong>（<u>工号</u>，姓名，职称，教研室编号 → 教研室.教研室编号）</td><td>1:n“拥有”并入 n 端（教师）</td></tr>
+        <tr><td><strong>班级</strong>（<u>班号</u>，班级名，系编号 → 系.系编号）</td><td>1:n“包含”并入 n 端（班级）</td></tr>
+        <tr><td><strong>学生</strong>（<u>学号</u>，姓名，性别，班号 → 班级.班号）</td><td>1:n“属于”并入 n 端（学生）</td></tr>
+        <tr><td><strong>研究生</strong>（<u>学号</u>，姓名，研究方向，导师工号 → 教师.工号）</td><td>1:n“指导”并入 n 端（研究生，导师外码引用教师工号）</td></tr>
+        <tr><td><strong>课程</strong>（<u>课号</u>，课程名，学分）</td><td>实体型直接转换</td></tr>
+        <tr><td><strong>选修</strong>（<u>学号</u>，<u>课号</u>，成绩，外码：学号→学生.学号，课号→课程.课号）</td><td><strong>m:n“选修”独立成关系模式</strong>，码为（学号, 课号）组合，成绩为联系属性</td></tr>
+      </tbody>
+    </table>
+    <p><strong>第 12 题解（候选码、范式与更新异常分析）：</strong></p>
+    <ul>
+      <li><strong>前 7 个单实体/1:n 合并关系</strong>（系、教研室、教师、班级、学生、研究生、课程）：主码均为<strong>单个属性</strong>（非主属性完全函数依赖于单个主码，不存在部分依赖），在假设各非主属性只依赖于主码时<strong>达到 BCNF</strong>（均属 BCNF ⊂ 3NF ⊂ 2NF）。</li>
+      <li><strong>“选修”关系（学号，课号，成绩）</strong>：唯一候选码 = <strong>（学号，课号）</strong>，非主属性“成绩”完全函数依赖于整个组合码 <code>(学号, 课号) → 成绩</code>，且没有非主属性，故<strong>属于 BCNF</strong>（若学生关系里再冗余“班名”或“系名”，则会产生学号→班名这类非码决定因素，降至 2NF 以下并出现插入、删除、修改异常——这正是第 12 题要求辨析的关键！）。</li>
+      <li><strong>更新异常说明</strong>：若把 1:n 多并成一张大宽表（如把学生、班级、系全塞进一张表），则<strong>系名/系主任只依赖于系编号，不完全依赖于学生学号（部分函数依赖）</strong>，只能到 1NF/2NF，会产生：① 插入异常（新系尚无学生时无法录入）；② 删除异常（删光某系最后一名学生会连带删掉系信息）；③ 修改异常/数据冗余（系改名需改几十行，漏改则不一致）。</li>
+    </ul>
+  </div>
 </article>
-
-<article class="db-entry">
-  <h3>例 7-5　试述数据库设计过程</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 习题 7 第 1 题 · P238（答案见 7.1.3 · P204–206）</span></p>
-  <ol class="db-points">
-    <li><strong>需求分析</strong>：通过详细调查现实世界要处理的对象，明确用户的各种需求（数据需求与处理需求）。是整个设计的基础，也是最困难、最耗时间的一步。</li>
-    <li><strong>概念结构设计</strong>：把用户需求综合、归纳、抽象成独立于具体 DBMS 的概念模型（E-R 图）。是整个数据库设计的关键。</li>
-    <li><strong>逻辑结构设计</strong>：按转换规则把概念结构转换成 DBMS 支持的数据模型（如关系模型），并进行优化。</li>
-    <li><strong>物理结构设计</strong>：为逻辑数据模型选取最适合应用环境的物理结构（存储结构、存取方法）。</li>
-    <li><strong>数据库实施</strong>：用 DBMS 提供的语言和高级语言创建数据库、编写调试应用程序、组织数据入库并试运行。</li>
-    <li><strong>数据库运行与维护</strong>：投入正式运行后不断评估、调整与修改（性能监测、转储 / 恢复、重组和重构）。</li>
-  </ol>
-</article>
-
-<article class="db-entry">
-  <h3>例 7-6　数据库的重组与重构有何区别</h3>
-  <p class="db-meta"><span class="db-tag db-tag--new">自创题</span><span><strong>依据</strong> 7.6.3 · P238</span></p>
+<article class="db-entry book-exercise-entry">
+  <h3>习题 7 第 16 题 · 什么是数据库的重组和重构？为什么要进行？</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本习题 7.16</span><span><strong>出处</strong> 习题 7 第 16 题 · P238（答案依据 7.6.3 · P237–238）</span></p>
   <div class="db-answer">
     <ul>
       <li><strong>重组</strong>：<strong>不修改</strong>原设计的逻辑和物理结构，只是按原设计要求重新安排存储位置、回收垃圾、减少指针链等，以提高系统性能（只对频繁增删的表进行）。</li>
       <li><strong>重构</strong>：<strong>部分修改</strong>数据库的<strong>模式和内模式</strong>。例如在表中增加或删除数据项、改变数据项类型、增删表、改变数据库容量、增删索引等。重构是有限的，只能做部分修改；若应用变化太大则应重新设计。</li>
     </ul>
   </div>
-</article>
-
-<div class="quiz-container" data-correct="1" data-explain="结构冲突包含三类：① 同一对象在不同应用中抽象不同（实体 vs 属性）；② 同一实体在不同子系统的 E-R 图中属性个数和排列次序不同；③ 实体间联系在不同 E-R 图中类型不同。属性取值单位冲突属于属性冲突，「项目 / 课题 / 工程」属于命名冲突。">
+</article><div class="quiz-container" data-correct="1" data-explain="结构冲突包含三类：① 同一对象在不同应用中抽象不同（实体 vs 属性）；② 同一实体在不同子系统的 E-R 图中属性个数和排列次序不同；③ 实体间联系在不同 E-R 图中类型不同。属性取值单位冲突属于属性冲突，「项目 / 课题 / 工程」属于命名冲突。">
   <p class="quiz-q">15　「同一实体在不同子系统的 E-R 图中属性个数和排列次序不完全相同」属于哪类冲突？</p>
   <div class="quiz-options">
     <label><input type="radio" name="db-q15" value="0">属性冲突</label>
@@ -3185,145 +3393,463 @@ AS &lt;过程化 SQL 块&gt;;</code></pre>
   <strong>游标类型</strong>：<code>TYPE_FORWARD_ONLY</code>（默认，只能向下滚动）、<code>TYPE_SCROLL_INSENSITIVE</code>（双向滚动，不同步更新）、<code>TYPE_SCROLL_SENSITIVE</code>（双向滚动，及时跟踪数据库更新）。
 </p>
 
-<article class="db-entry">
-  <h3>例 8-1　用游标输出指定学生的全部选课记录</h3>
-  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 16:03</span><span><strong>出处</strong> 例 8.4 · P253–254</span></p>
-  <pre data-language="sql"><code>DECLARE
-  CnoOfStudent   CHAR(10);
-  GradeOfStudent INT;
-  mycursor CURSOR FOR
-    SELECT Cno, Grade FROM SC WHERE Sno = '20180001';
-BEGIN
-  OPEN mycursor;                                       -- ① 打开游标
-  LOOP                                                -- ② 循环遍历游标
-    FETCH mycursor INTO CnoOfStudent, GradeOfStudent;  -- ③ 推进并取数
-    EXIT WHEN mycursor%NOTFOUND;
-    RAISE NOTICE 'Sno:20180001, Cno:%, Grade:%', CnoOfStudent, GradeOfStudent;
-  END LOOP;
-  CLOSE mycursor;                                      -- ④ 关闭游标
-END;</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h3 id="ch8-examples" class="chapter-examples-group">第 8 章课本例题全解（例 8.1–8.14 · 对齐第 6 版原书编号）</h3>
+<p class="chapter-lead">第 6 版第 8 章正文共 <strong>14 道正式例题（例 8.1–8.14）</strong>，沿两条主线展开：一是<strong>扩展 SQL 本身能力</strong>（WITH 子句、WITH RECURSIVE 递归查询、内置函数、过程化 SQL 游标/存储过程/存储函数）；二是<strong>在高级语言（Java）中操纵数据库</strong>（JDBC 五步流程、CallableStatement 调用存储过程、以及 MVC 框架解耦开发）。下面按原书编号 8.1 → 8.14 顺序完整给出，原书插图一并附上。</p>
+
+<article class="db-entry book-textbook-entry" id="ex-8-1-book">
+<h3>例 8.1　求 81001-01 和 81001-02 两个教学班之间学生选课平均成绩的差异</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.1</span><span><strong>出处</strong> 8.1.2 WITH 子句 · P245</span></p>
+<p><strong>题干：</strong>使用 SQL 扩展的 <code>WITH</code> 子句（公共表表达式 CTE），求 <code>81001-01</code> 和 <code>81001-02</code> 两个教学班学生选课平均成绩的差异。</p>
   <div class="db-answer">
-    <p><strong>得分点</strong>：<code>DECLARE</code> 只是说明性语句，此时<strong>不执行</strong> SELECT；<code>OPEN</code> 才真正执行查询并把结果取到缓冲区。</p>
+    <p><strong>解题思路：</strong><code>WITH</code> 子句可定义多个临时命名结果集（本题为 RS1、RS2），只在当前 SQL 语句内有效、不长期存储，避免把两段几乎相同的子查询嵌套写两遍。</p>
+    <pre data-language="sql"><code>WITH RS1(grade) AS
+  (SELECT AVG(grade) FROM SC WHERE Teachingclass = '81001-01'),
+RS2(grade) AS
+  (SELECT AVG(grade) FROM SC WHERE Teachingclass = '81001-02')
+SELECT RS1.grade - RS2.grade FROM RS1, RS2;</code></pre>
+    <p><strong>考点提醒：</strong>① RS1/RS2 的列名 <code>(grade)</code> 必须与 SELECT 目标列一致；② 此处用差值 <code>RS1.grade - RS2.grade</code>，也可问“高的减去低的”（加 ABS 包一层即可）；③ 如果题目写成查询“比信息系某班平均分高/低的班”，同样可用多个 WITH 子句组合。</p>
   </div>
 </article>
 
-<article class="db-entry">
-  <h3>例 8-2　存储过程：计算学生的平均学分绩点</h3>
-  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 16:03</span><span><strong>出处</strong> 例 8.5 / 例 8.6 · P254–256</span></p>
-  <pre data-language="sql"><code>CREATE OR REPLACE PROCEDURE compGPA (
-  IN  inSno   CHAR(10),          -- 输入参数：学生学号
-  OUT outGPA  FLOAT)             -- 输出参数：平均学分绩点
-AS
-DECLARE
-  courseGPA   INT;
-  totalGPA    INT;
-  totalCredit INT;
-  grade       INT;
-  credit      INT;
-  mycursor CURSOR FOR             -- 声明游标
-    SELECT Ccredit, Grade
-    FROM SC, Course
-    WHERE Sno = inSno AND SC.Cno = Course.Cno;
-BEGIN
-  totalGPA    := 0;
-  totalCredit := 0;
-  OPEN mycursor;
-  LOOP
-    FETCH mycursor INTO credit, grade;
-    EXIT WHEN mycursor%NOTFOUND;
-    IF   grade BETWEEN 90 AND 100 THEN courseGPA := 4.0;
-    ELSEIF grade BETWEEN 80 AND 89  THEN courseGPA := 3.0;
-    ELSEIF grade BETWEEN 70 AND 79  THEN courseGPA := 2.0;
-    ELSEIF grade BETWEEN 60 AND 69  THEN courseGPA := 1.0;
-    ELSE courseGPA := 0;
-    END IF;
-    totalGPA    := totalGPA + courseGPA * credit;
-    totalCredit := totalCredit + credit;
-  END LOOP;
-  CLOSE mycursor;
-  outGPA := 1.0 * totalGPA / totalCredit;
-END;</code></pre>
-  <pre data-language="sql"><code>-- 调用（例 8.6）：OUT 参数位置不传值，但需事先定义输出变量
-DECLARE outGPA FLOAT;
-BEGIN
-  CALL compGPA('20180001', outGPA);
-  RAISE NOTICE 'GPA：%', outGPA;
-END;</code></pre>
-</article>
-
-<article class="db-entry">
-  <h3>例 8-3　存储函数语法</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 8.2.6 · P256–257</span></p>
-  <pre><code>CREATE OR REPLACE FUNCTION 函数名([参数1 数据类型, 参数2 数据类型, …])
-RETURNS &lt;类型&gt;
-AS &lt;过程化 SQL 块&gt;;
-
--- 执行
-CALL / SELECT 函数名([参数1, 参数2, …]);
--- 重命名 / 重新编译
-ALTER FUNCTION 函数名1 RENAME TO 函数名2;
-ALTER FUNCTION 函数名 COMPILE;</code></pre>
+<article class="db-entry book-textbook-entry" id="ex-8-2-book">
+<h3>例 8.2　打印“数据库系统概论”课程的所有先修课信息（含间接先修课）</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.2</span><span><strong>出处</strong> 8.1.2 WITH RECURSIVE 子句 · P242–246（对应任务 1）</span></p>
+<p><strong>题干：</strong>打印“数据库系统概论”课程的所有先修课信息（包括直接先修课和间接先修课）。注意一门课程可以有多门直接先修课，且先修关系具有层次结构。</p>
+  <p><strong>背景难点（8.1.1 任务 1，P242）：</strong>直接先修课用一次自身连接就能查，但<strong>间接先修课（先修课的先修课……）层数不定</strong>，普通 SQL 无法预先写死连接次数。课程先修关系示例见原书图 8.3：“数据库系统概论”(81003) → 直接先修课“数据结构”(81002) → 再上一层先修课“程序设计基础与 C 语言”(81001)。</p>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-12">
+  <img src="/materials/database/book-examples/fig8-3-course-prereq-tree.png" alt="图 8.3 课程之间的先修课关系分层结构（原书 P246）：81003 数据库系统概论 → 81002 数据结构 / 81005 操作系统 → 81001 程序设计基础与 C 语言" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-12">图 8.3 课程之间的先修课关系分层结构（原书 P246）：81003 数据库系统概论 → 81002 数据结构 / 81005 操作系统 → 81001 程序设计基础与 C 语言</figcaption>
+</figure>
   <div class="db-answer">
-    <p><strong>与存储过程的核心区别</strong>：存储函数<strong>必须指定返回类型</strong>（<code>RETURNS &lt;类型&gt;</code>）。</p>
+    <p><strong>解 · 用 WITH RECURSIVE 子句（种子查询 + 递归查询两部分）：</strong></p>
+    <pre data-language="sql"><code>WITH RECURSIVE RS AS
+  (SELECT Cpno FROM Course WHERE Cname = '数据库系统概论'
+   /* 种子查询：初始化 RS，即 L[1]，得到“数据库系统概论”的所有直接先修课 */
+   UNION
+   SELECT Course.Cpno FROM Course, RS WHERE RS.Cpno = Course.Cno
+   /* 递归查询：把上一层 L[i-1] 中的 Cpno 与 Course.Cno 匹配，求下一层 L[i] 并更新 RS */
+  )
+SELECT Cno, Cname FROM Course WHERE Cno IN (SELECT Cpno FROM RS);
+/* 根据 RS 中汇总的所有先修课号，回查 Course 表输出课程号与课程名 */</code></pre>
+    <p><strong>原书迭代推演（考试写过程可照此 3 行写）：</strong></p>
+    <ol>
+      <li><strong>第 1 层 L[1]（种子）</strong>：查 <code>Cname='数据库系统概论'</code>（课号 81003）的 <code>Cpno</code>，得 <code>81002</code>（数据结构），RS = {81002}。</li>
+      <li><strong>第 2 层 L[2]</strong>：用 RS.Cpno = Course.Cno 匹配，找 81002（数据结构）的先修课，得 <code>81001</code>（程序设计基础与 C 语言），并入 RS = {81002, 81001}。</li>
+      <li><strong>第 3 层 L[3]</strong>：查 81001 的先修课，结果为空集，递归终止。输出 <strong>L[1] ∪ L[2]</strong> = {81002 数据结构, 81001 程序设计基础与 C 语言}（对照原书表 8.1）。</li>
+    </ol>
+    <p><strong>语法对比记忆</strong>：普通 <code>WITH RS AS (...)</code> 不能引用自身；递归必须写 <code>WITH RECURSIVE RS AS (种子查询 UNION [ALL] 递归查询)</code>。不加 <code>ALL</code> 的 <code>UNION</code> 自动去重，能防止意外出现环路时死循环。若一门课有<strong>多门</strong>直接先修课，该写法同样适用（习题 8 第 1 题直接考这个变化）。</p>
   </div>
 </article>
 
-<article class="db-entry">
-  <h3>例 8-4　JDBC 常用类有哪些？各起什么作用？</h3>
-  <p class="db-meta"><span class="db-tag db-tag--rec">录音原题</span><span><strong>录音时间</strong> 15:26</span><span><strong>出处</strong> 8.3.2 · P259</span></p>
+<article class="db-entry book-textbook-entry" id="ex-8-3-book">
+<h3>例 8.3　打印一周内将过生日的学生信息（内置日期函数）</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.3</span><span><strong>出处</strong> 8.1.2 引入新的内置函数 · P247（对应任务 2）</span></p>
+<p><strong>题干：</strong>打印一周内将过生日的学生信息（输出学号、姓名、性别、出生日期、主修专业）。</p>
+  <p><strong>任务 2 求解思路（P242）：</strong>① 把每个学生的出生日期年份替换为<strong>今年的年份</strong>（如 2000-06-12 → 2021-06-12）；② 获取当前系统日期（如 2021-06-09）；③ 确定区间 <code>[今天, 今天+7天]</code>；④ 判断转换后的今年生日是否落在此区间内。</p>
   <div class="db-answer">
-    <p><strong>答</strong>（均在 <code>java.sql</code> 包中）：</p>
+    <pre data-language="sql"><code>SELECT Sno, Sname, Ssex, Sbirthdate, Smajor
+FROM Student
+WHERE to_date(to_char(current_date, 'yyyy') || '-' || to_char(Sbirthdate, 'mm-dd'))
+      BETWEEN current_date AND current_date + interval '7' day;</code></pre>
     <table class="review-figure-table">
-      <thead><tr><th>类</th><th>作用</th></tr></thead>
+      <thead><tr><th>内置函数 / 运算</th><th>作用</th><th>示例（以 2021-06-09 为例）</th></tr></thead>
       <tbody>
-        <tr><td><code>Driver</code></td><td>驱动程序类，由各数据库厂商提供</td></tr>
-        <tr><td><code>DriverManager</code></td><td>驱动程序管理类，作用于应用程序与驱动程序之间</td></tr>
-        <tr><td><code>Connection</code></td><td>数据库连接类，建立与指定数据库的连接</td></tr>
-        <tr><td><code>Statement</code></td><td>静态 SQL 语句执行类</td></tr>
-        <tr><td><code>PreparedStatement</code></td><td>动态 SQL 语句执行类，可预编译、防 SQL 注入</td></tr>
-        <tr><td><code>CallableStatement</code></td><td>存储过程语句执行类</td></tr>
-        <tr><td><code>ResultSet</code></td><td>结果集处理类，检索结果集中的数据</td></tr>
+        <tr><td><code>current_date</code></td><td>返回当前系统日期</td><td><code>2021-06-09</code></td></tr>
+        <tr><td><code>to_char(日期, 'yyyy')</code> / <code>to_char(日期, 'mm-dd')</code></td><td>把日期格式化为指定字符串（年份 / 月-日）</td><td><code>'2021'</code> / <code>'06-12'</code></td></tr>
+        <tr><td><code>||</code>（双竖线拼接符）</td><td>连接左右两个字符串（注意不是逻辑或 OR）</td><td><code>'2021' || '-' || '06-12'</code> → <code>'2021-06-12'</code></td></tr>
+        <tr><td><code>to_date(字符串)</code></td><td>把字符串转换为日期类型</td><td>把 <code>'2021-06-12'</code> 转为日期值参与比较</td></tr>
+        <tr><td><code>current_date + interval '7' day</code></td><td>在当前日期上加 7 天时间间隔（粒度可为 year/month/day/hour）</td><td>得到 <code>2021-06-16</code></td></tr>
       </tbody>
     </table>
   </div>
 </article>
 
-<article class="db-entry">
-  <h3>例 8-5　JDBC 典型流程</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 例 8.7–8.10 · P260–262</span></p>
-  <pre data-language="java"><code>// 1. 加载驱动程序（JDBC 4.0 及以后不再需要显式 Class.forName）
-Class.forName("com.kingbase.Driver");                 // Kingbase
-Class.forName("oracle.jdbc.OracleDriver");            // Oracle
-Class.forName("com.microsoft.jdbc.sqlserver.SQLServerDriver");  // SQL Server
+<p class="chapter-bridge-note" style="color:var(--color-muted);font-size:0.9rem"><strong>衔接说明</strong>：教材 8.2 节正式编号的例题从 <strong>例 8.4（游标）</strong> 开始，下面按原书编号顺序继续列出例 8.4–8.14（存储函数本身无编号例题，其语法卡见本节末尾）。</p>
 
-// 2. 定义 URL 并建立连接
-String strURL = "jdbc:kingbase://192.168.0.118:54321/DB-Student";
-Connection conn = DriverManager.getConnection(strURL, "Info001", "123456");
-
-// 3. 执行 SQL 语句（动态语句执行类）
-PreparedStatement stmt =
-    conn.prepareStatement("INSERT INTO ClassAssess VALUES(?,?,?,?,?,?)");
-stmt.setString(1, "20180001");
-stmt.setString(2, "19950018");
-stmt.setString(3, "81001-01");
-stmt.setString(4, "老师讲得很出色");
-stmt.setBoolean(5, true);
-stmt.executeUpdate();
-
-// 调用存储过程
-CallableStatement cstmt = conn.prepareCall("{CALL compGPA(?,?)}");
-cstmt.setString(1, "20180001");              // 输入参数
-cstmt.registerOutParameter(2, Types.REAL);    // 注册输出参数
-cstmt.execute();
-float fGPA = cstmt.getFloat(2);               // 获取输出参数
-
-// 4. 处理结果集（executeQuery 返回 ResultSet，用 getXXX 取值）
-// 5. 关闭结果集、连接等，释放资源</code></pre>
+<article class="db-entry book-textbook-entry" id="ex-8-4-book">
+<h3>例 8.4　根据给定学号 20180001，使用游标输出该学生的全部选课记录</h3>
+<p class="db-meta"><span class="db-tag db-tag--rec">课本例题 8.4 · 录音原题</span><span><strong>出处</strong> 8.2.4 游标的定义与使用 · P254（录音 16:03 点名）</span></p>
+<p><strong>题干：</strong>根据给定学号 <code>20180001</code>，使用游标输出该学生的全部选课记录。</p>
+  <div class="db-answer">
+    <pre data-language="sql"><code>DECLARE
+  CnoOfStudent CHAR(10);
+  GradeOfStudent INT;
+  mycursor CURSOR FOR
+    SELECT Cno, Grade FROM SC WHERE Sno = '20180001';
+BEGIN
+  OPEN mycursor;                                        /* ① 打开游标：执行 SELECT 放入缓冲区 */
+  LOOP                                                  /* ② 循环遍历游标 */
+    FETCH mycursor INTO CnoOfStudent, GradeOfStudent;   /* ③ 推进游标：取出当前行赋给变量 */
+    EXIT WHEN mycursor%NOTFOUND;                        /* 没有下一行（游标到底）时退出循环 */
+    RAISE NOTICE 'Sno: 20180001, Cno: %, Grade: %', CnoOfStudent, GradeOfStudent;
+  END LOOP;
+  CLOSE mycursor;                                       /* ④ 关闭游标：释放结果集缓冲区 */
+END;</code></pre>
+    <p><strong>阅卷必看点</strong>：① <code>FETCH</code> 在游标声明时<strong>不执行</strong>，在 <code>OPEN</code> 时才真正执行查询；② 循环终止条件必须写在 <code>FETCH</code> <strong>之后</strong>（先取一条再判断 <code>%NOTFOUND</code>）；③ 关闭游标后若再次 <code>OPEN</code>，会绑定到<strong>新的查询结果集</strong>。</p>
+  </div>
 </article>
 
-<article class="db-entry">
-  <h3>例 8-6　习题 8 第 2 题 · 三个存储过程</h3>
-  <p class="db-meta"><span class="db-tag db-tag--book">课本原题</span><span><strong>出处</strong> 习题 8 第 2 题 · P270</span></p>
+<article class="db-entry book-textbook-entry" id="ex-8-5-book">
+<h3>例 8.5　给定学生学号，计算学生的平均学分绩点（存储过程 compGPA）</h3>
+<p class="db-meta"><span class="db-tag db-tag--rec">课本例题 8.5 · 录音原题</span><span><strong>出处</strong> 8.2.5 存储过程 · P255（对应任务 3，录音 16:03 点名）</span></p>
+<p><strong>题干：</strong>给定学生学号，编写存储过程 <code>compGPA</code> 计算该学生的平均学分绩点 GPA。</p>
+  <p><strong>成绩与绩点对照表（表 8.2，P243）：</strong></p>
+  <table class="review-figure-table">
+    <thead><tr><th>编码</th><th>成绩下限</th><th>成绩上限</th><th>绩点</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>0</td><td>59</td><td>0</td></tr>
+      <tr><td>2</td><td>60</td><td>69</td><td>1</td></tr>
+      <tr><td>3</td><td>70</td><td><strong>79</strong></td><td>2</td></tr>
+      <tr><td>4</td><td>80</td><td>89</td><td>3</td></tr>
+      <tr><td>5</td><td>90</td><td>100</td><td>4</td></tr>
+    </tbody>
+  </table>
+  <p><strong>数值例题验证（表 8.3）</strong>：学号 <code>20180001</code> 选修三门课——81001 成绩 85（绩点 3）、81002 成绩 96（绩点 4）、81003 成绩 87（绩点 3），三门课学分均为 4。故 GPA = (4×3 + 4×4 + 4×3) / (4+4+4) = (12+16+12)/12 = <strong>3.33</strong>。</p>
+  <div class="db-answer">
+    <pre data-language="sql"><code>CREATE OR REPLACE PROCEDURE compGPA (
+    IN  inSno   CHAR(10),   /* 输入参数：学生学号 */
+    OUT outGPA  FLOAT       /* 输出参数：平均学分绩点 */
+)
+AS
+DECLARE
+  courseGPA   INT;                                  /* 临时存储当前课程绩点 */
+  totalGPA    INT;                                  /* 临时存储总学分绩点 */
+  totalCredit INT;                                  /* 临时存储总学分 */
+  grade       INT;                                  /* 临时存储成绩 */
+  credit      INT;                                  /* 临时存储课程学分 */
+  mycursor CURSOR FOR
+    SELECT Ccredit, grade FROM SC, Course
+    WHERE Sno = inSno AND SC.Cno = Course.Cno;      /* 按学号连表查学分和成绩 */
+BEGIN
+  totalGPA := 0;
+  totalCredit := 0;
+  OPEN mycursor;
+  LOOP
+    FETCH mycursor INTO credit, grade;
+    EXIT WHEN mycursor%NOTFOUND;
+    IF grade BETWEEN 90 AND 100 THEN courseGPA := 4.0;
+    ELSEIF grade BETWEEN 80 AND 89 THEN courseGPA := 3.0;
+    ELSEIF grade BETWEEN 70 AND 79 THEN courseGPA := 2.0;
+    ELSEIF grade BETWEEN 60 AND 69 THEN courseGPA := 1.0;
+    ELSE courseGPA := 0;
+    END IF;
+    totalGPA := totalGPA + courseGPA * credit;
+    totalCredit := totalCredit + credit;
+  END LOOP;
+  CLOSE mycursor;
+  outGPA := 1.0 * totalGPA / totalCredit;             /* 乘 1.0 避免整型相除截断小数！ */
+END;</code></pre>
+    <p><strong>勘正与细节提示</strong>：① <strong>课本原书 P255 第 5 段代码把 2.0 绩点区间误印成了 <code>BETWEEN 70 AND 72</code></strong>（而同页上方表 8.2 正确写着 <strong>70–79</strong>），上面代码已按表 8.2 订正为 <code>70 AND 79</code>，考试写 70–79；② <code>outGPA := 1.0 * totalGPA / totalCredit</code> 中的 <code>1.0 *</code> 是把结果提升为浮点数，避免整除丢掉小数位；③ 参数表原书个别地方把逗号印成分号，写参数列表时统一用英文逗号分隔；④ <code>totalGPA INT</code> 存“绩点×学分”，若成绩绩点有小数（如 3.5），把 <code>courseGPA</code> 和 <code>totalGPA</code> 声明为 <code>FLOAT</code> 更稳妥。</p>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-6-book">
+<h3>例 8.6　查询学号为 20180001 的学生的平均学分绩点 GPA（调用存储过程）</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.6</span><span><strong>出处</strong> 8.2.5 执行存储过程 · P256（课件 P127 引用）</span></p>
+<p><strong>题干：</strong>调用例 8.5 创建的存储过程 <code>compGPA</code>，查询学号为 <code>20180001</code> 的学生的平均学分绩点 GPA。</p>
+  <div class="db-answer">
+    <pre data-language="sql"><code>DECLARE outGPA FLOAT;
+BEGIN
+  CALL compGPA('20180001', outGPA);
+  RAISE NOTICE 'GPA: %', outGPA;
+END;</code></pre>
+    <p><strong>参数规则（简答/填空常考）</strong>：① 调用含 <strong>IN（输入）和 INOUT（输入输出）</strong>参数的过程时，必须指定具体参数值；② 对应 <strong>OUT（输出）</strong>参数的位置<strong>不需要传入具体值，但必须事先定义接收用的变量</strong>（如此处的 <code>outGPA</code>）；③ 存储过程/存储函数使用 <code>ALTER PROCEDURE 名1 RENAME TO 名2</code> 重命名、<code>ALTER PROCEDURE 名 COMPILE</code> 重新编译、<code>DROP PROCEDURE 名</code> 删除。</p>
+  </div>
+</article>
+
+<figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-13">
+  <img src="/materials/database/book-examples/fig8-5-jdbc-arch.png" alt="JDBC 体系结构 · 图 8.5 JDBC 应用系统的体系结构（原书 P258）：用户应用程序 → JDBC 驱动程序管理器（含各厂商驱动）→ 各数据库数据源" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-13">JDBC 体系结构 · 图 8.5 JDBC 应用系统的体系结构（原书 P258）：用户应用程序 → JDBC 驱动程序管理器（含各厂商驱动）→ 各数据库数据源</figcaption>
+</figure>
+<figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-14">
+  <img src="/materials/database/book-examples/fig8-6-jdbc-flow.png" alt="JDBC 五步流程 · 图 8.6 使用 JDBC 操纵数据库的工作流程（原书 P260）：加载驱动 → 建立连接 → 执行 SQL → 处理结果集 → 释放资源" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-14">JDBC 五步流程 · 图 8.6 使用 JDBC 操纵数据库的工作流程（原书 P260）：加载驱动 → 建立连接 → 执行 SQL → 处理结果集 → 释放资源</figcaption>
+</figure>
+
+<article class="db-entry book-textbook-entry" id="ex-8-7-book">
+<h3>例 8.7　加载数据库驱动程序（Kingbase / Oracle / SQL Server）</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.7</span><span><strong>出处</strong> 8.3.3 步骤 1 加载驱动程序 · P260</span></p>
+<p><strong>题干：</strong>分别写出加载 Kingbase、Oracle、SQL Server 三种数据库驱动程序的 Java 代码。</p>
+  <div class="db-answer">
+    <pre data-language="java"><code>Class.forName("com.kingbase.Driver");                                    /* Kingbase */
+Class.forName("oracle.jdbc.OracleDriver");                               /* Oracle */
+Class.forName("com.microsoft.jdbc.sqlserver.SQLServerDriver");           /* SQL Server */</code></pre>
+    <p><strong>原理与注意</strong>：加载类时会自动执行厂商 <code>Driver</code> 类中的静态代码块，向驱动程序管理器完成驱动注册。<strong>JDBC 4.0 及以后版本已不再需要显式调用 <code>Class.forName()</code></strong>；规范建议加上 <code>try-catch</code> 异常处理。</p>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-8-book">
+<h3>例 8.8　定义与 Kingbase、Oracle、SQL Server 数据库连接的 URL</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.8</span><span><strong>出处</strong> 8.3.3 步骤 2 设置 URL · P261</span></p>
+<p><strong>题干：</strong>定义连接 Kingbase、Oracle 和 SQL Server 数据库的 URL 格式字符串。通用格式为 <code>&lt;协议名&gt;:&lt;子协议名&gt;:&lt;数据库名称&gt;</code>，其中协议名固定为 <code>jdbc</code>。</p>
+  <div class="db-answer">
+    <pre data-language="java"><code>strURL = "jdbc:kingbase://" + 服务器地址 + ":" + 端口号 + "/" + 数据库名;          // Kingbase
+strURL = "jdbc:oracle:thin:@" + 服务器地址 + ":" + 端口号 + ":" + 数据库名;        // Oracle
+strURL = "jdbc:microsoft:sqlserver://" + 服务器地址 + ":" + 端口号 + ";" + 数据库名; // SQL Server（见下方订正说明）</code></pre>
+    <p><strong>默认端口号（必背填空/选择）</strong>：Kingbase = <strong>54321</strong>，Oracle = <strong>1521</strong>，SQL Server = <strong>1433</strong>。</p>
+    <p><strong>原书印刷笔误提醒（可直接按标准写法作答）</strong>：原书 P261 与课件 P151 正文把 Oracle 和 SQL Server 的 URL 印成了带分号的混杂格式（如 <code>"jdbc:microsoft:sqlserver://"</code> 拼接混用冒号），且课件 SQL Server 类名结尾印成了中文右括号 <code>）</code>。下面给出各数据库实际可运行的标准格式（考试优先写标准格式）：</p>
+    <pre data-language="java"><code>// Kingbase: jdbc:kingbase://&lt;host&gt;:54321/&lt;dbname&gt;
+String kbUrl   = "jdbc:kingbase://192.168.0.118:54321/DB-Student";
+// Oracle thin: jdbc:oracle:thin:@&lt;host&gt;:1521:&lt;sid&gt;
+String oraUrl  = "jdbc:oracle:thin:@192.168.0.118:1521:orcl";
+// SQL Server: jdbc:sqlserver://&lt;host&gt;:1433;databaseName=&lt;dbname&gt;（课本简写为 jdbc:microsoft:sqlserver://...）
+String mssqlUrl = "jdbc:sqlserver://192.168.0.118:1433;databaseName=DB-Student";</code></pre>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-9-book">
+<h3>例 8.9　建立与 Kingbase 数据库的连接</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.9</span><span><strong>出处</strong> 8.3.3 建立 Connection 对象 · P261</span></p>
+<p><strong>题干：</strong>建立与 Kingbase 数据库的连接。已知服务器地址 <code>192.168.0.118</code>，端口号 <code>54321</code>，数据库名 <code>DB-Student</code>，用户名 <code>Info001</code>，密码 <code>123456</code>。</p>
+  <div class="db-answer">
+    <pre data-language="java"><code>String strURL = "jdbc:kingbase://192.168.0.118:54321/DB-Student";
+Connection conn = DriverManager.getConnection(strURL, "Info001", "123456");</code></pre>
+    <p><strong>要点</strong>：用 <code>DriverManager.getConnection(URL, 用户名, 密码)</code> 静态方法获取 <code>Connection</code> 连接对象，后续所有 SQL 执行类对象都通过 <code>conn</code> 创建。</p>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-10-book">
+<h3>例 8.10　使用 JDBC 向课程评价表 ClassAssess 中插入一条记录</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.10</span><span><strong>出处</strong> 8.3.3 步骤 3 PreparedStatement 插入记录 · P262</span></p>
+<p><strong>题干：</strong>使用 JDBC 向课程评价表中插入一条记录。课程评价关系模式为：<br><code>ClassAssess(Sno, Tno, TCno, Assess, CAtype, Feedback)</code>（学号、职工号、教学班号、评价内容、评价类型、教师反馈）。</p>
+  <div class="db-answer">
+    <pre data-language="java"><code>/* 创建 PreparedStatement 对象：6 个字段全部先用 ? 占位 */
+PreparedStatement stmt = conn.prepareStatement(
+    "INSERT INTO ClassAssess VALUES(?,?,?,?,?,?)");
+
+/* 设置动态参数值：注意第 6 个字段 Feedback（教师反馈）初始尚未填写，不设值则为 NULL */
+stmt.setString(1, "20180001");          /* 1 设置学生学号 Sno */
+stmt.setString(2, "19950018");          /* 2 设置职工号 Tno */
+stmt.setString(3, "81001-01");          /* 3 设置教学班号 TCno */
+stmt.setString(4, "老师讲得很出色");     /* 4 设置学生评价意见 Assess */
+stmt.setBoolean(5, true);               /* 5 设置评价类型 CAtype（true 表示正面评价） */
+
+stmt.executeUpdate();                   /* 执行插入，返回受影响的行数 */</code></pre>
+    <p><strong>网页订正说明</strong>：旧版网页曾把此例的表写成 <code>SC VALUES(?,?,?,?,?,?)</code>（普通选课表）——原书例 8.10 的真实目标表是 <strong><code>ClassAssess</code>（课程评价表）</strong>，字段是上面 6 个。之所以只给第 1–5 个参数赋值、第 6 个 <code>Feedback</code> 不赋值，是因为此时学生刚提交评价、教师还没回复，原书 SQL 未列列名且未设第 6 个参数时该列为 NULL（若数据库强制要求参数全设，也可用 <code>stmt.setNull(6, Types.VARCHAR)</code> 或把 SQL 写成显式 5 列 <code>INSERT INTO ClassAssess(Sno,Tno,TCno,Assess,CAtype) VALUES(?,?,?,?,?)</code>，例 8.13 就是这么写的）。</p>
+    <p><strong>为什么推荐 PreparedStatement 而非 Statement 拼字符串</strong>：预编译参数绑定能有效<strong>防止 SQL 注入攻击</strong>，且预编译计划可缓存、多次执行更快。<code>executeQuery</code> 用于查询返回 <code>ResultSet</code>；<code>executeUpdate</code> 用于增删改与 DDL 返回 <code>int</code>；<code>execute</code> 用于存储过程或动态 SQL 返回 <code>boolean</code>。</p>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-11-book">
+<h3>例 8.11　利用 compGPA 存储过程，使用 JDBC 查询学号 20180001 的平均学分绩点</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.11 · 网页曾缺失</span><span><strong>出处</strong> 8.3.3 使用 CallableStatement 调用存储过程 · P262</span></p>
+<p><strong>题干：</strong>利用例 8.5 创建的存储过程 <code>compGPA</code>（含 1 个输入参数学号、1 个输出参数 GPA），使用 JDBC 查询学号为 <code>20180001</code> 同学的平均学分绩点。</p>
+  <div class="db-answer">
+    <pre data-language="java"><code>/* 1. 创建 CallableStatement（存储过程执行类）对象，{CALL 过程名(?,?)} 为 JDBC 转义语法 */
+CallableStatement stmt = conn.prepareCall("{CALL compGPA(?,?)}");
+
+/* 2. 设置输入输出参数 */
+stmt.setString(1, "20180001");                    /* 设置第 1 个输入参数 IN */
+stmt.registerOutParameter(2, Types.REAL);         /* 注册第 2 个输出参数 OUT（Types.REAL 对应 FLOAT/REAL） */
+
+/* 3. 执行存储过程 */
+stmt.execute();
+
+/* 4. 按参数序号取出输出值 */
+float fGPA = stmt.getFloat(2);                    /* 获取第 2 个位置的输出参数（列/参数从 1 开始数） */</code></pre>
+    <table class="review-figure-table">
+      <thead><tr><th>三种 JDBC 语句执行类</th><th>创建方法</th><th>适用场景</th></tr></thead>
+      <tbody>
+        <tr><td><code>Statement</code></td><td><code>conn.createStatement()</code></td><td>执行静态 SQL（不带占位参数）</td></tr>
+        <tr><td><code>PreparedStatement</code></td><td><code>conn.prepareStatement(sql)</code></td><td>执行带 <code>?</code> 的动态参数 SQL（防注入、可预编译复用）</td></tr>
+        <tr><td><code>CallableStatement</code></td><td><code>conn.prepareCall("{CALL ...}")</code></td><td>专门调用数据库存储过程/存储函数，用 <code>registerOutParameter</code> 绑定 OUT 参数</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-12-book">
+<h3>例 8.12　打印教师职工号 19950018、教学班号 81001-01 的学生课程评价详情</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.12</span><span><strong>出处</strong> 8.3.3 步骤 4 处理结果集 · P263</span></p>
+<p><strong>题干：</strong>打印教师职工号为 <code>19950018</code>，教学班号为 <code>81001-01</code> 的学生课程评价详情（注意保护学生隐私，<strong>不要打印学生学号</strong>）。</p>
+  <div class="db-answer">
+    <pre data-language="java"><code>String SQL = "SELECT Sno, Assess, CAtype, Feedback FROM ClassAssess " +
+             "WHERE Tno = '19950018' AND TCno = '81001-01'";
+ResultSet rs = stmt.executeQuery(SQL);
+
+/* 遍历结果集：JDBC 游标初始停在第一行“之前”，每次 rs.next() 向下推进一行 */
+while (rs.next()) {
+  String Sno        = rs.getString("Sno");        /* 等价于 rs.getString(1)，列号从 1 开始 */
+  String strAssess  = rs.getString("Assess");     /* 等价于 rs.getString(2) */
+  Boolean bCAtype   = rs.getBoolean("CAtype");    /* 等价于 rs.getBoolean(3) */
+  String strFeedback= rs.getString("Feedback");   /* 等价于 rs.getString(4) */
+
+  /* 打印详情时隐去学生学号 Sno */
+  System.out.printf("[%s, %b, %s]%n", strAssess, bCAtype, strFeedback);
+}</code></pre>
+    <p><strong>原书代码小勘误提醒</strong>：原书此行 <code>String SQL "SELECT ...</code> 漏印了赋值号 <code>=</code>；课件 P157 则多印了不存在的列 <code>TCo</code>（正确列名是 <code>TCno</code>），且把列值字符串用了中文弯引号——上面代码已按关系模式 <code>ClassAssess(Sno, Tno, TCno, Assess, CAtype, Feedback)</code> 统一订正为正确列名和英文引号。</p>
+    <p><strong>结果集游标三类型（小题考点）</strong>：① <code>TYPE_FORWARD_ONLY</code>（默认）：只能向前（向下）滚动；② <code>TYPE_SCROLL_INSENSITIVE</code>：双向滚动，但不实时跟踪数据库中别人对该数据的修改；③ <code>TYPE_SCROLL_SENSITIVE</code>：双向滚动且<strong>及时跟踪同步数据库的更新操作</strong>。</p>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-13-book">
+<h3>例 8.13　基于 JDBC 完整实现任务 4（课程评价与教师反馈系统）</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.13 · 网页曾缺失</span><span><strong>出处</strong> 8.3.3 综合应用例题 · P263–266</span></p>
+<p><strong>题干（8.1.1 任务 4 背景）</strong>：学生通过交互界面提交对某一位任课教师的教学评价意见，教师浏览这些评价意见并提供反馈信息。任务 4 的实体联系与界面如下：</p>
+  <p><strong>涉及的关系模式</strong>：选课 <code>SC(Sno, TCno, Grade)</code>；讲授 <code>Teaching(TCno, Tno, IsLeading)</code>；课程评价 <code>ClassAssess(Sno, Tno, TCno, Assess, CAtype, Feedback)</code>；教师 <code>Teacher</code>；教学班 <code>TeachingClass</code>。</p>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-15">
+  <img src="/materials/database/book-examples/fig8-7-task4-er.png" alt="图 8.7 任务 4 涉及的实体型及其之间的联系（原书 P263）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-15">图 8.7 任务 4 涉及的实体型及其之间的联系（原书 P263）</figcaption>
+</figure>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-16">
+  <img src="/materials/database/book-examples/fig8-1-student-assess-ui.png" alt="图 8.1 学生输入并提交课程评价的交互界面（原书 P244）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-16">图 8.1 学生输入并提交课程评价的交互界面（原书 P244）</figcaption>
+</figure>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-17">
+  <img src="/materials/database/book-examples/fig8-2-teacher-feedback-ui.png" alt="图 8.2 教师浏览教学班评价并提交反馈的交互界面（原书 P244）" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-17">图 8.2 教师浏览教学班评价并提交反馈的交互界面（原书 P244）</figcaption>
+</figure>
+  <div class="db-answer">
+    <p><strong>整体实现分四块代码：① 数据库连接统一管理 → ② 学生选课教学班查询与评价录入 → ③ 教师浏览评价与回复更新</strong>（原书为展示业务循环用了顺序代码块，考试按“连接→查询/插入/更新→处理结果集→按反序关闭释放资源”写全即可）：</p>
+    <p><strong>① 数据库连接管理类 ConnectionManager（含驱动静态加载与统一关闭释放）：</strong></p>
+    <pre data-language="java"><code>public class ConnectionManager {
+  static final String jdbcUrl      = "jdbc:kingbase://192.168.0.118:54321/DB-Student";
+  static final String jdbcUsername = "Info001";
+  static final String jdbcPassword = "123456";
+  private static Connection connection = null;
+
+  static {   /* 静态代码段：加载 Kingbase 驱动程序 */
+    try { Class.forName("com.kingbase.Driver"); }
+    catch (ClassNotFoundException e) { e.printStackTrace(); }
+  }
+
+  public static Connection createConnection() throws SQLException {
+    connection = DriverManager.getConnection(jdbcUrl, jdbcUsername, jdbcPassword);
+    System.out.println("数据库连接成功...");
+    return connection;
+  }
+
+  public static void release() throws SQLException {
+    if (connection != null) connection.close();
+    System.out.println("释放资源成功...");
+  }
+}</code></pre>
+    <p><strong>② 学生浏览所选教学班与授课教师，并输入课程评价：</strong></p>
+    <pre data-language="java"><code>Connection conn = ConnectionManager.createConnection();
+Statement stmnt = conn.createStatement();
+
+/* 查询学生 strSno 所选的教学班 TCno 及授课教师 Tno（跨 Student、Teacher、Teaching、SC 四表） */
+String SQL4ClassAssess = "SELECT TCno, Tno FROM Student, Teacher, Teaching, SC " +
+    "WHERE Teacher.Tno = Teaching.Tno AND Teaching.TCno = SC.TCno AND SC.Sno = '" + strSno + "'";
+ResultSet rs = stmnt.executeQuery(SQL4ClassAssess);
+
+/* 插入评价的 PreparedStatement：只插 5 列，教师反馈 Feedback 留给后续更新 */
+String insertSQL = "INSERT INTO ClassAssess(Sno, Tno, TCno, Assess, CAtype) VALUES(?,?,?,?,?)";
+PreparedStatement ps = conn.prepareStatement(insertSQL);
+
+while (rs.next()) {
+  String strTno  = rs.getString("Tno");
+  String strTCno = rs.getString("TCno");   /* 订正：原书此处写 TeachingClassNo，与上方 SELECT TCno 对齐 */
+  ps.setString(1, strSno);
+  ps.setString(2, strTno);
+  ps.setString(3, strTCno);
+  ps.setString(4, "老师讲得很出色");       /* 实际由用户文本框输入 */
+  ps.setBoolean(5, true);                 /* true=正面评价，false=负面评价 */
+  ps.executeUpdate();
+}
+rs.close(); ps.close(); stmnt.close();
+ConnectionManager.release();</code></pre>
+    <p><strong>③ 教师浏览指定教学班学生的评价，并逐条回复：</strong></p>
+    <pre data-language="java"><code>Connection conn = ConnectionManager.createConnection();
+Statement stmnt = conn.createStatement();
+
+ResultSet rs = stmnt.executeQuery(
+    "SELECT Sno, Assess, CAtype, Feedback FROM ClassAssess WHERE TCno = '" + strTCno +
+    "' AND Tno = '" + strTno + "'");
+
+String updateSQL = "UPDATE ClassAssess SET Feedback = ? WHERE Sno = ? AND Tno = ? AND TCno = ?";
+PreparedStatement ps = conn.prepareStatement(updateSQL);
+
+while (rs.next()) {
+  String strSno       = rs.getString("Sno");
+  String strAssess    = rs.getString("Assess");
+  Boolean bCAtype     = rs.getBoolean("CAtype");   /* 订正：原书误写 getString，布尔列用 getBoolean */
+  String strFeedback  = rs.getString("Feedback");
+
+  /* 展示给教师时隐去学生学号以保护学生匿名性 */
+  System.out.printf("[%s, %b, %s]%n", strAssess, bCAtype, strFeedback);
+
+  ps.setString(1, "感谢你的评价");   /* 教师输入的反馈意见 */
+  ps.setString(2, strSno);           /* WHERE 条件：学生学号 */
+  ps.setString(3, strTno);           /* WHERE 条件：教师职工号 */
+  ps.setString(4, strTCno);          /* WHERE 条件：教学班号 */
+  ps.executeUpdate();               /* 注意每循环一条执行一次更新 */
+}
+rs.close(); ps.close(); stmnt.close();
+ConnectionManager.release();</code></pre>
+    <p><strong>原书代码细节提醒（考试不要照抄笔误）</strong>：原书在字符串拼接 <code>... SC.Sno=" + strSno</code> 处引号位置不对，若 <code>SC.Sno</code> 是字符型应写 <code>"... SC.Sno = '" + strSno + "'"</code>，更规范的做法是像插入语句一样改用 <code>PreparedStatement</code> 的 <code>?</code> 占位避免字符串拼接；以及原书在打印时用了一个未定义变量 <code>strAccess</code>（应为 <code>strAssess</code>），上面均已订正。</p>
+    <p><strong>总结升华（简答加分句）</strong>：直接使用 JDBC 操纵数据库需要经过“加载驱动→建立连接→执行 SQL→处理结果集→释放资源”的完整流程，且频繁开启和关闭数据库连接会造成资源浪费、影响系统性能——这正是下一节引入 <strong>MVC 框架（连接池 + 功能解耦）</strong> 要解决的痛点。</p>
+  </div>
+</article>
+
+<article class="db-entry book-textbook-entry" id="ex-8-14-book">
+<h3>例 8.14　使用 MVC 框架实现任务 4（基于业务模型、控制器与结果呈现解耦）</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本例题 8.14 · 网页曾缺失</span><span><strong>出处</strong> *8.4 基于 MVC 框架的数据库应用开发 · P267–270</span></p>
+<p><strong>题干：</strong>使用 MVC 框架实现任务 4（学生提交课程评价、教师浏览评价并回复）。</p>
+  <p><strong>MVC 核心思想：</strong>功能的<strong>解耦与模块化</strong>。把应用拆为三部分：业务模型 <strong>Model</strong>、用户结果呈现 <strong>View</strong>、业务模型控制器 <strong>Controller</strong>。</p>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-18">
+  <img src="/materials/database/book-examples/fig8-8-mvc-flow.png" alt="图 8.8 MVC 框架工作流程图（原书 P267）：用户发 HTTP 请求 → Controller 解析参数交给 Model → Model 操纵数据库并选择结果呈现 → View 渲染输出给用户" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-18">图 8.8 MVC 框架工作流程图（原书 P267）：用户发 HTTP 请求 → Controller 解析参数交给 Model → Model 操纵数据库并选择结果呈现 → View 渲染输出给用户</figcaption>
+</figure>
+  <figure class="review-figure book-example-figure eds-k-figure" aria-labelledby="db-book-fig-cap-19">
+  <img src="/materials/database/book-examples/fig8-9-mvc-task4.png" alt="图 8.9 使用 MVC 框架实现任务 4 的系统流程图（原书 P269）：ClassAssessController（含 Service/Model）→ ClassAssessModel（含四个方法与字段）→ 学生选课数据库；Model 输出 → ClassAssessView → 用户界面" loading="lazy" decoding="async">
+  <figcaption id="db-book-fig-cap-19">图 8.9 使用 MVC 框架实现任务 4 的系统流程图（原书 P269）：ClassAssessController（含 Service/Model）→ ClassAssessModel（含四个方法与字段）→ 学生选课数据库；Model 输出 → ClassAssessView → 用户界面</figcaption>
+</figure>
+  <div class="db-answer">
+    <table class="review-figure-table">
+      <thead><tr><th>角色（本题对应类）</th><th>职责</th><th>本题包含的关键成员 / 方法</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Controller</strong><br><code>ClassAssessController</code><br>（内部创建 <code>ClassAssessService</code> 与 <code>ClassAssessModel</code> 对象）</td><td>接收浏览器 HTTP 请求（由 <code>ClassAssessService</code> 解析请求中的用户输入参数），把参数转发给业务模型，并根据业务逻辑选择合适的 View 呈现</td><td>教师提交回复时，URL 链接请求携带变量 <code>Tno</code>（职工号）、<code>TCno</code>（教学班号）、<code>Sno</code>（学号）、<code>Feedback</code>（反馈内容），例如：<code>...ClassAssessController?TCno=81001-01&amp;Sno=20180001&amp;Tno=19950018&amp;Feedback=感谢你的评价</code></td></tr>
+        <tr><td><strong>Model</strong><br><code>ClassAssessModel</code><br>（字段含 Tno, Sno, TCno, Assess, CAtype, Feedback）</td><td>执行具体业务逻辑与数据存取；输出数据与具体展示格式解耦，可被多个 View 复用</td><td><code>insertFeedback</code>（教师回复存入数据库）<br><code>getAssess</code>（查询某教学班某教师的所有评价）<br><code>getTeachingClass</code>（查询学生所选教学班详情）<br><code>insertAssess</code>（插入学生课程评价）<br>教师回复后调用 <code>insertFeedback</code> + <code>getAssess</code> 把最新评价列表返回给 View</td></tr>
+        <tr><td><strong>View</strong><br><code>ClassAssessView</code></td><td>根据 Model 返回的数据进行界面渲染呈现</td><td><code>printTeachingClass()</code> 打印教学班详情<br><code>printAssess()</code> 打印教学班课程评价<br><strong>若教师尚未回复</strong>某条评价，在“操作”列显示输入文本框与“回复”按钮；<strong>若已回复</strong>则仅显示回复内容</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Model 与数据库交互的两种主流机制（名词解释/简答易考）</strong>：</p>
+    <ul>
+      <li><strong>DAO（Data Access Object，数据访问对象）</strong>：把所有对数据源的访问操作抽象封装到一个专门类中，应用程序与数据库交互时统一调用该 DAO 类的方法，把数据库的增删改查和 JDBC 步骤集中管理。</li>
+      <li><strong>ORM（Object-Relational Mapping，对象/关系数据库映射）</strong>：在<strong>关系模式与业务模型（如 ClassAssess 表 ↔ ClassAssessModel 类）之间建立映射</strong>，把关系表属性与类的成员变量对应起来，使程序<strong>直接操作对象属性而无需手写复杂 SQL</strong>。典型持久层框架：iBatis、<strong>MyBatis、Hibernate</strong> 等（通过 XML 配置文件即可实现映射）。</li>
+    </ul>
+    <p><strong>为什么 MVC 比裸写 JDBC 好（可直接作简答总结）</strong>：① 通过配置文件映射替代业务模型中显式调用 JDBC 连接，<strong>降低开发复杂度</strong>；② MVC 框架自带<strong>连接池管理</strong>，避免频繁创建/关闭连接的性能损耗；③ Controller / Model / View 三者分离，程序<strong>易开发、易测试、易维护</strong>，View 可灵活替换而无需修改业务逻辑。</p>
+  </div>
+</article>
+
+<h3 id="ch8-book-exercises" class="chapter-group-h3">课本习题 8 全解（递归先修、批量数据生成与异构 JDBC 迁移）</h3>
+<article class="db-entry book-exercise-entry" id="q8-ex-1-recursive">
+<h3>习题 8 第 1 题 · 一门课程存在多门直接先修课，用 WITH RECURSIVE 查全部先修课</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本习题 8.1 · 网页曾缺失</span><span><strong>出处</strong> 习题 8 第 1 题 · P270</span></p>
+<p><strong>题干：</strong>假定一门课程存在多门直接先修课程，使用 <code>WITH RECURSIVE</code> 子句查找“数据库系统概论”课程的所有先修课课程号和课程名称。</p>
+  <div class="db-answer">
+    <p><strong>解题思路：</strong>写法与课本例 8.2 完全相同！因为种子查询 <code>SELECT Cpno FROM Course WHERE Cname = '数据库系统概论'</code> 本身返回的就是<strong>集合（可以有多行）</strong>，而递归部分通过 <code>RS.Cpno = Course.Cno</code> 做连接会把上一层所有先修课的新先修课全部并进来，因此天然支持“一门课多门先修课”的分叉树结构。</p>
+    <pre data-language="sql"><code>WITH RECURSIVE RS(Cpno) AS (
+  SELECT Cpno FROM Course WHERE Cname = '数据库系统概论'   /* 可返回多个直接先修课号 */
+  UNION                                                    /* 用 UNION 去重，防止多条路径指向同一门公共先修课时重复 */
+  SELECT C.Cpno
+  FROM Course C
+  INNER JOIN RS ON RS.Cpno = C.Cno                         /* RS.Cpno 是第 i-1 层先修课号，去 Course 里找它们的先修课 Cpno */
+)
+SELECT Cno, Cname FROM Course WHERE Cno IN (SELECT Cpno FROM RS);</code></pre>
+    <p><strong>结合图 8.3 验证多分支</strong>：数据库系统概论(81003) 若同时有直接先修课数据结构(81002) 与操作系统(81005)，种子查询返回 {81002, 81005}；下一轮二者共同的或各自的先修课 81001 被一并找出并去重。</p>
+  </div>
+</article>
+<article class="db-entry book-exercise-entry">
+  <h3>习题 8 第 2 题 · 对“学生选课”数据库编写三个存储过程</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本习题 8.2 · 录音重点</span><span><strong>出处</strong> 习题 8 第 2 题 · P270</span></p>
 
   <h4>① 统计「离散数学」课程的成绩分布情况（按各分数段统计人数）</h4>
   <pre data-language="sql"><code>CREATE OR REPLACE PROCEDURE ScoreDistribution (IN inCname CHAR(40))
@@ -3387,10 +3913,127 @@ END;</code></pre>
     <p><strong>要点</strong>：逐行处理结果集必须用<strong>游标</strong>（SQL 面向集合，过程化 SQL 面向记录）。第 ③ 问是「游标 + 循环 + UPDATE」的完整套路。</p>
   </div>
 </article>
+<article class="db-entry book-exercise-entry" id="q8-ex-3-product-1000">
+<h3>习题 8 第 3 题 · 创建 Product 关系模式并用存储过程/函数生成 ≥1000 条产品记录</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本习题 8.3 · 网页曾缺失</span><span><strong>出处</strong> 习题 8 第 3 题 · P270</span></p>
+<p><strong>题干：</strong>设有产品表关系模式 <code>Product(PID, PName, Price, Amount, DateOfManufacture)</code>，分别描述产品编号、产品名称、单价、数量、生产日期，其中<strong>主码为产品编号与生产日期（组合主码）</strong>。请基于某一种关系数据库管理系统（如 Kingbase / PostgreSQL），使用数据定义语言创建 Product 关系模式，并使用存储过程或存储函数生成不少于 1000 条产品记录。</p>
+  <div class="db-answer">
+    <pre data-language="sql"><code>-- 1. DDL 创建 Product 表：注意主码是 (PID, DateOfManufacture) 组合主码，必须表级定义 PRIMARY KEY
+CREATE TABLE Product (
+  PID               CHAR(12)    NOT NULL,
+  PName             VARCHAR(60) NOT NULL,
+  Price             NUMERIC(10,2) CHECK (Price &gt;= 0),
+  Amount            INT         CHECK (Amount &gt;= 0),
+  DateOfManufacture DATE        NOT NULL,
+  CONSTRAINT PK_Product PRIMARY KEY (PID, DateOfManufacture)
+);
 
-<article class="db-entry">
-  <h3>例 8-7　简述存储过程的三个优点</h3>
-  <p class="db-meta"><span class="db-tag db-tag--new">自创题</span><span><strong>依据</strong> 8.2.5 · P256</span></p>
+-- 2. 用循环存储过程批量插入 1000 条合法记录（主码组合不冲突！）
+CREATE OR REPLACE PROCEDURE genProducts(IN n INT)
+AS
+DECLARE
+  i INT := 1;
+BEGIN
+  WHILE i &lt;= n LOOP
+    -- 同一天 PID 加序号保证唯一；或每天循环不同日期
+    INSERT INTO Product(PID, PName, Price, Amount, DateOfManufacture)
+    VALUES (
+      'P' || lpad(i::text, 8, '0'),                        -- 唯一产品编号如 P00000001
+      '产品_' || i::text,                                  -- 产品名称
+      round((random() * 900 + 10)::numeric, 2),             -- 10~910 随机单价保留两位
+      floor(random() * 500)::int + 1,                      -- 1~500 随机库存数量
+      date '2025-01-01' + (i % 30)                         -- 日期循环 30 天，组合主码绝不重复
+    );
+    i := i + 1;
+  END LOOP;
+  COMMIT;
+END;
+
+-- 3. 调用并验证记录数 &gt;= 1000
+CALL genProducts(1000);
+SELECT COUNT(*) AS total_rows FROM Product;  -- 结果：1000</code></pre>
+    <p><strong>考点提示</strong>：① 题目特意把主码设为<strong>编号+生产日期组合主码</strong>，所以主键声明务必用表级 <code>CONSTRAINT PK_Product PRIMARY KEY (PID, DateOfManufacture)</code>，写列级单主键会扣掉约束分；② 存储过程内部控制循环用 <code>WHILE</code> 或 <code>FOR i IN 1..n LOOP</code>；③ 随机函数 <code>random()</code>、补零函数 <code>lpad()</code> 按具体 DBMS 方言写等价形式即可。</p>
+  </div>
+</article>
+<article class="db-entry book-exercise-entry" id="q8-ex-4-jdbc-migrate">
+<h3>习题 8 第 4 题 · 使用 JDBC 实现异构数据库产品表数据迁移（追加）</h3>
+<p class="db-meta"><span class="db-tag db-tag--book">课本习题 8.4 · 网页曾缺失</span><span><strong>出处</strong> 习题 8 第 4 题 · P270–271</span></p>
+<p><strong>题干：</strong>使用 JDBC 编写应用程序，实现对异构数据库中的数据进行迁移。要求：① 配置两种不同的数据源，编写程序连接两种不同关系数据库管理系统的数据源；② 分别在两种关系数据库管理系统中完成第 3 题产品关系模式创建及产品记录的生成；③ 使用 JDBC 编写应用程序，将一种关系数据库管理系统产品表的数据迁移到另一种产品表，<strong>进行追加</strong>。</p>
+  <div class="db-answer">
+    <p><strong>设计要点</strong>：维护<strong>两条独立的 Connection（如源库 Oracle + 目标库 Kingbase）</strong>，不能用同一个连接跨两个库！在源库用 <code>ResultSet</code> 读取全部产品行，在目标库用 <code>PreparedStatement</code> 的 <code>INSERT</code> 逐行绑定并执行（追加，不先 DELETE 清空目标表）。</p>
+    <pre data-language="java"><code>// 1. 两个异构数据源分别建立独立连接（Oracle 作源库，Kingbase 作目标库）
+String oracleUrl   = "jdbc:oracle:thin:@192.168.0.101:1521:ORCL";
+String kingbaseUrl = "jdbc:kingbase://192.168.0.102:54321/DB-Student";
+Connection srcConn = DriverManager.getConnection(oracleUrl,   "srcUser", "srcPass");
+Connection dstConn = DriverManager.getConnection(kingbaseUrl, "dstUser", "dstPass");
+
+// 2. 若目标表不存在，先按第3题DDL在目标库建表（此处略，执行同结构 CREATE TABLE）
+
+// 3. 源库读出全部产品，目标库批量追加写入（不删除目标已有数据！）
+String querySql  = "SELECT PID, PName, Price, Amount, DateOfManufacture FROM Product";
+String insertSql = "INSERT INTO Product(PID, PName, Price, Amount, DateOfManufacture) VALUES(?,?,?,?,?)";
+
+PreparedStatement srcStmt = srcConn.prepareStatement(querySql);
+ResultSet rs = srcStmt.executeQuery();
+PreparedStatement insStmt = dstConn.prepareStatement(insertSql);
+
+int migrated = 0;
+while (rs.next()) {
+  insStmt.setString(1, rs.getString("PID"));
+  insStmt.setString(2, rs.getString("PName"));
+  insStmt.setBigDecimal(3, rs.getBigDecimal("Price"));
+  insStmt.setInt(4, rs.getInt("Amount"));
+  insStmt.setDate(5, rs.getDate("DateOfManufacture"));
+  insStmt.executeUpdate();          // 逐行执行插入（追加）；量大时可 addBatch() 后统一 executeBatch()
+  migrated++;
+}
+System.out.println("成功追加迁移记录数: " + migrated);
+
+// 4. 按规范逆序释放资源
+rs.close(); srcStmt.close(); insStmt.close();
+srcConn.close(); dstConn.close();</code></pre>
+    <p><strong>加分细节</strong>：若两库主键约束相同且追加的数据与目标库已有 (PID, DateOfManufacture) 冲突，会触发主键违例异常，需用 <code>try-catch SQLException</code> 捕获跳过重复行或使用数据库的 <code>MERGE</code>/<code>ON CONFLICT DO NOTHING</code> 语法；大数据量用 <code>addBatch()</code> + 定期 <code>executeBatch()</code> 减少网络往返次数。</p>
+  </div>
+</article>
+<h3 id="ch8-knowledge-cards" class="chapter-group-h3">本章简答与补充知识卡（存储函数语法、JDBC 类与存储过程优点）</h3>
+<article class="db-entry book-exercise-entry">
+  <h3>知识卡 · 存储函数（自定义函数）的创建、调用与修改语法</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本知识点（非编号例题）</span><span><strong>出处</strong> 8.2.6 存储函数 · P256–257</span></p>
+  <pre><code>CREATE OR REPLACE FUNCTION 函数名([参数1 数据类型, 参数2 数据类型, …])
+RETURNS &lt;类型&gt;
+AS &lt;过程化 SQL 块&gt;;
+
+-- 执行
+CALL / SELECT 函数名([参数1, 参数2, …]);
+-- 重命名 / 重新编译
+ALTER FUNCTION 函数名1 RENAME TO 函数名2;
+ALTER FUNCTION 函数名 COMPILE;</code></pre>
+  <div class="db-answer">
+    <p><strong>与存储过程的核心区别</strong>：存储函数<strong>必须指定返回类型</strong>（<code>RETURNS &lt;类型&gt;</code>）。</p>
+  </div>
+</article>
+<article class="db-entry book-exercise-entry">
+  <h3>简答精讲 · JDBC 常用类有哪些？各起什么作用？（录音点名）</h3>
+  <p class="db-meta"><span class="db-tag db-tag--rec">录音点名简答</span><span><strong>出处</strong> 8.3.1 / 8.3.2 · P257–259（非课本例 8.4，原书例 8.4 为游标题，见上方课本例题区）</span></p>
+  <div class="db-answer">
+    <p><strong>答</strong>（均在 <code>java.sql</code> 包中）：</p>
+    <table class="review-figure-table">
+      <thead><tr><th>类</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>Driver</code></td><td>驱动程序类，由各数据库厂商提供</td></tr>
+        <tr><td><code>DriverManager</code></td><td>驱动程序管理类，作用于应用程序与驱动程序之间</td></tr>
+        <tr><td><code>Connection</code></td><td>数据库连接类，建立与指定数据库的连接</td></tr>
+        <tr><td><code>Statement</code></td><td>静态 SQL 语句执行类</td></tr>
+        <tr><td><code>PreparedStatement</code></td><td>动态 SQL 语句执行类，可预编译、防 SQL 注入</td></tr>
+        <tr><td><code>CallableStatement</code></td><td>存储过程语句执行类</td></tr>
+        <tr><td><code>ResultSet</code></td><td>结果集处理类，检索结果集中的数据</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+<article class="db-entry book-exercise-entry">
+  <h3>简答精讲 · 简述存储过程的三个优点</h3>
+  <p class="db-meta"><span class="db-tag db-tag--book">课本知识点背诵</span><span><strong>出处</strong> 8.2.5 存储过程的优点 · P256</span></p>
   <ol class="db-points">
     <li><strong>运行效率更高</strong>：创建时即完成语法分析和优化，不像解释执行的 SQL 那样在提出操作请求时才做，提供了在服务器端快速执行 SQL 的有效途径。</li>
     <li><strong>降低客户机和服务器之间的通信量</strong>：客户端只需通过网络发出调用存储过程的名字和参数，服务器执行其中的多条 SQL 并处理数据，只有最终结果返回客户端。</li>
