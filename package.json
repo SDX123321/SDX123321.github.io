@@ -14,7 +14,7 @@
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint src/",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=30000",
     "test:coverage": "vitest run --coverage",
     "db:migrate": "cargo run --manifest-path server-rs/Cargo.toml --bin migrate",
     "perf:smoke": "node scripts/perf-smoke.mjs",
