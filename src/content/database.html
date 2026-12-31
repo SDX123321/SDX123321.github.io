@@ -83,6 +83,129 @@
   <div class="quiz-result" role="status"></div>
 </div>
 
+<h3 id="db-exam-question-forecast">录音考点 × 可能题型预测（逐知识点对应题型）</h3>
+<p>
+  <strong>整理方法：</strong>把老师 12 月 25 日复习课 18 分 41 秒录音里的每一句“这里要考小题/大题/编程”原话拆到具体知识点，再结合课本习题与课堂 PPT 例题，推测<strong>该知识点在期末试卷上最可能出现的题型、设问句式和标准作答骨架</strong>。录音总体信号：小题约 40%（各章概念与短 SQL）、计算约 25%（关系代数、闭包与候选码、最小依赖集、范式）、三大综合大题（存储过程/函数、游标、E–R 转关系模型）+ 单独计时 JDBC 编程题（约 1 小时）。
+</p>
+<div class="review-table-scroll" role="region" aria-label="数据库各章题型预测明细" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>章 / 录音时间</th><th>具体知识点</th><th>预测题型</th><th>最可能的设问方式与答题要点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Ch1 绪论</strong><br>00:17</td><td>1.2 数据模型三要素；三级模式与两级映像</td><td><strong>选择 / 填空 / 简答小题</strong></td><td>“数据模型由哪三要素组成？”→ 数据结构、数据操纵、完整性约束；选择题问“逻辑/物理数据独立性分别由哪级映像保证”→ 外模式/模式映像、模式/内模式映像</td></tr>
+      <tr><td><strong>Ch2 关系模型</strong><br>01:33、02:35、04:10</td><td>关系代数表达查询；SPJ 除法与选择投影；自然连接</td><td><strong>关系代数计算题（25% 计算板块主力）</strong> + 自然连接简答</td><td>① 给 3–5 个查询要求（含“供应了全部零件/工程”），用 $\sigma,\pi,\bowtie,\div,-$ 写关系代数式；② 简答“自然连接与等值连接的区别和联系”→ 同名属性等值 + 去掉重复属性列 + 结果列更少（见 <a href="#db-spj">SPJ 原题</a>）</td></tr>
+      <tr><td><strong>Ch3 SQL</strong><br>04:53、05:42、06:11</td><td>复杂查询写完整 SQL；视图定义与特点</td><td><strong>SQL 编写题（按问拆小问）+ 简答小题</strong></td><td>“已知 Student/SC/Course 三表，写出查询：未选修某课程的学生 / 选修了全部课程的学生”→ 两层 <code>NOT EXISTS</code>；视图小题：“视图是实表还是虚表？数据库中存什么？”→ 虚表，只存视图定义</td></tr>
+      <tr><td><strong>Ch4 安全性</strong><br>07:10、07:34</td><td>GRANT / REVOKE 授权与收回语法</td><td><strong>SQL 小题（写授权语句）</strong></td><td>“把某表某列的修改权限授给用户 U1 并允许转授”→ <code>GRANT UPDATE(col) ON TABLE ... TO U1 WITH GRANT OPTION;</code>；收回注意默认 <code>RESTRICT</code>（有级联依赖被拒）与 <code>CASCADE</code></td></tr>
+      <tr><td><strong>Ch5 完整性</strong><br>07:52–10:47</td><td>三类完整性；参照完整性违约策略；触发器</td><td><strong>简答 / 选择 / 判断小题</strong>（高概率多小问）</td><td>① “三类完整性分别针对什么对象？”→ 实体（主码）、参照（外码）、用户定义（应用语义约束）；② “参照完整性默认违约处理策略是什么？”→ <strong>拒绝执行 NO ACTION</strong>（注意与“设置为默认”无关，重录音 09:48“默认是什么？默认是拒绝”）；③ “触发器是什么？BEFORE/AFTER 有何区别？”→ ECA（事件-条件-动作）规则，事前/事后触发器</td></tr>
+      <tr><td><strong>Ch6 关系理论</strong><br>11:16–14:18</td><td>求所有候选码、属性闭包；最小依赖集；范式判断</td><td><strong>计算/推导大题 + 小题（本章同时出大题和小题）</strong></td><td>给 $U$ 和 $F$：① 求候选码（写出闭包 $X_F^+$ 推导步骤）；② 求最小依赖集（右部拆单→去多余依赖→去左部多余属性）；③ 判断最高范式或拆分到 3NF/BCNF。老师明确点名课本 <strong>习题 6 第 4、5、6 题与例 6.13 附近（P188–189、P197）</strong>，下面给出原题满分精解</td></tr>
+      <tr><td><strong>Ch7 数据库设计</strong><br>14:27–15:26</td><td>合并分 E–R 图的三类冲突；需求→E–R 图→关系模型</td><td><strong>小题（送分）+ 数据库设计大题</strong></td><td>小题：“分 E–R 图合并时会产生哪几类冲突？”→ 属性冲突、命名冲突、结构冲突（P224–229）；大题：给一段业务需求画整体 E–R 图（实体矩形、属性椭圆、联系菱形并标 $1:n$ 或 $m:n$），再转成关系模式并标主码、外码</td></tr>
+      <tr><td><strong>Ch8 数据库编程</strong><br>15:26–17:00</td><td>JDBC 常用类；游标；存储过程与函数</td><td><strong>JDBC 编程大题（单独 1 小时）+ 过程/函数、游标大题</strong></td><td>① JDBC 类作用选择/填空（7 大类）或补全五步代码（加载驱动→连接→执行 SQL→处理结果集→关闭）；② 写带游标的存储过程：声明→OPEN→LOOP FETCH→%NOTFOUND 退出→CLOSE；③ 写存储函数：牢记必须写 <code>RETURNS 类型</code>，函数与过程区别（函数有返回值可在表达式调用，过程用 CALL）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h4 id="db-pred-ex6">课本习题 6 点名原题精解（第 4、5、6 题 · P197，已逐题数值核验）</h4>
+<article class="db-entry" id="db-forecast-ex6-q4">
+  <h4>习题 6 第 4 题（录音 11:43 点名“第四题”）：求 R 中所有的码</h4>
+  <p><strong>题干：</strong>给定关系模式 $R(U,F)$，其中 $U=\{A,B,C,D,E\}$，存在函数依赖集 $F=\{B\to D,\ DE\to C,\ EC\to B\}$。列出 $R$ 中<strong>所有的码</strong>，并给出主属性、非主属性。</p>
+  <div class="db-answer">
+    <p><strong>第 1 步：看“从不出现在任何依赖右部”的属性</strong>——$A$ 从未出现在 $D,C,B$ 等右部中，所以 <strong>$A$ 必定属于每一个候选码</strong>（去掉 $A$ 就无法推出 $A$）。</p>
+    <p><strong>第 2 步：试以 $A$ 加上剩余属性 $\{B,C,D,E\}$ 的组合，求闭包并验证极小性：</strong></p>
+    <ul>
+      <li>只含 $A$ 的单属性闭包：$A_F^+=\{A\}\ne U$，不是码。</li>
+      <li>含 $A$ 的二属性闭包：$(AB)_F^+=\{A,B,D\}\ne U$；$(AC)_F^+=\{A,C\}\ne U$；$(AD)_F^+=\{A,D\}\ne U$；$(AE)_F^+=\{A,E\}\ne U$，均不是码。</li>
+      <li>尝试三属性组合 $(ABE)$：
+        $X^{(0)}=\{A,B,E\} \xrightarrow{B\to D} \{A,B,D,E\} \xrightarrow{DE\to C} \{A,B,C,D,E\}=U$，
+        闭包等于全属性集！再检查极小性：去掉 $A$（$A$ 必留）、只去掉 $B$ 得 $A^+=\{A\}$、只去掉 $E$ 得 $(AB)_F^+=\{A,B,D\}\ne U$，故 <strong>$ABE$ 是候选码</strong>。</li>
+      <li>其余含 $A$ 的三属性组合同理求闭包：
+        $(ACE)_F^+$：$\{A,C,E\}\xrightarrow{EC\to B}\{A,B,C,E\}\xrightarrow{B\to D}U$，且子集 $AC^+=\{A,C\}$、$AE^+=\{A,E\}$ 均非 $U$ → <strong>$ACE$ 是候选码</strong>；
+        $(ADE)_F^+$：$\{A,D,E\}\xrightarrow{DE\to C}\{A,C,D,E\}\xrightarrow{EC\to B}U$，且子集闭包均非 $U$ → <strong>$ADE$ 是候选码</strong>。
+        而含 $B$ 或 $C$ 但不含 $A$ 的组合不可能推出 $A$，直接排除。</li>
+    </ul>
+    <p><strong>最终答案：</strong></p>
+    <ul>
+      <li><strong>所有候选码：$ABE$、$ACE$、$ADE$ 共 3 个</strong>（若再选一个为主码，其余为候补码）。</li>
+      <li><strong>主属性</strong>（出现在任一候选码中的属性）：<strong>$A,B,C,D,E$ 全部都是主属性</strong>。</li>
+      <li><strong>非主属性：无（空集 $\varnothing$）</strong>。</li>
+    </ul>
+  </div>
+</article>
+
+<article class="db-entry" id="db-forecast-ex6-q5q6">
+  <h4>习题 6 第 5、6 题：多值依赖实例 + BCNF/3NF 概念与判断</h4>
+  <p><strong>题干 5：</strong>试举出三个多值依赖的实例。（小题：写 $X\to\!\!\to Y$ 与具体语义例子）</p>
+  <p><strong>题干 6：</strong>$U=\{A,B,C,D,E\}$：① 若 $A$ 是 $R$ 的候选码，$R$ 具有函数依赖 $BC\to DE$，在什么条件下 $R$ 属于 BCNF？② 若 $F=\{A\to B,\ BC\to D,\ DE\to A\}$，列出 $R$ 的所有码。③ 若 $F=\{A\to B,\ BC\to D,\ DE\to A\}$，$R$ 属于 3NF 还是 BCNF？</p>
+  <div class="db-answer">
+    <p><strong>第 5 题参考实例（任选 3 个写清非平凡多值依赖）：</strong></p>
+    <ul>
+      <li>课程教师教材关系 $C\text{–}T\text{–}B(\text{课程号},\text{教师号},\text{教材号})$：一门课有多位任课教师、多种参考教材且互不确定 → $\text{课程号}\to\!\!\to\text{教师号}$、$\text{课程号}\to\!\!\to\text{教材号}$。</li>
+      <li>学生社团爱好关系 $S\text{–}C\text{–}H(\text{学号},\text{社团},\text{爱好})$：每个学生参加多个社团、有多种爱好且相互独立 → $\text{学号}\to\!\!\to\text{社团}$、$\text{学号}\to\!\!\to\text{爱好}$。</li>
+      <li>仓库商品保管员 $W\text{–}S\text{–}M(\text{仓库},\text{商品},\text{保管员})$：每个仓库有多名保管员和多种商品且互不依赖 → $\text{仓库}\to\!\!\to\text{保管员}$、$\text{仓库}\to\!\!\to\text{商品}$。</li>
+    </ul>
+    <p><strong>第 6 题①（BCNF 条件）：</strong>已知 $A$ 是候选码，要满足 BCNF，要求<strong>每一个非平凡函数依赖的决定因素都是超码</strong>。对于已给出的非平凡依赖 $BC\to DE$，只有当 <strong>$BC$ 也是 $R$ 的超码（即 $BC_F^+=U$，$BC$ 也构成候选码）</strong>（或者 $DE\subseteq BC$ 使该依赖平凡）时，$R$ 才属于 BCNF；否则决定因素 $BC$ 不含候选码 $A$ 且本身推不出全属性，违背 BCNF。</p>
+    <p><strong>第 6 题②（$F=\{A\to B,\ BC\to D,\ DE\to A\}$ 的所有候选码）：</strong></p>
+    <ul>
+      <li>从未出现在右部的属性是 <strong>$C$</strong>（右部只有 $B,D,A$），故 <strong>$C$ 必定属于每个候选码</strong>；只出现在右部而从不单独决定主属性的 $E$ 常需配合。</li>
+      <li>含 $C$ 的二属性闭包：$AC^+=\{A,B,C,D\}\ne U$（推不出 $E$）；$BC^+=\{B,C,D\}$ 推不出 $A$（未含 $A$）；$DC^+=\{D,C\}$；$EC^+=\{E,C\}$。</li>
+      <li>含 $C$ 的三属性组合逐一验证：
+        $ACE^+$：$\{A,C,E\}\xrightarrow{A\to B}\{A,B,C,E\}\xrightarrow{BC\to D}U$ → <strong>$ACE$ 是候选码</strong>（子集 $AC^+, AE^+, CE^+$ 均非 $U$）；
+        $BCE^+$：$\{B,C,E\}\xrightarrow{BC\to D}\{B,C,D,E\}\xrightarrow{DE\to A}\{A,B,C,D,E\}=U$ → <strong>$BCE$ 是候选码</strong>；
+        $CDE^+$：$\{C,D,E\}\xrightarrow{DE\to A}\{A,C,D,E\}\xrightarrow{A\to B}U$ → <strong>$CDE$ 是候选码</strong>。</li>
+      <li>其它不含 $C$ 的组合因推不出 $C$ 被排除；含 $C$ 的其它三属性如 $ABC^+=\{A,B,C,D\}\ne U$。</li>
+    </ul>
+    <p>所以全部候选码为 <strong>$ACE$、$BCE$、$CDE$</strong>（经脚本穷举闭包验证仅这 3 个）。</p>
+    <p><strong>第 6 题③（属于 3NF 还是 BCNF？）：</strong>三个候选码并集为 $\{A,C,E\}\cup\{B,C,E\}\cup\{C,D,E\}=\{A,B,C,D,E\}$，<strong>所有属性都是主属性，非主属性为空集</strong>。因此不存在“非主属性对码的部分或传递依赖”，<strong>$R$ 满足 3NF</strong>（满足 BCNF 必满足 3NF 或满足 3NF 的条件自动成立）。但 $A\to B$ 的决定因素 $A$ 不是超码（$A^+=\{A,B\}\ne U$）且是非平凡函数依赖，违反 BCNF。故结论：<strong>$R$ 属于 3NF，但不属于 BCNF</strong>。</p>
+  </div>
+</article>
+
+<h4 id="db-pred-integrated-calc">预测综合推导大题 · 候选码 + 最小依赖集 + 范式与分解一条龙</h4>
+<article class="db-entry" id="db-forecast-mincover-nf">
+  <h4>【高概率预测综合题】给一组含冗余的函数依赖，完成“求最小依赖集 → 求码 → 判范式 → 分解”</h4>
+  <p><strong>题干：</strong>关系模式 $R(U,F)$ 中 $U=\{A,B,C,D,E\}$，函数依赖集 $F=\{A\to DC,\ B\to E,\ AD\to C,\ E\to C,\ C\to D\}$。求：(1) $F$ 的一个最小依赖集；(2) $R$ 的所有候选码；(3) $R$ 最高属于第几范式；(4) 将 $R$ 分解为一组保持函数依赖的 3NF 模式，并说明是否无损连接。</p>
+  <div class="db-answer">
+    <p><strong>(1) 求最小依赖集（严格按课本定理 6.3 三步算法，P188）：</strong></p>
+    <p>① <strong>右部单属性化</strong>：把 $A\to DC$ 拆成 $A\to D$ 与 $A\to C$，得到
+      $G=\{A\to D,\ A\to C,\ B\to E,\ AD\to C,\ E\to C,\ C\to D\}$。</p>
+    <p>② <strong>去掉多余函数依赖</strong>（按从左到右顺序检查，每次用<strong>当前剩余集合 $G$</strong> 求闭包）：</p>
+    <ul>
+      <li>检查 $A\to D$：暂时删掉它后剩余 $G'=\{A\to C,\ B\to E,\ AD\to C,\ E\to C,\ C\to D\}$。在 $G'$ 下求 $A$ 的闭包：$\{A\}\xrightarrow{A\to C}\{A,C\}\xrightarrow{C\to D}\{A,C,D\}$。因为 $D\in A_{G'}^+$，说明 $A\to D$ 多余，<strong>删除 $A\to D$</strong>。</li>
+      <li>检查 $A\to C$：删掉后在剩余集合下 $A^+=\{A\}$（$AD\to C$ 的左部有 $D$ 凑不齐），$C\notin A^+$，保留。</li>
+      <li>检查 $B\to E$：删掉后 $B^+=\{B\}$，保留。</li>
+      <li>检查 $AD\to C$：删掉它后，在剩余集合 $\{A\to C,B\to E,E\to C,C\to D\}$ 下 $(AD)^+$ 直接含 $A\to C$ → $C\in(AD)^+$，故 <strong>$AD\to C$ 多余，删除</strong>。</li>
+      <li>检查 $E\to C$：删掉后 $E^+=\{E\}$，保留。检查 $C\to D$：删掉后 $C^+=\{C\}$，保留。</li>
+    </ul>
+    <p>③ <strong>去掉左部多余属性</strong>：此时剩余集合中每条依赖左部都已只有一个属性，无需再精简。故一个最小依赖集为</p>
+    <p>$$F_m=\{\,A\to C,\quad B\to E,\quad E\to C,\quad C\to D\,\}$$</p>
+    <p>（注：课本定理 6.3 特别指出最小依赖集不一定唯一，处理顺序不同结果可能不同；只要每一步闭包判据写对且结果与原集等价即得满分。）</p>
+    <p><strong>(2) 求 $R$ 的所有候选码（基于 $F_m$）：</strong></p>
+    <ul>
+      <li>看属性在依赖左右部的分布：$A$ 只出现在左部（$A\to C$）而不在任何依赖的右部，所以任何组合若不包含 $A$ 就永远推不出 $A$；同理 $B$ 只出现在左部（$B\to E$）而不在右部，也推不出 $B$。因此 <strong>$A$ 和 $B$ 都必须包含在候选码里</strong>。</li>
+      <li>直接检验组合 $AB$ 的闭包：$(AB)_{F_m}^+$：$X^{(0)}=\{A,B\}\xrightarrow{A\to C}\{A,B,C\}\xrightarrow{B\to E}\{A,B,C,E\}\xrightarrow{C\to D}\{A,B,C,D,E\}=U$！</li>
+      <li>极小性：$A^+=\{A,C,D\}\ne U$（缺 $B$ 推不出），$B^+=\{B,C,D,E\}\ne U$（缺 $A$ 推不出），去掉任何一个都不再是超码。</li>
+    </ul>
+    <p>所以 <strong>唯一候选码为 $AB$</strong>。</p>
+    <p><strong>(3) 判断最高范式：</strong>主属性为 $\{A,B\}$，非主属性为 $\{C,D,E\}$。</p>
+    <ul>
+      <li>2NF 要求每个非主属性完全依赖于任何一个候选码。这里 $A$ 是候选码 $AB$ 的真子集，却由 $A\to C$ 推出了非主属性 $C$（即存在<strong>非主属性对码的部分函数依赖</strong> $AB\to C$ 但 $A\to C$）。</li>
+      <li>因此 $R$ 不满足 2NF，<strong>最高属于 1NF</strong>（1NF 满足因所有属性均为不可分原子值）。</li>
+    </ul>
+    <p><strong>(4) 保持函数依赖分解为 3NF（课本算法 6.2 合成法，P190）：</strong>按<strong>相同左部分组</strong>，每一组左部及其全部右部属性组成一个子模式；最后补上一个包含候选码的子模式（避免丢失码信息导致非无损连接，见算法 6.4）：</p>
+    <div class="review-table-scroll" role="region" aria-label="3NF 合成法分解结果表" tabindex="0">
+      <table class="review-figure-table">
+        <thead><tr><th>来源组（左部）</th><th>分解得到的子关系模式</th><th>该子模式的码</th><th>是否保持依赖 / 无损</th></tr></thead>
+        <tbody>
+          <tr><td>$A$</td><td>$R_1(A,C)$</td><td>$A$</td><td>保持 $A\to C$</td></tr>
+          <tr><td>$B$</td><td>$R_2(B,E)$</td><td>$B$</td><td>保持 $B\to E$</td></tr>
+          <tr><td>$E$</td><td>$R_3(E,C)$</td><td>$E$</td><td>保持 $E\to C$</td></tr>
+          <tr><td>$C$</td><td>$R_4(C,D)$</td><td>$C$</td><td>保持 $C\to D$</td></tr>
+          <tr><td>候选码关系</td><td>$R_5(A,B)$</td><td>$AB$</td><td>含原关系候选码 $AB$ → 保证<strong>无损连接</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>这 5 个子模式每个都以单属性左部为决定因素，全部达到 3NF（实际均达 BCNF）。综上：$\rho=\{AC,\ BE,\ EC,\ CD,\ AB\}$ 是 $R$ <strong>既保持函数依赖又无损连接</strong>的 3NF 分解。</p>
+  </div>
+</article>
+
+
 <h2 id="intro">第 1 章 · 绪论与数据模型</h2>
 <p>
   <strong>录音 00:17：</strong>「重点就在 1.2 数据模型这里」「第一章就是……需要审核的话」——第 1 章以<strong>概念性 / 识记性</strong>内容为主，考点集中在 1.2 节数据模型与 1.3 节三级模式结构。

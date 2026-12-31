@@ -21,12 +21,34 @@ export function cleanNavLabel(raw: string): string {
     .replace(/&#x([\da-f]+);/gi, (_, code: string) =>
       String.fromCodePoint(Number.parseInt(code, 16)),
     )
+    .replace(/\$\$?([^$]+?)\$\$?/g, (_, expr: string) => plainMathLabel(expr))
     .replace(/[\uFE0F\u200D]/g, '')
     .replace(/[\p{Extended_Pictographic}]/gu, '')
     .replace(/\s+/g, ' ')
     .replace(/^[·•\-—\s]+/, '')
     .replace(/^(\d+(?:\.\d+)*)(?=[\u4e00-\u9fff])/, '$1 ')
     .trim()
+}
+
+function plainMathLabel(expr: string): string {
+  let s = expr
+  s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '$1/$2')
+  s = s
+    .replace(/\\Delta\b/g, 'Δ')
+    .replace(/\\beta\b/g, 'β')
+    .replace(/\\theta\b/g, 'θ')
+    .replace(/\\lambda\b/g, 'λ')
+  s = s
+    .replace(/\\triangle\b/g, '△')
+    .replace(/\\circ\b/g, '°')
+    .replace(/\\times\b/g, ' × ')
+  s = s
+    .replace(/\\le\b/g, '≤')
+    .replace(/\\ge\b/g, '≥')
+    .replace(/\\ne\b/g, '≠')
+  s = s.replace(/\\[a-zA-Z]+\s*/g, '')
+  s = s.replace(/[{}\\]/g, '')
+  return s
 }
 
 export function slugifyHeading(text: string, fallback: string): string {

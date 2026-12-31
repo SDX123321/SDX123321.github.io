@@ -69,6 +69,97 @@
   <div class="quiz-result" role="status"></div>
 </div>
 
+<h2 id="ml-type-forecast">题型预测与换题防错 · 同一考点的不同出题形式</h2>
+<p>12·30 复习课已经把 50 分大题锁定得很死，但老师在小题部分（15:37 起）一口气点了近 30 个名词，并反复说“我不具体说问法，选、判断、填空都能出”。本模块专门解决<strong>“背了答案却认不出换了个壳的题”</strong>：把大题可能换出的追问变式、计算题的换参数考法、判断题常见偷换陷阱列成对照。</p>
+
+<h3 id="ml-forecast-big-variants">大题考点可能变出的追问（简答 30 分的换壳防错）</h3>
+<div class="review-table-scroll" role="region" aria-label="机器学习大题可能变式与回答锚点" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>老师锁定的大题主题</th><th>标准考法（必背）</th><th>可能换出的变式问法</th><th>变式作答时也必须命中的关键词</th></tr></thead>
+    <tbody>
+      <tr><td>欠拟合与过拟合</td><td>概念 + 举例 + 成因</td><td>“训练集准确率 99%、测试集只有 60% 是什么现象？怎么处理？”</td><td>过拟合；对策：增加训练数据、数据增强、L1/L2 正则化、Dropout、早停、降低模型复杂度（回答问的是哪个现象先写准名字）</td></tr>
+      <tr><td>GRU 与门控机制</td><td>更新门/重置门作用 + RNN 引入门控意义</td><td>“LSTM 有三个门，GRU 简化为哪两个门？解决了什么问题？”</td><td>GRU 只有<strong>更新门</strong>和<strong>重置门</strong>（比 LSTM 参数更少）；解决传统 RNN 长序列<strong>梯度消失/梯度爆炸</strong>导致难以记忆长期依赖的问题</td></tr>
+      <tr><td>Bagging vs Boosting</td><td>基学习器训练方式 + 结果组合方式 + 各自作用</td><td>“Bagging 和 Boosting 谁更关注降低方差、谁更关注降低偏差？随机森林属于哪类？”</td><td>Bagging 基学习器<strong>并行/独立</strong>训练、<strong>平均/投票</strong>组合，主要<strong>降低方差</strong>（随机森林属 Bagging）；Boosting <strong>串行</strong>训练、后一个关注前一个的错误、加权投票，主要<strong>降低偏差</strong></td></tr>
+      <tr><td>EM 算法</td><td>M 步任务 + 停止条件 + 初始参数影响</td><td>若大题或简答变形问“E 步做什么？EM 与 K-Means 的关系？”</td><td>E 步根据当前参数估计<strong>隐变量/类别归属的后验概率（期望）</strong>，M 步最大化期望似然更新参数；停止条件为似然函数增量或参数变化小于阈值；初始值不同会收敛到<strong>不同的局部最优</strong>（非凸似然）</td></tr>
+      <tr><td>自编码器</td><td>编码器/解码器作用 + 为什么能压缩</td><td>“自编码器训练的目标是什么？和 PCA 有什么相似处？”</td><td>目标：让解码器重构输出尽可能接近输入（<strong>最小化重构误差</strong>）；压缩原理：中间<strong>瓶颈层（隐含表示）</strong>维度低于原始输入，迫使网络学到最有信息量的紧凑特征</td></tr>
+      <tr><td>算法设计 10 分</td><td>图像搜索：预处理→特征提取→相似度计算→排序返回</td><td>背景换成<strong>音乐检索、新闻文本查重、商品推荐</strong>等开放场景</td><td>老师明确说“开放题、画框图或伪代码都行、算法选型不唯一”。换背景后套路不变：<strong>特征提取模型（CNN/手工特征）→ 向量入库/索引 → 距离/余弦相似度度量 → Top-K 排序输出</strong>，框图必须画箭头闭环并附 3–5 句文字说明</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="ml-forecast-calc-variants">计算题变式 · K-Means 换 $K$ 值、换距离、换欧式比法</h3>
+<p>老师原话给了 3 个不确定项（06:01–07:09）：① 样本是一维数（数值不给）；② $K$ 会指定（不一定是 2，可能是 3）；③ 距离会指定是<strong>欧式距离</strong>还是<strong>绝对距离</strong>。</p>
+<div class="review-table-scroll" role="region" aria-label="K-Means 两种距离口径对照" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>口径</th><th>一维距离公式</th><th>比较技巧</th><th>中心更新公式</th></tr></thead>
+    <tbody>
+      <tr><td>绝对距离（L1 / 曼哈顿距离）</td><td>$d(x,\mu)=|x-\mu|$</td><td>直接算差的绝对值，无需开方</td><td>中心 = 该簇所有样本的<strong>算术平均值</strong> $\mu_j=\frac{1}{|C_j|}\sum_{x\in C_j}x$</td></tr>
+      <tr><td>欧式距离（L2）</td><td>$d(x,\mu)=\sqrt{(x-\mu)^2}=|x-\mu|$（一维下与绝对距离同序）</td><td><strong>省时技巧：</strong>比较远近时直接比较<strong>平方距离 $(x-\mu)^2$</strong>，平方越大距离越远，完全不用开根号，写表时注明“比较平方距离”即可</td><td>中心同样是<strong>算术平均值</strong>（注意：不是中位数！中位数是 K-Medians 的中心）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<article class="db-entry" id="ml-forecast-km3">
+  <h4>【换数演练】$K=3$、欧氏距离、含 0.5 小数中心的完整收敛过程</h4>
+  <p><strong>题干：</strong>给定一维样本集合 $D=\{1,2,5,8,9,12\}$，使用 K-Means 算法聚成 $K=3$ 类。初始聚类中心设为 $\mu_1^{(0)}=1,\ \mu_2^{(0)}=5,\ \mu_3^{(0)}=12$，距离采用欧氏距离，请写出各轮样本分配、中心更新及最终结果。</p>
+  <div class="db-answer">
+    <p><strong>第 1 轮（中心 $\mu^{(0)}=(1,\ 5,\ 12)$）：</strong>为省根号，表中列平方距离 $d^2=(x-\mu)^2$（最小化平方距离等价于最小化欧氏距离）。</p>
+    <div class="review-table-scroll" role="region" aria-label="K=3 第一轮距离与分配表" tabindex="0">
+      <table class="review-figure-table">
+        <thead><tr><th>样本 $x$</th><th>到 $\mu_1=1$ 平方距离</th><th>到 $\mu_2=5$ 平方距离</th><th>到 $\mu_3=12$ 平方距离</th><th>分配簇</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>0</strong></td><td>16</td><td>121</td><td>$C_1$</td></tr>
+          <tr><td>2</td><td><strong>1</strong></td><td>9</td><td>100</td><td>$C_1$</td></tr>
+          <tr><td>5</td><td>16</td><td><strong>0</strong></td><td>49</td><td>$C_2$</td></tr>
+          <tr><td>8</td><td>49</td><td><strong>9</strong></td><td>16</td><td>$C_2$</td></tr>
+          <tr><td>9</td><td>64</td><td>16</td><td><strong>9</strong></td><td>$C_3$</td></tr>
+          <tr><td>12</td><td>121</td><td>49</td><td><strong>0</strong></td><td>$C_3$</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>更新中心：$\mu_1^{(1)}=\frac{1+2}{2}=1.5$；$\mu_2^{(1)}=\frac{5+8}{2}=6.5$；$\mu_3^{(1)}=\frac{9+12}{2}=10.5$。中心发生变化，继续第 2 轮！</p>
+    <p><strong>第 2 轮（中心 $\mu^{(1)}=(1.5,\ 6.5,\ 10.5)$）：</strong>直接用距离 $d=|x-\mu|$（因为中心含 .5，绝对距离本身就是一位小数，非常直观）：</p>
+    <ul>
+      <li>$x=1$：$|1-1.5|=0.5$ 对 $5.5$、$9.5$ → $C_1$；$x=2$：$0.5$ 对 $4.5$、$8.5$ → $C_1$；</li>
+      <li>$x=5$：$3.5$ 对 $1.5$、$5.5$ → $C_2$；$x=8$：$6.5$ 对 $1.5$、$2.5$ → $C_2$；</li>
+      <li>$x=9$：$7.5$ 对 $2.5$、$1.5$ → $C_3$；$x=12$：$10.5$ 对 $5.5$、$1.5$ → $C_3$。</li>
+    </ul>
+    <p>本轮分配结果与第 1 轮完全相同，重算中心仍为 $(1.5,\ 6.5,\ 10.5)$，<strong>中心不再变化，收敛终止</strong>。</p>
+    <p><strong>最终答案：</strong>$C_1=\{1,2\}$（中心 $1.5$），$C_2=\{5,8\}$（中心 $6.5$），$C_3=\{9,12\}$（中心 $10.5$）。</p>
+  </div>
+</article>
+
+<h3 id="ml-forecast-tf-pitfalls">判断题（10 分）· 偷换概念的典型“半对半错”句式预测</h3>
+<div class="review-table-scroll" role="region" aria-label="判断题易错句式预测表" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>预测判断句式</th><th>对 / 错</th><th>判据（老师点名原话对应）</th></tr></thead>
+    <tbody>
+      <tr><td>“梯度方向就是损失函数值减小最快的方向，因此沿梯度正方向更新参数。”</td><td><strong>错</strong></td><td>梯度指向函数值<strong>增大</strong>最快的方向；训练要减小损失必须沿<strong>负梯度方向</strong>更新（16:25）</td></tr>
+      <tr><td>“KNN 是一种惰性学习，模型训练阶段不需要迭代拟合大量参数，主要工作发生在预测阶段。”</td><td><strong>对</strong></td><td>KNN 训练只保存样本；预测时才找最近 $K$ 个邻居做多数投票（24:26）</td></tr>
+      <tr><td>“HMM 的隐藏状态可以直接从外部观测数据中读取出来。”</td><td><strong>错</strong></td><td>隐藏状态顾名思义<strong>看不到</strong>，只能通过观测序列推断（28:37 老师特意反问）</td></tr>
+      <tr><td>“L2 正则化（岭回归）的惩罚项是权重绝对值之和，它常把权重压成 0 从而实现特征选择。”</td><td><strong>错</strong></td><td>把 L1 和 L2 互换就是典型错句：绝对值之和且产生稀疏解的是 <strong>L1（拉索 Lasso）</strong>；L2（岭回归）是平方和（34:49）</td></tr>
+      <tr><td>“线性回归无论特征矩阵是否满秩、$X^\top X$ 是否可逆，都可以直接写出普通解析解 $w=(X^\top X)^{-1}X^\top y$。”</td><td><strong>错</strong></td><td>必须满足 $X^\top X$ <strong>可逆</strong>（$X$ 列满秩、特征无完全线性共线）才能直接求普通逆矩阵（17:18–18:04）</td></tr>
+      <tr><td>“CNN 中不同卷积核之间、同一卷积核的不同空间位置之间都共享同一组权重。”</td><td><strong>错</strong></td><td>权重共享是<strong>同一个卷积核在输入的不同空间位置滑动时共享参数</strong>；不同卷积核各有自己的参数（用于提取不同特征）（27:19）</td></tr>
+      <tr><td>“EM 算法对初始参数不敏感，从不同初始参数出发最终必然收敛到完全相同的参数解。”</td><td><strong>错</strong></td><td>老师 12:21 直接考“为什么不同的初始参数会导致不同的结果”——因为似然面非凸、存在多个局部极大值，EM 只保证收敛到局部最优（或鞍点）</td></tr>
+      <tr><td>“Mini-batch 梯度下降每次只用 1 个样本计算梯度并更新参数。”</td><td><strong>错</strong></td><td>只用 1 个样本是随机梯度下降（SGD）；Mini-batch 每次随机抽一小批样本算<strong>平均梯度</strong>后更新一次（25:13）</td></tr>
+      <tr><td>“用有向无环图（DAG）描述随机变量之间条件独立与概率依赖关系的模型称为贝叶斯网络（信念网络/概率有向图模型）。”</td><td><strong>对</strong></td><td>录音 29:34 原话：用有向无环图描述随机变量概率依赖关系的模型即贝叶斯网络</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="quiz-container" data-correct="1" data-explain="CNN 的权重共享是指同一个卷积核在空间维度上平移滑动时共享权重；不同卷积核参数不同，用于提取不同特征。">
+  <p class="quiz-q">【判断/选择预测】关于 CNN 中的权重共享（Weight Sharing），下列说法正确的是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="ml-fc-quiz-1" value="0" />网络中所有卷积层、所有卷积核都共用同一组权重</label>
+    <label><input type="radio" name="ml-fc-quiz-1" value="1" />同一个卷积核在输入特征图的不同局部窗口滑动时重复使用同一组权重</label>
+    <label><input type="radio" name="ml-fc-quiz-1" value="2" />池化层也会通过梯度下降不断更新自己的共享权重</label>
+    <label><input type="radio" name="ml-fc-quiz-1" value="3" />权重共享意味着参数量不再随输入通道数变化</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+
 <h2 id="algorithm-design">算法设计题（10 分）· 图像搜索平台完整设计</h2>
 <p>老师原话（02:19–05:21）：题目虽然叫“算法设计”，但<strong>不要求写任何代码</strong>。给的是一个具体应用背景——<strong>一个存储大量图片的素材管理平台，要你设计“以图搜图 / 图像搜索”整个平台的工作流程</strong>。把<strong>图像预处理、特征提取、图像相似度计算</strong>三个环节选好算法并串成流程即可，<strong>是开放题</strong>：用第一学期或本学期学过的传统机器学习算法可以，用 CNN 神经网络也可以！</p>
 
@@ -360,7 +451,7 @@
 <h3 id="ml-generalization">2. 模型泛化性、超参数与正则化（23:27、25:58、34:49）</h3>
 <ul>
   <li><strong>模型泛化性（Generalization）是什么</strong>（23:27）：指模型不仅在训练集上表现好，<strong>还能对从未见过的新数据（测试数据）做出准确预测</strong>的能力。泛化能力强说明模型学到了通用规律而不是死记训练样本。</li>
-  <li><strong>超参数（Hyperparameter）是什么</strong>（25:58）：在训练开始之前就需要<strong>人为设定、不能通过模型训练直接从数据中学到的参数</strong>（区别于权重 (w)、偏置 (b) 这类模型内部参数）。作用：控制模型结构复杂度和训练过程行为，一般通过在验证集上试验来调节。典型例子：学习率 (eta)、正则化系数 (lambda)、KNN 的邻居数 K、K-Means 的簇数 K、决策树最大深度。</li>
+  <li><strong>超参数（Hyperparameter）是什么</strong>（25:58）：在训练开始之前就需要<strong>人为设定、不能通过模型训练直接从数据中学到的参数</strong>（区别于权重 $w$、偏置 $b$ 这类模型内部参数）。作用：控制模型结构复杂度和训练过程行为，一般通过在验证集上试验来调节。典型例子：学习率 $\eta$、正则化系数 $\lambda$、KNN 的邻居数 K、K-Means 的簇数 K、决策树最大深度。</li>
   <li><strong>L1 与 L2 正则化的名字（必背填空！）</strong>（34:49–35:35）：
     <ul>
       <li><strong>L1 正则化 → 拉索回归（Lasso）</strong>：惩罚权重绝对值之和 $\lambda\sum|w_j|$，能把不重要特征的权重压成 <strong>0</strong>，起到<strong>特征选择、产生稀疏解</strong>的作用。</li>
@@ -374,11 +465,10 @@
 
 <h3 id="ml-gradient-descent-basics">1. 梯度干什么用？学习率干什么用？Mini-batch 怎么做？（16:25、25:13、35:35）</h3>
 <div class="keypoint">
-  <strong>梯度（Gradient）在训练中的作用</strong>：梯度是由损失函数对各参数偏导数组成的向量，<strong>指向函数值增大最快的方向</strong>。因此我们训练时沿<strong>梯度的反方向（负梯度方向）</strong>更新参数，使损失函数值不断减小，公式为 (w leftarrow w - eta 
-abla_w L)。
+  <strong>梯度（Gradient）在训练中的作用</strong>：梯度是由损失函数对各参数偏导数组成的向量，<strong>指向函数值增大最快的方向</strong>。因此我们训练时沿<strong>梯度的反方向（负梯度方向）</strong>更新参数，使损失函数值不断减小，公式为 $w \leftarrow w - \eta \nabla_w L$。
 </div>
 <ul>
-  <li><strong>学习率 (eta) 的作用</strong>（35:35）：控制每一次梯度下降参数更新的<strong>步长大小</strong>。学习率太小会导致收敛太慢；学习率太大会导致在最优点附近来回震荡，甚至越过极小值点使损失发散增大。</li>
+  <li><strong>学习率 $\eta$ 的作用</strong>（35:35）：控制每一次梯度下降参数更新的<strong>步长大小</strong>。学习率太小会导致收敛太慢；学习率太大会导致在最优点附近来回震荡，甚至越过极小值点使损失发散增大。</li>
   <li><strong>Mini-batch（小批量）梯度下降怎么做</strong>（25:13）：每次迭代<strong>不拿全部训练集、也不只拿 1 个样本</strong>，而是从训练集中随机抽取一小批（如 32、64 个）样本，计算这批样本上的<strong>平均损失与梯度</strong>，再用这个梯度更新一次参数，直到遍历完所有批次（完成 1 个 epoch）。它兼顾了矩阵并行计算效率和梯度估计的稳定性（不像单样本 SGD 那样剧烈抖动）。</li>
 </ul>
 

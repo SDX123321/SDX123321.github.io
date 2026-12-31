@@ -1,7 +1,7 @@
 <header class="replay-review-intro">
   <h1>计算机图形学复习</h1>
   <p>
-    依据《图形学考试重点》课堂录音转录，按孔令德《计算机图形学基础教程（Visual C++ 版）》<strong>第 3 版</strong>整理：共 <strong>66 个教材页面、74 个重点条目</strong>，覆盖第 1、3—10 章；录音完全未提及的第 2 章 MFC 绘图基础不展开。每条标注录音时间或“考纲补充”、教材页码、荧光类别与答题要点，计算题写到可直接照抄的步骤。
+    依据《图形学考试重点》课堂录音转录，按孔令德《计算机图形学基础教程（Visual C++ 版）》<strong>第 3 版</strong>整理：共 <strong>66 个教材页面、74 个重点条目</strong>，覆盖第 1、3—10 章；录音完全未提及的第 2 章 MFC 绘图基础不展开。每条标注录音时间或“考纲补充”、教材页码、荧光类别与答题要点；顶部新增<strong>按分值权重的考点 × 题型预测总表、KaTeX 矩阵规范、计算 30 分三大母题与变式、简答 20 分模板与基础 50 分速练</strong>。
   </p>
   <p>
     <a href="/materials/graphics/cg-final-exam.pdf" target="_blank" rel="noopener"
@@ -11,6 +11,11 @@
     >
   </p>
   <nav class="image-practice" aria-label="考点速查">
+    <a href="#question-type-forecast">题型预测总表</a>
+    <a href="#cg-math-matrices">矩阵规范</a>
+    <a href="#cg-calc-30">计算 30 分母题</a>
+    <a href="#cg-essay-20">简答 20 分模板</a>
+    <a href="#cg-mcq-fill-50">单选填空 50 分</a>
     <a href="#exam-scope">重点分布与考前速记</a>
     <a href="#intro">导论与显示系统</a>
     <a href="#raster">直线与圆的扫描转换</a>
@@ -25,6 +30,74 @@
   </nav>
   <!-- REPLAY_LINK -->
 </header>
+
+<h2 id="question-type-forecast">考点 × 题型预测总表（按分值权重复习）</h2>
+<p>
+  老师复习课反复强调：<strong>“考试的唯一标准就是这本书。”</strong>对照期末真题卷（满分 100 分），题型只有四大类：<strong>单选 20 分 + 填空 30 分 = 50 分基础小题</strong>、<strong>简答 20 分</strong>、<strong>计算 30 分</strong>。也就是说，<strong>基础（识记/填空）、问答、计算三类正好占满全卷</strong>。其中填空（30 分）与计算（30 分）并列分值最高，简答（20 分）全部是课本划线概念的直接问答与简单推导。
+</p>
+<div class="review-table-scroll" role="region" aria-label="图形学期末题型分值结构" tabindex="0">
+  <table class="review-figure-table">
+    <thead>
+      <tr><th>题型</th><th>分值与题量</th><th>占比</th><th>主要出题范围（批注课本划线点）</th><th>备考策略</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>一、单选题</strong></td><td>20 分（10 题 × 2 分）</td><td>20%</td><td>图形输入/输出设备、RGB 颜色空间、Liang–Barsky 参数裁剪、GPU 与显卡、LCD 特性、线/面消隐、B 样条 Basis 缩写、光栅化定义、复合变换矩阵选择</td><td>记准英文缩写与算法专属特征词（见下方“单选 20 分”）</td></tr>
+      <tr><td><strong>二、填空题</strong></td><td><strong>30 分</strong>（9 题多空）</td><td><strong>30%</strong></td><td>颜色与波长、扫描线顶点交点计数、RGB 白色 $(255,255,255)$、Phong 镜面反射系数、GPU 任务、圆曲率 $1/R$、边界标志算法、Z-Buffer 深度值、三视图</td><td>背“课本原词”，写准专业名词（见下方“填空 30 分”）</td></tr>
+      <tr><td><strong>三、简答题</strong></td><td>20 分（2 题 × 10 分）</td><td>20%</td><td>① 均匀参数化多项式插值 + $C^1$/$G^1$ 连续异同；② 扫描线填充 4 步骤；其余批注备选：VR 3I、反走样两技术、Bezier 性质、C–S 三步、种子填充三步</td><td>按“分点标题 + 一句话核心 + 关键公式”写满（见“简答 20 分”）</td></tr>
+      <tr><td><strong>四、计算题</strong></td><td><strong>30 分</strong>（3 题 × 10 分）</td><td><strong>30%</strong></td><td>① Bresenham 画线误差表与点阵；② 三次 Bezier 求 $t$ 处值 + de Casteljau 三角形；③ 绕任意点旋转的每步矩阵、复合矩阵与顶点坐标</td><td>固定三大母题，各练 1 道原题 + 1 道换数变式即可稳拿</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="cg-kp-to-type">批注课本考点 → 最可能考的题型逐项对照</h3>
+<p>下面按批注课本章节顺序列出老师划过的重点，并标出<strong>考场上最可能见到的题型</strong>与<strong>给分关键词</strong>。标“计算 / 简答”的考点不仅要背结论，还要会写推导步骤。</p>
+<div class="review-table-scroll" role="region" aria-label="批注课本重点题型预测清单" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>课本页码 / 小节</th><th>批注核心内容</th><th>可能考的题型</th><th>得分关键词 / 出题形式</th></tr></thead>
+    <tbody>
+      <tr><td>P1 · 1.1 定义与 1.2 概念</td><td>CG 定义（表达/处理/显示三维信息）；两类图形；四大部分</td><td><strong>填空 / 单选</strong></td><td>填空“图形学主要包括建模、渲染、动画和____四部分”→ 人机交互；两类图形 = 基于线条表示的几何图形、基于颜色表示的真实感图形</td></tr>
+      <tr><td>P4–5 · 1.1.4 虚拟现实</td><td>VR 3I 特征、MR 定义</td><td><strong>单选 / 填空</strong>，可出简答</td><td>3I = 沉浸感 Immersion、交互性 Interactivity、构想性 Imagination（录音误识为“共享性/扩小型”，已按课本 P4 校正）；MR = 合并现实世界和虚拟世界产生新的可视化环境</td></tr>
+      <tr><td>P11 CRT；P18 液晶；P20 双目视差</td><td>显示设备结构与原理</td><td><strong>单选 / 填空</strong></td><td>CRT 五部分 = 电子枪、偏转系统、荫罩板、荧光粉层、玻璃外壳；液晶介于固态和液态之间；双眼瞳孔相距 <strong>6～7 cm</strong>，双目视差提供深度提示</td></tr>
+      <tr><td>P23 · 1.6 图形软件标准</td><td>GKS 与 OpenGL</td><td><strong>单选</strong></td><td>1985 年 ISO 批准的第一个图形软件标准 = <strong>GKS</strong>（录音转写 GPS 有误）；OpenGL 由 <strong>Khronos</strong> 组织制定维护</td></tr>
+      <tr><td>P72–73 · 光栅化、DDA</td><td>扫描转换概念、DDA 本质</td><td><strong>单选 / 填空</strong></td><td>光栅化 = 在像素点阵中确定最佳逼近理想图元的像素点集并赋色显示；DDA = 用数值方法求解微分方程的增量算法</td></tr>
+      <tr><td>P75–76 · 3.1.2 Bresenham</td><td>误差项递推与整数化（老师课堂重点）</td><td><strong>计算 10 分必考母题</strong> + 简答</td><td>计算：给起点终点画误差表与点阵；简答：“主位移方向每次递增 1，另一方向增量为 0 或 1，取决于距离 $d$（误差项）”，关键是递推误差项</td></tr>
+      <tr><td>P77 中点算法；P80 中点画圆</td><td>隐函数判别、八分对称</td><td><strong>单选 / 判断 / 简答</strong></td><td>中点算法<strong>基于隐函数方程</strong>（不是显式/参数）；只画第一象限 1/8 圆（编号②）由 4 条对称轴生成整圆</td></tr>
+      <tr><td>P88–92 · 走样与反走样、Wu 算法</td><td>走样定义、两类软件反走样、空间混色</td><td><strong>简答 / 填空 / 单选</strong></td><td>简答模板：“软件反走样主要有哪两种技术？”→ ①超采样；②把像素视为有限区域按面积/距离加权平均（Wu 算法核心 = 空间混色原理，相邻两像素亮度加权 $e$ 与 $1-e$）</td></tr>
+      <tr><td>P98–101 · 多边形表示与着色</td><td>顶点/点阵表示、平面着色、双线性插值、马赫带</td><td><strong>单选 / 填空 / 简答</strong></td><td>马赫带是<strong>心理现象</strong>（由视觉系统造成，不是物理现象）；Gouraud = 沿两个方向各做一次线性插值</td></tr>
+      <tr><td>扫描线填充（P110 及批注考点）</td><td>扫描线算法步骤与交点规则</td><td><strong>简答 10 分 + 填空计数</strong></td><td>简答原题：“填充过程分哪几步？”→ 求交、排序、配对、着色；填空：按“下闭上开”，扫描线只收边的低端点、不收高端点（局部最低点谷点计 2，局部最高点峰点计 0，单调经过点计 1，水平边计 0）</td></tr>
+      <tr><td>P117 边填充 / 边界标志算法</td><td>边填充取补、边界标志置位</td><td><strong>填空 / 简答</strong></td><td>边界标志算法三空：① 边界像素<strong>置为边界标志（作标记）</strong>；② 用<strong>标志变量（逻辑变量）</strong>指示当前点状态；③ 值为<strong>真（内部标志，奇数次相交）</strong>时填充当前点</td></tr>
+      <tr><td>P120–122 · 邻接点与种子填充</td><td>四/八邻接定义、栈填充三操作</td><td><strong>单选 / 简答</strong></td><td>简答：“基于堆栈的种子填充循环做哪三步操作？”→ ①栈顶像素出栈；②用填充色绘制该像素；③将其邻接像素中“既非边界色又未填色”者入栈，循环至栈空</td></tr>
+      <tr><td>P126–135 · 二维变换与复合变换</td><td>五种变换、齐次坐标、$T$ 四子块、绕任意点旋转/反射</td><td><strong>计算 10 分 + 单选矩阵</strong></td><td>五种变换 = 平移、比例、旋转、反射、错切；齐次坐标作用 = 把平移也统一为矩阵乘法；复合矩阵必须写清每一步矩阵与相乘顺序</td></tr>
+      <tr><td>P141–142 · 直线段裁剪</td><td>区域编码与 C–S 三步</td><td><strong>单选 / 填空 / 简答</strong></td><td>简答：“Cohen–Sutherland 裁剪步骤”→ 两端编码按位或 $=0$ 简取；按位与 $\ne0$ 简弃；否则求交替换窗外端点重编码</td></tr>
+      <tr><td>P163–177 · 平行与透视投影</td><td>透视/正/斜投影、三视图、1/2/3 点透视</td><td><strong>填空 / 单选</strong></td><td>三视图 = <strong>主视图、俯视图、侧视图（左视图）</strong>；一点/二点/三点透视按屏幕切割世界坐标系的坐标轴数（主灭点数）分类</td></tr>
+      <tr><td>P185–187 · 曲线表示与连续性</td><td>显式/隐式/参数、参数式优点、$C^1/G^1$</td><td><strong>简答 10 分</strong></td><td>“为什么图形学常用参数方程？”→ 可直接几何变换、易用向量和矩阵表示、几何不变性；$C^1$ vs $G^1$：导矢相等 vs 成比例（方向相同）</td></tr>
+      <tr><td>P190–204 · Bezier 与 B 样条</td><td>de Casteljau 递推、Bezier 七性质、B 样条改进</td><td><strong>计算 10 分 + 单选 / 简答</strong></td><td>计算必考 de Casteljau；简答“Bezier 曲线性质”（按课本 P192–194 七条写，别写别的书列表！）；B 样条用 B 样条基函数取代 Bernstein 基函数（Gordon 和 Riesenfeld，1972 年）</td></tr>
+      <tr><td>P225–228 · 几何/拓扑与三表</td><td>几何/拓扑信息、顶点/边/面三表、欧拉公式、三种模型</td><td><strong>填空 / 单选 / 计算小题</strong></td><td>填空：三表结构 = 顶点表、边表、面表；给两个量求第三个用 $V+F-E=2$；线框模型只有顶点和棱边、无表面积和体积</td></tr>
+      <tr><td>P243–248 · 消隐与 Z-Buffer</td><td>隐线/隐面、Sutherland 三空间、背面剔除、深度缓冲</td><td><strong>单选 / 填空</strong></td><td>填空“Z-Buffer 比较同一像素位置的____值”→ 深度（$z$）；已知线与面的位置关系 → 线消隐；消隐时可以直接去掉后向面</td></tr>
+      <tr><td>P257–266 · 颜色与光照模型</td><td>波长感知、RGB、环境/漫反射/镜面光、Lambert 定律</td><td><strong>填空 30 分主力区</strong></td><td>颜色是对不同<strong>波长</strong>光的能量感知；RGB 白色 $(255,255,255)$；Phong 要金属高光增大<strong>镜面（高光）反射</strong>系数；$I=I_a+I_d+I_s$ 三项及与视点关系</td></tr>
+      <tr><td>P284 阴影；P315 环境映射</td><td>自身/投射阴影、本影/半影、球/立方体映射</td><td><strong>单选 / 填空</strong></td><td>单点光源：自身阴影 + 投射阴影；多点光源：本影（全遮挡）与半影（部分遮挡）；环境映射又称镀铬映射，含球映射与立方体映射</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cg-math-matrices">数学符号与矩阵规范（五种基本变换标准矩阵）</h2>
+<p>
+  <strong>课本矩阵约定（P128–134）：</strong>点写成规范化齐次坐标<strong>行向量</strong> $[x\ \ y\ \ 1]$，统一公式为 $P^{\prime}=P\cdot T$（行向量右乘矩阵）。复合变换按<strong>执行先后顺序从左到右相乘</strong>：先做 $T_1$、再做 $T_2$、再做 $T_3$，总矩阵为 $T=T_1\cdot T_2\cdot T_3$。矩阵乘法不满足交换律，$T_1T_2\ne T_2T_1$。
+</p>
+<div class="review-table-scroll" role="region" aria-label="五种基本二维变换矩阵表" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>变换类型</th><th>课本行向量右乘矩阵 $T$</th><th>点 $(x,y)$ 变换后结果</th><th>参数含义</th></tr></thead>
+    <tbody>
+      <tr><td><strong>平移</strong></td><td>$\begin{bmatrix}1&0&0\\0&1&0\\T_x&T_y&1\end{bmatrix}$</td><td>$(x+T_x,\ y+T_y)$</td><td>沿 $x$ 移 $T_x$、沿 $y$ 移 $T_y$</td></tr>
+      <tr><td><strong>比例</strong></td><td>$\begin{bmatrix}S_x&0&0\\0&S_y&0\\0&0&1\end{bmatrix}$</td><td>$(S_xx,\ S_yy)$</td><td>$S_x=S_y$ 等比缩放；不等则形变</td></tr>
+      <tr><td><strong>旋转（绕原点逆时针 $\beta$）</strong></td><td>$\begin{bmatrix}\cos\beta&\sin\beta&0\\-\sin\beta&\cos\beta&0\\0&0&1\end{bmatrix}$</td><td>$(x\cos\beta-y\sin\beta,\ x\sin\beta+y\cos\beta)$</td><td>逆时针 $\beta&gt;0$；顺时针取 $\beta$ 为负</td></tr>
+      <tr><td><strong>反射（关于原点）</strong></td><td>$\begin{bmatrix}-1&0&0\\0&-1&0\\0&0&1\end{bmatrix}$</td><td>$(-x,-y)$</td><td>关于 $x$ 轴反射令 $S_y=-1$；关于 $y$ 轴令 $S_x=-1$</td></tr>
+      <tr><td><strong>错切（式 5-10）</strong></td><td>$\begin{bmatrix}1&b&0\\c&1&0\\0&0&1\end{bmatrix}$</td><td>$(x+cy,\ bx+y)$</td><td>$c\ne0$ 沿 $x$ 错切；$b\ne0$ 沿 $y$ 错切</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>四个子矩阵分工（P128 式 5-2）：</strong>$\mathbf{T}=\begin{bmatrix}a&b&p\\c&d&q\\l&m&s\end{bmatrix}$，其中 $T_1=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ 管比例/旋转/反射/错切，$T_2=\begin{bmatrix}l&m\end{bmatrix}$ 管平移，$T_3=\begin{bmatrix}p\\q\end{bmatrix}$ 管投影，$T_4=[s]$ 管整体比例（实际缩放系数是 $\frac{1}{s}$）。</p>
+<p><strong>特别提醒（试卷单选第 9 题）：</strong>真题卷这道选择题的四个选项矩阵把平移量写在了<strong>第 3 列</strong>（例如 $\begin{bmatrix}-1&0&-8\\0&3&0\\0&0&1\end{bmatrix}$），这是课本矩阵的<strong>转置</strong>，对应列向量约定 $\mathbf{P}^{\prime}=T\cdot\mathbf{P}$。考场上先看选项的平移量在第 3 列还是第 3 行：在第 3 列时用“先做 $T_1$ 再乘 $T_2$”写成 $T=T_3T_2T_1$（从右往左作用）；课本计算大题统一用行向量右乘 $P\cdot T$，顺序为 $T=T_1T_2T_3$（从左往右依次执行）。</p>
 
 <h2 id="exam-scope">重点分布与考前速记</h2>
 <p>
@@ -89,16 +162,16 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td>DDA 直线</td><td>以 \(x\) 为主位移方向时每步 \(x+1\)、\(y\) 累加 \(k\)；本质是增量算法</td></tr>
-      <tr><td>Bresenham 直线</td><td>\(e=d-0.5\)；每步 \(e+=k\)，\(e\ge 0\) 时取上像素并 \(e-=1\)；整数化用 \(2\Delta x\,e\)</td></tr>
-      <tr><td>中点直线</td><td>隐函数 \(F(x,y)=y-kx-b\)；把两候选像素中点代入，按 \(F\) 符号判别</td></tr>
+      <tr><td>DDA 直线</td><td>以 $x$ 为主位移方向时每步 $x\leftarrow x+1$、$y\leftarrow y+k$；本质是增量算法</td></tr>
+      <tr><td>Bresenham 直线</td><td>$e=d-0.5$；每步 $e\leftarrow e+k$，$e\ge 0$ 时取上像素并 $e\leftarrow e-1$；整数化初值 $e_0=-\Delta x$、每步 $e\leftarrow e+2\Delta y$</td></tr>
+      <tr><td>中点直线</td><td>隐函数 $F(x,y)=y-kx-b$；把两候选像素中点代入，按 $F$ 符号判别</td></tr>
       <tr><td>圆中点算法</td><td>只画第一象限编号 ② 的 1/8 圆，由 4 条对称轴生成整圆</td></tr>
-      <tr><td>Wu 反走样</td><td>一点用上下两个相邻像素表示；距理想直线 \(e\) 的像素亮度取 \(e\)，另一像素取 \(1-e\)</td></tr>
-      <tr><td>欧拉公式</td><td>凸多面体 \(V+F-E=2\)；立方体 \(8+6-12=2\)</td></tr>
-      <tr><td>齐次坐标</td><td>二维 \((x,y)\to(x,y,1)\)；三维 \((x,y,z)\to(x,y,z,1)\)</td></tr>
-      <tr><td>二维变换矩阵 T</td><td>4 子块：T1(2×2) 比例/旋转/反射/错切；T2(1×2) 平移；T3(2×1) 投影；T4(1×1) 整体比例，实际缩放系数 \(1/s\)</td></tr>
+      <tr><td>Wu 反走样</td><td>一点用上下两个相邻像素表示；距理想直线 $e$ 的像素亮度取 $e$，另一像素取 $1-e$</td></tr>
+      <tr><td>欧拉公式</td><td>凸多面体 $V+F-E=2$；立方体 $8+6-12=2$</td></tr>
+      <tr><td>齐次坐标</td><td>二维 $(x,y)\to(x,y,1)$；三维 $(x,y,z)\to(x,y,z,1)$</td></tr>
+      <tr><td>二维变换矩阵 T</td><td>$\mathbf{T}=\begin{bmatrix}a&b&p\\c&d&q\\l&m&s\end{bmatrix}$：$T_1$ 管比例/旋转/反射/错切，$T_2=[l\ m]$ 管平移，$T_3=\begin{bmatrix}p\\q\end{bmatrix}$ 管投影，$T_4=[s]$ 整体比例（缩放系数 $\frac{1}{s}$）</td></tr>
       <tr><td>反射变换</td><td>原点 \((-x,-y)\)；x 轴 \((x,-y)\)；y 轴 \((-x,y)\)；主对角元素只取 ±1</td></tr>
-      <tr><td>例 5-1</td><td>\(T=T_1T_2T_3\)（平移到原点 → 绕原点转 30° → 反平移）；结果 P1′(17.5, 12.01)、P2′(34.82, 22.01)、P3′(18.66, 30)</td></tr>
+      <tr><td>例 5-1</td><td>$T=T_1T_2T_3$（平移到原点 $\to$ 绕原点转 $30^\circ$ $\to$ 反平移），行向量右乘 $P^{\prime}=P\cdot T$</td></tr>
       <tr><td>区域编码</td><td>窗内 0000；左 0001、右 0010、下 0100、上 1000；四角为相应按位或（左上 1001）</td></tr>
       <tr><td>透视分类</td><td>主灭点数由屏幕切割世界坐标系的坐标轴数量决定：1 / 2 / 3 个主灭点</td></tr>
       <tr><td>Bezier 端点切矢</td><td>\(P'(0)=n(P_1-P_0)\)，\(P'(1)=n(P_n-P_{n-1})\)</td></tr>
@@ -107,6 +180,463 @@
       <tr><td>纹理映射</td><td>建立物体表面点与图像点的对应关系；纹理空间 \((u,v)\)、物体/参数空间、屏幕空间 \((x,y)\)</td></tr>
     </tbody>
   </table>
+</div>
+
+<h2 id="cg-calc-30">计算 30 分 · 三大母题与防换数变式（每题 10 分）</h2>
+<p>计算题围绕批注课本点名的三类手算展开：<strong>Bresenham 画线误差表、三次 Bezier 的 de Casteljau 递推、绕任意点旋转的复合矩阵</strong>。每道题先写公式再给数值步骤，过程分就能拿满。</p>
+
+<h3 id="cg-calc-1-bres">母题 1 · Bresenham 画线法扫描转换（10 分）</h3>
+<article class="db-entry" id="cg-exam-bres">
+  <h4>【原卷计算第 1 题】从 $(0,0)$ 到 $(8,7)$ 的 Bresenham 画线</h4>
+  <p><strong>题干：</strong>用 Bresenham 画线法扫描转换从点 $(0,0)$ 到 $(8,7)$ 经过的直线段，要求求出 $\Delta x$、$\Delta y$、$|k|$、$e_0$，写出不同方向的增量和每一步的判别值，并在点阵中用“●”标出各点位置（起点 $(0,0)$ 和终点 $(8,7)$ 已给出）。</p>
+  <div class="db-answer">
+    <p><strong>第 1 步：求基本量</strong></p>
+    <p>$$\Delta x = x_1-x_0 = 8-0 = 8,\qquad \Delta y = y_1-y_0 = 7-0 = 7$$</p>
+    <p>$$|k|=\left|\frac{\Delta y}{\Delta x}\right|=\frac{7}{8}=0.875\le 1$$</p>
+    <p>因为 $0\le |k|\le 1$，<strong>$x$ 方向为主位移方向</strong>（每一步 $x$ 必加 $1$），$y$ 方向每次增量为 $0$ 或 $1$。</p>
+    <p><strong>第 2 步：确定初值与递推规则（与课本 P76 完全同源）</strong></p>
+    <ul>
+      <li>课本 P76 整数化公式：$e$ 的初值 $e_0=-\Delta x=\mathbf{-8}$（课本由小数误差 $e_0=-0.5$ 乘 $2\Delta x$ 得到）；</li>
+      <li>每步先算判别值 $E=e+2\Delta y=e+14$（$2\Delta y=14$，对应原卷表格第 4 列 <code>e+2Δy</code>）：</li>
+      <li><strong>$e+2\Delta y&gt;0$ 往右上方向</strong>（$(x,y)\rightarrow(x+1,\,y+1)$），误差项更新为 $e\leftarrow E-2\Delta x=E-16=e-2$；</li>
+      <li><strong>$e+2\Delta y\le0$ 往正右方向</strong>（$(x,y)\rightarrow(x+1,\,y)$），误差项更新为 $e\leftarrow E=e+14$。</li>
+    </ul>
+    <p><strong>第 3 步：逐行填表</strong>（“当前 $e$”为本行像素位置对应的误差项，第 4 列 $e+2\Delta y$ 为决定下一步方向的判别值）：</p>
+    <div class="review-table-scroll" role="region" aria-label="原卷 Bresenham (0,0) 到 (8,7) 完整误差表" tabindex="0">
+      <table class="review-figure-table">
+        <thead><tr><th>步次 $i$</th><th>$x$</th><th>$y$</th><th>当前 $e$</th><th>$e+2\Delta y$</th><th>方向判定</th><th>下一像素</th></tr></thead>
+        <tbody><tr><td>0</td><td>0</td><td>0</td><td>$-8$</td><td>$6$</td><td>右上</td><td>$(1,\,1)$</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>$-10$</td><td>$4$</td><td>右上</td><td>$(2,\,2)$</td></tr>
+<tr><td>2</td><td>2</td><td>2</td><td>$-12$</td><td>$2$</td><td>右上</td><td>$(3,\,3)$</td></tr>
+<tr><td>3</td><td>3</td><td>3</td><td>$-14$</td><td>$0$</td><td>正右 <strong>← 分歧点</strong></td><td>$(4,\,3)$</td></tr>
+<tr><td>4</td><td>4</td><td>3</td><td>$0$</td><td>$14$</td><td>右上</td><td>$(5,\,4)$</td></tr>
+<tr><td>5</td><td>5</td><td>4</td><td>$-2$</td><td>$12$</td><td>右上</td><td>$(6,\,5)$</td></tr>
+<tr><td>6</td><td>6</td><td>5</td><td>$-4$</td><td>$10$</td><td>右上</td><td>$(7,\,6)$</td></tr>
+<tr><td>7</td><td>7</td><td>6</td><td>$-6$</td><td>$8$</td><td>右上</td><td>$(8,\,7)$</td></tr>
+<tr><td>8</td><td>8</td><td>7</td><td>$-8$</td><td>—</td><td>已到终点，停止</td><td>—</td></tr>
+</tbody>
+      </table>
+    </div>
+    <p><strong>第 4 步：写最终像素点集并在点阵标点</strong></p>
+    <p>依次经过的像素坐标为：$(0,0)\rightarrow(1,1)\rightarrow(2,2)\rightarrow(3,3)\rightarrow\mathbf{(4,3)}\rightarrow(5,4)\rightarrow(6,5)\rightarrow(7,6)\rightarrow(8,7)$。</p>
+    <p><strong>采分易错点（本题唯一陷阱）：</strong>在 $(3,3)$ 处当前 $e=-14$，算出 $e+2\Delta y=-14+14=0$。原卷卷面明确写 $e&gt;0$ 才走右上、$e\le0$ 走正右，因此这一步必须走<strong>正右</strong>落到 $(4,3)$，而不是 $(4,4)$。课本 P76 原文用“$\ge0$”判别，与卷面“$&gt;0$”在 $E=0$ 这一点上恰好不同，考试按卷面符号填即可。</p>
+  </div>
+</article>
+<figure class="review-figure" aria-labelledby="cg-bres-grid-orig"><figcaption id="cg-bres-grid-orig">原卷计算 1 点阵答案：Bresenham 从 $(0,0)$ 到 $(8,7)$ 选中的 9 个像素（橙色 $(4,3)$ 为 $e+2\Delta y=0$ 走正右的分歧点）</figcaption><svg viewBox="0 0 364 276" role="img" aria-label="原卷计算 1 点阵答案：Bresenham 从 $(0,0)$ 到 $(8,7)$ 选中的 9 个像素（橙色 $(4,3)$ 为 $e+2\Delta y=0$ 走正右的分歧点）"><g stroke="currentColor" stroke-opacity="0.18"><line x1="52" y1="240" x2="324" y2="240"/><line x1="52" y1="212" x2="324" y2="212"/><line x1="52" y1="184" x2="324" y2="184"/><line x1="52" y1="156" x2="324" y2="156"/><line x1="52" y1="128" x2="324" y2="128"/><line x1="52" y1="100" x2="324" y2="100"/><line x1="52" y1="72" x2="324" y2="72"/><line x1="52" y1="44" x2="324" y2="44"/><line x1="52" y1="44" x2="52" y2="240"/><line x1="86" y1="44" x2="86" y2="240"/><line x1="120" y1="44" x2="120" y2="240"/><line x1="154" y1="44" x2="154" y2="240"/><line x1="188" y1="44" x2="188" y2="240"/><line x1="222" y1="44" x2="222" y2="240"/><line x1="256" y1="44" x2="256" y2="240"/><line x1="290" y1="44" x2="290" y2="240"/><line x1="324" y1="44" x2="324" y2="240"/></g><line x1="52" y1="240" x2="324" y2="44" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="52" cy="240" r="8.5" fill="#7c3aed"/><circle cx="86" cy="212" r="8.5" fill="#7c3aed"/><circle cx="120" cy="184" r="8.5" fill="#7c3aed"/><circle cx="154" cy="156" r="8.5" fill="#7c3aed"/><circle cx="188" cy="156" r="9.5" fill="#d97706"/><circle cx="222" cy="128" r="8.5" fill="#7c3aed"/><circle cx="256" cy="100" r="8.5" fill="#7c3aed"/><circle cx="290" cy="72" r="8.5" fill="#7c3aed"/><circle cx="324" cy="44" r="8.5" fill="#7c3aed"/><g font-size="12" fill="currentColor" text-anchor="middle"><text x="52" y="262">0</text><text x="86" y="262">1</text><text x="120" y="262">2</text><text x="154" y="262">3</text><text x="188" y="262">4</text><text x="222" y="262">5</text><text x="256" y="262">6</text><text x="290" y="262">7</text><text x="324" y="262">8</text><text x="34" y="244">0</text><text x="34" y="216">1</text><text x="34" y="188">2</text><text x="34" y="160">3</text><text x="34" y="132">4</text><text x="34" y="104">5</text><text x="34" y="76">6</text><text x="34" y="48">7</text></g></svg></figure>
+
+<article class="db-entry" id="cg-var-bres-first">
+  <h4>【换数变式 A1 · 小斜率换数】从 $(0,0)$ 到 $(6,4)$</h4>
+  <p><strong>题干：</strong>用 Bresenham 画线法扫描转换从 $(0,0)$ 到 $(6,4)$ 的直线段，写出 $e_0$、递推规则与像素点集。</p>
+  <div class="db-answer">
+    <p>$\Delta x=6,\ \Delta y=4,\ |k|=\frac{4}{6}=\frac{2}{3}\le1$，$x$ 为主位移方向。$e_0=-\Delta x=-6$，$2\Delta y=8$，判别值 $E=e+8$：</p>
+    <div class="review-table-scroll" role="region" aria-label="变式 Bresenham 0,0 到 6,4 递推表" tabindex="0">
+      <table class="review-figure-table">
+        <thead><tr><th>步次 $i$</th><th>$x$</th><th>$y$</th><th>当前 $e$</th><th>$e+2\Delta y$</th><th>方向判定</th><th>下一像素</th></tr></thead>
+        <tbody><tr><td>0</td><td>0</td><td>0</td><td>$-6$</td><td>$2$</td><td>右上</td><td>$(1,\,1)$</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>$-10$</td><td>$-2$</td><td>正右</td><td>$(2,\,1)$</td></tr>
+<tr><td>2</td><td>2</td><td>1</td><td>$-2$</td><td>$6$</td><td>右上</td><td>$(3,\,2)$</td></tr>
+<tr><td>3</td><td>3</td><td>2</td><td>$-6$</td><td>$2$</td><td>右上</td><td>$(4,\,3)$</td></tr>
+<tr><td>4</td><td>4</td><td>3</td><td>$-10$</td><td>$-2$</td><td>正右</td><td>$(5,\,3)$</td></tr>
+<tr><td>5</td><td>5</td><td>3</td><td>$-2$</td><td>$6$</td><td>右上</td><td>$(6,\,4)$</td></tr>
+<tr><td>6</td><td>6</td><td>4</td><td>$-6$</td><td>—</td><td>终点</td><td>—</td></tr>
+</tbody>
+      </table>
+    </div>
+    <p><strong>像素点集：</strong>$(0,0)\rightarrow(1,1)\rightarrow(2,1)\rightarrow(3,2)\rightarrow(4,3)\rightarrow(5,3)\rightarrow(6,4)$。</p>
+  </div>
+</article>
+
+<article class="db-entry" id="cg-var-bres-oct2">
+  <h4>【换数变式 A2 · 斜率 $|k|&gt;1$ 第二八分象限】从 $(0,0)$ 到 $(4,7)$</h4>
+  <p><strong>题干：</strong>若考题把终点改为 $(4,7)$，用通用整数 Bresenham 算法画从 $(0,0)$ 到 $(4,7)$ 的直线段，写出方向判别规则、递推表与点集。</p>
+  <div class="db-answer">
+    <p>$\Delta x=4,\ \Delta y=7,\ |k|=\frac{7}{4}=1.75&gt;1$，故<strong>$y$ 方向为主位移方向</strong>（每一步 $y$ 必加 $1$ 往上走，$x$ 增量为 $0$ 或 $1$）。对照课本 P76 图 3-8 把主方向换成 $y$：初值 $e_0=-\Delta y=-7$，每步判别值 $E=e+2\Delta x=e+8$：</p>
+    <ul>
+      <li><strong>$e+2\Delta x&gt;0$ 往右上</strong> $(x+1,y+1)$，更新 $e\leftarrow E-2\Delta y=E-14$；</li>
+      <li><strong>$e+2\Delta x\le0$ 往正上</strong> $(x,y+1)$，更新 $e\leftarrow E$。</li>
+    </ul>
+    <div class="review-table-scroll" role="region" aria-label="第二八分象限 Bresenham 递推表" tabindex="0">
+      <table class="review-figure-table">
+        <thead><tr><th>步次 $i$</th><th>$x$</th><th>$y$</th><th>当前 $e$</th><th>$e+2\Delta x$（$2\Delta x=8$）</th><th>判别方向</th><th>下一像素</th></tr></thead>
+        <tbody><tr><td>0</td><td>0</td><td>0</td><td>$-7$</td><td>$1$</td><td>右上</td><td>$(1,\,1)$</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>$-13$</td><td>$-5$</td><td>正上</td><td>$(1,\,2)$</td></tr>
+<tr><td>2</td><td>1</td><td>2</td><td>$-5$</td><td>$3$</td><td>右上</td><td>$(2,\,3)$</td></tr>
+<tr><td>3</td><td>2</td><td>3</td><td>$-11$</td><td>$-3$</td><td>正上</td><td>$(2,\,4)$</td></tr>
+<tr><td>4</td><td>2</td><td>4</td><td>$-3$</td><td>$5$</td><td>右上</td><td>$(3,\,5)$</td></tr>
+<tr><td>5</td><td>3</td><td>5</td><td>$-9$</td><td>$-1$</td><td>正上</td><td>$(3,\,6)$</td></tr>
+<tr><td>6</td><td>3</td><td>6</td><td>$-1$</td><td>$7$</td><td>右上</td><td>$(4,\,7)$</td></tr>
+<tr><td>7</td><td>4</td><td>7</td><td>$-7$</td><td>—</td><td>已到终点</td><td>—</td></tr>
+</tbody>
+      </table>
+    </div>
+    <p><strong>像素点集：</strong>$(0,0)\rightarrow(1,1)\rightarrow(1,2)\rightarrow(2,3)\rightarrow(2,4)\rightarrow(3,5)\rightarrow(3,6)\rightarrow(4,7)$。</p>
+  </div>
+</article>
+
+<h3 id="cg-calc-2-bezier">母题 2 · 三次 Bezier 的 de Casteljau 递推（10 分）</h3>
+<article class="db-entry" id="cg-exam-bezier">
+  <h4>【原卷计算第 2 题】求 $t=\frac{1}{2}$ 处的曲线值并画 de Casteljau 三角形</h4>
+  <p><strong>题干：</strong>一条三次 Bezier 曲线的四个控制顶点为 $(8,8)$，$(16,32)$，$(128,64)$，$(64,32)$，试求曲线在 $t=\frac{1}{2}$ 处的值，并画出 de Casteljau 三角形。</p>
+  <div class="db-answer">
+    <p><strong>第 1 步：写课本递推公式（P190 de Casteljau 算法）</strong></p>
+    <p>$$P_i^{r}(t)=(1-t)P_i^{r-1}(t)+t\,P_{i+1}^{r-1}(t),\qquad r=1,2,\dots,n;\quad i=0,1,\dots,n-r$$</p>
+    <p>其中 $P_i^0=P_i$，最高层唯一顶点 $P_0^n(t)$ 就是 $t$ 处的曲线点。当 $t=\frac{1}{2}$ 时，公式就是<strong>相邻两点的中点</strong> $P_i^r=\frac{1}{2}(P_i^{r-1}+P_{i+1}^{r-1})$。</p>
+    <p><strong>第 2 步：逐层求坐标</strong></p>
+    <ul>
+      <li><strong>第 1 层（3 个点）：</strong>
+        $P_0^1=\frac{1}{2}[(8,8)+(16,32)]=(12,20)$；
+        $P_1^1=\frac{1}{2}[(16,32)+(128,64)]=(72,48)$；
+        $P_2^1=\frac{1}{2}[(128,64)+(64,32)]=(96,48)$。</li>
+      <li><strong>第 2 层（2 个点）：</strong>
+        $P_0^2=\frac{1}{2}[(12,20)+(72,48)]=(42,34)$；
+        $P_1^2=\frac{1}{2}[(72,48)+(96,48)]=(84,48)$。</li>
+      <li><strong>第 3 层（1 个点）：</strong>$P_0^3=\frac{1}{2}[(42,34)+(84,48)]=\mathbf{(63,\,41)}$。</li>
+    </ul>
+    <p><strong>答案：</strong>$P\left(\frac{1}{2}\right)=P_0^3=(63,\,41)$。</p>
+    <p><strong>第 3 步：de Casteljau 三角形（考场直接画下面这个 4-3-2-1 阶梯三角形，右下角即答案）</strong></p>
+    <pre data-language="text">P₀ = (8, 8)
+P₁ = (16, 32)      P₀¹ = (12, 20)
+P₂ = (128, 64)     P₁¹ = (72, 48)      P₀² = (42, 34)
+P₃ = (64, 32)      P₂¹ = (96, 48)      P₁² = (84, 48)      P₀³ = (63, 41)
+
+（读法：左下邻点与右上邻点按 (1−t) 与 t 线性插值得到下一列点；例如 P₀² = (1−t)P₀¹ + tP₁¹）</pre>
+    <p>另一种等价横排写法（从左到右每列依次减少一个点）同样给分：</p>
+    <pre data-language="text">列 0：P₀   P₁   P₂   P₃
+列 1：P₀¹  P₁¹  P₂¹
+列 2：P₀²  P₁²
+列 3：P₀³ = (63, 41)</pre>
+    <p><strong>文字版示意（4 行阶梯即标准 de Casteljau 三角形，4 行依次 4、3、2、1 个顶点）：</strong></p>
+    <pre data-language="text">P₀
+P₁    P₀¹
+P₂    P₁¹    P₀²
+P₃    P₂¹    P₁²    P₀³</pre>
+   P₀
+   P₁    P₀¹
+   P₂    P₁¹    P₀²
+   P₃    P₂¹    P₁²    P₀³</pre>
+    <p><strong>伯恩斯坦公式复核（写在末尾稳拿步骤分）：</strong>$P(t)=(1-t)^3P_0+3(1-t)^2tP_1+3(1-t)t^2P_2+t^3P_3$，代入 $t=\frac{1}{2}$ 得 $\frac{1}{8}P_0+\frac{3}{8}P_1+\frac{3}{8}P_2+\frac{1}{8}P_3$：</p>
+    <p>$$x=\frac{8+3\times16+3\times128+64}{8}=\frac{504}{8}=63,\qquad y=\frac{8+3\times32+3\times64+32}{8}=\frac{328}{8}=41$$</p>
+  </div>
+</article>
+
+<figure class="review-figure" aria-labelledby="cg-decas-fig-cap">
+  <figcaption id="cg-decas-fig-cap">de Casteljau 三角形递推图（$t=\frac{1}{2}$）：每列顶点是上一列相邻两顶点连线中点</figcaption>
+  <svg viewBox="0 0 720 285" role="img" aria-label="de Casteljau 四层三角形递推图，从左到右依次为 P0..P3、P0¹..P2¹、P0²P1² 和 P0³=(63,41)">
+    <g stroke="currentColor" stroke-opacity="0.3" fill="none" stroke-width="1.5">
+      <path d="M110 42 L265 78 L425 115 L585 142" /><path d="M110 110 L265 78 M110 110 L265 142" />
+      <path d="M110 178 L265 142 M110 178 L265 210" /><path d="M110 246 L265 210" />
+      <path d="M295 78 L425 115 M295 142 L265 78 M295 142 L425 175 M295 210 L265 178 M295 210 L425 175 M455 115 L585 142 M455 175 L585 142" />
+    </g>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle" fill="currentColor">
+      <text x="75" y="46" font-weight="700">P₀(8,8)</text>
+      <text x="75" y="114" font-weight="700">P₁(16,32)</text>
+      <text x="65" y="182" font-weight="700">P₂(128,64)</text>
+      <text x="75" y="250" font-weight="700">P₃(64,32)</text>
+      <text x="285" y="62" fill="#7c3aed" font-weight="700">P₀¹(12,20)</text>
+      <text x="285" y="158" fill="#7c3aed" font-weight="700">P₁¹(72,48)</text>
+      <text x="285" y="234" fill="#7c3aed" font-weight="700">P₂¹(96,48)</text>
+      <text x="445" y="98" fill="#5b21b6" font-weight="700">P₀²(42,34)</text>
+      <text x="445" y="198" fill="#5b21b6" font-weight="700">P₁²(84,48)</text>
+      <rect x="592" y="118" width="118" height="48" rx="8" fill="#7c3aed" />
+      <text x="651" y="138" fill="#ffffff" font-weight="700" font-size="12.5">P₀³ = P(1/2)</text>
+      <text x="651" y="156" fill="#ffffff" font-weight="700" font-size="15">(63, 41)</text>
+    </g>
+  </svg>
+</figure>
+
+<article class="db-entry" id="cg-var-bezier-t34">
+  <h4>【换数变式 B · $t=\frac{3}{4}$】同组控制顶点换参数值</h4>
+  <p><strong>题干：</strong>四个控制顶点仍为 $P_0(8,8),P_1(16,32),P_2(128,64),P_3(64,32)$，求曲线在 $t=\frac{3}{4}$ 处的值并写出 de Casteljau 各层顶点。</p>
+  <div class="db-answer">
+    <p>此时 $1-t=\frac{1}{4},\ t=\frac{3}{4}$，牢记“<strong>$(1-t)$ 乘左点、$t$ 乘右点</strong>”逐层插值：</p>
+    <ul>
+      <li>第 1 层：$P_0^1=\frac{1}{4}(8,8)+\frac{3}{4}(16,32)=(14,26)$；$P_1^1=\frac{1}{4}(16,32)+\frac{3}{4}(128,64)=(100,56)$；$P_2^1=\frac{1}{4}(128,64)+\frac{3}{4}(64,32)=(80,40)$。</li>
+      <li>第 2 层：$P_0^2=\frac{1}{4}(14,26)+\frac{3}{4}(100,56)=(78.5,\,48.5)$；$P_1^2=\frac{1}{4}(100,56)+\frac{3}{4}(80,40)=(85,44)$。</li>
+      <li>第 3 层：$P_0^3=\frac{1}{4}(78.5,48.5)+\frac{3}{4}(85,44)=\mathbf{(83.375,\,45.125)}=\left(\frac{667}{8},\frac{361}{8}\right)$。</li>
+    </ul>
+  </div>
+</article>
+
+<h3 id="cg-calc-3-transform">母题 3 · 绕任意点旋转的复合变换矩阵（10 分）</h3>
+<article class="db-entry" id="cg-exam-transform">
+  <h4>【原卷计算第 3 题】$\triangle ABC$ 绕点 $P(3,4)$ 逆时针旋转 $90^\circ$</h4>
+  <p><strong>题干：</strong>已知三角形 $ABC$ 顶点为 $A(2,5)$、$B(1,1)$、$C(5,4)$，求绕点 $P(3,4)$ 逆时针旋转 $90^\circ$ 的每一步的变换矩阵和最终的复合变换矩阵，并利用复合变换矩阵求出各顶点坐标，画出变换后的图形。</p>
+  <div class="db-answer">
+    <p><strong>第 1 步：写出三步变换矩阵（课本 P133–134 例 5-1 模板）</strong></p>
+    <ol>
+      <li>把参考点 $P(3,4)$ 平移到原点（平移量 $-3,-4$）：
+        $$T_1=\begin{bmatrix}1&0&0\\0&1&0\\-3&-4&1\end{bmatrix}$$</li>
+      <li>绕原点逆时针旋转 $\beta=90^\circ$（$\cos90^\circ=0,\ \sin90^\circ=1$）：
+        $$T_2=\begin{bmatrix}\cos90^\circ&\sin90^\circ&0\\-\sin90^\circ&\cos90^\circ&0\\0&0&1\end{bmatrix}=\begin{bmatrix}0&1&0\\-1&0&0\\0&0&1\end{bmatrix}$$</li>
+      <li>把参考点平移回原位置（平移量 $+3,+4$）：
+        $$T_3=\begin{bmatrix}1&0&0\\0&1&0\\3&4&1\end{bmatrix}$$</li>
+    </ol>
+    <p><strong>第 2 步：计算复合变换矩阵 $T=T_1\cdot T_2\cdot T_3$</strong></p>
+    <p>先算 $T_1\cdot T_2$（矩阵第 3 行 $(-3,-4,1)$ 乘 $T_2$：第 1 列元素 $=(-3)\times0+(-4)\times(-1)+1\times0=4$，第 2 列元素 $=(-3)\times1+(-4)\times0+1\times0=-3$）：</p>
+    <p>$$T_1T_2=\begin{bmatrix}0&1&0\\-1&0&0\\4&-3&1\end{bmatrix}$$</p>
+    <p>再右乘 $T_3$（第 3 行 $(4,-3,1)$ 加平移贡献：$4+3=7$，$-3+4=1$）得最终复合矩阵：</p>
+    <p>$$T=T_1T_2T_3=\begin{bmatrix}0&1&0\\-1&0&0\\4&-3&1\end{bmatrix}\begin{bmatrix}1&0&0\\0&1&0\\3&4&1\end{bmatrix}=\begin{bmatrix}\mathbf{0}&\mathbf{1}&\mathbf{0}\\\mathbf{-1}&\mathbf{0}&\mathbf{0}\\\mathbf{7}&\mathbf{1}&\mathbf{1}\end{bmatrix}$$</p>
+    <p><strong>自检（考场 10 秒必做）：</strong>旋转中心 $P(3,4)$ 转完必须还在原地：$[3\ \ 4\ \ 1]T=[-4+7,\ \ 3+1,\ \ 1]=[3\ \ 4\ \ 1]$，中心不动，矩阵正确！</p>
+    <p><strong>第 3 步：用 $P^{\prime}=P\cdot T$ 算三个顶点</strong></p>
+    <ul>
+      <li>$A(2,5)$：$[2\ \ 5\ \ 1]T=[2\times0+5\times(-1)+7,\ \ 2\times1+5\times0+1,\ \ 1]=\mathbf{[2,\ \ 3,\ \ 1]}$</li>
+      <li>$B(1,1)$：$[1\ \ 1\ \ 1]T=[-1+7,\ \ 1+1,\ \ 1]=\mathbf{[6,\ \ 2,\ \ 1]}$</li>
+      <li>$C(5,4)$：$[5\ \ 4\ \ 1]T=[-4+7,\ \ 5+1,\ \ 1]=\mathbf{[3,\ \ 6,\ \ 1]}$</li>
+    </ul>
+    <p>所以变换后三角形顶点为 <strong>$A^{\prime}(2,3)$、$B^{\prime}(6,2)$、$C^{\prime}(3,6)$</strong>。</p>
+  </div>
+</article>
+
+<figure class="review-figure" aria-labelledby="cg-rot-before-after">
+  <figcaption id="cg-rot-before-after">$\triangle ABC$ 绕 $P(3,4)$ 逆时针旋转 $90^\circ$ 前后位置对照（灰虚线为原三角形，紫实线为旋转后三角形）</figcaption>
+  <svg viewBox="0 0 400 330" role="img" aria-label="坐标网格上原三角形 A(2,5) B(1,1) C(5,4) 与旋转后三角形 A'(2,3) B'(6,2) C'(3,6) 及中心 P(3,4)">
+    <g stroke="currentColor" stroke-opacity="0.2">
+      <path d="M50 270H370M50 230H370M50 190H370M50 150H370M50 110H370M50 70H370M50 30H370" />
+      <path d="M50 30V270M90 30V270M130 30V270M170 30V270M210 30V270M250 30V270M290 30V270M330 30V270M370 30V270" />
+    </g>
+    <polygon points="130,70 90,230 250,110" fill="#64748b" fill-opacity="0.08" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" />
+    <polygon points="130,150 290,190 170,30" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="2.5" />
+    <circle cx="170" cy="110" r="5" fill="#dc2626" />
+    <g font-size="12" font-weight="700" fill="currentColor">
+      <text x="136" y="64">A(2,5)</text><text x="62" y="246">B(1,1)</text><text x="258" y="114">C(5,4)</text>
+      <text x="136" y="146" fill="#7c3aed">A′(2,3)</text><text x="296" y="194" fill="#7c3aed">B′(6,2)</text><text x="176" y="24" fill="#7c3aed">C′(3,6)</text>
+      <text x="180" y="108" fill="#dc2626">P(3,4)</text>
+    </g>
+    <g font-size="11" fill="currentColor" text-anchor="middle">
+      <text x="50" y="290">0</text><text x="90" y="290">1</text><text x="130" y="290">2</text><text x="170" y="290">3</text><text x="210" y="290">4</text><text x="250" y="290">5</text><text x="290" y="290">6</text>
+      <text x="36" y="274">0</text><text x="36" y="234">1</text><text x="36" y="194">2</text><text x="36" y="154">3</text><text x="36" y="114">4</text><text x="36" y="74">5</text><text x="36" y="34">6</text>
+      <text x="200" y="316" font-size="11.5">灰虚线：旋转前 △ABC　紫实线：旋转后 △A′B′C′</text>
+    </g>
+  </svg>
+</figure>
+
+<article class="db-entry" id="cg-var-transform-cw">
+  <h4>【换数变式 C · 顺时针旋转】绕点 $Q(2,3)$ 顺时针旋转 $90^\circ$</h4>
+  <p><strong>题干：</strong>已知三点 $M_1(4,3)$、$M_2(5,5)$、$M_3(3,4)$，求它们绕点 $Q(2,3)$ 顺时针旋转 $90^\circ$ 后的坐标与复合变换矩阵（课本行向量约定）。</p>
+  <div class="db-answer">
+    <p>顺时针 $90^\circ$ 即 $\beta=-90^\circ$，$\cos\beta=0,\ \sin\beta=-1$。三步矩阵分别为：</p>
+    <p>$$T_1=\begin{bmatrix}1&0&0\\0&1&0\\-2&-3&1\end{bmatrix},\qquad T_2=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix},\qquad T_3=\begin{bmatrix}1&0&0\\0&1&0\\2&3&1\end{bmatrix}$$</p>
+    <p>按 $T=T_1T_2T_3$ 相乘（$T_1T_2=\begin{bmatrix}0&-1&0\\1&0&0\\-3&2&1\end{bmatrix}$，再乘 $T_3$ 第 3 行加 $(-3+2,\,2+3)=(-1,5)$）：</p>
+    <p>$$T=\begin{bmatrix}\mathbf{0}&\mathbf{-1}&\mathbf{0}\\\mathbf{1}&\mathbf{0}&\mathbf{0}\\\mathbf{-1}&\mathbf{5}&\mathbf{1}\end{bmatrix}$$</p>
+    <p>自检中心：$[2\ \ 3\ \ 1]T=[3-1,\ \ -2+5,\ \ 1]=[2\ \ 3\ \ 1]$，中心不动 ✓。</p>
+    <ul>
+      <li>$M_1(4,3)$：$[4\ \ 3\ \ 1]T=[3-1,\ \ -4+5,\ \ 1]=(\mathbf{2},\,\mathbf{1})$</li>
+      <li>$M_2(5,5)$：$[5\ \ 5\ \ 1]T=[5-1,\ \ -5+5,\ \ 1]=(\mathbf{4},\,\mathbf{0})$</li>
+      <li>$M_3(3,4)$：$[3\ \ 4\ \ 1]T=[4-1,\ \ -3+5,\ \ 1]=(\mathbf{3},\,\mathbf{2})$</li>
+    </ul>
+  </div>
+</article>
+
+<h2 id="cg-essay-20">简答 20 分 · 原题满分模板与高概率备选简答</h2>
+<p>简答题 2 题 × 10 分，重在<strong>分点清晰、关键词准确、公式写对</strong>。老师说过“哪怕写得很简洁，基准也应该来自课本那一段”——下面模板按批注课本原句整理。</p>
+
+<h3 id="cg-essay-orig">原卷简答精讲</h3>
+<article class="db-entry" id="cg-essay-1-orig">
+  <h4>【原卷简答第 1 题】3 点均匀参数化 2 次曲线插值 + $C^1/G^1$ 连续异同（10 分）</h4>
+  <p><strong>题干：</strong>给定 3 个点 $P_0(0,0)$、$P_1(110,50)$、$P_2(220,0)$：(1) 用均匀参数化方法求一条 2 次多项式曲线插值这 3 个点，参数 $t\in[0,1]$；(2) 说明 $C^1$ 连续和 $G^1$ 连续的异同。</p>
+  <div class="db-answer">
+    <p><strong>第 (1) 问：均匀参数化拉格朗日插值（5 分）</strong></p>
+    <p>① 写出 3 个插值节点对应的均匀参数值：$n=2$ 次曲线在 $[0,1]$ 上均匀分布的 3 个节点参数为 $t_0=0,\ t_1=\frac{1}{2},\ t_2=1$。</p>
+    <p>② 写出 $n=2$ 的拉格朗日插值基函数通式 $\ell_i(t)=\prod_{j\ne i}\frac{t-t_j}{t_i-t_j}$，逐个代入节点参数：</p>
+    <ul>
+      <li>$\ell_0(t)=\frac{(t-t_1)(t-t_2)}{(t_0-t_1)(t_0-t_2)}=\frac{(t-\frac{1}{2})(t-1)}{(-\frac{1}{2})(-1)}=2t^2-3t+1=(2t-1)(t-1)$</li>
+      <li>$\ell_1(t)=\frac{(t-t_0)(t-t_2)}{(t_1-t_0)(t_1-t_2)}=\frac{t(t-1)}{\frac{1}{2}\cdot(-\frac{1}{2})}=-4t(t-1)=4t(1-t)$</li>
+      <li>$\ell_2(t)=\frac{(t-t_0)(t-t_1)}{(t_2-t_0)(t_2-t_1)}=\frac{t(t-\frac{1}{2})}{1\cdot\frac{1}{2}}=2t^2-t=t(2t-1)$</li>
+    </ul>
+    <p>（三项之和：$(2t^2-3t+1)+(-4t^2+4t)+(2t^2-t)=1$，满足基函数归一性，可顺手验证！）</p>
+    <p>③ 组合插值多项式 $\mathbf{P}(t)=\ell_0(t)P_0+\ell_1(t)P_1+\ell_2(t)P_2$：</p>
+    <p>$$P(t)=(2t^2-3t+1)(0,0)+4t(1-t)(110,50)+t(2t-1)(220,0)$$</p>
+    <p>分别合并 $x$ 与 $y$ 分量（$x$：$440t(1-t)+220t(2t-1)=440t-440t^2+440t^2-220t=220t$；$y$：$200t(1-t)=200t-200t^2$）：</p>
+    <p>$$\boxed{\mathbf{P}(t)=\bigl(220t,\ \ 200t-200t^2\bigr),\qquad t\in[0,1]}$$</p>
+    <p><strong>自检：</strong>$P(0)=(0,0)=P_0$ ✓；$P(\frac{1}{2})=(110,\,100-50)=(110,50)=P_1$ ✓；$P(1)=(220,0)=P_2$ ✓。三个插值点全部通过！</p>
+    <p><strong>第 (2) 问：$C^1$ 连续与 $G^1$ 连续的异同（5 分）</strong></p>
+    <ul>
+      <li><strong>相同点：</strong>二者都属于曲线在拼接点处的光滑性（连续性）条件；当拼接点处两段曲线的一阶导数满足 $C^1$ 连续时，必定也满足 $G^1$ 连续（$C^1$ 是比 $G^1$ 更强的条件）。</li>
+      <li><strong>不同点：</strong>
+        <ul>
+          <li><strong>$C^1$ 连续（参数连续性）：</strong>要求两段曲线在公共连接点处的<strong>一阶导矢（切向量）本身相等</strong>，即 $\mathbf{P}_1^{\prime}(1)=\mathbf{P}_2^{\prime}(0)$（既要求<strong>切线方向相同</strong>，也要求<strong>切向量模长/参数化速度相等</strong>）。</li>
+          <li><strong>$G^1$ 连续（几何连续性）：</strong>只要求拼接点处两段的一阶导矢<strong>方向相同（共线同向）</strong>，即 $\mathbf{P}_1^{\prime}(1)=\lambda\,\mathbf{P}_2^{\prime}(0)$ 且 $\lambda&gt;0$，<strong>模长（比值 $\lambda$）允许不相等</strong>。</li>
+          <li>一句话总结：$C^1$ 既管方向又管速度大小；$G^1$ 只管切线方向、不管参数化速度，因此 $G^1$ 连续不一定 $C^1$ 连续。</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</article>
+
+<article class="db-entry" id="cg-essay-2-orig">
+  <h4>【原卷简答第 2 题】扫描线算法对一条扫描线的 4 个填充步骤（10 分）</h4>
+  <p><strong>题干：</strong>多边形扫描转换的扫描线算法中，对于一条扫描线，多边形的填充过程可分为哪几个步骤？请简述这几个步骤。</p>
+  <div class="db-answer">
+    <p><strong>满分作答模板（对应课本 4.6.1 x 扫描线法四个步骤：求交 → 排序 → 配对 → 着色）：</strong></p>
+    <ol>
+      <li><strong>求交（计算交点）：</strong>计算当前扫描线 $y=y_i$ 与多边形各边的交点，求出这些交点的 $x$ 坐标。（若补充有效边表实现：只需与当前<strong>有效边</strong>求交；水平边不纳入边表。）</li>
+      <li><strong>排序（$x$ 递增排序）：</strong>把所有求得的交点按 $x$ 坐标<strong>从小到大（递增）顺序进行排序</strong>。</li>
+      <li><strong>配对（相邻交点配对）：</strong>将排序后的交点<strong>按顺序两两配对</strong>（第 1 与第 2 个、第 3 与第 4 个……），每一对交点表示扫描线与多边形相交形成的一个跨度（区间）。（补充奇偶规则：交点落在极值共享顶点处按“下闭上开”计数，保证交点总数为偶数。）</li>
+      <li><strong>着色（区间内像素赋填充色）：</strong>把每一对配对区间内的像素<strong>置为多边形的填充颜色</strong>（按“左闭右开”规则处理边界像素，不填每跨度的最右像素），区间外的像素保持背景色。</li>
+    </ol>
+    <p><strong>加分扩展（时间够写两行，避免老师按有效边表版扣分）：</strong>若采用有效边表（AET）实现：在每次处理一条扫描线前，先从边表 ET 中把起点落在该扫描线的新边加入有效边表，处理完当前扫描线后删除 $y_{\max}\le y_{i+1}$ 的失效边，并把保留边的交点 $x$ 更新为 $x\leftarrow x+\frac{1}{k}$，再重新排序、配对、着色。</p>
+  </div>
+</article>
+
+<h3 id="cg-essay-alt">高概率备选简答（按批注课本划线密度排序）</h3>
+<details class="image-example">
+  <summary>备选一 · 什么是走样？软件反走样技术主要分为哪两种？Wu 算法的核心思想是什么？（P88–92）</summary>
+  <ul>
+    <li><strong>走样定义：</strong>由离散量表示连续量而引起的失真称为走样（扫描转换把连续图形离散到有限像素点阵时产生锯齿状失真）。</li>
+    <li><strong>软件反走样两类技术：</strong>① <strong>超采样技术</strong>：在高分辨率下采样、在低分辨率下显示（对每个像素内部多次采样取平均亮度）；② <strong>区域/加权采样（把像素作为有限区域处理）</strong>：将像素看作有限面积区域，根据直线覆盖像素的面积或距离比例调节像素亮度（加权平均）。</li>
+    <li><strong>Wu 算法核心：</strong>采用<strong>空间混色原理</strong>对走样进行修正——人眼对一小块区域颜色的识别等于该区域颜色的平均效果；算法用<strong>两个相邻像素</strong>共同表示理想直线上的一个点，根据像素到理想直线的距离调节亮度（距直线距离 $e$ 者亮度取 $e$，另一个取 $1-e$），使直线达到视觉上的消除锯齿效果。</li>
+  </ul>
+</details>
+<details class="image-example">
+  <summary>备选二 · 简述 Bezier 曲线的性质（注意：老师点名以本书 P192–194 列出的七条为准！）</summary>
+  <ol>
+    <li><strong>端点性质：</strong>$P(0)=P_0$，$P(1)=P_n$，曲线起点和终点分别是控制多边形的第一个和最后一个顶点。</li>
+    <li><strong>端点切矢性质：</strong>$P^{\prime}(0)=n(P_1-P_0)$，$P^{\prime}(1)=n(P_n-P_{n-1})$，曲线在起点和终点的切线方向与首、末控制边一致。</li>
+    <li><strong>对称性：</strong>把控制顶点次序倒过来（$P_0\leftrightarrow P_n$），曲线形状完全不变，只是参数化方向相反。</li>
+    <li><strong>凸包性质：</strong>Bezier 曲线必定落在其全部控制顶点所构成的凸包内部。</li>
+    <li><strong>几何不变性：</strong>曲线的形状和位置只取决于控制顶点，与坐标系的选取无关。</li>
+    <li><strong>仿射不变性：</strong>对曲线做仿射变换（平移、比例、旋转、错切），等价于先对控制顶点做同样的仿射变换再用新控制顶点生成曲线。</li>
+    <li><strong>变差缩减性：</strong>平面内任意直线与 Bezier 曲线的交点个数不超过该直线与控制多边形的交点个数（曲线比控制多边形更光滑）。</li>
+  </ol>
+  <p>（老师录音 28:31 特别提醒：“有的书上列的不是这样的……我们就不用参考别的，以这本书为准。”所以考试务必按上面这七条写。）</p>
+</details>
+<details class="image-example">
+  <summary>备选三 · 简述 VR 的三个基本特征（3I）并说明 AR 与 MR 的区别（P4–P5）</summary>
+  <ul>
+    <li>VR 的 3I 特征：<strong>① 沉浸感（Immersion）</strong>：用户作为主角存在于虚拟环境中的真实感受程度；<strong>② 交互性（Interactivity）</strong>：用户对虚拟环境内物体的可操作程度以及从环境得到反馈的自然程度；<strong>③ 构想性（Imagination）</strong>：虚拟现实所具有的可想象（发挥构想）的空间。</li>
+    <li>AR 与 MR 区别（按本教材口径）：AR（增强现实）是在现实世界中增加虚拟世界的信息（把虚拟信息叠加进真实场景）；MR（混合现实）是合并现实世界和虚拟世界产生新的可视化环境（在虚拟世界中增加现实世界的信息），虚实融合程度更高。</li>
+  </ul>
+</details>
+<details class="image-example">
+  <summary>备选四 · 简述 Cohen–Sutherland 直线段裁剪的区域编码与三个判别步骤（P141–142）</summary>
+  <p>用窗口四条边界（左 $x=w_{xl}$、右 $x=w_{xr}$、下 $y=w_{yb}$、上 $y=w_{yt}$）及其延长线把平面分为 9 个区域，每个端点用 4 位编码 $C_3C_2C_1C_0$ 表示（$C_0$ 左：$x&lt;w_{xl}$；$C_1$ 右：$x&gt;w_{xr}$；$C_2$ 下：$y&lt;w_{yb}$；$C_3$ 上：$y&gt;w_{yt}$；在内为 0，在外为 1）。设两端编码为 $\mathrm{RC}_0,\mathrm{RC}_1$：</p>
+  <ol>
+    <li>若 $\mathrm{RC}_0 \lor \mathrm{RC}_1=0$（按位或全 0）：两端都在窗口内，<strong>简取</strong>（整段保留）。</li>
+    <li>若 $\mathrm{RC}_0 \land \mathrm{RC}_1\ne0$（按位与不为 0）：两端位于同一条边界外侧，<strong>简弃</strong>（整段舍去）。</li>
+    <li>否则<strong>求交</strong>：直线段与窗口边界（或延长线）相交，求交点并舍去窗外部分，用交点替代窗外端点、重新编码，循环判别直至简取或简弃。</li>
+  </ol>
+</details>
+<details class="image-example">
+  <summary>备选五 · 简述基于堆栈的种子填充算法的三个循环操作，或线框/表面/实体模型的区别（P122 / P227）</summary>
+  <p><strong>堆栈种子填充三步：</strong>先把种子像素入栈；当栈非空时循环：① 栈顶像素<strong>出栈</strong>；② 用指定填充颜色<strong>绘制（着色）</strong>该像素；③ 检查它的邻接像素（4 邻接或 8 邻接），凡是<strong>既不是边界色又尚未被填充</strong>的邻点一律<strong>入栈</strong>，不满足条件者丢弃；直到栈空。</p>
+  <p><strong>三种模型对比：</strong>① <strong>线框模型</strong>：用顶点和棱边勾勒物体轮廓，只有顶点表和边表，无表面积和体积概念，可能产生二义性；② <strong>表面模型</strong>：在线框基础上增加面表（像蒙了一层外皮），能消隐、着色、打光和贴纹理，但仍无明确实体体积；③ <strong>实体模型</strong>：明确定义表面的内外部（分正反面），包含完整几何与拓扑信息，常用并、交、差布尔运算构造。</p>
+</details>
+
+<h2 id="cg-mcq-fill-50">基础 50 分 · 单选与填空高频题精练（含原卷考点还原）</h2>
+
+<h3 id="cg-mcq-patterns">单选 20 分 · 必记特征词速查与原卷 10 题答案解析</h3>
+<div class="review-table-scroll" role="region" aria-label="原卷单选 10 题答案与解析" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>题号</th><th>考点</th><th>正确答案</th><th>一句话理由（批注课本依据）</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>图形系统设备分类</td><td><strong>B（图形输出设备）</strong></td><td>打印机把图形画到纸上，属于硬拷贝输出设备</td></tr>
+      <tr><td>2</td><td>手机屏幕颜色空间</td><td><strong>B（RGB）</strong></td><td>显示器/手机屏幕是发光体，采用 RGB 加法混色物理模型（P258）</td></tr>
+      <tr><td>3</td><td>直线段裁剪算法特征</td><td><strong>B（Liang–Barsky 算法）</strong></td><td>Liang–Barsky 用参数方程 $P(t)=P_0+t\mathbf{d}$ 和不等式 $u_k\le t\le u_k$ 求参数区间；C–S 用的是区域编码</td></tr>
+      <tr><td>4</td><td>GPU 所在硬件</td><td><strong>D（显卡）</strong></td><td>GPU（图形处理器）是显卡的核心运算芯片</td></tr>
+      <tr><td>5</td><td>液晶显示器 LCD 特性</td><td><strong>B（观测角度越大越好）</strong></td><td>LCD 本身不发光（排除 A），无需 CRT（排除 D），点距越小越细腻（排除 C）；视角越宽观感越好</td></tr>
+      <tr><td>6</td><td>消隐类型</td><td><strong>A（线消隐）</strong></td><td>已知线与面的位置关系，判断线的可见部分属于线消隐（隐线算法，针对线框模型 P243）</td></tr>
+      <tr><td>7</td><td>B 样条英文缩写</td><td><strong>D（Basis）</strong></td><td>B = Basis（基函数），用 B 样条基函数取代 Bernstein 基函数</td></tr>
+      <tr><td>8</td><td>图形管线术语</td><td><strong>C（光栅化处理）</strong></td><td>把几何形状转换成像素（片元）并执行屏幕空间坐标变换就是光栅化（rasterization，P72）</td></tr>
+      <tr><td>9</td><td>连续二维复合矩阵</td><td><strong>C</strong></td><td>见下方 KaTeX 矩阵详解（注意选项为第 3 列平移的列向量排版）</td></tr>
+      <tr><td>10</td><td>综合概念辨析</td><td><strong>A（消隐时可以直接去掉后向面）</strong></td><td>背面剔除（back-face culling）在绘制前剔除朝向背面的后向面；B 错在参数曲线优点是<strong>与坐标系无关</strong>（几何不变性）；C 错在图形强调几何/线条而非灰度；D 错在 B 样条次数越高越难局部控制、并非越高越方便</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="quiz-container" data-correct="2" data-explain="按列向量左乘（平移在第 3 列）：先向右平移 8 → Tx(8)；再沿 Y 放大 3 → Sy(3)；最后关于 Y 轴对称翻转（x 取反，y 不变）→ My(-1)。复合 T = My · Sy · Tx = [[-1,0,0],[0,3,0],[0,0,1]] · [[1,0,8],[0,1,0],[0,0,1]] = [[-1,0,-8],[0,3,0],[0,0,1]]，对应选项 C。">
+  <p class="quiz-q">【原卷单选第 9 题】若先将图形沿 X 轴向右平移 8 个单位，再沿 Y 轴放大 3 倍，最后关于 Y 轴对称翻转，复合矩阵是（选项采用第 3 列平移的列向量排版）？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-exam-q9" value="0" />$T=\begin{bmatrix}1&0&-3\\0&8&0\\0&0&1\end{bmatrix}$</label>
+    <label><input type="radio" name="cg-exam-q9" value="1" />$T=\begin{bmatrix}1&0&3\\0&-8&-1\\0&0&1\end{bmatrix}$</label>
+    <label><input type="radio" name="cg-exam-q9" value="2" />$T=\begin{bmatrix}-1&0&-8\\0&3&0\\0&0&1\end{bmatrix}$</label>
+    <label><input type="radio" name="cg-exam-q9" value="3" />$T=\begin{bmatrix}1&3&0\\0&1&8\\0&0&1\end{bmatrix}$</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+<p><strong>同一题若按课本行向量 $[x\ y\ 1]T$ 排版矩阵会是哪一个？</strong>三个矩阵依次为 $T_1=\begin{bmatrix}1&0&0\\0&1&0\\8&0&1\end{bmatrix}$，$T_2=\begin{bmatrix}1&0&0\\0&3&0\\0&0&1\end{bmatrix}$，$T_3=\begin{bmatrix}-1&0&0\\0&1&0\\0&0&1\end{bmatrix}$，相乘得 $T=T_1T_2T_3=\begin{bmatrix}-1&0&0\\0&3&0\\-8&0&1\end{bmatrix}$（恰好是选项 C 的转置矩阵）。</p>
+
+<h3 id="cg-fill-patterns">填空 30 分 · 原卷 9 大题逐空精解与换空预测</h3>
+<div class="review-table-scroll" role="region" aria-label="原卷填空 9 大题答案解析" tabindex="0">
+  <table class="review-figure-table">
+    <thead><tr><th>题号</th><th>题干关键词</th><th>标准填空答案</th><th>记忆逻辑与防错提示</th></tr></thead>
+    <tbody>
+      <tr><td>填 1</td><td>颜色是人眼对不同 ______ 的光的能量的感知</td><td><strong>波长</strong>（或频率）</td><td>波长决定色调/颜色感知，课本 P257 三原色峰值波长红 $700\text{ nm}$、绿 $546\text{ nm}$、蓝 $436\text{ nm}$</td></tr>
+      <tr><td>填 2</td><td>扫描线算法中图 1 六个顶点 $P_1\sim P_6$ 处的交点计数</td><td>见下方<strong>顶点计数详解与图</strong></td><td>核心规则：“下闭上开”，水平边不放入边表，极值顶点一条边算 0/2、普通顶点一上一下算 1</td></tr>
+      <tr><td>填 3</td><td>RGB 分量范围 $[0,255]$，表示白色的向量</td><td>$(255,\ 255,\ 255)$</td><td>三原色全满即白；若是 $[0,1]$ 归一化范围则填 $(1,1,1)$，先看题目给的区间！</td></tr>
+      <tr><td>填 4</td><td>Phong 光照模型中产生金属光泽高光点，增大 ______ 光的反射系数</td><td><strong>镜面（高光 / 镜面反射）</strong></td><td>Phong 三项：环境光、漫反射光、镜面反射光；只有镜面反射产生高光点且与视点相关</td></tr>
+      <tr><td>填 5</td><td>GPU 的主要任务是对图形信息进行 ______ 和 ______，深度学习常用于大规模的 ______</td><td><strong>处理</strong>、<strong>变换（渲染/绘制）</strong>；<strong>并行计算（大规模矩阵并行运算）</strong></td><td>GPU 擅长海量像素并行处理与图形坐标变换/渲染；深度学习利用其并行算力做大规模矩阵乘加运算</td></tr>
+      <tr><td>填 6</td><td>半径为 3 和半径为 8 的圆周曲率比较，半径为 ______ 的圆周曲率小</td><td><strong>8</strong></td><td>圆的曲率 $\kappa=\frac{1}{R}$，半径越大越平缓、曲率越小（贝塞尔曲线第 7 章曲率概念延伸）</td></tr>
+      <tr><td>填 7</td><td>边界标志算法：将边界经过的像素 ______，用 ______ 指示状态，其值为 ______ 时填充</td><td><strong>打上标志（置边界标志/标记）</strong>；<strong>布尔变量 inside（逻辑标志变量）</strong>；<strong>真（true）</strong></td><td>inside 初值为假（false），遇到打了边标志的像素就取反一次；inside 为真说明在多边形内部，填色</td></tr>
+      <tr><td>填 8</td><td>Z-Buffer 算法比较不同片元同一位置像素的 ______ 值</td><td><strong>深度（$z$）</strong></td><td>课本 P248 原话：“深度缓冲器算法……比较深度值”，$z$ 越小离视点越近，越小越优先显示</td></tr>
+      <tr><td>填 9</td><td>三视图包括 ______、______、______ 三种视图</td><td><strong>主视图（正视图）、俯视图、侧视图（左视图）</strong></td><td>课本 P164：“三视图就是主视图、俯视图、侧视图的总称”</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<article class="cg-entry" id="cg-fill-poly-vertex">
+  <h3>填空第 2 题专项 · 扫描线顶点交点计数规则与图 1 精算</h3>
+  <p><strong>扫描线算法顶点计数三规则（背熟这三句，任何图都不会错）：</strong></p>
+  <ol>
+    <li><strong>水平边</strong>与水平扫描线重合，建边表时<strong>直接忽略（不计交点，计 0 次）</strong>（课本 P112 原话：“水平边本身就是扫描线，在建立边表时可以不予考虑”）。</li>
+    <li>对非水平边，课本采用“<strong>下闭上开</strong>”规则：一条从低端 $y_{\min}$ 到高端 $y_{\max}$ 的边，只在 $y_{\min}\le y&lt;y_{\max}$ 的扫描线上参与求交——也就是<strong>低端点算交点、高端点不算</strong>。</li>
+    <li>因此在顶点 $V$ 处，只需看它相连的<strong>非水平边往哪边延伸</strong>（$y$ 向上坐标系）：邻点比 $V$ <strong>高</strong>（边向上延伸，$V$ 是低端）→ 计 <strong>1</strong>；邻点比 $V$ <strong>低</strong>（$V$ 是高端）→ 计 <strong>0</strong>。</li>
+  </ol>
+  <p><strong>结论速记：</strong>两条非水平边都向下延伸的<strong>局部最高点（峰点）</strong>计 <strong>0</strong>；两条非水平边都向上延伸的<strong>局部最低点（谷点）</strong>计 <strong>2</strong>；一上一下延伸的<strong>普通单调顶点</strong>计 <strong>1</strong>。若顶点连着水平边，水平边计 0，直接看另一条非水平边是向上还是向下。</p>
+  <p><strong>原卷图 1 核对：</strong>沿多边形边界顶点顺序为 $P_1 \rightarrow P_2 \rightarrow P_3 \rightarrow P_4 \rightarrow P_5 \rightarrow P_6$（再回到 $P_1$），其中 $P_1P_2$ 是<strong>水平边</strong>。逐顶点判定如下：</p>
+  <div class="review-table-scroll" role="region" aria-label="图 1 各顶点交点计数表" tabindex="0">
+    <table class="review-figure-table">
+      <thead><tr><th>顶点</th><th>相连两条边</th><th>判定过程</th><th>交点计数</th></tr></thead>
+      <tbody>
+        <tr><td><strong>$P_1$</strong></td><td>$P_6P_1$、$P_1P_2$</td><td>$P_6$ 在 $P_1$ 右上方（$P_1$ 是边 $P_6P_1$ 低端 → 计 1）；$P_1P_2$ 是水平边不计</td><td><strong>1</strong></td></tr>
+        <tr><td><strong>$P_2$</strong></td><td>$P_1P_2$、$P_2P_3$</td><td>水平边 $P_1P_2$ 不计；$P_3$ 在 $P_2$ 下方（$P_2$ 是高端 → 计 0）</td><td><strong>0</strong></td></tr>
+        <tr><td><strong>$P_3$</strong></td><td>$P_2P_3$、$P_3P_4$</td><td>$P_2$ 在 $P_3$ 上方（$P_3$ 是低端 → 计 1）；$P_4$ 在 $P_3$ 下方（$P_3$ 是高端 → 计 0）</td><td><strong>1</strong></td></tr>
+        <tr><td><strong>$P_4$</strong></td><td>$P_3P_4$、$P_4P_5$</td><td>$P_3$ 与 $P_5$ 都在 $P_4$ 上方：两条边都向上延伸，$P_4$ 是局部最低点（谷点）→ 各贡献 1 个交点</td><td><strong>2</strong></td></tr>
+        <tr><td><strong>$P_5$</strong></td><td>$P_4P_5$、$P_5P_6$</td><td>$P_4$ 在 $P_5$ 下方（$P_5$ 是高端 → 0）；$P_6$ 在 $P_5$ 上方（$P_5$ 是低端 → 1）</td><td><strong>1</strong></td></tr>
+        <tr><td><strong>$P_6$</strong></td><td>$P_5P_6$、$P_6P_1$</td><td>$P_5$ 与 $P_1$ 都在 $P_6$ 下方：两条边都向下延伸，$P_6$ 是局部最高点（峰点）→ 两高端均不计</td><td><strong>0</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>交点计数校验：</strong>5 条非水平边（$P_1P_6, P_6P_5, P_5P_4, P_4P_3, P_3P_2$）各有且仅有 1 个低端点，这 5 个低端点分别落在 $P_1, P_5, P_4, P_4, P_3$ 处，故六顶点计数之和 $1+0+1+2+1+0=5$ 恰好等于非水平边数，结果自洽！</p>
+  <p><strong>填空题直接写：</strong>P1：<strong>1</strong>、P2：<strong>0</strong>、P3：<strong>1</strong>、P4：<strong>2</strong>、P5：<strong>1</strong>、P6：<strong>0</strong>。</p>
+</article>
+
+
+<h3 id="cg-predicted-quiz">题型预测自测（覆盖填空与简答高频轮换点）</h3>
+<div class="quiz-container" data-correct="1" data-explain="课本 P4 VR 的 3I 特征是沉浸感 Immersion、交互性 Interactivity、构想性 Imagination。录音里的‘共享性’是语音识别误差，考试按课本写构想性。">
+  <p class="quiz-q">【填空轮换考点】VR 的 3I 基本特征中，第三个特征 Imagination 对应的中文名称是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-pred-q1" value="0" />交互性</label>
+    <label><input type="radio" name="cg-pred-q1" value="1" />构想性</label>
+    <label><input type="radio" name="cg-pred-q1" value="2" />共享性</label>
+    <label><input type="radio" name="cg-pred-q1" value="3" />扩展性</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="0" data-explain="欧拉公式 V+F-E=2。一个十二面体有 V=20 个顶点、E=30 条棱时，F=2+E-V=2+30-20=12 个面。">
+  <p class="quiz-q">【填空轮换考点】已知某凸多面体有 $20$ 个顶点、$30$ 条棱，由欧拉公式可算出它有多少个面？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-pred-q2" value="0" />12 个</label>
+    <label><input type="radio" name="cg-pred-q2" value="1" />10 个</label>
+    <label><input type="radio" name="cg-pred-q2" value="2" />48 个</label>
+    <label><input type="radio" name="cg-pred-q2" value="3" />16 个</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
+</div>
+
+<div class="quiz-container" data-correct="2" data-explain="老师录音 16:30 专门强调堆栈种子填充三步：出栈 → 画出栈像素（置种子色）→ 把符合条件的邻接像素入栈。注意四连通与八连通的邻点范围不同。">
+  <p class="quiz-q">【简答简写考点】基于堆栈的种子填充算法在栈非空时，依次执行的三个核心操作是？</p>
+  <div class="quiz-options">
+    <label><input type="radio" name="cg-pred-q3" value="0" />求交 → 排序 → 配对</label>
+    <label><input type="radio" name="cg-pred-q3" value="1" />染色边界 → 翻转像素 → 关闭栈</label>
+    <label><input type="radio" name="cg-pred-q3" value="2" />栈顶像素出栈 → 用种子色绘制出栈像素 → 把既非边界色又未置种子色的邻接像素入栈</label>
+    <label><input type="radio" name="cg-pred-q3" value="3" />扫描转换 → 区域取补 → 二叉树遍历</label>
+  </div>
+  <button class="quiz-btn" type="button">检查答案</button>
+  <div class="quiz-result" role="status"></div>
 </div>
 
 <h2 id="intro">第 1 章 导论</h2>
@@ -337,7 +867,7 @@
   <ul class="cg-points">
     <li>1965年 Bresenham 为数字绘图仪提出；只用整数运算即可完成直线绘制。</li>
     <li>主位移方向每次递增1；另一方向的增量为0或1，取决于像素点与理想直线的距离 d（误差项）。</li>
-    <li>0≤k≤1：d 初值为0，每步 d+=k；d&lt;0.5 取下方像素，d≥0.5 取上方像素（式3-6）。</li>
+    <li>\(0\le k\le 1\)：\(d\) 初值为 \(0\)，每步 \(d\leftarrow d+k\)；\(d&lt;0.5\) 取下方像素，\(d\ge 0.5\) 取上方像素（式 3-6）。</li>
     <li>关键：递推计算误差项 d。图3-7 与式(3-6)要会画、会写。</li>
   </ul>
 </article>
@@ -345,8 +875,8 @@
   <h3>P76-1　误差项递推与整数化</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 09:11</span><span><strong>教材位置</strong> P76 · 3.1.2 Bresenham算法</span></p>
   <ul class="cg-points">
-    <li>令 e=d−0.5，只需判断误差项符号：e 初值 −0.5；每步 e+=k；e≥0 时 y+1，并将 e−1（式3-7）。</li>
-    <li>整数化：用 2Δx·e 代替 e；初值 −Δx；每步 e+=2Δy；e≥0 时 y+1、e−=2Δx。</li>
+    <li>令 \(e=d-0.5\)，只需判断误差项符号：\(e\) 初值 \(-0.5\)；每步 \(e\leftarrow e+k\)；\(e\ge 0\) 时 \(y\leftarrow y+1\)，并将 \(e\leftarrow e-1\)（式 3-7）。</li>
+    <li>整数化：用 \(2\Delta x\cdot e\) 代替 \(e\)；初值 \(e_0=-\Delta x\)；每步 \(e\leftarrow e+2\Delta y\)；\(e\ge 0\) 时 \((x,y)\rightarrow(x+1,y+1)\) 且 \(e\leftarrow e-2\Delta x\)（课本 P76）。</li>
     <li>图3-8：按直线所在八分象限选择主位移方向与判别条件。</li>
     <li>补充：对直线，中点算法与 Bresenham 算法产生同样的像素点集。</li>
   </ul>
@@ -436,7 +966,7 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 09:29</span><span><strong>教材位置</strong> P77 · 3.1.3 中点算法</span></p>
   <ul class="cg-points">
     <li>教材原文：中点算法是“基于隐函数方程”设计的，不是“不是基于”。录音此处按教材校正。</li>
-    <li>隐函数：F(x,y)=y−kx−b；F=0 在直线上，F&gt;0 在直线上方，F&lt;0 在直线下方。</li>
+    <li>隐函数：\(F(x,y)=y-kx-b\)；\(F=0\) 在直线上，\(F&gt;0\) 在直线上方，\(F&lt;0\) 在直线下方。</li>
     <li>做法：把两候选像素连线的中点 M 代入 F，由 F(M) 的符号判断下一像素取上方还是下方。</li>
   </ul>
 </article>
@@ -455,7 +985,7 @@
   <h3>P80-1　圆的八分对称</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 10:27</span><span><strong>教材位置</strong> P80 · 3.2.2 中点画圆算法</span></p>
   <ul class="cg-points">
-    <li>圆有4条对称轴：x=0、y=0、y=x、y=−x，把圆分成8等份。</li>
+    <li>圆有 4 条对称轴：\(x=0\)、\(y=0\)、\(y=x\)、\(y=-x\)，把圆分成 8 等份。</li>
     <li>只需绘制第一象限内编号为②的八分圆弧，再由对称性生成其余7段，称为八分法画圆。</li>
     <li>图3-15 必看：牢记只画1/8圆即可得到整圆。</li>
   </ul>
@@ -691,7 +1221,7 @@
   <h3>P127-1　齐次坐标的定义与作用</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 17:21</span><span><strong>教材位置</strong> P127 · 5.1.1 齐次坐标</span></p>
   <ul class="cg-points">
-    <li>齐次坐标：用 n+1 维向量表示 n 维向量。二维点 (x,y)→(x,y,1)，三维点 (x,y,z)→(x,y,z,1)，h=1 为规范化齐次坐标。</li>
+    <li>齐次坐标：用 \(n+1\) 维向量表示 \(n\) 维向量。二维点 \((x,y)\rightarrow(x,y,1)\)，三维点 \((x,y,z)\rightarrow(x,y,z,1)\)，\(h=1\) 为规范化齐次坐标。</li>
     <li>引入原因：把几何变换统一表示为“顶点齐次坐标矩阵 × 变换矩阵”，使平移也可用矩阵乘法实现。</li>
     <li>补充：矩阵乘法不满足交换律，左矩阵列数须等于右矩阵行数。</li>
   </ul>
@@ -701,16 +1231,16 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P128 · 5.1.3 二维几何变换矩阵</span></p>
   <ul class="cg-points">
     <li>二维变换矩阵 T 按功能分为4个子矩阵：</li>
-    <li>① T1（2×2，(a,b;c,d)）：对图形作比例、旋转、反射和错切变换；</li>
-    <li>② T2（1×2，(l,m)）：对图形作平移变换；</li>
-    <li>③ T3（2×1，(p,q)列）：对图形作投影变换；</li>
-    <li>④ T4（1×1，(s)）：对图形作整体比例变换。</li>
+    <li>① \(T_1=\begin{bmatrix}a&b\\c&d\end{bmatrix}\)（\(2\times2\)）：对图形作比例、旋转、反射和错切变换；</li>
+    <li>② \(T_2=\begin{bmatrix}l&m\end{bmatrix}\)（\(1\times2\)）：对图形作平移变换；</li>
+    <li>③ \(T_3=\begin{bmatrix}p\\q\end{bmatrix}\)（\(2\times1\) 列）：对图形作投影变换；</li>
+    <li>④ \(T_4=[s]\)（\(1\times1\)）：对图形作整体比例变换。</li>
     <li>理解要点：齐次坐标把3×3矩阵切成四块——T1管形状与方向，T2管位置，T3产生透视，T4管整体缩放。</li>
-    <li>补充：T4=(s) 的整体缩放系数为 1/s，故 s&gt;1 时图形整体缩小、0&lt;s&lt;1 时整体放大（P130）。</li>
+    <li>补充：\(T_4=[s]\) 的整体缩放系数为 \(\frac{1}{s}\)，故 \(s&gt;1\) 时图形整体缩小、\(0&lt;s&lt;1\) 时整体放大（P130）。</li>
   </ul>
 </article>
 <div class="quiz-container" data-correct="2" data-explain="T4 产生整体比例变换：s 大于 1 时图形缩小，s 在 0 到 1 之间时放大，实际缩放系数为 1/s（P128–130）。">
-  <p class="quiz-q">07 二维变换矩阵中 T4=(s) 的作用与缩放系数是？</p>
+  <p class="quiz-q">07 二维变换矩阵中 \(T_4=[s]\) 的作用与缩放系数是？</p>
   <div class="quiz-options">
     <label><input type="radio" name="cg2-q-matrix-t4" value="0" />平移变换，系数为 s</label>
     <label><input type="radio" name="cg2-q-matrix-t4" value="1" />投影变换，系数为 1/s</label>
@@ -727,7 +1257,7 @@
   <ul class="cg-points">
     <li>物体变换：同一变换矩阵作用于物体所有顶点，坐标系不动；</li>
     <li>坐标变换：坐标系发生变换、物体不动，再用新坐标系表示物体顶点。</li>
-    <li>二者紧密联系，只是变换矩阵略有差异；本书以物体变换为主，统一写成 P'=P·T（式5-3）。</li>
+    <li>二者紧密联系，只是变换矩阵略有差异；本书以物体变换为主，统一写成行向量右乘 \(P^{\prime}=P\cdot T\)（式 5-3）。</li>
   </ul>
 </article>
 <article class="cg-entry" id="cg-p131-1">
@@ -735,9 +1265,9 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P131 · 5.2.4 反射变换矩阵</span></p>
   <ul class="cg-points">
     <li>反射变换（对称变换）：P(x,y) 关于原点或某坐标轴反射得到 P'(x',y')。</li>
-    <li>① 关于原点反射：(x',y')=(−x,−y)，式(5-7)；</li>
-    <li>② 关于 x 轴反射：(x',y')=(x,−y)，式(5-8)；</li>
-    <li>③ 关于 y 轴反射：(x',y')=(−x,y)，式(5-9)。</li>
+    <li>① 关于原点反射：\((x^{\prime},y^{\prime})=(-x,-y)\)，矩阵 \(T=\begin{bmatrix}-1&0&0\\0&-1&0\\0&0&1\end{bmatrix}\)，式 (5-7)；</li>
+    <li>② 关于 \(x\) 轴反射：\((x^{\prime},y^{\prime})=(x,-y)\)，矩阵 \(T=\begin{bmatrix}1&0&0\\0&-1&0\\0&0&1\end{bmatrix}\)，式 (5-8)；</li>
+    <li>③ 关于 \(y\) 轴反射：\((x^{\prime},y^{\prime})=(-x,y)\)，矩阵 \(T=\begin{bmatrix}-1&0&0\\0&1&0\\0&0&1\end{bmatrix}\)，式 (5-9)。</li>
     <li>理解要点：反射矩阵主对角元素只取 ±1，形状与大小不变，只改变位置与朝向，属刚性变换。</li>
     <li>补充：图5-6 为三种反射的几何示意；关于任意轴的反射（如例5-2 的 y=kx+b）需用复合变换实现。</li>
   </ul>
@@ -746,19 +1276,19 @@
   <h3>P133-1　例5-1：绕任意点旋转（第1步）</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P133 · 5.3.2 相对于任意参考点的变换</span></p>
   <ul class="cg-points">
-    <li>题目：三角形 P1(10,10)、P2(30,10)、P3(20,25)，相对于点 Q(10,25) 逆时针旋转 30°，求变换后的顶点坐标。</li>
-    <li>通法：把参考点平移到原点 → 绕原点做基本变换 → 反平移回参考点，即 T=T1·T2·T3。</li>
-    <li>第(1)步：平移 Q(10,25) 到原点，平移量为(−10,−25)；三角形变为 P1(0,−15)、P2(20,−15)、P3(10,0)（图5-9）。</li>
+    <li>题目：三角形 \(P_1(10,10)\)、\(P_2(30,10)\)、\(P_3(20,25)\)，相对于点 \(Q(10,25)\) 逆时针旋转 \(30^\circ\)，求变换后的顶点坐标。</li>
+    <li>通法：把参考点平移到原点 \(\rightarrow\) 绕原点做基本变换 \(\rightarrow\) 反平移回参考点，即 \(T=T_1\cdot T_2\cdot T_3\)。</li>
+    <li>第 (1) 步：平移 \(Q(10,25)\) 到原点，平移量为 \((-10,-25)\)，\(T_1=\begin{bmatrix}1&0&0\\0&1&0\\-10&-25&1\end{bmatrix}\)；三角形变为 \(P_1^{\prime}(0,-15)\)、\(P_2^{\prime}(20,-15)\)、\(P_3^{\prime}(10,0)\)（图 5-9）。</li>
   </ul>
 </article>
 <article class="cg-entry" id="cg-p134-1">
   <h3>P134-1　例5-1：复合矩阵与结果</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P134 · 5.3.2 相对于任意参考点的变换</span></p>
   <ul class="cg-points">
-    <li>第(2)步：绕原点逆时针旋转 30°，T2=(cosβ,sinβ,0; −sinβ,cosβ,0; 0,0,1)，β=30°。</li>
-    <li>第(3)步：反平移 T3，平移量(10,25)，把参考点移回原位置（图5-11）。</li>
-    <li>复合矩阵 T=T1·T2·T3，顺序不可交换：先做的变换写最左边，因为 P'=P·T1·T2·T3。</li>
-    <li>结果：P1'(17.5,12.01)、P2'(34.82,22.01)、P3'(18.66,30)。</li>
+    <li>第 (2) 步：绕原点逆时针旋转 \(\beta=30^\circ\)，\(T_2=\begin{bmatrix}\cos\beta&\sin\beta&0\\-\sin\beta&\cos\beta&0\\0&0&1\end{bmatrix}=\begin{bmatrix}\frac{\sqrt{3}}{2}&\frac{1}{2}&0\\-\frac{1}{2}&\frac{\sqrt{3}}{2}&0\\0&0&1\end{bmatrix}\)。</li>
+    <li>第 (3) 步：反平移 \(T_3=\begin{bmatrix}1&0&0\\0&1&0\\10&25&1\end{bmatrix}\)，平移量 \((10,25)\)，把参考点移回原位置（图 5-11）。</li>
+    <li>复合矩阵 \(T=T_1\cdot T_2\cdot T_3\)，顺序不可交换：先做的变换写最左边，因为 \(P^{\prime}=P\cdot T_1\cdot T_2\cdot T_3\)。</li>
+    <li>结果：\(P_1^{\prime}(17.5,\,12.01)\)、\(P_2^{\prime}(34.82,\,22.01)\)、\(P_3^{\prime}(18.66,\,30)\)。</li>
     <li>答题要点：写出三个矩阵 → 按序相乘 → 用 P'=P·T 算顶点坐标，三步齐全。</li>
   </ul>
 </article>
@@ -766,10 +1296,10 @@
   <h3>P135-1　例5-2：相对于任意方向的反射</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>录音时间</strong> 19:05</span><span><strong>教材位置</strong> P135 · 5.3.3 相对于任意方向变换</span></p>
   <ul class="cg-points">
-    <li>通法：先把任意方向旋转到坐标轴重合→做基本变换→再反向旋转还原。</li>
+    <li>通法：先把任意方向旋转到与坐标轴重合 \(\rightarrow\) 做基本变换 \(\rightarrow\) 再反向旋转还原。</li>
     <li>例5-2 轴线 y=kx+b 的五步：</li>
     <li>① 将轴上点 (0,6) 平移到原点；</li>
-    <li>② 顺时针旋转 β=arctan k，使轴线与 x 轴重合；</li>
+    <li>② 顺时针旋转 \(\beta=\arctan k\)，使轴线与 \(x\) 轴重合；</li>
     <li>③ 关于 x 轴反射；</li>
     <li>④ 逆时针旋转 β 还原；</li>
     <li>⑤ 反平移回原位置。</li>
@@ -791,7 +1321,7 @@
   <ul class="cg-points">
     <li>背景：二维观察要在观察坐标系下用窗口边界裁剪世界坐标系的图形，只把窗口内的部分变换到视区输出；裁剪的实质是判断直线段是否与窗口边界相交，相交时再求出窗口内的那一段。</li>
     <li>Cohen-Sutherland 是最早流行的编码算法：给每段直线的端点赋予一组4位二进制代码，称为区域编码 RC（region code），用来标识端点相对窗口边界及其延长线的位置。</li>
-    <li>窗口由4条边界组成：上 y=wyt、下 y=wyb、左 x=wxl、右 x=wxr；把4条边界延长，把平面分成9个区域（图5-31、图5-32）。</li>
+    <li>窗口由 4 条边界组成：上 \(y=w_{yt}\)、下 \(y=w_{yb}\)、左 \(x=w_{xl}\)、右 \(x=w_{xr}\)；把 4 条边界延长，把平面分成 9 个区域（图 5-31、图 5-32）。</li>
     <li>编码位定义：C0 左边界、C1 右边界、C2 下边界、C3 上边界；端点在窗口内则该位为0，在对应外侧则为1。</li>
     <li>必记结论：窗口内及边界上的端点编码全为0（0000）；正上方1000、正下方0100、正左0001、正右0010，四角为对应按位或的结果（如左上1001）。</li>
     <li>答题要点：先写9区域与4位编码表，再进入 P142 的三步判别。</li>
@@ -941,9 +1471,9 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P186 · 7.1.1 显式、隐式与参数表示</span></p>
   <ul class="cg-points">
     <li>以过 P0(x0,y0)、P1(x1,y1) 的直线段为例，三种表示：</li>
-    <li>① 显式表示（explicit form）：把因变量用自变量表示，y=y0+k(x-x0)，k=(y1-y0)/(x1-x0)；</li>
-    <li>② 隐式表示（implicit form）：给出曲线上 x 与 y 的函数关系 f(x,y)=y-y0-k(x-x0)=0；</li>
-    <li>③ 参数表示（parametric form）：以参数 t 分别表示各分量，x=(1-t)x0+t·x1，y=(1-t)y0+t·y1，t∈[0,1]。</li>
+    <li>① 显式表示（explicit form）：把因变量用自变量表示，\(y=y_0+k(x-x_0)\)，\(k=\frac{y_1-y_0}{x_1-x_0}\)；</li>
+    <li>② 隐式表示（implicit form）：给出曲线上 \(x\) 与 \(y\) 的函数关系 \(F(x,y)=y-y_0-k(x-x_0)=0\)；</li>
+    <li>③ 参数表示（parametric form）：以参数 \(t\) 分别表示各分量，\(x(t)=(1-t)x_0+tx_1\)，\(y(t)=(1-t)y_0+ty_1\)，\(t\in[0,1]\)。</li>
     <li>理解要点：显式便于直接求 y，但斜率无穷大时失效；隐式便于用 F(x,y) 的符号判断点在曲线哪一侧（中点算法正用此性质）；参数表示对 x、y 一视同仁，便于推广到三维与矩阵运算，故图形学常用。</li>
   </ul>
 </article>
@@ -959,8 +1489,8 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 26:10</span><span><strong>教材位置</strong> P186 · 7.1.2 连续性条件</span></p>
   <ul class="cg-points">
     <li>为保证拼接点处光滑过渡，需满足连续性条件；共两类：参数连续性（C）与几何连续性（G）。</li>
-    <li>C⁰/G⁰：位置相同；C¹：一阶导相等；C²：二阶导也相等。</li>
-    <li>G¹：一阶导成比例（大小可不同）；G²：一阶、二阶导成比例（曲率一致）。</li>
+    <li>\(C^0/G^0\)：位置相同；\(C^1\)：一阶导相等；\(C^2\)：二阶导也相等。</li>
+    <li>\(G^1\)：一阶导成比例（大小可不同）；\(G^2\)：一阶、二阶导成比例（曲率一致）。</li>
     <li>补充：通常 C 连续能推出 G 连续，反之不成立；造型常用 C¹/C² 与 G¹/G²。</li>
   </ul>
 </article>
@@ -986,8 +1516,8 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 27:45</span><span><strong>教材位置</strong> P190 · 7.2.2 de Casteljau递推算法</span></p>
   <ul class="cg-points">
     <li>de Casteljau 算法是一种绘制 Bezier 曲线的几何作图方法，本质是反复线性插值。</li>
-    <li>一次：P(t)=(1−t)P0+tP1。</li>
-    <li>二次：先求 P0¹=(1−t)P0+tP1、P1¹=(1−t)P1+tP2，再对两者插值得 P²(t)。</li>
+    <li>一次：\(P(t)=(1-t)P_0+tP_1\)。</li>
+    <li>二次：先求 \(P_0^1=(1-t)P_0+tP_1\)、\(P_1^1=(1-t)P_1+tP_2\)，再对两者插值得 \(P(t)=P_0^2=(1-t)P_0^1+tP_1^1\)。</li>
     <li>三次、n次同理逐层递推；t∈[0,1]。</li>
   </ul>
 </article>
@@ -995,8 +1525,8 @@
   <h3>P192-1　端点性质与端点切矢</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 28:02</span><span><strong>教材位置</strong> P192 · 7.2.3 Bezier曲线的性质</span></p>
   <ul class="cg-points">
-    <li>① 端点性质：P(0)=P0，P(1)=Pn，首末端点分别位于控制多边形的起点和终点。</li>
-    <li>② 端点切矢：P′(0)=n(P1−P0)，P′(1)=n(Pn−P_{n−1})；切线方向沿首末控制边，模长为 n 倍。</li>
+    <li>① 端点性质：\(P(0)=P_0\)，\(P(1)=P_n\)，首末端点分别位于控制多边形的起点和终点。</li>
+    <li>② 端点切矢：$P^{\prime}(0)=n(P_1-P_0)$，$P^{\prime}(1)=n(P_n-P_{n-1})$；切线方向沿首末控制边，模长为 \(n\) 倍。</li>
     <li>补充：r 阶导只与 r+1 个相邻控制点有关，与其余控制点无关。</li>
   </ul>
 </article>
@@ -1066,7 +1596,7 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 31:24</span><span><strong>教材位置</strong> P226 · 8.1.2 三表结构</span></p>
   <ul class="cg-points">
     <li>三表结构：顶点表（几何信息）＋边表（边的拓扑）＋面表（面的拓扑）。</li>
-    <li>凸多面体欧拉公式：V + F − E = 2（V顶点数、F面数、E边数）；立方体 8 + 6 − 12 = 2。</li>
+    <li>凸多面体欧拉公式：\(V+F-E=2\)（\(V\) 顶点数、\(F\) 面数、\(E\) 边数）；立方体 \(8+6-12=2\)。</li>
     <li>表8-1 立方体顶点表：记录各顶点坐标；表8-2 立方体边表：记录每条边的起点/终点索引。</li>
   </ul>
 </article>
@@ -1164,14 +1694,14 @@
     <li>RGB 颜色模型是显示器使用的物理模型：无论软件开发中使用何种颜色模型，只要绘制到屏幕上，图像最终都用 RGB 表示。</li>
     <li>RGB 立方体（图9-3）：原点(0,0,0)为黑，顶点(1,1,1)为白；三个坐标轴顶点(1,0,0)、(0,1,0)、(0,0,1)分别为红、绿、蓝；余下三顶点(1,0,1)、(1,1,0)、(0,1,1)为补色品红、黄、青；立方体对角线上的颜色互为补色。</li>
     <li>主对角线从黑过渡到白，各原色变化率相等，形成灰度色（不含色调）；只有 R、G、B 变化率不同步时才出现彩色。</li>
-    <li>MFC 中用 RGB 宏表示颜色，每分量1字节、取值0~255，共可组合 2^24=16777216 种颜色。</li>
+    <li>MFC 中用 RGB 宏表示颜色，每分量 1 字节、取值 \(0\sim255\)，共可组合 \(2^{24}=16\,777\,216\) 种颜色。</li>
   </ul>
 </article>
 <article class="cg-entry" id="cg-p263-1">
   <h3>P263-1　简单光照模型的三个光强项</h3>
   <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 34:52</span><span><strong>教材位置</strong> P263 · 9.2.1 光照模型发展综述</span></p>
   <ul class="cg-points">
-    <li>简单光照模型：I = Iₐ（环境光）＋ I_d（漫反射光）＋ I_s（镜面反射光），共3项。</li>
+    <li>简单光照模型：\(I=I_a+I_d+I_s\)（环境光 + 漫反射光 + 镜面反射光），共 3 个光强项。</li>
     <li>假定点光源、物体不透明、只考虑反射光；环境光与漫反射光同视点无关，镜面反射光与视点位置紧密相关。</li>
     <li>补充：简单光照模型又称 Blinn-Phong 模型或 ADS 模型（A环境、D漫反射、S镜面）。</li>
   </ul>
@@ -1182,7 +1712,7 @@
   <ul class="cg-points">
     <li>环境光：物体未受光源直射时表面仍有的亮度，来自环境中其他物体上的光经多次反射后出来的光；其光源和方向都无法确定，来自各个方向又均匀向各方向反射（图9-12）。</li>
     <li>简单光照模型中把环境光视为间接光照，代表场景的全局光照水平，通常用一个常数项近似，也称泛光（floodlight）。</li>
-    <li>公式：I_e = k_a·I_a，0≤k_a&lt;1（式9-2）；I_a 为周围环境入射光强，k_a 为材质的环境反射率。</li>
+    <li>公式：\(I_e=k_a I_a\)，\(0\le k_a&lt;1\)（式 9-2）；\(I_a\) 为周围环境入射光强，\(k_a\) 为材质的环境反射率。</li>
   </ul>
 </article>
 <article class="cg-entry" id="cg-p265-2">
@@ -1191,7 +1721,7 @@
   <ul class="cg-points">
     <li>漫反射光：点光源照射下，光被物体表面吸收后重新反射出来的光；理想漫反射体表面非常粗糙，漫反射光不会集中到某个角度附近，而是从一点照射、均匀地向各个方向散射（图9-13a）。</li>
     <li>因此漫反射光只与光源位置有关，与视点位置无关；正是漫反射光使物体具有颜色。</li>
-    <li>定量规律见 P266 的 Lambert 余弦定律：I_d=k_d·I_l·cosθ，θ 为入射光与表面法线的夹角。</li>
+    <li>定量规律见 P266 的 Lambert 余弦定律：\(I_d=k_d I_l\cos\theta\)，\(\theta\) 为入射光与表面法线的夹角。</li>
   </ul>
 </article>
 <article class="cg-entry" id="cg-p266-1">
@@ -1199,8 +1729,8 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P266 · 9.2.4 / 9.2.5 漫反射与镜面反射</span></p>
   <ul class="cg-points">
     <li>Lambert 余弦定律：理想漫反射体表面反射出的漫反射光强，与入射光和表面法线夹角的余弦成正比（图9-13b）。</li>
-    <li>I_d=k_d·I_l·cosθ，0≤θ≤π/2 且 0≤k_d≤1（式9-3）；用向量写为 I_d=k_d·I_l·(N·L)（式9-4），背面取零得 I_d=k_d·I_l·max(N·L,0)（式9-5）。</li>
-    <li>θ=0（垂直照射）时漫反射最强；θ&gt;90° 时点光源在背面，贡献取0；不同材质 k_d 不同，故同角度下颜色不同。</li>
+    <li>\(I_d=k_d I_l\cos\theta\)，\(0\le\theta\le\frac{\pi}{2}\) 且 \(0\le k_d\le1\)（式 9-3）；用向量写为 \(I_d=k_d I_l(\mathbf{N}\cdot\mathbf{L})\)（式 9-4），背面取零得 \(I_d=k_d I_l\max(\mathbf{N}\cdot\mathbf{L},0)\)（式 9-5）。</li>
+    <li>\(\theta=0\)（垂直照射）时漫反射最强；\(\theta&gt;90^\circ\) 时点光源在背面，贡献取 \(0\)；不同材质 \(k_d\) 不同，故同角度下颜色不同。</li>
     <li>镜面反射光：漫反射体表面粗糙不平，镜面反射体表面则比较光滑，镜面反射光只朝一个方向反射，会形成高光；其强度与视点位置紧密相关（区别于环境光和漫反射光）。</li>
   </ul>
 </article>
@@ -1297,7 +1827,7 @@
   <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>录音时间</strong> 37:39</span><span><strong>教材位置</strong> P316 · 10.5.1 球方法映射</span></p>
   <ul class="cg-points">
     <li>把全景环境图映射到无限大中介球面的内侧面，待绘制物体位于球心。</li>
-    <li>由法向量 N、视向量 V 求反射向量 R=2(V·N)N−V（单位向量），再用 R 生成环境图索引。</li>
+    <li>由单位法向量 \(\mathbf{N}\)、单位视向量 \(\mathbf{V}\) 求反射向量 \(\mathbf{R}=2(\mathbf{V}\cdot\mathbf{N})\mathbf{N}-\mathbf{V}\)，再用 \(\mathbf{R}\) 生成环境图索引。</li>
     <li>补充：物体较小且靠近球心时较准确；物体较大或偏离球心时误差增大。</li>
   </ul>
 </article>
@@ -1308,7 +1838,7 @@
   <li><strong>EDA → DDA：</strong>DDA 为数字微分分析仪/数值微分法（Digital Differential Analyzer），本质是增量算法。</li>
   <li><strong>“52000 这个例子” → 例 5-2：</strong>教材 P135 的例 5-2 是相对于任意方向 y=kx+b 的反射变换，共五步。</li>
   <li><strong>“77 页算法不是基于隐函数方程” → 是“基于隐函数方程”：</strong>教材原文为中点算法基于隐函数方程设计。</li>
-  <li><strong>“263 页公式有几个台” → 几个光强项：</strong>I=I_a+I_d+I_s，共环境光、漫反射光、镜面反射光 3 项。</li>
+  <li><strong>“263 页公式有几个台” → 几个光强项：</strong>\(I=I_a+I_d+I_s\)，共环境光、漫反射光、镜面反射光 3 项。</li>
   <li><strong>灭点数目依据：</strong>不是“屏幕坐标系的坐标轴数量”，而是屏幕切割<strong>世界坐标系</strong>的坐标轴数量。</li>
   <li><strong>“20:12 的 5.3” → 5.4.1：</strong>按 P136 所讲内容，对应“图形学中常用的坐标系”；5.3 复合变换在 P133–135。</li>
   <li><strong>“29:09 的 201 页” → P204：</strong>其后紧接 7.4 B 样条内容，第三版 7.4 从 P204 开始。</li>

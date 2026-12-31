@@ -145,8 +145,13 @@ export const courses: Course[] = [
     accent: '#db2777',
     softAccent: 'rgba(219,39,119,.14)',
     icon: 'image',
-    tags: ['128 页课件', '计算例题', '课堂知识点'],
+    tags: ['128 页课件', '题型预测总表', '计算例题', '课堂知识点'],
     nav: [
+      {
+        id: 'image-exam-forecast',
+        label: '考点 × 题型预测总表',
+        keywords: '选择 填空 简答 计算 直方图 DFT Sobel 频域 阈值 插值',
+      },
       { id: 'intro', label: '图像处理概论', keywords: '增强 复原 重建 拼接' },
       { id: 'basics', label: '数字图像处理基础', keywords: '采样 量化 位深 RGB' },
       { id: 'enhancement', label: '图像增强', keywords: '直方图 均衡化 卷积 锐化' },

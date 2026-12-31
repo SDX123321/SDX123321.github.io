@@ -863,6 +863,18 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
           id: 'cheat-sheet',
           label: '考前速记清单',
         },
+        {
+          id: 'db-exam-question-forecast',
+          label: '考点 × 可能题型预测',
+        },
+        {
+          id: 'db-pred-ex6',
+          label: '习题 6 点名原题精解（4/5/6）',
+        },
+        {
+          id: 'db-pred-integrated-calc',
+          label: '规范化综合大题预测',
+        },
       ],
     },
     {
@@ -1192,6 +1204,31 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
   ],
   graphics: [
     {
+      id: 'question-type-forecast',
+      label: '考点 × 题型预测总表（按分值权重）',
+      keywords: '题型预测 分值 单选 填空 简答 计算 复习优先级',
+    },
+    {
+      id: 'cg-math-matrices',
+      label: '数学符号与矩阵规范',
+      keywords: '齐次坐标 矩阵 bmatrix 平移 比例 旋转 反射 错切 行向量',
+    },
+    {
+      id: 'cg-calc-30',
+      label: '计算 30 分 · 三大母题与变式',
+      keywords: 'Bresenham de Casteljau Bezier 复合变换矩阵 绕任意点旋转',
+    },
+    {
+      id: 'cg-essay-20',
+      label: '简答 20 分 · 满分模板与备选',
+      keywords: '拉格朗日插值 C1 G1 扫描线四步骤 反走样 Bezier 性质',
+    },
+    {
+      id: 'cg-mcq-fill-50',
+      label: '基础 50 分 · 单选与填空精练',
+      keywords: '波长 交点计数 RGB Phong 曲率 边界标志 Z-Buffer 三视图',
+    },
+    {
       id: 'exam-scope',
       label: '重点分布与考前速记',
     },
@@ -1275,6 +1312,16 @@ export const COURSE_NAV: Record<string, NavLink[]> = {
       id: 'exam-blueprint',
       label: '考情总览与分值地图',
       keywords: '选择 填空 判断 简答 计算 算法设计 分值 50分 时间',
+    },
+    {
+      id: 'ml-type-forecast',
+      label: '题型预测与换题防错',
+      keywords: '变式 判断题 K3 K-Means 绝对距离 欧氏距离 偷换概念 权重共享',
+      children: [
+        { id: 'ml-forecast-big-variants', label: '简答换壳追问预测' },
+        { id: 'ml-forecast-calc-variants', label: 'K-Means K=3 手算变式' },
+        { id: 'ml-forecast-tf-pitfalls', label: '判断题偷换概念句式' },
+      ],
     },
     {
       id: 'algorithm-design',
