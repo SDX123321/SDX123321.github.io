@@ -1,6 +1,7 @@
 import { detectCodeLanguage, highlightCode, type CodeLanguage } from './codeHighlight'
 import { applyContentComponents } from './applyContentComponents'
 import { applyDatabasePptFolding } from './databasePptFolding'
+import { applyRecordingHighlights } from './applyRecordingHighlights'
 
 export interface CourseTocItem {
   id: string
@@ -406,6 +407,7 @@ export function enhanceCourseDom(root: HTMLElement): CourseTocItem[] {
   wrapCodeBlocks(root)
   applyContentComponents(root)
   applyDatabasePptFolding(root)
+  applyRecordingHighlights(root)
   wrapCodeBlocks(root)
   return collectToc(root)
 }

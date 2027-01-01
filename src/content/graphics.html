@@ -1,7 +1,7 @@
 <header class="replay-review-intro">
   <h1>计算机图形学复习</h1>
   <p>
-    依据《图形学考试重点》课堂录音转录，按孔令德《计算机图形学基础教程（Visual C++ 版）》<strong>第 3 版</strong>整理：共 <strong>66 个教材页面、74 个重点条目</strong>，覆盖第 1、3—10 章；录音完全未提及的第 2 章 MFC 绘图基础不展开。每条标注录音时间或“考纲补充”、教材页码、荧光类别与答题要点；顶部新增<strong>按分值权重的考点 × 题型预测总表、KaTeX 矩阵规范、计算 30 分三大母题与变式、简答 20 分模板与基础 50 分速练</strong>。
+    依据《图形学考试重点》课堂录音转录，按孔令德《计算机图形学基础教程（Visual C++ 版）》<strong>第 3 版</strong>整理：共 <strong>66 个教材页面、74 个重点条目</strong>，覆盖第 1、3—10 章；录音完全未提及的第 2 章 MFC 绘图基础不展开。每条标注录音时间（或“考纲补充”）与教材页码，并用<strong>彩色字体直接标出核心定义、方法步骤、高频易错与补充对比</strong>；顶部新增<strong>按分值权重的考点 × 题型预测总表、KaTeX 矩阵规范、计算 30 分三大母题与变式、简答 20 分模板与基础 50 分速练</strong>。
   </p>
   <p>
     <a href="/materials/graphics/cg-final-exam.pdf" target="_blank" rel="noopener"
@@ -106,11 +106,11 @@
 <p>
   <strong>页码口径：</strong>P1、P75 等均为第 3 版教材的印刷页码，不是删减后 PDF 的页序。<strong>来源标记：</strong>“录音 hh:mm”为课堂录音提到的原考点，“考纲补充”为依据老师补充要求新增、并已对应到课本原文的考点。
 </p>
-<div class="cg-legend">
-  <span class="cg-tag cg-tag--core">黄色 · 核心定义/公式</span>
-  <span class="cg-tag cg-tag--method">绿色 · 方法/分类</span>
-  <span class="cg-tag cg-tag--hot">粉色 · 高频/易错</span>
-  <span class="cg-tag cg-tag--extra">蓝色 · 补充/联系</span>
+<div class="cg-legend" aria-label="重点字体颜色说明">
+  <span class="hl-core">加粗深琥珀字＝核心定义与公式</span>
+  <span class="hl-method">加粗青绿字＝方法步骤与分类</span>
+  <span class="hl-hot">加粗玫红字＝高频必背与易错点</span>
+  <span class="hl-extra">加粗靛蓝字＝补充对比与联系</span>
 </div>
 <p>使用建议：先按“考前速记清单”回忆框架，再回到分章条目核对公式条件、插图和易混概念。</p>
 
@@ -140,16 +140,16 @@
 
 <h3>考前速记清单</h3>
 <ol class="cg-cheat">
-  <li><strong>导论：</strong>CG 定义与三维信息、图形两大类、四大部分、VR 的 3I、AR/MR 区别、CRT 五部分、LCD、双目视差、GKS/OpenGL。</li>
-  <li><strong>直线与圆：</strong>光栅化/扫描转换；DDA 数值微分与增量；Bresenham 误差项递推及整数化；中点算法基于隐函数；圆的八分对称。</li>
-  <li><strong>反走样：</strong>走样不可避免；软件反走样两类；Wu 算法用两个相邻像素按距离加权、空间混色。</li>
-  <li><strong>多边形填充：</strong>顶点表示法/点阵表示法；平面着色与 Gouraud 双线性插值；马赫带是心理现象；边填充取补；四/八邻接点；堆栈种子填充三步。</li>
-  <li><strong>二维变换与裁剪：</strong>五种基本变换；齐次坐标的作用；<strong>二维变换矩阵 4 个子矩阵的含义</strong>；<strong>三种反射变换</strong>；<strong>例 5-1 绕任意点旋转三步</strong>；任意方向变换五步；六种坐标系；<strong>Cohen–Sutherland 区域编码与图 5-32</strong>；三步判别与求交顺序。</li>
-  <li><strong>三维投影：</strong>透视/平行投影；正投影/斜投影；三视图；透视术语；一点/二点/三点透视的分类依据。</li>
-  <li><strong>自由曲线曲面：</strong><strong>显式/隐式/参数表示的区别与适用场合</strong>；C 连续/G 连续；Bezier 历史与思想；de Casteljau 递推；Bezier 七条性质；拼接条件；B 样条对 Bezier 的改进。</li>
-  <li><strong>建模与消隐：</strong>几何信息/拓扑信息；三表结构；欧拉公式；线框/表面/实体模型；<strong>实体模型如何确定内部与外部（有向棱边、右手螺旋、面表逆时针）</strong>；<strong>Sutherland 三类消隐算法（物体空间/图像空间/物像空间）</strong>。</li>
-  <li><strong>光照与阴影：</strong><strong>视锥细胞辨色、视杆细胞不辨色</strong>；<strong>RGB 是显示器的物理模型</strong>；环境光/漫反射光/镜面反射光概念；Lambert 余弦定律；自身阴影/投射阴影；本影/半影；硬阴影/软阴影。</li>
-  <li><strong>纹理映射：</strong><strong>纹理与纹理映射的定义、三个空间</strong>；环境映射（镀铬映射）；球映射/立方体映射；纹理不随物体转动。</li>
+  <li><strong class="hl-core">导论：</strong>CG 定义与三维信息、图形两大类、四大部分、VR 的 3I、AR/MR 区别、CRT 五部分、LCD、双目视差、GKS/OpenGL。</li>
+  <li><strong class="hl-core">直线与圆：</strong>光栅化/扫描转换；DDA 数值微分与增量；Bresenham 误差项递推及整数化；中点算法基于隐函数；圆的八分对称。</li>
+  <li><strong class="hl-core">反走样：</strong>走样不可避免；软件反走样两类；Wu 算法用两个相邻像素按距离加权、空间混色。</li>
+  <li><strong class="hl-core">多边形填充：</strong>顶点表示法/点阵表示法；平面着色与 Gouraud 双线性插值；马赫带是心理现象；边填充取补；四/八邻接点；堆栈种子填充三步。</li>
+  <li><strong class="hl-core">二维变换与裁剪：</strong>五种基本变换；齐次坐标的作用；<strong>二维变换矩阵 4 个子矩阵的含义</strong>；<strong>三种反射变换</strong>；<strong>例 5-1 绕任意点旋转三步</strong>；任意方向变换五步；六种坐标系；<strong>Cohen–Sutherland 区域编码与图 5-32</strong>；三步判别与求交顺序。</li>
+  <li><strong class="hl-core">三维投影：</strong>透视/平行投影；正投影/斜投影；三视图；透视术语；一点/二点/三点透视的分类依据。</li>
+  <li><strong class="hl-core">自由曲线曲面：</strong><strong>显式/隐式/参数表示的区别与适用场合</strong>；C 连续/G 连续；Bezier 历史与思想；de Casteljau 递推；Bezier 七条性质；拼接条件；B 样条对 Bezier 的改进。</li>
+  <li><strong class="hl-core">建模与消隐：</strong>几何信息/拓扑信息；三表结构；欧拉公式；线框/表面/实体模型；<strong>实体模型如何确定内部与外部（有向棱边、右手螺旋、面表逆时针）</strong>；<strong>Sutherland 三类消隐算法（物体空间/图像空间/物像空间）</strong>。</li>
+  <li><strong class="hl-core">光照与阴影：</strong><strong>视锥细胞辨色、视杆细胞不辨色</strong>；<strong>RGB 是显示器的物理模型</strong>；环境光/漫反射光/镜面反射光概念；Lambert 余弦定律；自身阴影/投射阴影；本影/半影；硬阴影/软阴影。</li>
+  <li><strong class="hl-core">纹理映射：</strong><strong>纹理与纹理映射的定义、三个空间</strong>；环境映射（镀铬映射）；球映射/立方体映射；纹理不随物体转动。</li>
 </ol>
 
 <h3>核心公式与结论速查</h3>
@@ -222,7 +222,7 @@
     <p><strong>采分易错点（本题唯一陷阱）：</strong>在 $(3,3)$ 处当前 $e=-14$，算出 $e+2\Delta y=-14+14=0$。原卷卷面明确写 $e&gt;0$ 才走右上、$e\le0$ 走正右，因此这一步必须走<strong>正右</strong>落到 $(4,3)$，而不是 $(4,4)$。课本 P76 原文用“$\ge0$”判别，与卷面“$&gt;0$”在 $E=0$ 这一点上恰好不同，考试按卷面符号填即可。</p>
   </div>
 </article>
-<figure class="review-figure" aria-labelledby="cg-bres-grid-orig"><figcaption id="cg-bres-grid-orig">原卷计算 1 点阵答案：Bresenham 从 $(0,0)$ 到 $(8,7)$ 选中的 9 个像素（橙色 $(4,3)$ 为 $e+2\Delta y=0$ 走正右的分歧点）</figcaption><svg viewBox="0 0 364 276" role="img" aria-label="原卷计算 1 点阵答案：Bresenham 从 $(0,0)$ 到 $(8,7)$ 选中的 9 个像素（橙色 $(4,3)$ 为 $e+2\Delta y=0$ 走正右的分歧点）"><g stroke="currentColor" stroke-opacity="0.18"><line x1="52" y1="240" x2="324" y2="240"/><line x1="52" y1="212" x2="324" y2="212"/><line x1="52" y1="184" x2="324" y2="184"/><line x1="52" y1="156" x2="324" y2="156"/><line x1="52" y1="128" x2="324" y2="128"/><line x1="52" y1="100" x2="324" y2="100"/><line x1="52" y1="72" x2="324" y2="72"/><line x1="52" y1="44" x2="324" y2="44"/><line x1="52" y1="44" x2="52" y2="240"/><line x1="86" y1="44" x2="86" y2="240"/><line x1="120" y1="44" x2="120" y2="240"/><line x1="154" y1="44" x2="154" y2="240"/><line x1="188" y1="44" x2="188" y2="240"/><line x1="222" y1="44" x2="222" y2="240"/><line x1="256" y1="44" x2="256" y2="240"/><line x1="290" y1="44" x2="290" y2="240"/><line x1="324" y1="44" x2="324" y2="240"/></g><line x1="52" y1="240" x2="324" y2="44" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="52" cy="240" r="8.5" fill="#7c3aed"/><circle cx="86" cy="212" r="8.5" fill="#7c3aed"/><circle cx="120" cy="184" r="8.5" fill="#7c3aed"/><circle cx="154" cy="156" r="8.5" fill="#7c3aed"/><circle cx="188" cy="156" r="9.5" fill="#d97706"/><circle cx="222" cy="128" r="8.5" fill="#7c3aed"/><circle cx="256" cy="100" r="8.5" fill="#7c3aed"/><circle cx="290" cy="72" r="8.5" fill="#7c3aed"/><circle cx="324" cy="44" r="8.5" fill="#7c3aed"/><g font-size="12" fill="currentColor" text-anchor="middle"><text x="52" y="262">0</text><text x="86" y="262">1</text><text x="120" y="262">2</text><text x="154" y="262">3</text><text x="188" y="262">4</text><text x="222" y="262">5</text><text x="256" y="262">6</text><text x="290" y="262">7</text><text x="324" y="262">8</text><text x="34" y="244">0</text><text x="34" y="216">1</text><text x="34" y="188">2</text><text x="34" y="160">3</text><text x="34" y="132">4</text><text x="34" y="104">5</text><text x="34" y="76">6</text><text x="34" y="48">7</text></g></svg></figure>
+<figure class="review-figure" aria-labelledby="cg-bres-grid-orig"><figcaption id="cg-bres-grid-orig">原卷计算 1 点阵答案：Bresenham 从 $(0,0)$ 到 $(8,7)$ 选中的 9 个像素（加色标记点 $(4,3)$ 为 $e+2\Delta y=0$ 走正右的分歧点）</figcaption><svg viewBox="0 0 364 276" role="img" aria-label="原卷计算 1 点阵答案：Bresenham 从 $(0,0)$ 到 $(8,7)$ 选中的 9 个像素（加色标记点 $(4,3)$ 为 $e+2\Delta y=0$ 走正右的分歧点）"><g stroke="currentColor" stroke-opacity="0.18"><line x1="52" y1="240" x2="324" y2="240"/><line x1="52" y1="212" x2="324" y2="212"/><line x1="52" y1="184" x2="324" y2="184"/><line x1="52" y1="156" x2="324" y2="156"/><line x1="52" y1="128" x2="324" y2="128"/><line x1="52" y1="100" x2="324" y2="100"/><line x1="52" y1="72" x2="324" y2="72"/><line x1="52" y1="44" x2="324" y2="44"/><line x1="52" y1="44" x2="52" y2="240"/><line x1="86" y1="44" x2="86" y2="240"/><line x1="120" y1="44" x2="120" y2="240"/><line x1="154" y1="44" x2="154" y2="240"/><line x1="188" y1="44" x2="188" y2="240"/><line x1="222" y1="44" x2="222" y2="240"/><line x1="256" y1="44" x2="256" y2="240"/><line x1="290" y1="44" x2="290" y2="240"/><line x1="324" y1="44" x2="324" y2="240"/></g><line x1="52" y1="240" x2="324" y2="44" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="52" cy="240" r="8.5" fill="#7c3aed"/><circle cx="86" cy="212" r="8.5" fill="#7c3aed"/><circle cx="120" cy="184" r="8.5" fill="#7c3aed"/><circle cx="154" cy="156" r="8.5" fill="#7c3aed"/><circle cx="188" cy="156" r="9.5" fill="#d97706"/><circle cx="222" cy="128" r="8.5" fill="#7c3aed"/><circle cx="256" cy="100" r="8.5" fill="#7c3aed"/><circle cx="290" cy="72" r="8.5" fill="#7c3aed"/><circle cx="324" cy="44" r="8.5" fill="#7c3aed"/><g font-size="12" fill="currentColor" text-anchor="middle"><text x="52" y="262">0</text><text x="86" y="262">1</text><text x="120" y="262">2</text><text x="154" y="262">3</text><text x="188" y="262">4</text><text x="222" y="262">5</text><text x="256" y="262">6</text><text x="290" y="262">7</text><text x="324" y="262">8</text><text x="34" y="244">0</text><text x="34" y="216">1</text><text x="34" y="188">2</text><text x="34" y="160">3</text><text x="34" y="132">4</text><text x="34" y="104">5</text><text x="34" y="76">6</text><text x="34" y="48">7</text></g></svg></figure>
 
 <article class="db-entry" id="cg-var-bres-first">
   <h4>【换数变式 A1 · 小斜率换数】从 $(0,0)$ 到 $(6,4)$</h4>
@@ -641,77 +641,103 @@ P₃    P₂¹    P₁²    P₀³</pre>
 
 <h2 id="intro">第 1 章 导论</h2>
 <p>第 1 章回答“图形学是什么、用什么设备显示、按什么标准实现”。录音考点集中在定义、应用分类、VR/AR/MR、CRT 与 LCD、双目视差以及 GKS/OpenGL。</p>
-<article class="cg-entry" id="cg-p1-1">
+<article class="cg-entry cg-tone-core" id="cg-p1-1">
   <h3>P1-1　计算机图形学的定义</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 01:02</span><span><strong>教材位置</strong> P1 · 第1章 导论</span></p>
-  <ul class="cg-points">
-    <li>计算机图形学（CG）是研究如何在计算机中有效地表达、处理和显示三维信息的学科。</li>
-    <li>三维信息既包括真实世界中的三维信息，也包括人脑想象产生的虚拟三维信息。</li>
-    <li>补充：核心关键词是“表达、处理、显示”；教材1.2又概括为研究图形的表示、生成、处理与显示。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义</span><span><strong>录音时间</strong> 01:02</span><span><strong>教材位置</strong> P1 · 第1章 导论</span></p>
+<p class="cg-lead"><span class="hl-core">计算机图形学（Computer Graphics，CG）</span>是研究如何在计算机中有效地<span class="hl-core">表达、处理和显示三维信息</span>的学科。这里处理的三维信息既包括真实世界中客观存在的三维物体（例如机械零件、建筑、人体器官），也包括人脑通过想象构造出来的<span class="hl-extra">虚拟三维信息</span>（例如奇幻游戏场景、科幻电影中的飞船和角色）。</p>
+    <div class="cg-explain">
+      <p><strong>概念拆解：</strong>定义里的三个动词缺一不可——<span class="hl-method">表达</span>指用计算机内部的数据结构（顶点坐标、边与面的连接关系、网格参数）把三维形体存下来；<span class="hl-method">处理</span>指对模型做平移、旋转、缩放、裁剪、光照计算等运算；<span class="hl-method">显示</span>指把算出的结果转换成屏幕上具体像素的颜色并呈现出来。在 1.2 节（P6）教材又把这一过程概括为“表示、生成、处理和显示图形”，两者只是措辞粒度不同，核心含义完全一致。</p>
+      <p><strong>直观例子：</strong>你在 CAD 软件里画一个发动机叶片，设计人员输入的三维坐标参数是<span class="hl-extra">虚拟三维信息</span>；软件把模型绕轴旋转供你观察是在做<span class="hl-method">几何变换处理</span>；最后屏幕上呈现光滑金属表面的画面则是<span class="hl-method">显示</span>。手机界面（GUI）、电影特效、汽车仪表盘数字化也都依赖图形学技术。</p>
+      <p class="cg-exam"><strong>考试怎么考：</strong>最常考填空或名词解释，务必写出“<span class="hl-hot">表达、处理、显示三维信息</span>”这几个核心动词；若题目问“三维信息包括哪两类”，答“真实世界的三维信息”和“大脑想象产生的虚拟三维信息”。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p1-2">
+<article class="cg-entry cg-tone-method" id="cg-p1-2">
   <h3>P1-2　CAD / CAM</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P1 · 1.1.1 计算机辅助设计</span></p>
-  <ul class="cg-points">
-    <li>计算机辅助设计（CAD）与计算机辅助制造（CAM）是图形学的经典应用。</li>
-    <li>了解：线框模型→实体造型→真实感光照；三维建模软件代表有 AutoCAD、3ds Max、Maya。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">方法分类</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P1 · 1.1.1 计算机辅助设计</span></p>
+<p class="cg-lead"><span class="hl-core">计算机辅助设计（CAD，Computer Aided Design）</span>与<span class="hl-core">计算机辅助制造（CAM，Computer Aided Manufacture）</span>是计算机图形学最经典的应用场景，早期图形学的发展正是源于用计算机设计工业产品的需求。</p>
+    <div class="cg-explain">
+      <p><strong>CAD 与 CAM 的区别：</strong><span class="hl-method">CAD</span> 面向设计阶段，工程师在软件中建立产品的几何模型、修改结构并做装配干涉检查；<span class="hl-method">CAM</span> 面向制造阶段，把设计好的三维模型转换成数控机床可执行的加工路径与刀具轨迹指令（如 G 代码），实现从“图纸模型”到“实物加工”的衔接。</p>
+      <p><strong>建模表现的技术演进：</strong>课本以 AutoCAD 绘制旋耕刀辊为例说明了三个阶段——先用<span class="hl-core">线框模型</span>展示物体的棱边与内部几何框架，再通过<span class="hl-core">实体造型技术</span>赋予物体封闭的体积与内外属性，最后利用<span class="hl-core">真实感光照模型</span>渲染出金属质感和光影的最终效果图。多窗口环境则让设计者同时观察主视图、俯视图、侧视图和轴测图。</p>
+      <p><strong>代表软件辨析（易出单选）：</strong>AutoCAD 常用于工程制图；3ds Max 擅长多边形网格建模（如建筑室内外效果图）；Maya 擅长使用非均匀有理 B 样条（NURBS）曲面进行高精度角色建模；ZBrush 则是数字雕刻软件，通过笔刷像“捏泥巴”一样雕刻角色细节。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p2-1">
+<article class="cg-entry cg-tone-method" id="cg-p2-1">
   <h3>P2-1　应用领域：计算机游戏</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P2 · 1.1.2 计算机游戏</span></p>
-  <ul class="cg-points">
-    <li>三维游戏是图形学在虚拟世界中的核心应用场景。</li>
-    <li>涉及技术：多分辨率地形、角色动画、天空盒纹理、碰撞检测、粒子系统、交互技术与实时绘制。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">应用领域</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P2 · 1.1.2 计算机游戏</span></p>
+<p class="cg-lead">三维<span class="hl-core">计算机游戏（Computer Game）</span>是图形学在虚拟世界中的核心应用场景：游戏构建出一个虚拟空间，让玩家在其中扮演角色、探索环境，而支撑这个虚拟世界运行的核心技术几乎全部来自计算机图形学。</p>
+    <div class="cg-explain">
+      <p><strong>涉及的关键图形技术逐项解释：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">多分辨率地形</span>（细节层次 LOD）：远处的山体用少量三角面片粗略表示，走近时才自动切换成精细网格，保证大场景既能流畅运行又不丢失近处细节。</li>
+        <li><span class="hl-method">角色动画</span>：通过骨骼绑定、蒙皮权重和关键帧插值，让三维角色做出行走、攻击等连续动作。</li>
+        <li><span class="hl-method">天空盒纹理</span>：把周围天空与远景画在六张立方体贴图上包裹住场景，低成本营造无限开阔的环境。</li>
+        <li><span class="hl-method">碰撞检测</span>：判断运动角色或物体之间是否相交，防止穿墙或穿模。</li>
+        <li><span class="hl-method">粒子系统与实时绘制</span>：用大量小图元模拟火焰、烟雾、雨雪等效果；“实时绘制”要求每秒稳定生成数十帧画面（如《古墓丽影》般逼真的实时渲染）。</li>
+      </ul>
+      <p class="cg-exam"><strong>考试怎么考：</strong>选择题或填空题常问“列举三维游戏中应用的图形技术”，写出多分辨率地形、角色动画、天空盒纹理、碰撞检测、粒子系统、实时绘制中的任意 3～4 项即可拿分。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p3-1">
+<article class="cg-entry cg-tone-method" id="cg-p3-1">
   <h3>P3-1　应用领域：计算机艺术与动画</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P3 · 1.1.3 计算机艺术</span></p>
-  <ul class="cg-points">
-    <li>计算机艺术（CA）是计算机科学与艺术学相结合的学科。</li>
-    <li>动画：利用人眼视觉暂留，把静态画面以 24～30 帧/秒串接形成运动；分帧动画和骨骼动画。</li>
-    <li>补充：分形艺术用递归构造复杂嵌套结构，用于描述山川、海岸线、植物等自然景物。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">方法分类</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P3 · 1.1.3 计算机艺术</span></p>
+<p class="cg-lead"><span class="hl-core">计算机艺术（Computational Art，CA）</span>是计算机科学与艺术学相结合的交叉学科，为设计者提供了展现想象力与艺术才能的工具。它的典型代表就是<span class="hl-core">计算机动画（Animation）</span>。</p>
+    <div class="cg-explain">
+      <p><strong>动画的原理（视觉暂留）：</strong>人眼的视网膜在光刺激消失后，感光细胞的兴奋不会立刻消退，而是会短暂保留一段时间（视觉暂留特性）。因此只要把一系列连续动作的静态画面按每秒 <span class="hl-hot">24～30 帧</span>（fps）的速率快速播放，人脑就会把离散的静态画面融合成连续平滑的运动。</p>
+      <p><strong>三种动画方式详解：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">帧动画（关键帧插值）</span>：动画师只画出少数关键姿势（关键帧），中间过渡画面由计算机线性插值自动生成，以“帧”为基本组织单位。</li>
+        <li><span class="hl-method">骨骼动画</span>：先给角色搭建一副互相连接的“骨骼骨架”，再把皮肤网格绑定到骨骼上；只需改变骨骼的朝向和位置，附着在上面的角色皮肤就会随之运动。</li>
+        <li><span class="hl-extra">网格变形动画（Morphing）</span>：在源图像和目标图像上选取对应的特征点，建立三角形网格，插值出一系列中间网格图像，实现“猫平滑变成老虎”这类图像过渡效果（常用于商业广告）。</li>
+      </ul>
+      <p><strong>分形艺术补充：</strong>分形艺术利用<span class="hl-extra">递归</span>构造自相似嵌套结构，适合描述传统欧氏几何难以精确刻画的自然形态，如蜿蜒山脉、海岸线、分叉树枝、闪电以及 Menger 海绵、Sierpinski 镂垫等。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p4-1">
+<article class="cg-entry cg-tone-core" id="cg-p4-1">
   <h3>P4-1　VR 定义与 3I 特征</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 02:11</span><span><strong>教材位置</strong> P4 · 1.1.4 虚拟现实</span></p>
-  <ul class="cg-points">
-    <li>VR：利用计算机生成虚拟环境，逼真模拟人在自然环境中的视觉、听觉、运动等行为的人机交互技术。</li>
-    <li>3I 特征：</li>
-    <li>① 沉浸感 Immersion：作为主角存在于虚拟环境中的真实程度；</li>
-    <li>② 交互性 Interactivity：对虚拟物体的可操作程度与反馈的自然程度；</li>
-    <li>③ 构想性 Imagination：VR 所具有的可想象空间。</li>
-    <li>补充：VR 追求真实再现；AR 追求虚实结合；MR 合并现实与虚拟世界。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义与特征</span><span><strong>录音时间</strong> 02:11</span><span><strong>教材位置</strong> P4 · 1.1.4 虚拟现实</span></p>
+<p class="cg-lead"><span class="hl-core">虚拟现实（Virtual Reality，VR）</span>是利用计算机生成虚拟环境，逼真地模拟人在自然环境中的视觉、听觉、运动等行为的人机交互技术，涉及图形学、传感技术与人工智能。VR 具有三个基本特征，简称 <span class="hl-hot">3I 特征</span>。</p>
+    <div class="cg-explain">
+      <ol class="cg-sublist">
+        <li><span class="hl-hot">沉浸感（Immersion）</span>：指用户感觉自己“身临其境”、作为主角真正存在于虚拟环境中的真实程度。头显（如 Oculus Rift、HTC Vive）把现实视野完全遮蔽并随头部转动实时更新画面，就是为了增强沉浸感。</li>
+        <li><span class="hl-hot">交互性（Interactivity）</span>：指用户对虚拟环境中物体的<strong>可操作程度</strong>以及从环境得到<strong>反馈的自然程度</strong>。例如用手柄抓取虚拟方块时，方块能被拿起、被推开，而不是穿手而过或毫无反应。</li>
+        <li><span class="hl-hot">构想性（Imagination）</span>：强调虚拟现实技术所具有的<strong>可想象空间</strong>——VR 不局限于复刻现实，还能创造现实中不存在的奇幻世界和超物理规则场景。</li>
+      </ol>
+      <p class="cg-exam"><strong>易错校准（必看）：</strong>课堂录音转写把 3I 误写成了“共享性”或“扩小型”，但教材 P4 明确写的是<strong>沉浸感、交互性、构想性</strong>。老师特别强调“考试唯一标准就是这本书”，所以考试作答必须写<span class="hl-hot">构想性 Imagination</span>，英文首字母恰好对应 Immersion、Interactivity、Imagination 三个 I。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p5-1">
+<article class="cg-entry cg-tone-hot" id="cg-p5-1">
   <h3>P5-1　增强现实 AR 与混合现实 MR</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 02:54</span><span><strong>教材位置</strong> P5 · 1.1.4 虚拟现实</span></p>
-  <ul class="cg-points">
-    <li>混合现实（MR）：合并现实世界和虚拟世界，产生一种新的可视化环境。</li>
-    <li>AR 的三特点：真实与虚拟信息集成、真实交互、在真实世界重新定位虚拟世界。</li>
-    <li>教材辨析：AR 是在现实世界中增加虚拟世界的信息；MR 是在虚拟世界中增加现实世界的信息。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">概念辨析</span><span><strong>录音时间</strong> 02:54</span><span><strong>教材位置</strong> P5 · 1.1.4 虚拟现实</span></p>
+<p class="cg-lead"><span class="hl-core">混合现实（Mixed Reality，MR）</span>是指<span class="hl-hot">合并现实世界和虚拟世界</span>而产生的一种新的可视化环境；<span class="hl-core">增强现实（Augmented Reality，AR）</span>则是将真实环境与虚拟环境实时叠加到同一个场景中，实现人与虚拟物体的交互技术。</p>
+    <div class="cg-explain">
+      <p><strong>AR 的三个突出特点（课本 P5 原话）：</strong>① <span class="hl-method">真实世界与虚拟世界的信息集成</span>（虚拟内容出现在现实画面里）；② <span class="hl-method">真实世界与虚拟世界具有实时交互性</span>（两者在同一空间同步响应）；③ <span class="hl-method">在真实世界中重新定位虚拟世界</span>（镜头移动时，虚拟物体仍“固定”在现实空间中的原位置，而不是贴在屏幕上不动）。</p>
+      <p><strong>MR 是怎么“混合”的：</strong>MR 借助重力传感器、陀螺仪、磁力计等设备，把真实世界中的物理特性（如重力方向、磁场、真实空间几何）叠加进虚拟世界，使虚拟物体能受到现实环境规律的影响（例如手机赛车游戏倾斜手机即可模拟真实转向）。</p>
+      <p class="cg-exam"><strong>教材辨析口径（重点背）：</strong>VR 追求<span class="hl-extra">现实环境的真实再现</span>（完全虚拟）；AR 追求<span class="hl-extra">虚实结合</span>——按本教材表述，AR 是“<strong>在现实世界中增加虚拟世界的信息</strong>”，MR 是“<strong>在虚拟世界中增加现实世界的信息</strong>”。例：FaceU 在自拍人脸上叠加兔子耳朵属于 AR；重力感应把现实重力融入虚拟赛车属于 MR。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p6-1">
+<article class="cg-entry cg-tone-method" id="cg-p6-1">
   <h3>P6-1　应用领域：计算机辅助教学 CAI</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P6 · 1.1.5 计算机辅助教学</span></p>
-  <ul class="cg-points">
-    <li>计算机辅助教学（CAI）：利用计算机图形学技术展示抽象原理或不可见过程的新型教学方法。</li>
-    <li>补充：MOOC、SPOC、微课等网络课程属于其延伸应用。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">应用领域</span><span><strong>录音时间</strong> 01:13</span><span><strong>教材位置</strong> P6 · 1.1.5 计算机辅助教学</span></p>
+<p class="cg-lead"><span class="hl-core">计算机辅助教学（CAI，Computer Aided Instruction）</span>是利用计算机图形学技术<span class="hl-core">展示抽象原理或不可见过程</span>的一种新型教学方法。</p>
+    <div class="cg-explain">
+      <p><strong>为什么 CAI 需要图形学：</strong>传统板书很难把抽象、微观或高速运动的物理过程讲清楚。图形学能把不可见的内部结构、空间几何关系和动态变化过程做成<strong>图、文、声、像一体化</strong>的多媒体课件，通过直观动画演示帮助学生理解深奥枯燥的理论。</p>
+      <p><strong>延伸应用形态：</strong>在新工科在线教育背景下，CAI 延伸为精品资源共享课、<span class="hl-method">MOOC</span>（大规模开放在线课程）、<span class="hl-method">SPOC</span>（小规模限制性在线课程）和<span class="hl-method">微课</span>等形式，让普通受教育者也能通过网络平台共享优质图形化教学资源。</p>
+      <p class="cg-exam"><strong>考试怎么考：</strong>常考英文缩写与中文名称对应（CAI = 计算机辅助教学，注意和 CAD 计算机辅助设计区分），或填空“CAI 是利用图形学展示____和____的教学方法”。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p6-2">
+<article class="cg-entry cg-tone-core" id="cg-p6-2">
   <h3>P6-2　1.2 核心定义与两类图形</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 02:54</span><span><strong>教材位置</strong> P6 · 1.2 计算机图形学的概念</span></p>
-  <ul class="cg-points">
-    <li>计算机图形学是研究如何利用计算机表示、生成、处理和显示图形的学科。</li>
-    <li>图形分两类：① 基于线条表示的几何图形（工程图、等高线、线框图）；② 基于颜色表示的真实感图形。</li>
-    <li>补充：参数法描述“图形”（向量图），点阵法描述“图像”（位图）；CG 的核心是把参数表示转换成点阵显示。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义与分类</span><span><strong>录音时间</strong> 02:54</span><span><strong>教材位置</strong> P6 · 1.2 计算机图形学的概念</span></p>
+<p class="cg-lead">计算机图形学是研究如何利用计算机<span class="hl-core">表示、生成、处理和显示图形</span>的学科。图形主要分为两类：一类是<span class="hl-core">基于线条表示的几何图形</span>，另一类是<span class="hl-core">基于颜色表示的真实感图形</span>。</p>
+    <div class="cg-explain">
+      <p><strong>两类图形具体指什么：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">基于线条表示的几何图形</span>：用点、直线、曲线轮廓勾勒物体形状，例如工程制图、等高线地图、曲线曲面的线框图（图 1-11a 的三角形网格球体线框）。</li>
+        <li><span class="hl-method">基于颜色表示的真实感图形</span>：不仅表现几何轮廓，还通过表面光照、材质与纹理计算呈现接近真实照片的画面（如带光照和砖纹贴图的球面）。</li>
+      </ul>
+      <p><strong>参数法与点阵法（图形的两种表示方法）：</strong><span class="hl-extra">参数法</span>在设计阶段用几何方法（形状参数如端点坐标，属性参数如颜色、线型、线宽）描述图形，得到的称为<strong>图形（graphics / 向量图）</strong>；<span class="hl-extra">点阵法</span>在显示阶段用带颜色信息的像素点阵来表示，得到的称为<strong>图像（image / 位图）</strong>。</p>
+      <p class="cg-exam"><strong>一句话考点总结：</strong>计算机图形学本质上就是研究<span class="hl-hot">把图形模型（参数表示）转换成屏幕图像（点阵表示）显示出来</span>的学科。选择题若考“图形更强调____，图像更强调____”，答：图形强调几何表示，图像强调颜色（灰度）信息。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="P1 定义：CG 研究如何在计算机中有效表达、处理和显示三维信息，既包括真实世界三维信息，也包括人脑想象产生的虚拟三维信息。">
   <p class="quiz-q">01 按教材定义，计算机图形学主要研究什么？</p>
@@ -724,13 +750,20 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p7-1">
+<article class="cg-entry cg-tone-hot" id="cg-p7-1">
   <h3>P7-1　图形学的四大部分</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 02:54</span><span><strong>教材位置</strong> P7 · 1.2 / 图1-12</span></p>
-  <ul class="cg-points">
-    <li>计算机图形学教学内容包含四大部分：建模（modeling）、渲染（rendering）、动画（animation）和人机交互（HCI），沿图形渲染管线展开。</li>
-    <li>补充：图1-12 对比理想直线（图形）与光栅化后的离散像素点集（图像）：图形是向量图，图像是位图。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心组成</span><span><strong>录音时间</strong> 02:54</span><span><strong>教材位置</strong> P7 · 1.2 / 图1-12</span></p>
+<p class="cg-lead">计算机图形学的教学内容主要包含<span class="hl-hot">四大部分</span>：① <span class="hl-core">建模（Modeling）</span>、② <span class="hl-core">渲染（Rendering）</span>、③ <span class="hl-core">动画（Animation）</span>和 ④ <span class="hl-core">人机交互（HCI）</span>，沿着<span class="hl-method">图形渲染管线（Graphics Rendering Pipeline）</span>展开。</p>
+    <div class="cg-explain">
+      <p><strong>四大部分各自负责什么（老师特别提醒：有的书写三部分，本书必须写四个！）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">建模</span>：构造物体的几何模型。例如从绘制一段直线开始 → 直线围成三角形 → 用大量三角形网格逼近茶壶三维表面（图 1-13 线框茶壶）。</li>
+        <li><span class="hl-method">渲染</span>：给几何模型加上光影与外观颜色。根据光源位置与视点位置计算网格顶点的光照强度，用双线性插值填充三角形内部得到光照茶壶，再把纹理图像贴到网格上得到带花纹的纹理茶壶。</li>
+        <li><span class="hl-method">动画</span>：让场景动起来。通过三维几何变换改变物体位置姿态，并配合<strong>双缓冲技术</strong>（后缓冲区绘制好下一帧再整体换屏，避免画面撕裂）实现平滑运动。</li>
+        <li><span class="hl-method">人机交互（HCI）</span>：让用户通过鼠标、键盘、手柄等输入设备实时与虚拟场景互动（如从不同方向观察三维物体）。</li>
+      </ul>
+      <p><strong>图 1-12 与四部分的关系：</strong>图 1-12 把理想直线（向量图形）与它光栅化后得到的一组离散实心像素点（位图图像）放在一起对比，说明渲染管线的末端必然是把连续几何变成离散像素。四大部分名称若只写“建模、渲染、动画”会漏掉第四分。</p>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-pipeline-caption">
   <figcaption id="cg-pipeline-caption">由三维场景生成画面：建模、变换与投影、光栅化与着色、帧缓冲（对应 P7 图 1-12）</figcaption>
@@ -787,31 +820,45 @@ P₃    P₂¹    P₁²    P₀³</pre>
     是显卡核心，在管线中负责几何变换（顶点处理）与光栅化渲染（片元绘制）。
   </p>
 </figure>
-<article class="cg-entry" id="cg-p11-1">
+<article class="cg-entry cg-tone-hot" id="cg-p11-1">
   <h3>P11-1　CRT 的五大组成部分</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 04:00</span><span><strong>教材位置</strong> P11 · 1.5.1 阴极射线管</span></p>
-  <ul class="cg-points">
-    <li>CRT 主要由五部分组成：电子枪、偏转系统、荫罩板、荧光粉层、玻璃外壳。</li>
-    <li>工作链：灯丝加热→阴极发射电子→控制栅调制→聚焦/加速→偏转系统定位→轰击荧光粉发光。</li>
-    <li>补充：荧光粉有余辉，必须不断刷新；刷新频率≥60 Hz 人眼不觉闪烁，常用约85 Hz。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">设备组成</span><span><strong>录音时间</strong> 04:00</span><span><strong>教材位置</strong> P11 · 1.5.1 阴极射线管</span></p>
+<p class="cg-lead"><span class="hl-core">CRT（Cathode Ray Tube，阴极射线管）</span>是光栅扫描显示器的显示部件，主要由<span class="hl-hot">电子枪、偏转系统、荫罩板、荧光粉层、玻璃外壳</span>五大部分组成。</p>
+    <div class="cg-explain">
+      <p><strong>五部分各自的作用（结合工作过程记最牢）：</strong></p>
+      <ol class="cg-sublist">
+        <li><span class="hl-method">电子枪</span>：内部由灯丝、阴极和控制栅组成（彩色 CRT 中有红、绿、蓝三支电子枪）。通电后灯丝发热加热阴极，阴极受激发射出电子；控制栅负责调节电子数量形成电子束（控制亮度）。</li>
+        <li><strong>聚焦与加速系统</strong>：把发散的电子束聚拢成细束并加速到高速，以便精准轰击屏幕。</li>
+        <li><span class="hl-method">偏转系统</span>：控制电子束偏转方向，使其在指定位置（指定像素坐标）轰击荧光粉层，完成逐行扫描。</li>
+        <li><span class="hl-method">荫罩板</span>：位于电子枪与荧光屏之间的金属网板，保证三支电子枪各自只打在对应颜色的荧光点上，避免串色。</li>
+        <li><span class="hl-method">荧光粉层与玻璃外壳</span>：屏上涂有呈三角形排列的红、绿、蓝荧光粉点，受电子轰击后发光混合成彩色；玻璃外壳封装真空环境并保护屏幕。</li>
+      </ol>
+      <p><strong>余辉与刷新（考试常追问为什么）:</strong>荧光粉具有<span class="hl-hot">余辉特性</span>——电子束停止轰击后，荧光点强度不是立即消失，而是按指数规律衰减、画面逐渐变暗。为保持亮度稳定，电子枪必须根据<strong>帧缓冲存储器</strong>中的内容不断重新扫描屏幕（刷新）。当刷新频率 <span class="hl-hot">$\ge 60\,\text{Hz}$</span> 时人眼才不会感到闪烁，常用约 <span class="hl-hot">$85\,\text{Hz}$</span>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p18-1">
+<article class="cg-entry cg-tone-core" id="cg-p18-1">
   <h3>P18-1　液晶的定义与显示原理</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 04:34</span><span><strong>教材位置</strong> P18 · 1.5.3 液晶显示器</span></p>
-  <ul class="cg-points">
-    <li>液晶：介于固态与液态之间、具有规则性分子排列的有机化合物。</li>
-    <li>原理：电场使液晶分子旋转，如闸门般阻隔或透过光线；两偏振片方向互相垂直，液晶使偏振方向扭转90°。</li>
-    <li>补充：改变电压→改变扭曲程度→控制灰度；彩色滤光片分 RGB 三原色，可实现 24 位真彩色。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义与原理</span><span><strong>录音时间</strong> 04:34</span><span><strong>教材位置</strong> P18 · 1.5.3 液晶显示器</span></p>
+<p class="cg-lead"><span class="hl-core">液晶</span>是一种<span class="hl-hot">介于固态与液态之间、具有规则性分子排列的有机化合物</span>（注意这句定义是老师点名要画下来的原句）。液晶显示器简称 LCD（Liquid Crystal Display）。</p>
+    <div class="cg-explain">
+      <p><strong>光学工作原理（像闸门一样控制光线）：</strong>液晶分子具有旋光特性。把液晶夹在带有透明电极的两片导电玻璃之间，玻璃外侧装有两片<span class="hl-core">偏振方向互相垂直</span>的偏振片：</p>
+      <ul class="cg-sublist">
+        <li><strong>未加电压（亮态 / 白色）：</strong>液晶分子呈 90° 螺旋扭转排列。光通过第一片偏振片后，顺着扭转的分子排列方向传播，偏振方向被<strong>扭转了 90°</strong>，恰好与第二片偏振片的透光方向一致，于是光线顺利通过，屏幕显示亮（白）。</li>
+        <li><strong>加上全部电压（暗态 / 黑色）：</strong>在电场作用下液晶分子旋转，几乎完全顺着电场方向平行排列，失去扭转作用。光通过第一偏振片后偏振方向不再改变，与第二偏振片正交，光线被<strong>完全阻挡</strong>，显示黑色。</li>
+      </ul>
+      <p><strong>灰度与彩色怎么实现：</strong>改变电极间电压大小就能改变液晶分子的扭转程度，从而控制透过的光量（亮度灰度）。由于液晶本身没有颜色，需要再加<strong>红、绿、蓝三色滤光片</strong>，每个像素由 RGB 三个子像素组成，即可实现 <span class="hl-hot">24 位真彩色</span>（每通道 8 位）。</p>
+      <p><strong>LCD 与 CRT 优缺点对比（对应原卷单选第 5 题）：</strong>LCD 体积小、重量轻、无闪烁、无辐射，但本身<span class="hl-hot">不能自发光</span>（需背光）、视角比 CRT 窄；因此选项中“材料可自发光”错误，“点距越小越细腻”而非越大越好。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p20-1">
+<article class="cg-entry cg-tone-hot" id="cg-p20-1">
   <h3>P20-1　双目视差与深度提示</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 04:34</span><span><strong>教材位置</strong> P20 · 1.5.4 三维立体显示器</span></p>
-  <ul class="cg-points">
-    <li>人眼两瞳孔相距约 6～7 cm；左右眼看到的图像存在差异，称为双目视差图（binocular disparity map）。</li>
-    <li>这种视差图包含了深度提示信息：把位置上稍错开的两幅视差图分别供左右眼观看，大脑融合成一个三维图像。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心原理</span><span><strong>录音时间</strong> 04:34</span><span><strong>教材位置</strong> P20 · 1.5.4 三维立体显示器</span></p>
+<p class="cg-lead">人类眼睛的瞳孔相距约 <span class="hl-hot">$6\sim7\,\text{cm}$</span>，左眼看到的图像和右眼看到的图像存在一定差异，这种成对图像称为<span class="hl-core">双目视差图（Binocular Disparity Map）</span>。这种视差图<span class="hl-hot">包含了深度提示信息</span>——这两行是老师在 P20 专门划下的重点。</p>
+    <div class="cg-explain">
+      <p><strong>为什么会有深度感（生理光学原理）：</strong>因为左右两只眼睛在空间上水平错开了 6～7 cm，从不同位置观察同一个三维物体，物体近处在视网膜上的成像位置差异大、远处差异小。大脑视觉中枢会把左右眼接收到的两幅略有错位的二维图像融合成一幅，并根据视差大小反推出物体的前后远近，产生立体视觉。</p>
+      <p><strong>在二维屏幕上怎样显示三维：</strong>只要生成两幅位置稍微错开的视差图，分别提供给<strong>左眼</strong>和<strong>右眼</strong>同时观看（注意不能交叉看反，初学可用一张纸片竖直挡在中间强制左眼只看左图、右眼只看右图），大脑就会自动融合出正二十面体等立体的前后遮挡关系。</p>
+      <p><strong>立体摄影怎么拍：</strong>用两部镜头相距 $6\sim7\,\text{cm}$ 固定在同一支架上的照相机（或一部双镜头相机）模拟双眼位置，左镜头拍左视图、右镜头拍右视图，组合成<span class="hl-method">立体照片</span>。单张普通投影照片因为丢失了深度坐标，只能算“准三维”图像。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="人眼两瞳孔相距约 6～7 cm，左右眼看到的图像存在差异，大脑把两幅视差图融合成一个三维图像（P20）。">
   <p class="quiz-q">02 双目视差图提供给大脑的关键信息是？</p>
@@ -824,62 +871,87 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p23-1">
+<article class="cg-entry cg-tone-hot" id="cg-p23-1">
   <h3>P23-1　1985年首个图形软件标准：GKS</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 05:29</span><span><strong>教材位置</strong> P23 · 1.6 图形软件标准</span></p>
-  <ul class="cg-points">
-    <li>1985年，国际标准化组织（ISO）批准的第一个图形软件标准是图形核心系统 GKS（graphical kernel system）。</li>
-    <li>GKS 是二维标准，其三维扩充 GKS-3D 于1988年获批；1986年 ISO 又公布 PHIGS。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">标准与史实</span><span><strong>录音时间</strong> 05:29</span><span><strong>教材位置</strong> P23 · 1.6 图形软件标准</span></p>
+<p class="cg-lead">1985 年，国际标准化组织（ISO）批准的第一个图形软件标准是<span class="hl-hot">图形核心系统 GKS（Graphical Kernel System）</span>。GKS 是一个<span class="hl-core">二维图形软件标准</span>。</p>
+    <div class="cg-explain">
+      <p><strong>为什么要制定图形软件标准：</strong>早期硬件厂商各自为自家显示设备开发专用绘图包，互不兼容，换一个平台就要大改程序。图形标准的提出就是为了提高图形软件的<span class="hl-extra">可移植性与设备无关性</span>（同一套绘图指令在不同硬件上都能运行）。</p>
+      <p><strong>标准时间线（选择题易考年份与名称）：</strong></p>
+      <ul class="cg-sublist">
+        <li>GKS 最早由德国标准化协会提出，1982 年 ISO 决定将其作为国际图形软件标准，<span class="hl-hot">1985 年正式批准</span>为首个图形软件标准。</li>
+        <li>GKS 的三维扩充版本 <strong>GKS-3D</strong> 于 <span class="hl-method">1988 年</span>被批准。</li>
+        <li><strong>PHIGS</strong>（程序员级的分层结构交互图形系统）于 <span class="hl-method">1986 年</span>由 ISO 公布，是 GKS 的扩充，增加了对象建模、彩色设定、表面绘制和图形管理功能；后续扩充为 PHIGS+（增加三维表面明暗处理）。</li>
+      </ul>
+      <p class="cg-exam"><strong>易错纠正：</strong>录音中“GPS”是语音识别把 GKS 听错了。考试答案必须写 <span class="hl-hot">GKS（图形核心系统）</span>，年代写 <span class="hl-hot">1985 年</span>、批准组织写 <strong>ISO（国际标准化组织）</strong>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p23-2">
+<article class="cg-entry cg-tone-core" id="cg-p23-2">
   <h3>P23-2　OpenGL 的制定与维护组织</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 05:29</span><span><strong>教材位置</strong> P23 · 1.6 图形软件标准</span></p>
-  <ul class="cg-points">
-    <li>OpenGL（Open Graphics Library）是由 Khronos 组织制定并维护的三维图形规范；独立于操作系统，便于跨平台移植。</li>
-    <li>补充：早期 OpenGL 源自 SGI（1992），考试回答按教材写“Khronos 组织”。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">标准与组织</span><span><strong>录音时间</strong> 05:29</span><span><strong>教材位置</strong> P23 · 1.6 图形软件标准</span></p>
+<p class="cg-lead"><span class="hl-core">OpenGL（Open Graphics Library，开放图形库）</span>是由 <span class="hl-hot">Khronos 组织</span>制定并维护的三维图形规范。它<span class="hl-core">独立于操作系统</span>，便于在不同平台间移植。</p>
+    <div class="cg-explain">
+      <p><strong>特点与功能：</strong>OpenGL 属于“事实上的图形软件标准”（工业界广泛采用，与 Direct3D 并列，但 OpenGL 跨平台而 Direct3D 主要面向微软 Windows）。从个人电脑、工作站到超级计算机，OpenGL 都能实现高性能三维图形绘制。其核心库包含上百个函数，涵盖基本点/线/多边形绘制、复杂三维物体与曲线曲面绘制、几何与投影变换、光照材质设置、着色、纹理映射、动画与交互操作等。</p>
+      <p><strong>关于组织名称的考试口径：</strong>OpenGL 历史上最早由 SGI 公司（1992 年）推出，后来移交给开放的 Khronos 组织维护。<strong>教材 P23 原文写的是 Khronos 组织</strong>，所以考试填空或选择问“OpenGL 由什么组织制定维护”时，按课本答 <span class="hl-hot">Khronos 组织</span>。</p>
+    </div>
 </article>
 <!-- REPLAY_TOPICS:intro -->
 
 <h2 id="raster">第 3 章 基本图元的扫描转换</h2>
 <p>光栅化把理想图元落到像素点阵。本章必拿分：DDA 的增量本质、Bresenham 误差项递推与整数化、中点算法的隐函数判别、圆的八分对称。</p>
-<article class="cg-entry" id="cg-p72-1">
+<article class="cg-entry cg-tone-core" id="cg-p72-1">
   <h3>P72-1　图形的光栅化 / 扫描转换</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 06:37</span><span><strong>教材位置</strong> P72 · 3.0 基本图元的扫描转换</span></p>
-  <ul class="cg-points">
-    <li>图形的光栅化（rasterization）：在像素点阵中确定最佳逼近于理想图元的像素点集，并用指定颜色显示这些像素点集的过程。</li>
-    <li>当光栅化与按扫描线顺序绘制结合在一起时，也称扫描转换（scan conversion）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义</span><span><strong>录音时间</strong> 06:37</span><span><strong>教材位置</strong> P72 · 3.0 基本图元的扫描转换</span></p>
+<p class="cg-lead"><span class="hl-core">图形的光栅化（Rasterization）</span>是在像素点阵中<span class="hl-core">确定最佳逼近于理想图元的像素点集</span>，并用指定颜色显示这些像素点集的过程。当光栅化与按<span class="hl-method">扫描线顺序绘制图形</span>的过程结合在一起时，也称为<span class="hl-core">扫描转换（Scan Conversion）</span>。</p>
+    <div class="cg-explain">
+      <p><strong>为什么需要光栅化：</strong>光栅扫描显示器本质上是一台“画点”设备——屏幕由大量面积不为零的离散像素格子组成，它无法像绘图仪画笔那样从一点到另一点连续画一条线。因此计算机必须把连续的直线、圆、多边形转换成一组离散的像素坐标并逐个点亮（帧缓冲对应单元写入颜色）。</p>
+      <p><strong>“最佳逼近”的含义：</strong>理想直线是数学上无限细、连续的，而像素点有固定间距。以直线经过像素网格时与竖直网格线的交点 $Q$ 为例，$Q$ 上下有两个候选像素，算法要比较它们到理想直线的距离，<strong>选择距离交点（理想直线）最近的那个像素点亮</strong>。选出的实心黑像素点集就是对理想直线的离散逼近。</p>
+      <p><strong>术语补充：</strong>在 OpenGL 等现代管线中，光栅化产生的一个像素候选单元也称为<span class="hl-extra">片元（Fragment）</span>。原卷单选第 8 题“将几何形状转换成像素（片元）并执行屏幕空间坐标变换的过程”答案就是<strong>光栅化处理</strong>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p73-1">
+<article class="cg-entry cg-tone-core" id="cg-p73-1">
   <h3>P73-1　DDA 的定义与本质</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 06:37</span><span><strong>教材位置</strong> P73 · 3.1.1 DDA算法</span></p>
-  <ul class="cg-points">
-    <li>DDA（digital differential analyzer，数值微分法）：用数值方法求解微分方程的一种算法。</li>
-    <li>本质是增量算法：每一步用前一步的值加增量；0≤k≤1 时取 x 为主位移方向，x每步+1，y每步+k。</li>
-    <li>补充：DDA 含浮点运算与取整，不利硬件实现，因而有 Bresenham 整数算法。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">算法概念</span><span><strong>录音时间</strong> 06:37</span><span><strong>教材位置</strong> P73 · 3.1.1 DDA算法</span></p>
+<p class="cg-lead"><span class="hl-core">DDA 算法</span>（Digital Differential Analyzer，数值微分法 / 数字微分分析仪）是<span class="hl-hot">用数值方法求解微分方程的一种算法</span>。它的本质是<span class="hl-method">增量算法</span>：每步用前一步的结果加上固定的增量推出下一个点。</p>
+    <div class="cg-explain">
+      <p><strong>主位移方向怎么选：</strong>给定起点 $P_0(x_0,y_0)$、终点 $P_1(x_1,y_1)$，直线方程 $y=kx+b$，斜率 $k=\frac{\Delta y}{\Delta x}$。为了少做乘除法，算法总是选位移绝对值较大的轴作为<span class="hl-method">主位移方向</span>（每步固定走 1 像素）：当 $|\Delta x|\ge|\Delta y|$（即 $0\le k\le1$，第 1 个八分象限）时 $x$ 为主位移方向；当 $|k|&gt;1$ 时 $y$ 为主位移方向。</p>
+      <p><strong>递推公式（$0\le k\le1$ 时）：</strong></p>
+      <p class="cg-formula">$$x_{i+1}=x_i+1,\qquad y_{i+1}=y_i+k\Delta x=y_i+k$$</p>
+      <p>注意 $x_i$ 是整数，而 $y_i$ 是<strong>浮点数</strong>。显示时要通过四舍五入宏 $\text{ROUND}(y_{i+1})=\text{int}(y_{i+1}+0.5)$ 把 $y$ 圆整到最近整数行：当小数部分 $k$ 累加后使小数位 $\ge 0.5$ 时 $y$ 取上像素，$&lt;0.5$ 时取下像素。</p>
+      <p class="cg-exam"><strong>局限与后续引出：</strong>DDA 需要浮点加法和对 $y$ 取整运算，花费时间且不利于纯硬件实现。因此 Bresenham 提出了只用整数加减法的经典算法。考试若出填空“DDA 是用____方法求解微分方程的算法”，填<strong>数值</strong>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p75-1">
+<article class="cg-entry cg-tone-hot" id="cg-p75-1">
   <h3>P75-1　Bresenham 算法原理</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 08:16</span><span><strong>教材位置</strong> P75 · 3.1.2 Bresenham算法</span></p>
-  <ul class="cg-points">
-    <li>1965年 Bresenham 为数字绘图仪提出；只用整数运算即可完成直线绘制。</li>
-    <li>主位移方向每次递增1；另一方向的增量为0或1，取决于像素点与理想直线的距离 d（误差项）。</li>
-    <li>\(0\le k\le 1\)：\(d\) 初值为 \(0\)，每步 \(d\leftarrow d+k\)；\(d&lt;0.5\) 取下方像素，\(d\ge 0.5\) 取上方像素（式 3-6）。</li>
-    <li>关键：递推计算误差项 d。图3-7 与式(3-6)要会画、会写。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心算法原理</span><span><strong>录音时间</strong> 08:16</span><span><strong>教材位置</strong> P75 · 3.1.2 Bresenham算法</span></p>
+<p class="cg-lead"><span class="hl-core">Bresenham 算法</span>由 Bresenham 于 <span class="hl-hot">1965 年</span>为数字绘图仪提出，是只用<span class="hl-hot">整数运算</span>就能完成直线绘制的经典算法。其核心原理：在主位移方向上每次递增一个单位，另一个方向的增量为 $0$ 或 $1$，取决于像素点与理想直线的距离（称为<span class="hl-hot">误差项 $d$</span>）。</p>
+    <div class="cg-explain">
+      <p><strong>误差项 $d$ 到底是什么（看图 3-7 理解）：</strong>在 $0\le k\le1$ 的第一个八分象限内，设当前已选像素为 $P_i(x_i,y_i)$。下一列 $x_{i+1}=x_i+1$ 与理想直线相交于点 $Q(x_i+1,\,y_i+d)$。下一列只能在下方像素 $P_d(x_i+1,y_i)$ 和上方像素 $P_u(x_i+1,y_i+1)$ 中选一个，选谁取决于 $Q$ 点离谁更近。</p>
+      <ul class="cg-sublist">
+        <li>用 $d$ 表示 $Q$ 与下方像素 $P_d$ 的纵向误差距离（起点在网格点上时 $d_0=0$）。每向右走一列，理想直线相对下方的升高量就是斜率 $k$，所以递推关系为 <span class="hl-method">$d_{i+1}=d_i+k$</span>。</li>
+        <li>若 $d_{i+1}&lt;0.5$：$Q$ 离下方像素 $P_d$ 近（距离 $&lt;0.5$），选 $P_d$，即 $y$ 不变。</li>
+        <li>若 $d_{i+1}\ge0.5$：$Q$ 离上方像素 $P_u$ 近，选 $P_u$，即 $y_{i+1}=y_i+1$；同时因为已经向上走了一个像素单位，要把多算的高度减掉 1，即把误差项重置回相对新像素 $P_u$ 的偏差，递推式写成 $d\leftarrow d-1$。</li>
+        <li>当 $d_{i+1}=0.5$ 时：两候选像素到 $Q$ 距离恰好相等，教材约定<span class="hl-hot">取上方像素 $P_u$</span>。</li>
+      </ul>
+      <p class="cg-formula">$$y_{i+1}=\begin{cases}y_i+1, & d_{i+1}\ge 0.5\\ y_i, & d_{i+1}&lt;0.5\end{cases}\quad(\text{式 3-6}),\qquad d_{i+1}=d_i+k\ (\text{若走上方则再减 }1)$$</p>
+      <p class="cg-exam"><strong>老师敲黑板的重点：</strong>“算法的关键在于递推计算误差项 $d_i$”。考试简答问 Bresenham 原理时，写出“主位移方向每次递增 1、另一方向增量为 0 或 1、取决于误差项 $d$、通过递推计算误差项”四个要点即可；对直线而言，中点算法与 Bresenham 产生完全相同的像素点集。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p76-1">
+<article class="cg-entry cg-tone-hot" id="cg-p76-1">
   <h3>P76-1　误差项递推与整数化</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 09:11</span><span><strong>教材位置</strong> P76 · 3.1.2 Bresenham算法</span></p>
-  <ul class="cg-points">
-    <li>令 \(e=d-0.5\)，只需判断误差项符号：\(e\) 初值 \(-0.5\)；每步 \(e\leftarrow e+k\)；\(e\ge 0\) 时 \(y\leftarrow y+1\)，并将 \(e\leftarrow e-1\)（式 3-7）。</li>
-    <li>整数化：用 \(2\Delta x\cdot e\) 代替 \(e\)；初值 \(e_0=-\Delta x\)；每步 \(e\leftarrow e+2\Delta y\)；\(e\ge 0\) 时 \((x,y)\rightarrow(x+1,y+1)\) 且 \(e\leftarrow e-2\Delta x\)（课本 P76）。</li>
-    <li>图3-8：按直线所在八分象限选择主位移方向与判别条件。</li>
-    <li>补充：对直线，中点算法与 Bresenham 算法产生同样的像素点集。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">公式递推与整数化</span><span><strong>录音时间</strong> 09:11</span><span><strong>教材位置</strong> P76 · 3.1.2 Bresenham算法</span></p>
+<p class="cg-lead">为了消除小数 $0.5$ 的影响，课本令 $e=d-0.5$ 把判据变成<span class="hl-core">误差项符号判断</span>（式 3-7）；再用 $2\Delta x\cdot e$ 替换浮点误差项得到<span class="hl-hot">整数 Bresenham 算法</span>，全程只做整数加减。</p>
+    <div class="cg-explain">
+      <p><strong>第一步：小数误差项 $e=d-0.5$（式 3-7 的由来）：</strong>原式判别条件是 $d_{i+1}\ge0.5$。两边同减 $0.5$，令 $e_{i+1}=d_{i+1}-0.5$，不等式就等价于 $e_{i+1}\ge0$。初始 $d_0=0$ 对应 $e_0=-0.5$。每步沿 $x$ 加 1 时 $e_{i+1}=e_i+k$；当 $e_{i+1}\ge0$ 时 $y$ 加 1（走右上）并令 $e\leftarrow e-1$，否则 $y$ 不变（走正右）。</p>
+      <p><strong>第二步：整数化（课本 P76 原文）：</strong>因为只需要判断 $e$ 的<strong>正负号</strong>，把 $e$ 整体乘以正数 $2\Delta x$（第一个八分象限 $\Delta x&gt;0$，乘正数不改变正负号！）不会改变任何一次判别结果：</p>
+      <ul class="cg-sublist">
+        <li>初值：$E_0 = 2\Delta x\cdot(-0.5) = -\Delta x$（例如 $\Delta x=8,\Delta y=7$ 时 $e_0=-8$）。</li>
+        <li>每步递推：$E_{i+1} = E_i + 2\Delta y$（先加 $2\Delta y$ 得到新误差项）。</li>
+        <li>判别分支（课本口径）：若更新后的 $E_{i+1}\ge0$，下一像素为 $(x_i+1,\,y_i+1)$，同时把 $E_{i+1}$ 再减去 $2\Delta x$（即 $E\leftarrow E-2\Delta x$）；否则下一像素为 $(x_i+1,\,y_i)$，$E$ 不再减。</li>
+      </ul>
+      <p><strong>通用整数 Bresenham（图 3-8）：</strong>为了绘制任意象限、任意斜率的直线，只需根据直线所在八分象限决定主位移轴（$x$ 还是 $y$）和每一步方向是 $+1$ 还是 $-1$。例如第二个八分象限 $|k|&gt;1$ 时，$y$ 方向每步加 1（或减 1），$x$ 是否加 1 由误差项判断。</p>
+      <p class="cg-exam"><strong>与试卷填表对照：</strong>原卷表格第 4 列给的是判别值列 <code>e+2Δy</code>，且空格印的是 $e&gt;0$ 走右上、$e\le0$ 走正右。与本页上方“计算母题 1”的表格写法保持一致即可（在 $E=0$ 处课本 $\ge0$ 与卷面 $&gt;0$ 的约定不同，按卷面印的条件作答）。</p>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-bresenham-fig-caption">
   <figcaption id="cg-bresenham-fig-caption">
@@ -942,11 +1014,11 @@ P₃    P₂¹    P₁²    P₀³</pre>
       <text x="404" y="134" fill="#1d6fb8" text-anchor="start" style="font-size:11px;">→ 下一步走正右方向</text>
       <text x="404" y="170" fill="currentColor" opacity="0.75" text-anchor="start" style="font-size:10.5px;">紫虚线：理想直线 y=(7/8)x</text>
       <text x="404" y="190" fill="currentColor" opacity="0.75" text-anchor="start" style="font-size:10.5px;">紫圆点：算法选中的像素</text>
-      <text x="404" y="210" fill="#d97706" text-anchor="start" style="font-size:10.5px;">橙圈：(4,3) 决策点</text>
+      <text x="404" y="210" fill="#d97706" text-anchor="start" style="font-size:10.5px;">高亮圈：(4,3) 决策点</text>
     </g>
   </svg>
   <p>
-    虚线为理想直线 \(y=\frac{7}{8}x\)。橙色像素是本题唯一的分歧点：在第 3 步算出 \(e+2\Delta y=0\)，真题卷面规定
+    虚线为理想直线 \(y=\frac{7}{8}x\)。分歧像素 $(4,3)$ 是本题唯一的特殊分支点：在第 3 步算出 \(e+2\Delta y=0\)，真题卷面规定
     \(e&gt;0\) 才走右上、\(e\le 0\) 走正右，故取 \((4,3)\)。
   </p>
 </figure>
@@ -961,14 +1033,26 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p77-1">
+<article class="cg-entry cg-tone-hot" id="cg-p77-1">
   <h3>P77-1　中点算法基于隐函数方程</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 09:29</span><span><strong>教材位置</strong> P77 · 3.1.3 中点算法</span></p>
-  <ul class="cg-points">
-    <li>教材原文：中点算法是“基于隐函数方程”设计的，不是“不是基于”。录音此处按教材校正。</li>
-    <li>隐函数：\(F(x,y)=y-kx-b\)；\(F=0\) 在直线上，\(F&gt;0\) 在直线上方，\(F&lt;0\) 在直线下方。</li>
-    <li>做法：把两候选像素连线的中点 M 代入 F，由 F(M) 的符号判断下一像素取上方还是下方。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心原理</span><span><strong>录音时间</strong> 09:29</span><span><strong>教材位置</strong> P77 · 3.1.3 中点算法</span></p>
+<p class="cg-lead">教材原文明确：中点算法是<span class="hl-hot">基于隐函数方程</span>设计的（录音里的否定词是口误，已按课本校正），利用像素网格的<span class="hl-core">中点位置与理想直线的上下关系</span>来判断选取距离理想直线最近的像素。</p>
+    <div class="cg-explain">
+      <p><strong>隐函数 $F(x,y)$ 的几何意义（必须理解）：</strong>把直线方程 $y=kx+b$ 移项写成隐函数形式 $F(x,y)=y-kx-b=0$（式 3-8）。代入平面内任意一点 $(x,y)$ 的坐标后：</p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">$F(x,y)=0$</span>：该点恰好落在理想直线上；</li>
+        <li><span class="hl-method">$F(x,y)&gt;0$</span>：即 $y&gt;kx+b$，该点位于理想直线的<strong>上方</strong>；</li>
+        <li><span class="hl-method">$F(x,y)&lt;0$</span>：即 $y&lt;kx+b$，该点位于理想直线的<strong>下方</strong>。</li>
+      </ul>
+      <p><strong>中点判别逻辑（和 Bresenham 误差项本质相通）：</strong>当前像素 $P_i(x_i,y_i)$ 向右推进一列后，候选下像素为上方 $P_u(x_i+1,y_i+1)$ 与下方 $P_d(x_i+1,y_i)$。连接这两候选像素中心的竖直线段，其<strong>网格中点</strong>为 $M(x_i+1,\,y_i+0.5)$。把中点代入隐函数构造中点误差项：</p>
+      <p class="cg-formula">$$d_i = F(x_i+1,\,y_i+0.5) = (y_i+0.5) - k(x_i+1) - b$$</p>
+      <ul>
+        <li>若 <span class="hl-hot">$d_i&lt;0$</span>：中点 $M$ 在直线<strong>下方</strong>，说明理想直线比中点更高、离上方像素 $P_u$ 更近 → <strong>选 $P_u$（$y$ 加 1）</strong>！</li>
+        <li>若 <span class="hl-hot">$d_i&gt;0$</span>：中点 $M$ 在直线<strong>上方</strong>，说明理想直线比中点更低、离下方像素 $P_d$ 更近 → <strong>选 $P_d$（$y$ 加 0）</strong>！</li>
+        <li>若 $d_i=0$：直线恰好穿过两候选像素正中间，距离相等，约定取 $P_d$。</li>
+      </ul>
+      <p class="cg-exam"><strong>千万别记反方向：</strong>中点算法判据和 Bresenham 是“相反号”——这里 $d_i&lt;0$ 表示中点偏低、直线偏高，所以往上走（$y+1$）；$d_i&gt;0$ 往下走（$y$ 不变）。画图 3-10 的“直线上方 $F&gt;0$”箭头最直观。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="隐函数 F(x,y)=y-kx-b：中点代入后 F 小于 0 取上方、大于 0 取下方，等于 0 时等距、约定取下方（P77）。">
   <p class="quiz-q">04 中点算法判断下一像素位置的依据是？</p>
@@ -981,14 +1065,17 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p80-1">
+<article class="cg-entry cg-tone-hot" id="cg-p80-1">
   <h3>P80-1　圆的八分对称</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 10:27</span><span><strong>教材位置</strong> P80 · 3.2.2 中点画圆算法</span></p>
-  <ul class="cg-points">
-    <li>圆有 4 条对称轴：\(x=0\)、\(y=0\)、\(y=x\)、\(y=-x\)，把圆分成 8 等份。</li>
-    <li>只需绘制第一象限内编号为②的八分圆弧，再由对称性生成其余7段，称为八分法画圆。</li>
-    <li>图3-15 必看：牢记只画1/8圆即可得到整圆。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">几何对称原理</span><span><strong>录音时间</strong> 10:27</span><span><strong>教材位置</strong> P80 · 3.2.2 中点画圆算法</span></p>
+<p class="cg-lead">圆具有高度对称性：利用 4 条对称轴 $x=0$、$y=0$、$y=x$、$y=-x$，可以把一个圆划分成 <span class="hl-hot">8 等份</span>。只需计算并绘制第一象限内编号为 ② 的 <span class="hl-core">1/8 圆弧</span>，再由对称关系推出其余 7 段圆弧，这种方法称为<span class="hl-hot">八分法画圆</span>。</p>
+    <div class="cg-explain">
+      <p><strong>为什么只算 1/8 而不是 1/4 圆：</strong>普通方程画圆（$y=\pm\sqrt{R^2-x^2}$）在接近 $x=R$ 时斜率趋于无穷大，相邻像素会拉得很开、出现大间隙；极坐标画圆虽无间断，但若在整个 $0\sim90^\circ$ 范围取固定角度步长，靠近切线平坦处又太密。限定在第一象限的 1/8 圆弧（$x\in[0,R/\sqrt{2}]$，即 $x\le y$ 的部分）上，$y$ 随 $x$ 单调递减且切线斜率满足 $|k|\le1$（即 $|\Delta x|\ge|\Delta y|$），每一步 $x$ 加 1、$y$ 减 0 或 1，步进最均匀、无需求根与三角函数。</p>
+      <p><strong>圆的隐函数方程（公式 3-20）：</strong>圆心在原点、半径为 $R$ 的圆隐函数为</p>
+      <p class="cg-formula">$$F(x,y)=x^2+y^2-R^2$$</p>
+      <p>它把平面分成三个区域：圆上 $F(x,y)=0$，圆外 $F(x,y)&gt;0$，圆内 $F(x,y)&lt;0$。这正是中点算法判断“候选像素中点落在圆内还是圆外”的依据。</p>
+      <p><strong>其余 7 个对称点的推导（老师要求掌握的思想）：</strong>若圆弧 ② 上算出一个像素 $(x,y)$，沿顺时针/逆时针把坐标互换并加负号，可依次写出全部 8 个八分圆上的对应像素：$(x,y)$、$(y,x)$、$(y,-x)$、$(x,-y)$、$(-x,-y)$、$(-y,-x)$、$(-y,x)$、$(-x,y)$。</p>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-octant-caption">
   <figcaption id="cg-octant-caption">八分法画圆：只算一个八分圆弧，四条对称轴生成整圆（据 p.80 图 3-15）</figcaption>
@@ -1023,7 +1110,7 @@ P₃    P₂¹    P₁²    P₀³</pre>
     </g>
   </svg>
   <p>
-    橙色弧为只计算的八分圆弧。手算时先写 \((x,y)\)，再按图中顺序写出七个对称点，可避免漏画象限。注意圆的
+    高亮圆弧为只需计算的八分圆弧。手算时先写 \((x,y)\)，再按图中顺序写出七个对称点，可避免漏画象限。注意圆的
     \(d_0=1.25-R\) 与整数化后的 \(1-R\) 常被写成“\(1.25-R\) 取整”，答题时写清用的是哪一套。
   </p>
 </figure>
@@ -1031,42 +1118,53 @@ P₃    P₂¹    P₁²    P₀³</pre>
 
 <h2 id="antialias">第 3 章 反走样与 Wu 算法</h2>
 <p>走样是由离散量表示连续量引起的失真，只能减轻、不能消除；软件反走样分超采样与区域加权两类，Wu 算法用空间混色把亮度分配给两个相邻像素。</p>
-<article class="cg-entry" id="cg-p88-1">
+<article class="cg-entry cg-tone-core" id="cg-p88-1">
   <h3>P88-1　走样与反走样的定义</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 11:16</span><span><strong>教材位置</strong> P88 · 3.4.1 反走样现象</span></p>
-  <ul class="cg-points">
-    <li>走样（aliasing）：由离散量表示连续量而引起的失真。反走样（AA）：用于减轻走样现象的技术，也称抗锯齿。</li>
-    <li>走样是连续图形离散为图像后引起的失真，是数字化必然产物，只能减轻、不可避免。</li>
-    <li>补充：只有水平线、垂直线和45°斜线不会发生走样。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义</span><span><strong>录音时间</strong> 11:16</span><span><strong>教材位置</strong> P88 · 3.4.1 反走样现象</span></p>
+<p class="cg-lead"><span class="hl-core">走样（Aliasing）</span>是由<span class="hl-hot">离散量表示连续量而引起的失真</span>。<span class="hl-core">反走样（Anti-Aliasing，AA）</span>是用于减轻走样现象的技术，在电子游戏中常称为<span class="hl-method">抗锯齿</span>。</p>
+    <div class="cg-explain">
+      <p><strong>走样为什么不可避免（物理根源）：</strong>连续图形（理想直线）在数学上是无限细的，而光栅显示器由一系列<strong>亮度有限、面积不为零</strong>的离散像素点构成。扫描转换把连续直线落到离散像素网格上，只要相邻两列选中的像素不在同一行，跳变处就会形成台阶状的锯齿边界。</p>
+      <p><strong>只有三种直线不走样：</strong>课本明确指出，只有<span class="hl-hot">水平线、垂直线和 $45^\circ$ 斜线</span>在光栅屏幕上不会产生锯齿走样，因为它们的斜率（$0$、$\infty$、$\pm1$）恰好让相邻像素始终落在同一行或严格的 $(1,1)$ 对角步进上。</p>
+      <p><strong>核心结论（简答易考一句话）：</strong>走样是连续图形离散为图像后的必然产物，是光栅显示器的固有现象——<span class="hl-hot">只能减轻，不可避免</span>。好比低通采样定理：用有限的离散点表示无限连续信号，高频细节必然丢失。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p89-1">
+<article class="cg-entry cg-tone-hot" id="cg-p89-1">
   <h3>P89-1　软件反走样的两种技术</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 11:23</span><span><strong>教材位置</strong> P89 · 3.4.2 反走样技术分类</span></p>
-  <ul class="cg-points">
-    <li>① 超采样算法：在高分辨率下采样，在低分辨率下绘制。</li>
-    <li>② 区域/加权采样思想：将像素作为一个有限区域，通过加权进行绘制；加权参数可选距离、面积、体积等。</li>
-    <li>实质：利用人眼视觉特性，通过加权平均调节像素亮度，产生模糊边界以消除“锯齿”的视觉效果。</li>
-    <li>局限：不能处理非常小的物体造成的“细节”闪烁走样。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">技术分类</span><span><strong>录音时间</strong> 11:23</span><span><strong>教材位置</strong> P89 · 3.4.2 反走样技术分类</span></p>
+<p class="cg-lead">反走样可以从硬件或软件两方面实现，考试重点是<span class="hl-hot">软件反走样的两种主要技术</span>：① <span class="hl-core">超采样算法</span>；② <span class="hl-core">区域/加权采样算法</span>（把像素视为有限区域进行加权绘制）。</p>
+    <div class="cg-explain">
+      <p><strong>先看硬件反走样的局限（对比理解）：</strong>单纯把显示器物理分辨率提高一倍，锯齿台阶的尺寸确实能缩小一半，走样会减轻，但受制造工艺与成本限制，屏幕分辨率不可能无限提高，效果有限。因此通常所说的反走样算法指的是软件反走样。</p>
+      <p><strong>软件反走样两种技术详解：</strong></p>
+      <ol class="cg-sublist">
+        <li><span class="hl-hot">超采样技术（Supersampling）：</span>“在高分辨率下采样，在低分辨率下绘制”——先在内部虚拟的高分辨率网格（例如把每个屏幕像素细分成 $2\times2$ 或 $4\times4$ 子像素）上绘制直线并计算各子像素是否被覆盖，再把一个屏幕像素对应的多个子像素颜色做平均后输出。属于<strong>采样前加密样本</strong>的思路。</li>
+        <li><span class="hl-hot">区域 / 加权采样技术（Area / Weighted Sampling）：</span>把每个像素看作一块具有固定面积的有限小方块（面片）而不是几何上的一个点，根据理想直线穿过该像素方块的部分面积比例（或距离）来决定像素亮度的权重。若直线完全穿过像素中心，覆盖率高、颜色深；只擦过边缘一角则颜色浅。</li>
+      </ol>
+      <p><strong>共同的视觉原理与局限：</strong>两者的实质都是利用人眼视觉特性，通过<strong>加权平均调节相邻像素的亮度等级，制造一条柔和过渡的“模糊边界”</strong>，让眼睛在看正常尺寸画面时不再察觉锯齿台阶（对比 Windows 画图软件一行纯黑像素 vs Word 多行灰度过渡像素）。局限：对尺寸非常微小的物体或高频细节造成的闪烁走样处理效果有限。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p91-1">
+<article class="cg-entry cg-tone-core" id="cg-p91-1">
   <h3>P91-1　空间混色原理</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P91 · 3.5.1 Wu反走样算法原理</span></p>
-  <ul class="cg-points">
-    <li>Wu 反走样算法采用空间混色原理修正走样。</li>
-    <li>空间混色原理：人眼对某一区域颜色的识别，等于取这个区域颜色的平均值。</li>
-    <li>做法：对理想直线上的任一点，同时用两个不同亮度等级的相邻像素来表示。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">原理概念</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P91 · 3.5.1 Wu反走样算法原理</span></p>
+<p class="cg-lead">Wu 反走样算法（由 Wu Xiaolin 于 1991 年提出）采用<span class="hl-hot">空间混色原理</span>对走样现象进行修正。<span class="hl-core">空间混色原理</span>是指：<span class="hl-core">人眼对某一区域颜色的识别，等于取这个区域颜色的平均值</span>。</p>
+    <div class="cg-explain">
+      <p><strong>什么是空间混色（生活中的例子最好懂）：</strong>空间混色不是两种颜料在调色盘里化学混合，而是<span class="hl-extra">人眼视觉自动做的空间平均</span>。例如报纸印刷的半色调图片（图 3-38），近看只是疏密和大小不同的黑点，离远一点看时，人眼分辨不清小点的边界，就把黑点面积和白纸面积按比例平均成了连续的灰色调。电视屏幕和彩色印刷的点阵显色都利用这一原理。</p>
+      <p><strong>Wu 算法如何运用空间混色：</strong>理想直线很细，如果只用 1 个像素画，像素位置非黑即白导致锯齿明显。Wu 算法对理想直线上的任意一个点（与竖直网格线的交点 $Q$），<span class="hl-method">同时用与 $Q$ 相邻的上下 2 个不同亮度等级的像素来共同表示</span>：让离 $Q$ 近的那个像素颜色更接近直线色（亮度等级低），离 $Q$ 远的像素更接近背景色（亮度高），人眼在视觉上就把两个像素混合成了“正好位于两点中间位置”的理想直线点。</p>
+      <p><strong>数字例子（对应图 3-39）：</strong>设白底黑线。若下方像素到交点距离为 $0.1$（很近），它承担 $90\%$ 的黑色（亮度低），上方距离 $0.9$ 的像素承担 $10\%$ 的黑色，两者平均位置恰好落在离下方 $0.1$ 处的交点上。若距离是 $0.45$，则下方给 $45\%$、上方给 $55\%$。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p92-1">
+<article class="cg-entry cg-tone-core" id="cg-p92-1">
   <h3>P92-1　Wu 算法的核心规则</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P92 · 3.5.2 构造距离误差项</span></p>
-  <ul class="cg-points">
-    <li>Wu 算法用两个相邻像素共同表示理想直线上的一个点，依据每像素到理想直线的距离调节其亮度，使所绘直线在视觉上消除锯齿。</li>
-    <li>若下方像素到交点距离为 e，则亮度为 e；上方像素距离为 1−e，亮度为 1−e（背景为白、前景为黑时）。</li>
-    <li>补充：两像素亮度之和为1；距离越近越接近直线颜色。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心规则与递推</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P92 · 3.5.2 构造距离误差项</span></p>
+<p class="cg-lead">Wu 算法用<span class="hl-core">两个相邻像素</span>共同表示理想直线上的一个点，依据每像素到理想直线的<span class="hl-core">距离</span>调节其亮度，使直线在视觉上消除锯齿。若下方像素到交点的距离为 $e$，则下方像素亮度比例取 $e$，上方像素亮度比例取 $1-e$（此比例对应课本中相对直线的颜色权重）。</p>
+    <div class="cg-explain">
+      <p><strong>亮度与距离的符号约定（这里最容易绕晕，按课本原话捋清）：</strong>课本设“下方像素 $P_d$ 的亮度参数为 $e$”，这里的亮度参数是相对<strong>直线前景色</strong>的混合系数（在 P91 图 3-39 中写成“像素亮度为 20%”是简化百分比）。统一记为<strong>前景黑线权重 $w$</strong>最清楚：</p>
+      <ul class="cg-sublist">
+        <li>下方像素 $P_d$ 到交点 $Q$ 的距离为 $e$，它应分到的<strong>黑线颜色权重</strong>是 $e$（或按课本记亮度值 $e$），上方像素 $P_u$ 距离为 $1-e$，分到权重 $1-e$，两者之和恒为 $1$。</li>
+        <li><strong>“距离越近越接近直线颜色”</strong>：若 $e=0.1$（点靠近下方像素），下方像素应更黑（接近直线颜色），上方很浅；若 $e=0.8$（交点偏上），上方占主导，直线点就显得偏上。白底黑线编程写 RGB 时用下页彩色公式换算即可（见下）。</li>
+      </ul>
+      <p><strong>误差项 $e$ 的递推计算（编程关键，P92 3.5.3）：</strong>初值 $e_0=0$（起点在像素网格中心时交点正对下方像素）。主位移方向（$x$）每递增一个单位 $x_{i+1}=x_i+1$，累加斜率 $e_{i+1}=e_i+k$。当 $e_{i+1}\ge1$ 时，说明交点越过上方像素位置、相当于 $y$ 方向向上走了一步，此时更新像素纵坐标 $y_{i+1}=y_i+1$，并把误差项减去 $1$：$e_{i+1}\leftarrow e_{i+1}-1$。</p>
+      <p><strong>彩色直线的颜色混合公式（P92 补充拓展，防简答加分问）：</strong>设前景直线色为 $\mathbf{c}_f=(r_f,g_f,b_f)$，背景色为 $\mathbf{c}_b$，则下方像素实际颜色 $\mathbf{c}_d=(\mathbf{c}_f-\mathbf{c}_b)\cdot e+\mathbf{c}_b$，上方像素 $\mathbf{c}_u=(\mathbf{c}_f-\mathbf{c}_b)\cdot(1-e)+\mathbf{c}_b$（或按对称写法互换权重）。这样任意颜色背景与前景（如红到蓝渐变直线）都能平滑反走样。</p>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-wu-caption">
   <figcaption id="cg-wu-caption">Wu 反走样：一个交点用上下两个像素按距离加权（据 p.91 图 3-39）</figcaption>
@@ -1124,39 +1222,50 @@ P₃    P₂¹    P₁²    P₀³</pre>
 
 <h2 id="filling">第 4 章 多边形填充</h2>
 <p>多边形有顶点表示法与点阵表示法；平面着色与 Gouraud 光滑着色的差别在于是否做双线性插值；边填充用取补实现奇偶规则，种子填充依赖四/八邻接点与堆栈。</p>
-<article class="cg-entry" id="cg-p98-1">
+<article class="cg-entry cg-tone-core" id="cg-p98-1">
   <h3>P98-1　多边形的两种表示方法</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P98 · 4.2.1 / 4.2.2 多边形表示</span></p>
-  <ul class="cg-points">
-    <li>① 顶点表示法：用多边形的顶点序列描述；直观、省内存、易几何变换；但未明确指出内部像素，不能直接填充；对应线框模型。</li>
-    <li>② 点阵表示法：用位于多边形内部的像素点集描述；便于帧缓冲、直接设置像素颜色；但失去顶点、边界等几何信息；对应表面模型。</li>
-    <li>补充：两种表示之间的转换（顶点→点阵）就是多边形的光栅化。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心概念对比</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P98 · 4.2.1 / 4.2.2 多边形表示</span></p>
+<p class="cg-lead">多边形在计算机中有两种表示方法：<span class="hl-core">顶点表示法</span>与<span class="hl-core">点阵表示法</span>（也称点元表示法和面元表示法）。从顶点表示法转换到点阵表示法的过程，就叫做<span class="hl-hot">多边形的光栅化</span>。</p>
+    <div class="cg-explain">
+      <p><strong>① 顶点表示法（点元表示法）：</strong>用有序的多边形<span class="hl-method">顶点坐标序列</span>（如 $P_0(x_0,y_0),P_1(x_1,y_1),\dots,P_{n-1}(x_{n-1},y_{n-1})$）依次连线来描述边界。它的优点是<strong>直观、占内存少、易于进行几何变换</strong>（只需对所有顶点坐标乘变换矩阵，边自动跟着变）。缺点是它只存了“骨架边界”，<strong>没有明确指出哪些像素位于多边形内部</strong>，因此不能直接拿来做屏幕填充显示。顶点表示法对应的是<span class="hl-extra">线框模型</span>。</p>
+      <p><strong>② 点阵表示法（面元表示法）：</strong>用<span class="hl-method">位于多边形内部的像素点集合</span>（以及像素在帧缓冲里的颜色值）来描述多边形。它的优点是<strong>便于运用帧缓冲表示图形、方便直接给像素赋色显示</strong>。缺点是<strong>丢失了顶点位置、边界线方程等精确几何信息</strong>（一旦存成像素点，再对它精确旋转缩放就会产生锯齿和误差）。点阵表示法对应<span class="hl-extra">表面模型</span>。</p>
+      <p><strong>补充细节：</strong>多边形按边链关系定义 $E_i=P_iP_{i+1}$（末点接回 $P_0$ 闭合），若沿边界行走时内部总在左侧，则外轮廓方向为逆时针；多边形分凸多边形（任意两顶点连线都在内部）、凹多边形和环（内部含空洞，外轮廓逆时针、内轮廓顺时针）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p99-1">
+<article class="cg-entry cg-tone-hot" id="cg-p99-1">
   <h3>P99-1　平面着色的定义</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P99 · 4.3.1 平面着色模式</span></p>
-  <ul class="cg-points">
-    <li>多边形的平面着色模式：使用多边形任意一个顶点的颜色填充多边形内部，多边形内部具有单一颜色。</li>
-    <li>对比：光滑着色（Gouraud）假定各顶点颜色不同，内部任一点颜色由顶点颜色双线性插值得到。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义与对比</span><span><strong>录音时间</strong> 13:16</span><span><strong>教材位置</strong> P99 · 4.3.1 平面着色模式</span></p>
+<p class="cg-lead"><span class="hl-core">平面着色模式（Flat Shading）</span>是指<span class="hl-hot">使用多边形任意一个顶点的颜色填充多边形内部</span>，多边形内部<span class="hl-hot">具有单一颜色</span>。相对的光滑着色（Gouraud）则由顶点颜色插值得到内部颜色。</p>
+    <div class="cg-explain">
+      <p><strong>平面着色具体怎么取色：</strong>假定一个三角形的三个顶点分别设为红色、绿色、蓝色，采用平面着色时直接取第 1 个顶点的颜色（例如红色）涂满整个三角形内部，三角形内部所有像素的颜色值完全相同。回忆直线的平面着色也是同理：只用起点（一个端点）的颜色画一整条直线。</p>
+      <p><strong>与光滑着色模式（Smooth Shading / Gouraud）对比：</strong>光滑着色假定多边形各个顶点的颜色不同，内部每个像素的颜色由顶点颜色经过插值计算得出——对直线是两端点颜色<strong>线性插值</strong>（产生渐变直线），对三角形内部则是三个顶点颜色的<strong>双线性插值</strong>（产生平滑过渡的渐变面）。</p>
+      <p class="cg-exam"><strong>考试怎么考：</strong>填空“平面着色模式是指使用多边形____的颜色填充内部，内部具有____”→ 填<strong>任意一个顶点</strong>、<strong>单一颜色</strong>。理解它的缺点是相邻多边形交界处颜色突变，从而产生马赫带效应。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p100-1">
+<article class="cg-entry cg-tone-extra" id="cg-p100-1">
   <h3>P100-1　双线性插值</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>录音时间</strong> 14:03</span><span><strong>教材位置</strong> P100 · 4.3.2 光滑着色模式</span></p>
-  <ul class="cg-points">
-    <li>Gouraud 光滑着色：先沿三角形的两条边对端点颜色做线性插值，得到当前扫描线两端的 D、E 颜色；再在 D～E 间做一次线性插值。</li>
-    <li>本质：沿 x、y 两个方向进行两次线性插值，故称双线性插值；三角形内部颜色是三个顶点颜色的双线性插值结果。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">算法与插值</span><span><strong>录音时间</strong> 14:03</span><span><strong>教材位置</strong> P100 · 4.3.2 光滑着色模式</span></p>
+<p class="cg-lead"><span class="hl-core">双线性插值</span>是指<span class="hl-core">沿 $x$ 和 $y$ 两个方向分别进行两次线性插值</span>的方法。基于顶点颜色双线性插值得到内部颜色的光滑着色方式称为 <span class="hl-core">Gouraud 光滑着色模式</span>（由法国计算机科学家 Gouraud 提出）。</p>
+    <div class="cg-explain">
+      <p><strong>先把“线性插值”公式记住：</strong>已知线段两端点值为 $A$ 和 $B$，参数 $t\in[0,1]$，中间某点的值可写成 $V=(1-t)\cdot\text{左端}+t\cdot\text{右端}$（$t=0$ 时在左端，$t=1$ 时在右端，权重相加为 1）。</p>
+      <p><strong>在三角形上怎么做三次线性插值（图 4-5）：</strong>设三角形三顶点 $A,B,C$ 的颜色分别为 $c_A,c_B,c_C$，扫描线 $y_i$ 从最小 $y$ 扫到最大 $y$：</p>
+      <ol class="cg-sublist">
+        <li><strong>第一次插值（沿边 $AC$）：</strong>求扫描线与边 $AC$ 交点 $D$ 的颜色，$t=\frac{y_i-y_A}{y_C-y_A}$，则 $c_D=(1-t)c_A+t\,c_C$。</li>
+        <li><strong>第二次插值（沿边 $AB$）：</strong>求同一扫描线与另一边 $AB$ 交点 $E$ 的颜色，同理算得 $c_E=(1-t')c_A+t'c_B$。</li>
+        <li><strong>第三次插值（沿扫描线横向）：</strong>对跨度 $DE$ 内任意像素 $F$，按其相对 $D,E$ 的位置比例 $s\in[0,1]$ 再插值一次：$c_F=(1-s)c_D+s\,c_E$。</li>
+      </ol>
+      <p>前两次插值相当于沿斜边方向（$y$ 变化方向）插值，第三次沿水平扫描线（$x$ 方向）插值，合起来就是“沿 $x$、$y$ 两方向各做一次线性插值”的<span class="hl-method">双线性插值</span>。随着扫描线移动，像素 $F$ 会遍历三角形内部，其颜色就是三个顶点颜色的双线性插值结果。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p101-1">
+<article class="cg-entry cg-tone-hot" id="cg-p101-1">
   <h3>P101-1　马赫带效应</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 14:03</span><span><strong>教材位置</strong> P101 · 4.3.3 马赫带</span></p>
-  <ul class="cg-points">
-    <li>亮度跳变边界处，人眼在亮侧感知到正向尖峰（更亮线）、暗侧感知到负向尖峰（更暗线），边界轮廓被夸大，称为马赫带效应。</li>
-    <li>结论：马赫带效应不是物理现象，而是心理现象，是由人类视觉系统造成的。</li>
-    <li>改善：用光滑着色代替平面着色填充多边形。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">心理视觉效应</span><span><strong>录音时间</strong> 14:03</span><span><strong>教材位置</strong> P101 · 4.3.3 马赫带</span></p>
+<p class="cg-lead"><span class="hl-core">马赫带效应（Mach Band Effect）</span>：在亮度突变的边界两侧，人眼会在亮侧感知到一条<span class="hl-hot">更亮的线（正向尖峰）</span>、在暗侧感知到一条<span class="hl-hot">更暗的线（负向尖峰）</span>，使边界对比被夸大。结论：<span class="hl-hot">马赫带效应不是物理现象，而是心理现象，是由人类视觉系统造成的</span>。</p>
+    <div class="cg-explain">
+      <p><strong>怎么发现与产生的：</strong>1868 年奥地利物理学家马赫（Mach）发现：一排亮度阶梯式递增的矩形块（图 4-6），每一块的实际亮度是恒定的常数，但在相邻两块交界的地方，亮的那块边缘看起来更亮、暗的那块边缘看起来更暗。看课本图 4-7 的曲线——虚线“实际亮度”是阶梯折线，实线“感知亮度”却在每个台阶跳变处鼓起两个小尖峰！</p>
+      <p><strong>为什么说是心理/生理现象：</strong>画面本身的物理光强分布里根本不存在那两个尖峰，它们是人眼视网膜神经元的<strong>侧抑制</strong>处理机制造成的错觉。因此选择或填空问“马赫带效应属于物理现象还是心理现象”，<strong>一定选心理现象</strong>。</p>
+      <p><strong>对三维建模的影响与解决办法：</strong>用大量三角形/四边形平面着色（Flat）拼出一个光滑物体时，每个小面片亮度恒定，面片交界处会因为马赫带效应显得格外突兀，物体看起来像一片片硬纸板拼成的。改善方法是<span class="hl-method">用光滑着色（Gouraud）代替平面着色</span>，让相邻面片交界处的亮度连续过渡。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="亮度跳变边界被视觉系统夸大，亮侧更亮、暗侧更暗；用 Gouraud 光滑着色代替平面着色可减轻（P101）。">
   <p class="quiz-q">06 关于马赫带效应，下列说法正确的是？</p>
@@ -1169,75 +1278,106 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p117-1">
+<article class="cg-entry cg-tone-core" id="cg-p117-1">
   <h3>P117-1　边填充算法的原理</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 15:07</span><span><strong>教材位置</strong> P117 · 4.7 边填充算法</span></p>
-  <ul class="cg-points">
-    <li>边填充算法（edge fill）：先求多边形的每一条边与扫描线的交点，再将交点右侧的所有像素颜色全部取为补色。</li>
-    <li>奇偶规则：多边形内部像素被取补奇数次→显示填充色；取补偶数次→保持背景色。</li>
-    <li>补充：可在包围盒（最小外接矩形）内取补，以减少右侧像素访问次数。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">填充算法原理</span><span><strong>录音时间</strong> 15:07</span><span><strong>教材位置</strong> P117 · 4.7 边填充算法</span></p>
+<p class="cg-lead"><span class="hl-core">边填充算法（Edge Fill Algorithm）</span>由 Agkland 和 Weste 提出：先求多边形的每一条边与扫描线的交点，再将交点<span class="hl-core">右侧的所有像素颜色全部取为补色</span>。</p>
+    <div class="cg-explain">
+      <p><strong>为什么叫“取补”以及奇偶性质：</strong>取补（Complement）就是黑白反相——黑白图里白变黑、黑变白；彩色图里背景色变成填充色、填充色恢复背景色。取补运算最重要的代数性质是<span class="hl-hot">取反两次就恢复原值</span>（对合运算）。因此：</p>
+      <ul class="cg-sublist">
+        <li>多边形<strong>内部</strong>的像素位于奇数条非水平边的右侧，所以被取补<strong>奇数次</strong> → 最终显示为<strong>填充色</strong>；</li>
+        <li>多边形<strong>外部</strong>的像素位于偶数条边的右侧（0 也算偶数），被取补<strong>偶数次</strong> → 恢复为原来的<strong>背景色</strong>。</li>
+      </ul>
+      <p><strong>为什么边顺序无所谓：</strong>求补操作（异或翻转）满足交换律和结合律，先处理哪条边结果都一样，只要按任意顺序循环处理完所有非水平边即可。</p>
+      <p><strong>包围盒优化与优缺点：</strong>为了减少访问右侧无关像素的次数，只在多边形的<strong>包围盒（最小外接矩形，用 $x,y$ 最大最小值确定的矩形框）</strong>内部取补。优点是<strong>不需要额外数据存储</strong>、特别适合帧缓冲显示器且可按任意顺序处理边；缺点是复杂图形的多个边会经过同一像素导致<strong>像素被重复访问多次</strong>（相比有效边表算法，后者每像素只访问一次但要维护 ET/AET 链表与排序）。另外在边界某条垂线处做取补，就是<span class="hl-extra">栅栏填充算法</span>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p120-1">
+<article class="cg-entry cg-tone-core" id="cg-p120-1">
   <h3>P120-1　四邻接点</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 15:52</span><span><strong>教材位置</strong> P120 · 4.8.1 四邻接点与八邻接点</span></p>
-  <ul class="cg-points">
-    <li>对区域内部任意一像素，其左、上、右、下4个相邻像素称为四邻接点（图4-47a）。</li>
-    <li>补充：八邻接点还要加上左上、右上、右下、左下4个对角邻点，见P121图4-47b。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">基础概念</span><span><strong>录音时间</strong> 15:52</span><span><strong>教材位置</strong> P120 · 4.8.1 四邻接点与八邻接点</span></p>
+<p class="cg-lead">对区域内部任意一个像素 $(x,y)$，与它紧挨着的<span class="hl-core">左、上、右、下</span>这 4 个位置上的相邻像素称为<span class="hl-core">四邻接点</span>（图 4-47a），坐标分别是 $(x-1,y)$、$(x,y+1)$、$(x+1,y)$、$(x,y-1)$。</p>
+    <div class="cg-explain">
+      <p><strong>先理解“区域填充”和扫描线填充的区别：</strong>前面讲的扫描线/边填充是<strong>从已知顶点边界出发</strong>，按水平扫描线逐行求交填色；而<span class="hl-method">区域填充（种子填充）</span>采用的是完全不同的策略——假设区域内部<span class="hl-core">至少有一个像素是已知的（称为种子像素 Seed Pixel）</span>，从这个种子出发不断向外“扩散”，把颜色扩展到整个区域。</p>
+      <p><strong>区域为什么必须在“连通域”内：</strong>区域是相互连通的一组像素集合，只有像素之间存在可达的邻接路径，种子的颜色才能沿着路径传播到其他像素。按连通方式分为<strong>四连通域</strong>（只通过上下左右四方向能走遍全区域）和<strong>八连通域</strong>（需要借助对角线方向才能走通的部分区域）。</p>
+      <p><strong>内点表示与边界表示（泛填充与边界填充）：</strong>区域用<span class="hl-extra">内点表示</span>时，内部所有像素是一种颜色、外部是另一种颜色，对应算法叫<span class="hl-method">泛填充算法（Flood Fill）</span>；区域用<span class="hl-extra">边界表示</span>时，边界像素本身有专门的边界颜色、内部颜色与之不同，对应<span class="hl-method">边界填充算法（Boundary Fill）</span>。两者统称种子填充算法。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p121-1">
+<article class="cg-entry cg-tone-method" id="cg-p121-1">
   <h3>P121-1　八邻接点</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 15:52</span><span><strong>教材位置</strong> P121 · 4.8.1 四邻接点与八邻接点</span></p>
-  <ul class="cg-points">
-    <li>八邻接点：左、左上、上、右上、右、右下、下、左下，共8个相邻像素（图4-47b）。</li>
-    <li>补充：八连通算法能填充四连通域，但四连通算法不能填充八连通域。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">邻接与连通定义</span><span><strong>录音时间</strong> 15:52</span><span><strong>教材位置</strong> P121 · 4.8.1 四邻接点与八邻接点</span></p>
+<p class="cg-lead"><span class="hl-core">八邻接点</span>：对区域内部任意像素，其<span class="hl-hot">左、左上、上、右上、右、右下、下、左下</span>共 8 个相邻像素（四邻接点 + 四个对角方向，图 4-47b）。</p>
+    <div class="cg-explain">
+      <p><strong>四连通域与八连通域的定义对照（图 4-48、4-49）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">四连通域</span>：从区域内任意一个种子像素出发，<strong>只通过访问水平、垂直方向的 4 个邻接点</strong>就能遍历整个区域。</li>
+        <li><span class="hl-method">八连通域</span>：从种子像素出发，不仅要访问上下左右 4 个方向，<strong>还必须借助对角线方向的 4 个邻接点</strong>才能遍历完整个区域（例如两个子区域之间只隔着一条 1 像素宽的对角线缝隙相连）。</li>
+      </ul>
+      <p><strong>四连通算法与八连通算法的关系（考试必考包含关系）：</strong>搜索时使用四邻接点的算法叫四连通算法，使用八邻接点的叫八连通算法。结论是：<span class="hl-hot">八连通算法可以填充四连通域，但四连通算法不能填充八连通域</span>。原因很直观：八连通域里的对角连通分支本身能通过四邻接路径遍历（只是没利用对角跳过去而已），而真正的八连通域在只走四方向时会卡在左边的子区域里，无法跨过一像素对角间隙进入右上子区域（图 4-50）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p122-1">
+<article class="cg-entry cg-tone-hot" id="cg-p122-1">
   <h3>P122-1　堆栈种子填充的三个操作</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 16:30</span><span><strong>教材位置</strong> P122 · 4.8.5 基于堆栈的种子填充</span></p>
-  <ul class="cg-points">
-    <li>栈是后进先出（LIFO）的线性表，只能从栈顶入栈（Push）/出栈（Pop）。</li>
-    <li>先将种子像素入栈（栈底）；栈非空时循环三步：</li>
-    <li>① 栈顶像素出栈；</li>
-    <li>② 按种子颜色绘制出栈像素；</li>
-    <li>③ 按左、上、右、下（或8邻接顺序）搜索相邻像素：若既不是边界色又未置成种子色，则入栈，否则丢弃。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">算法三步操作</span><span><strong>录音时间</strong> 16:30</span><span><strong>教材位置</strong> P122 · 4.8.5 基于堆栈的种子填充</span></p>
+<p class="cg-lead"><span class="hl-core">堆栈（Stack）</span>是具有<span class="hl-core">后进先出（LIFO）</span>特性的线性表，只能从栈顶插入（入栈 Push）或删除（出栈 Pop）。基于堆栈的种子填充算法先在初始化时把<span class="hl-method">种子像素入栈</span>，然后在栈非空时循环执行<span class="hl-hot">三个操作</span>。</p>
+    <div class="cg-explain">
+      <p><strong>循环三步（老师课堂要求重点理解的文字段）：</strong></p>
+      <ol class="cg-sublist">
+        <li><span class="hl-hot">① 栈顶像素出栈</span>：用 Pop 操作取出当前栈顶像素，作为本轮要处理的当前点。</li>
+        <li><span class="hl-hot">② 按种子颜色绘制（填充）该出栈像素</span>：直接把这个像素置成填充色 SeedClr，这样它以后就不会再满足“未填充”条件了。</li>
+        <li><span class="hl-hot">③ 搜索并筛选邻接像素入栈</span>：按指定顺序（如顺时针<strong>左、上、右、下</strong>，或八邻接顺序）检查它的相邻像素：如果某个邻点<strong>既不是边界颜色（不是边界色）又还没有被置成种子颜色</strong>，就把它 Push 入栈；否则丢弃不入栈。</li>
+      </ol>
+      <p><strong>终止条件与为什么工程上用栈而不是递归：</strong>重复上述三步直到<span class="hl-method">栈为空</span>时算法结束，此时所有可达的内部像素都已被填色。课本 P122 对比了递归填充：递归代码虽然简洁（判断颜色→涂色→递归调四个邻点），但受系统调用栈深度限制，一般只能填充约 $50\times50$ 像素的小区域；工程上手动维护堆栈可以处理大区域，不易栈溢出。</p>
+    </div>
 </article>
 <!-- REPLAY_TOPICS:filling -->
 
 <h2 id="transform">第 5 章 二维变换与裁剪</h2>
 <p>五种基本变换加上齐次坐标，把平移也纳入矩阵乘法；绕任意点旋转与任意方向变换都是“平移到原点 → 基本变换 → 反变换”的复合；裁剪重点在区域编码与三步判别。</p>
-<article class="cg-entry" id="cg-p126-1">
+<article class="cg-entry cg-tone-core" id="cg-p126-1">
   <h3>P126-1　五种基本几何变换</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 16:58</span><span><strong>教材位置</strong> P126 · 第5章 5.1 图形几何变换</span></p>
-  <ul class="cg-points">
-    <li>图形的几何变换包括：平移、比例、旋转、反射、错切。</li>
-    <li>二维图形几何变换是三维图形几何变换的基础。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">基本分类</span><span><strong>录音时间</strong> 16:58</span><span><strong>教材位置</strong> P126 · 第5章 5.1 图形几何变换</span></p>
+<p class="cg-lead">图形几何变换是把图形从一个位置、方向或形状变为另一个的过程。二维图形基本几何变换有五种：<span class="hl-hot">平移、比例（缩放）、旋转、反射（对称/镜像）、错切</span>。二维几何变换是三维几何变换的基础。</p>
+    <div class="cg-explain">
+      <p><strong>五种基本变换逐个通俗解释：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">平移（Translation）</span>：把图形沿某方向整体移动距离，不改变形状、大小和朝向（例如一块地砖铺到九宫格的另一格）。</li>
+        <li><span class="hl-method">比例（Scaling）</span>：把图形沿坐标轴方向放大或缩小，由比例系数 $S_x,S_y$ 控制。$S_x=S_y$ 时等比缩放形状不变，$S_x\ne S_y$ 时图形拉伸变形。</li>
+        <li><span class="hl-method">旋转（Rotation）</span>：让图形绕参考点（默认坐标原点）旋转角度 $\beta$，课本规定<strong>逆时针方向为正、顺时针方向为负</strong>。</li>
+        <li><span class="hl-method">反射（Reflection）</span>：又称对称变换或镜像变换，让图形关于原点、$x$ 轴、$y$ 轴或某条对称轴翻折。</li>
+        <li><span class="hl-method">错切（Shear）</span>：让图形像斜推一叠卡片一样发生倾斜变形——$x$ 坐标随 $y$ 线性偏移或 $y$ 坐标随 $x$ 线性偏移。</li>
+      </ul>
+      <p><strong>为什么这五种变换这么重要：</strong>它们都属于<span class="hl-extra">二维仿射变换（Affine Transformation）</span>的特例——坐标变换前后都是线性函数，保持平行线还是平行线、有限点映射为有限点。复杂图形动画（如太阳系中地球自转加绕太阳公转）和复杂几何造型都可以分解为这五种基本变换的组合（复合变换）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p127-1">
+<article class="cg-entry cg-tone-hot" id="cg-p127-1">
   <h3>P127-1　齐次坐标的定义与作用</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 17:21</span><span><strong>教材位置</strong> P127 · 5.1.1 齐次坐标</span></p>
-  <ul class="cg-points">
-    <li>齐次坐标：用 \(n+1\) 维向量表示 \(n\) 维向量。二维点 \((x,y)\rightarrow(x,y,1)\)，三维点 \((x,y,z)\rightarrow(x,y,z,1)\)，\(h=1\) 为规范化齐次坐标。</li>
-    <li>引入原因：把几何变换统一表示为“顶点齐次坐标矩阵 × 变换矩阵”，使平移也可用矩阵乘法实现。</li>
-    <li>补充：矩阵乘法不满足交换律，左矩阵列数须等于右矩阵行数。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心概念与矩阵</span><span><strong>录音时间</strong> 17:21</span><span><strong>教材位置</strong> P127 · 5.1.1 齐次坐标</span></p>
+<p class="cg-lead"><span class="hl-core">齐次坐标（Homogeneous Coordinates）</span>是用 <span class="hl-hot">$n+1$ 维向量表示 $n$ 维向量</span>的方法。二维点 $(x,y)$ 表示为 $(wx,wy,w)$（$w\ne0$ 为比例系数），当 $w=1$ 时称为<span class="hl-core">规范化齐次坐标 $(x,y,1)$</span>。</p>
+    <div class="cg-explain">
+      <p><strong>为什么要引入齐次坐标（老师录音专门解释的重点！）：</strong>平移变换在普通直角坐标下是<span class="hl-hot">加法</span>（$x'=x+T_x,\ y'=y+T_y$），而比例和旋转是<strong>乘法</strong>（线性变换）。如果只用 $2\times2$ 矩阵相乘，只能表达比例、旋转、反射、错切，<strong>平移塞不进矩阵乘法里</strong>，复合变换就必须一会儿乘矩阵一会儿加向量，无法统一写成矩阵连乘。</p>
+      <p>引入 $(x,y,1)$ 后，只要给 $2\times2$ 变换矩阵下面加一行 $[T_x\ \ T_y]$、右边加一列 $[0,0,1]^T$，变成 $3\times3$ 矩阵，<strong>平移也能写成矩阵乘法</strong>了！这样无论做多少步基本变换，都可以预先乘成一个总矩阵 $T$，再与顶点集合矩阵相乘一次完成变换（效率极高，也便于图形硬件 GPU 并行处理）。</p>
+      <p><strong>矩阵相乘的尺寸匹配与运算律（录音 17:21–18:01 强调的数学常识）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">尺寸匹配原则</span>：两个矩阵能相乘的前提是<span class="hl-hot">左矩阵的列数等于右矩阵的行数</span>。例如 $n$ 个顶点的齐次坐标矩阵是 $n\times3$，变换矩阵是 $3\times3$，乘出来 $n\times3$，每行是一个顶点的变换后坐标。</li>
+        <li><span class="hl-hot">不满足交换律</span>：一般情况下 $A\cdot B\ne B\cdot A$，所以复合变换矩阵相乘顺序绝对不能颠倒（先做的变换在行向量约定下写最左边）。</li>
+      </ul>
+      <p><strong>关于比例系数 $w$：</strong>非规范化的齐次坐标 $(x,y,w)$ 对应真实平面坐标 $(x/w,\,y/w)$。例如 $(2,4,2)$ 和 $(1,2,1)$ 代表平面上的同一个点 $(1,2)$。三维点 $(x,y,z)$ 的规范化齐次坐标则为 $(x,y,z,1)$。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p128-1">
+<article class="cg-entry cg-tone-core" id="cg-p128-1">
   <h3>P128-1　二维变换矩阵T的4个子矩阵</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P128 · 5.1.3 二维几何变换矩阵</span></p>
-  <ul class="cg-points">
-    <li>二维变换矩阵 T 按功能分为4个子矩阵：</li>
-    <li>① \(T_1=\begin{bmatrix}a&b\\c&d\end{bmatrix}\)（\(2\times2\)）：对图形作比例、旋转、反射和错切变换；</li>
-    <li>② \(T_2=\begin{bmatrix}l&m\end{bmatrix}\)（\(1\times2\)）：对图形作平移变换；</li>
-    <li>③ \(T_3=\begin{bmatrix}p\\q\end{bmatrix}\)（\(2\times1\) 列）：对图形作投影变换；</li>
-    <li>④ \(T_4=[s]\)（\(1\times1\)）：对图形作整体比例变换。</li>
-    <li>理解要点：齐次坐标把3×3矩阵切成四块——T1管形状与方向，T2管位置，T3产生透视，T4管整体缩放。</li>
-    <li>补充：\(T_4=[s]\) 的整体缩放系数为 \(\frac{1}{s}\)，故 \(s&gt;1\) 时图形整体缩小、\(0&lt;s&lt;1\) 时整体放大（P130）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">矩阵结构</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P128 · 5.1.3 二维几何变换矩阵</span></p>
+<p class="cg-lead">二维几何变换矩阵是一个 $3\times3$ 矩阵，按功能可划分成四个子矩阵：$\mathbf{T}=\begin{bmatrix}a&b&p\\c&d&q\\l&m&s\end{bmatrix}=\begin{bmatrix}\mathbf{T}_1&\mathbf{T}_3\\\mathbf{T}_2&\mathbf{T}_4\end{bmatrix}$（式 5-2）。</p>
+    <div class="cg-explain">
+      <p><strong>四个子矩阵各自管什么（必背，选择/填空直接考）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">$T_1=\begin{bmatrix}a&b\\c&d\end{bmatrix}$（$2\times2$）</span>：实现对图形的<span class="hl-hot">比例、旋转、反射和错切</span>变换（控制形状、大小和方向，也就是线性变换部分）。</li>
+        <li><span class="hl-core">$T_2=\begin{bmatrix}l&m\end{bmatrix}$（$1\times2$ 行向量）</span>：实现对图形的<span class="hl-hot">平移</span>变换（位置偏移量）。</li>
+        <li><span class="hl-core">$T_3=\begin{bmatrix}p\\q\end{bmatrix}$（$2\times1$ 列向量）</span>：实现对图形的<span class="hl-hot">投影</span>变换（产生透视效果，使坐标除以分母得到灭点）。</li>
+        <li><span class="hl-core">$T_4=[s]$（$1\times1$ 标量）</span>：实现对图形的<span class="hl-hot">整体比例</span>变换。</li>
+      </ul>
+      <p><strong>为什么 $T_4=[s]$ 的实际缩放系数是 $1/s$（易错计算点）：</strong>当矩阵只有右下角是 $s$、其余按单位阵时，计算 $[x\ \ y\ \ 1]\cdot T$ 得到的是 $[x,\ \ y,\ \ s]$。注意这只是<strong>未规范化</strong>的齐次坐标！最后显示时还要把三个分量除以第三维 $s$ 化回规范形式 $(\frac{x}{s},\frac{y}{s},1)$，因此图形实际缩放比例是 $\frac{1}{s}$。所以 <strong>$s&gt;1$ 时图形整体缩小，$0&lt;s&lt;1$ 时图形整体放大</strong>（P130 原话）。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="2" data-explain="T4 产生整体比例变换：s 大于 1 时图形缩小，s 在 0 到 1 之间时放大，实际缩放系数为 1/s（P128–130）。">
   <p class="quiz-q">07 二维变换矩阵中 \(T_4=[s]\) 的作用与缩放系数是？</p>
@@ -1251,81 +1391,104 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <div class="quiz-result" role="status"></div>
 </div>
 <!-- REPLAY_FIGURE:graphics-transform -->
-<article class="cg-entry" id="cg-p128-2">
+<article class="cg-entry cg-tone-extra" id="cg-p128-2">
   <h3>P128-2　物体变换与坐标变换</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P128 · 5.1.4 / 5.1.5 变换形式</span></p>
-  <ul class="cg-points">
-    <li>物体变换：同一变换矩阵作用于物体所有顶点，坐标系不动；</li>
-    <li>坐标变换：坐标系发生变换、物体不动，再用新坐标系表示物体顶点。</li>
-    <li>二者紧密联系，只是变换矩阵略有差异；本书以物体变换为主，统一写成行向量右乘 \(P^{\prime}=P\cdot T\)（式 5-3）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">概念辨析</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P128 · 5.1.4 / 5.1.5 变换形式</span></p>
+<p class="cg-lead">同一种几何运动可以有两种理解角度：<span class="hl-core">物体变换（Object Transformation）</span>与<span class="hl-core">坐标变换（Coordinate Transformation）</span>。本书以物体变换为主，统一公式为 $P^{\prime}=P\cdot T$。</p>
+    <div class="cg-explain">
+      <p><strong>两者的区别：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">物体变换</span>：坐标系固定不动，<strong>把同一个变换矩阵作用到物体所有顶点</strong>上，让物体本身移动、旋转或缩放（例如把世界坐标系里的三角形直接逆时针转 $30^\circ$）。</li>
+        <li><span class="hl-method">坐标变换</span>：<strong>物体本身位置不动，而是把坐标系做变换</strong>（平移或旋转坐标架），然后用新坐标系下的刻度重新读出物体顶点的坐标。</li>
+      </ul>
+      <p><strong>两者的联系：</strong>在纯几何意义上，把物体沿 $+x$ 移动 5 个单位，与把参考坐标系沿 $-x$ 移动 5 个单位再读数，得到的新坐标关系是一致的——所以课本说“这两种变换紧密联系，只是变换矩阵略有差异”（互逆关系）。</p>
+      <p><strong>顶点集合矩阵乘法（式 5-3）：</strong>若图形有 $n$ 个顶点，则顶点齐次坐标矩阵 $P$ 是 $n\times3$ 矩阵，右乘 $3\times3$ 变换矩阵 $T$ 得到同样大小的 $n\times3$ 结果矩阵 $P^{\prime}$，每一行就是对应新顶点的坐标。重新连接新顶点即可绘制变换后的图形。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p131-1">
+<article class="cg-entry cg-tone-method" id="cg-p131-1">
   <h3>P131-1　反射变换的三种基本矩阵</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P131 · 5.2.4 反射变换矩阵</span></p>
-  <ul class="cg-points">
-    <li>反射变换（对称变换）：P(x,y) 关于原点或某坐标轴反射得到 P'(x',y')。</li>
-    <li>① 关于原点反射：\((x^{\prime},y^{\prime})=(-x,-y)\)，矩阵 \(T=\begin{bmatrix}-1&0&0\\0&-1&0\\0&0&1\end{bmatrix}\)，式 (5-7)；</li>
-    <li>② 关于 \(x\) 轴反射：\((x^{\prime},y^{\prime})=(x,-y)\)，矩阵 \(T=\begin{bmatrix}1&0&0\\0&-1&0\\0&0&1\end{bmatrix}\)，式 (5-8)；</li>
-    <li>③ 关于 \(y\) 轴反射：\((x^{\prime},y^{\prime})=(-x,y)\)，矩阵 \(T=\begin{bmatrix}-1&0&0\\0&1&0\\0&0&1\end{bmatrix}\)，式 (5-9)。</li>
-    <li>理解要点：反射矩阵主对角元素只取 ±1，形状与大小不变，只改变位置与朝向，属刚性变换。</li>
-    <li>补充：图5-6 为三种反射的几何示意；关于任意轴的反射（如例5-2 的 y=kx+b）需用复合变换实现。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">基本矩阵</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P131 · 5.2.4 反射变换矩阵</span></p>
+<p class="cg-lead">反射变换（又称对称变换）是指点 $P(x,y)$ 关于<span class="hl-core">原点或坐标轴</span>对称翻转得到 $P^{\prime}(x^{\prime},y^{\prime})$。课本给出了三种最基本的反射矩阵（式 5-7～5-9）。</p>
+    <div class="cg-explain">
+      <ul class="cg-sublist">
+        <li><strong>① 关于原点反射</strong>：$(x,y)\rightarrow(-x,-y)$，矩阵 $T=\begin{bmatrix}-1&0&0\\0&-1&0\\0&0&1\end{bmatrix}$（相当于旋转 $180^\circ$）。</li>
+        <li><strong>② 关于 $x$ 轴反射</strong>：$(x,y)\rightarrow(x,-y)$（横坐标不变，纵坐标取反），矩阵 $T=\begin{bmatrix}1&0&0\\0&-1&0\\0&0&1\end{bmatrix}$。</li>
+        <li><strong>③ 关于 $y$ 轴反射</strong>：$(x,y)\rightarrow(-x,y)$（纵坐标不变，横坐标取反），矩阵 $T=\begin{bmatrix}-1&0&0\\0&1&0\\0&0&1\end{bmatrix}$。</li>
+      </ul>
+      <p><strong>性质与“关于任意直线反射”怎么做：</strong>反射矩阵属于<span class="hl-extra">刚性变换</span>——主对角线元素只取 $\pm1$，图形的形状、边长和角度都不变，只改变位置和朝向。如果考试要求<span class="hl-hot">关于任意斜线 $y=kx+b$ 做反射</span>，单个基本矩阵做不到，要用复合变换：先把直线平移旋转到与 $x$ 轴重合 → 做关于 $x$ 轴反射（式 5-8）→ 再反向旋转和平移还原（见下条例 5-2）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p133-1">
+<article class="cg-entry cg-tone-hot" id="cg-p133-1">
   <h3>P133-1　例5-1：绕任意点旋转（第1步）</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P133 · 5.3.2 相对于任意参考点的变换</span></p>
-  <ul class="cg-points">
-    <li>题目：三角形 \(P_1(10,10)\)、\(P_2(30,10)\)、\(P_3(20,25)\)，相对于点 \(Q(10,25)\) 逆时针旋转 \(30^\circ\)，求变换后的顶点坐标。</li>
-    <li>通法：把参考点平移到原点 \(\rightarrow\) 绕原点做基本变换 \(\rightarrow\) 反平移回参考点，即 \(T=T_1\cdot T_2\cdot T_3\)。</li>
-    <li>第 (1) 步：平移 \(Q(10,25)\) 到原点，平移量为 \((-10,-25)\)，\(T_1=\begin{bmatrix}1&0&0\\0&1&0\\-10&-25&1\end{bmatrix}\)；三角形变为 \(P_1^{\prime}(0,-15)\)、\(P_2^{\prime}(20,-15)\)、\(P_3^{\prime}(10,0)\)（图 5-9）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">复合变换第1步</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P133 · 5.3.2 相对于任意参考点的变换</span></p>
+<p class="cg-lead"><span class="hl-core">复合变换原理（5.3.1）</span>：当图形要做一次以上基本变换时，由于矩阵乘法不满足交换律（$T_1T_2\ne T_2T_1$），各矩阵相乘顺序<span class="hl-hot">不可交换</span>。按课本行向量公式 $P^{\prime}=P\cdot T_1\cdot T_2\cdots T_n$，<strong>先执行的矩阵写在最左边</strong>，复合矩阵 $T=T_1T_2\cdots T_n$。</p>
+    <div class="cg-explain">
+      <p><strong>为什么旋转、缩放要绕“非原点参考点”做复合变换：</strong>基本旋转矩阵和比例矩阵都是围绕<span class="hl-extra">坐标原点 $(0,0)$</span>定义的。如果参考点 $Q(x_q,y_q)$ 不在原点，直接用旋转矩阵乘顶点，图形会绕着原点“公转”甩出去，而不是绕着 $Q$ 点“自转”。解决办法是三段式复合：</p>
+      <p class="cg-formula">$$T = \underbrace{T_{\text{平移}(-x_q,-y_q)}}_{\text{先把参考点 }Q\text{ 移到原点}} \cdot \underbrace{T_{\text{旋转 }\beta}}_{\text{绕原点旋转}} \cdot \underbrace{T_{\text{反平移}(x_q,y_q)}}_{\text{把参考点 }Q\text{ 移回原位}}$$</p>
+      <p><strong>课本例 5-1 第（1）步逐数演算（P133）：</strong>三角形顶点 $P_1(10,10)$、$P_2(30,10)$、$P_3(20,25)$，要绕参考点 $Q(10,25)$ 逆时针转 $30^\circ$。先把 $Q$ 移到原点，平移量为 $(-10,-25)$，矩阵为</p>
+      <p class="cg-formula">$$T_1=\begin{bmatrix}1&0&0\\0&1&0\\-10&-25&1\end{bmatrix}$$</p>
+      <p>顶点变化：$P_1(10,10)\rightarrow(0,-15)$；$P_2(30,10)\rightarrow(20,-15)$；$P_3(20,25)\rightarrow(10,0)$。可以自检：原 $P_1$ 相对 $Q$ 的偏移 $(0,-15)$ 被完整保留，说明参考点 $Q$ 已经落在原点 $(0,0)$ 上了。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p134-1">
+<article class="cg-entry cg-tone-hot" id="cg-p134-1">
   <h3>P134-1　例5-1：复合矩阵与结果</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P134 · 5.3.2 相对于任意参考点的变换</span></p>
-  <ul class="cg-points">
-    <li>第 (2) 步：绕原点逆时针旋转 \(\beta=30^\circ\)，\(T_2=\begin{bmatrix}\cos\beta&\sin\beta&0\\-\sin\beta&\cos\beta&0\\0&0&1\end{bmatrix}=\begin{bmatrix}\frac{\sqrt{3}}{2}&\frac{1}{2}&0\\-\frac{1}{2}&\frac{\sqrt{3}}{2}&0\\0&0&1\end{bmatrix}\)。</li>
-    <li>第 (3) 步：反平移 \(T_3=\begin{bmatrix}1&0&0\\0&1&0\\10&25&1\end{bmatrix}\)，平移量 \((10,25)\)，把参考点移回原位置（图 5-11）。</li>
-    <li>复合矩阵 \(T=T_1\cdot T_2\cdot T_3\)，顺序不可交换：先做的变换写最左边，因为 \(P^{\prime}=P\cdot T_1\cdot T_2\cdot T_3\)。</li>
-    <li>结果：\(P_1^{\prime}(17.5,\,12.01)\)、\(P_2^{\prime}(34.82,\,22.01)\)、\(P_3^{\prime}(18.66,\,30)\)。</li>
-    <li>答题要点：写出三个矩阵 → 按序相乘 → 用 P'=P·T 算顶点坐标，三步齐全。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">复合矩阵结果</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P134 · 5.3.2 相对于任意参考点的变换</span></p>
+<p class="cg-lead">接着例 5-1 的第（1）步，写出第（2）步绕原点旋转和第（3）步反平移矩阵，按 $T=T_1\cdot T_2\cdot T_3$ 相乘后用 $P^{\prime}=P\cdot T$ 求所有顶点的新坐标。</p>
+    <div class="cg-explain">
+      <p><strong>第（2）步：绕原点逆时针旋转 $30^\circ$（$\beta=30^\circ$）：</strong></p>
+      <p class="cg-formula">$$T_2=\begin{bmatrix}\cos30^\circ&\sin30^\circ&0\\-\sin30^\circ&\cos30^\circ&0\\0&0&1\end{bmatrix}=\begin{bmatrix}\frac{\sqrt{3}}{2}&\frac{1}{2}&0\\-\frac{1}{2}&\frac{\sqrt{3}}{2}&0\\0&0&1\end{bmatrix}\approx\begin{bmatrix}0.866&0.5&0\\-0.5&0.866&0\\0&0&1\end{bmatrix}$$</p>
+      <p><strong>第（3）步：把参考点 $Q$ 反平移回原位 $(10,25)$：</strong></p>
+      <p class="cg-formula">$$T_3=\begin{bmatrix}1&0&0\\0&1&0\\10&25&1\end{bmatrix}$$</p>
+      <p><strong>为什么顶点集可以一次乘完（课本 P134 矩阵写法）：</strong>把三个顶点写成 $3\times3$ 齐次坐标矩阵 $P$，直接做 $P\cdot T_1\cdot T_2\cdot T_3$，得到新顶点矩阵：</p>
+      <p class="cg-formula">$$\begin{bmatrix}x_1'&y_1'&1\\x_2'&y_2'&1\\x_3'&y_3'&1\end{bmatrix}=\begin{bmatrix}10&10&1\\30&10&1\\20&25&1\end{bmatrix}\cdot T_1\cdot T_2\cdot T_3=\begin{bmatrix}17.5&12.01&1\\34.82&22.01&1\\18.66&30&1\end{bmatrix}$$</p>
+      <p><strong>精确验算防抄错：</strong>取 $P_1$ 验证：先平移 $(0,-15)$，乘旋转矩阵后 $x''=0\times\frac{\sqrt{3}}{2}-(-15)\times\frac{1}{2}=7.5$，$y''=0\times\frac{1}{2}+(-15)\times\frac{\sqrt{3}}{2}=-7.5\sqrt{3}\approx-12.99$，再反平移 $(+10,+25)$ 得 $P_1^{\prime}=(17.5,\,25-12.9904)\approx(17.5,12.01)$。</p>
+      <p class="cg-exam"><strong>答题三步必须齐全：</strong>写出 $T_1,T_2,T_3$ 三个矩阵 → 按 $T_1T_2T_3$ 相乘给出复合矩阵（或完整矩阵连乘式）→ 用 $P^{\prime}=P\cdot T$ 算出三个新顶点坐标。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p135-1">
+<article class="cg-entry cg-tone-extra" id="cg-p135-1">
   <h3>P135-1　例5-2：相对于任意方向的反射</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>录音时间</strong> 19:05</span><span><strong>教材位置</strong> P135 · 5.3.3 相对于任意方向变换</span></p>
-  <ul class="cg-points">
-    <li>通法：先把任意方向旋转到与坐标轴重合 \(\rightarrow\) 做基本变换 \(\rightarrow\) 再反向旋转还原。</li>
-    <li>例5-2 轴线 y=kx+b 的五步：</li>
-    <li>① 将轴上点 (0,6) 平移到原点；</li>
-    <li>② 顺时针旋转 \(\beta=\arctan k\)，使轴线与 \(x\) 轴重合；</li>
-    <li>③ 关于 x 轴反射；</li>
-    <li>④ 逆时针旋转 β 还原；</li>
-    <li>⑤ 反平移回原位置。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">复合变换五步</span><span><strong>录音时间</strong> 19:05</span><span><strong>教材位置</strong> P135 · 5.3.3 相对于任意方向变换</span></p>
+<p class="cg-lead">相对于任意方向（如直线 $y=kx+b$）的二维变换，通法是：<strong>先把该方向旋转到与坐标轴重合 → 对坐标轴做基本变换 → 再做反向旋转（和反平移）还原</strong>。</p>
+    <div class="cg-explain">
+      <p><strong>课本例 5-2：三角形相对于轴线 $y=kx+b$ 做反射变换的五步（P135）：</strong></p>
+      <ol class="cg-sublist">
+        <li><span class="hl-method">① 平移到原点</span>：把对称轴与 $y$ 轴交点 $(0,b)$（如 $(0,6)$）平移到坐标原点，平移矩阵 $T_1=\begin{bmatrix}1&0&0\\0&1&0\\0&-b&1\end{bmatrix}$，此时轴线变成过原点的直线 $y=kx$。</li>
+        <li><span class="hl-method">② 顺时针旋转 $\beta=\arctan k$</span>：令直线与 $x$ 轴重合。原直线与 $x$ 轴夹角是 $+\arctan k$，要把它转回水平方向需<strong>顺时针</strong>转，即旋转角取 $-\beta$：$T_2=\begin{bmatrix}\cos\beta&-\sin\beta&0\\\sin\beta&\cos\beta&0\\0&0&1\end{bmatrix}$。</li>
+        <li><span class="hl-method">③ 关于 $x$ 轴做基本反射</span>：$T_3=\begin{bmatrix}1&0&0\\0&-1&0\\0&0&1\end{bmatrix}$，实现 $(x,y)\to(x,-y)$。</li>
+        <li><span class="hl-method">④ 逆时针旋转 $\beta$ 还原方向</span>：用第 ② 步的逆旋转把对称轴从水平位置转回原来的斜角，矩阵角度取 $+\beta$（与 $T_2$ 互为转置）。</li>
+        <li><span class="hl-method">⑤ 反平移回原位置</span>：平移 $(0,+b)$ 把直线移回原高度，$T_5=\begin{bmatrix}1&0&0\\0&1&0\\0&b&1\end{bmatrix}$。总矩阵 $T=T_1T_2T_3T_4T_5$。</li>
+      </ol>
+      <p><strong>口诀记忆：</strong>复杂非标准位置的基本变换本质都是“<strong>搬到标准位置 → 做标准动作 → 原路搬回去</strong>”，反向操作就是正向操作的逆矩阵。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p136-1">
+<article class="cg-entry cg-tone-core" id="cg-p136-1">
   <h3>P136-1　六种常用坐标系</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 20:12</span><span><strong>教材位置</strong> P136 · 5.4.1 常用坐标系</span></p>
-  <ul class="cg-points">
-    <li>计算机图形学常用坐标系：世界坐标系、用户坐标系、观察坐标系、屏幕坐标系、设备坐标系和规格化设备坐标系。</li>
-    <li>世界坐标系（WCS）：描述现实世界场景的固定实数域坐标系；右手系常用，x向右、y向上、z向外。</li>
-    <li>用户坐标系（UCS/局部坐标系）：描述物体几何模型，可移动、可旋转。</li>
-    <li>补充：图5-18二维直角坐标系、图5-19左右手坐标系与这两个概念对应。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">概念分类</span><span><strong>录音时间</strong> 20:12</span><span><strong>教材位置</strong> P136 · 5.4.1 常用坐标系</span></p>
+<p class="cg-lead">计算机图形学中常用的坐标系有 6 种：<span class="hl-core">世界坐标系、用户坐标系、观察坐标系、屏幕坐标系、设备坐标系和规格化设备坐标系</span>。</p>
+    <div class="cg-explain">
+      <p><strong>逐一解释各坐标系的作用：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">世界坐标系（World Coordinate System，WCS）</span>：描述现实世界中三维场景的固定全局坐标系（实数域），是衡量物体绝对位置的统一参考架。常用<strong>右手坐标系</strong>：$x$ 轴向右、$y$ 轴向上、$z$ 轴垂直屏幕向外指向观察者（右手四指从 $x$ 转向 $y$，大拇指指向 $z$）。</li>
+        <li><span class="hl-core">用户坐标系（User Coordinate System，UCS）/ 局部坐标系（LCS）</span>：专门用来描述<strong>单个物体自身几何模型</strong>的坐标系（如以车轮轴心为原点建坐标系）。它是<strong>可移动、可旋转</strong>的——物体在世界中运动时，物体上的顶点在自己局部坐标系里的坐标保持不变。</li>
+        <li><span class="hl-method">观察坐标系（Viewing / Camera Coordinate System）</span>：以摄像机/视点所在位置为原点、视线方向为轴建立的坐标系，用于计算物体相对观察者的位置和可见性。</li>
+        <li><span class="hl-method">屏幕坐标系、设备坐标系与规格化设备坐标系</span>：屏幕坐标系定义在显示区域上，用于视图变换与裁剪；设备坐标系对应具体输出设备的整数像素阵列；<strong>规格化设备坐标系（NDC）</strong>把坐标统一缩放到 $[0,1]$ 标准区间，使图形输出与具体设备分辨率无关。</li>
+      </ul>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p141-1">
+<article class="cg-entry cg-tone-hot" id="cg-p141-1">
   <h3>P141-1　Cohen-Sutherland 区域编码</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P141 · 5.5 / 5.5.1 编码原理</span></p>
-  <ul class="cg-points">
-    <li>背景：二维观察要在观察坐标系下用窗口边界裁剪世界坐标系的图形，只把窗口内的部分变换到视区输出；裁剪的实质是判断直线段是否与窗口边界相交，相交时再求出窗口内的那一段。</li>
-    <li>Cohen-Sutherland 是最早流行的编码算法：给每段直线的端点赋予一组4位二进制代码，称为区域编码 RC（region code），用来标识端点相对窗口边界及其延长线的位置。</li>
-    <li>窗口由 4 条边界组成：上 \(y=w_{yt}\)、下 \(y=w_{yb}\)、左 \(x=w_{xl}\)、右 \(x=w_{xr}\)；把 4 条边界延长，把平面分成 9 个区域（图 5-31、图 5-32）。</li>
-    <li>编码位定义：C0 左边界、C1 右边界、C2 下边界、C3 上边界；端点在窗口内则该位为0，在对应外侧则为1。</li>
-    <li>必记结论：窗口内及边界上的端点编码全为0（0000）；正上方1000、正下方0100、正左0001、正右0010，四角为对应按位或的结果（如左上1001）。</li>
-    <li>答题要点：先写9区域与4位编码表，再进入 P142 的三步判别。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">区域编码原理</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P141 · 5.5 / 5.5.1 编码原理</span></p>
+<p class="cg-lead">裁剪（Clipping）的实质是判断直线段是否与窗口边界相交，并求出位于窗口内的那一段。<span class="hl-core">Cohen–Sutherland 算法</span>是最早流行的编码裁剪算法：给线段每个端点赋予一组 <span class="hl-hot">4 位二进制区域编码 RC（Region Code）</span>。</p>
+    <div class="cg-explain">
+      <p><strong>4 位编码每一位代表什么（最容易把左右上下记反，重点背）：</strong>窗口由上 $y=w_{yt}$、下 $y=w_{yb}$、左 $x=w_{xl}$、右 $x=w_{xr}$ 四条边界组成，编码从高位到低位写作 $\mathrm{RC}=C_3C_2C_1C_0$（$C_0$ 是最低位）：</p>
+      <ul class="cg-sublist">
+        <li><span class="hl-hot">$C_0$（最低位）代表左边界</span>：若端点 $x&lt;w_{xl}$（在窗口左侧）则 $C_0=1$，否则 0。二进制 <code>0001</code>。</li>
+        <li><span class="hl-hot">$C_1$ 代表右边界</span>：若 $x&gt;w_{xr}$（在右侧）则 $C_1=1$。二进制 <code>0010</code>。</li>
+        <li><span class="hl-hot">$C_2$ 代表下边界</span>：若 $y&lt;w_{yb}$（在下侧）则 $C_2=1$。二进制 <code>0100</code>。</li>
+        <li><span class="hl-hot">$C_3$（最高位）代表上边界</span>：若 $y&gt;w_{yt}$（在上侧）则 $C_3=1$。二进制 <code>1000</code>。</li>
+      </ul>
+      <p><strong>9 个区域的编码规律（记 5 个推 4 个）：</strong>把四条边界延长把平面分成 $3\times3=9$ 个区域（图 5-32）。中心窗口内（含边界上）端点编码全为 0（<strong>0000</strong>）；四个正方向分别是<strong>上 1000、下 0100、左 0001、右 0010</strong>（口诀“左 1 右 2 下 4 上 8”）；四个角区域直接把相邻两边编码<strong>按位或</strong>相加即可：左上 $=1000|0001=\mathbf{1001}$，右上 $=\mathbf{1010}$，左下 $=\mathbf{0101}$，右下 $=\mathbf{0110}$。</p>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-region-caption">
   <figcaption id="cg-region-caption">Cohen–Sutherland 区域编码：窗口把平面分成 9 个区域，四角编码为相邻位的按位或（据 P141–142 图 5-31、图 5-32）</figcaption>
@@ -1352,16 +1515,19 @@ P₃    P₂¹    P₁²    P₀³</pre>
   </svg>
   <p>必记：窗口内及边界上的端点编码全为 0；正上方 1000、正下方 0100、正左 0001、正右 0010，四角为相应按位或（如左上 1001）。裁剪三步：全 0 简取、按位与非 0 简弃、否则求交并按左→右→下→上顺序舍去窗外部分。</p>
 </figure>
-<article class="cg-entry" id="cg-p142-1">
+<article class="cg-entry cg-tone-hot" id="cg-p142-1">
   <h3>P142-1　直线段裁剪的三步</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 21:16</span><span><strong>教材位置</strong> P142 · 5.5.2 Cohen-Sutherland裁剪步骤</span></p>
-  <ul class="cg-points">
-    <li>设两端点区域编码为 RC0、RC1：</li>
-    <li>① RC0 | RC1 = 0（两端编码都为0）：两端均在窗内，“简取”。</li>
-    <li>② RC0 &amp; RC1 ≠ 0：两端在窗外同一侧，“简弃”。</li>
-    <li>③ 否则“求交”：直线段必与窗口边界或延长线相交；算出交点后舍去窗外部分，用交点替换窗外端点并重新编码判断，循环直到简取/简弃。</li>
-    <li>补充：求交顺序按左→右→下→上（P143）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">裁剪步骤</span><span><strong>录音时间</strong> 21:16</span><span><strong>教材位置</strong> P142 · 5.5.2 Cohen-Sutherland裁剪步骤</span></p>
+<p class="cg-lead">给定直线段两端点的区域编码分别为 $\mathrm{RC}_0$ 和 $\mathrm{RC}_1$，算法按<span class="hl-core">“简取 → 简弃 → 求交”</span>三步循环处理，直到线段被接受或丢弃。</p>
+    <div class="cg-explain">
+      <ol class="cg-sublist">
+        <li><span class="hl-hot">① 简取（完全接受，trivially accepted）</span>：若 $\mathrm{RC}_0 \lor \mathrm{RC}_1 = 0$（按位或结果为全 0，即两个端点编码都为 0000），说明两端点都在窗口内（含边界），<strong>整段保留</strong>，算法结束。</li>
+        <li><span class="hl-hot">② 简弃（完全拒绝，trivially rejected）</span>：若 $\mathrm{RC}_0 \land \mathrm{RC}_1 \ne 0$（按位与结果非 0），说明两端点有某一个共同编码位为 1——也就是它们处在<strong>同一条边界之外的同一侧</strong>，连线必定完全落在窗外，<strong>整段舍去</strong>，算法结束。</li>
+        <li><span class="hl-hot">③ 求交</span>：既不满足简取也不满足简弃时，线段穿过窗口区域（注意也可能只穿过<strong>窗口边界的延长线</strong>而最终整段仍在窗外，图 5-36～5-37！）。计算线段与窗口边界的交点，舍去窗外那一段，<strong>用交点的坐标和重新计算的编码替换掉窗外端点</strong>，再回到第 ① 步继续判断。</li>
+      </ol>
+      <p><strong>求交顺序与交点公式（P143）：</strong>一般按固定顺序<span class="hl-method">左 → 右 → 下 → 上</span>（$x=w_{xl}$、$x=w_{xr}$、$y=w_{yb}$、$y=w_{yt}$）依次求交。端点为 $P_0(x_0,y_0),P_1(x_1,y_1)$ 时：与左/右竖直边界求交用 $y=y_0+k(x-x_0)$（$x$ 代入边界值，$k=\frac{y_1-y_0}{x_1-x_0}$）；与上/下水平边界求交用 $x=x_0+\frac{y-y_0}{k}$。</p>
+      <p><strong>易混对比（原卷单选第 3 题）：</strong>Cohen–Sutherland 用的是<strong>区域编码 + 斜截式求交</strong>，不需要参数方程；把直线写成参数方程 $P(t)=P_0+t\mathbf{d}$ 通过参数区间裁剪的是 <strong>Liang–Barsky 算法</strong>。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="按位与非零说明两端在同一条边界的外侧，整段必在窗口外；按位或为 0 才是简取（P142）。">
   <p class="quiz-q">08 Cohen–Sutherland 裁剪中，直线段两端编码满足什么条件可直接简弃？</p>
@@ -1378,23 +1544,39 @@ P₃    P₂¹    P₁²    P₀³</pre>
 
 <h2 id="projection">第 6 章 三维变换与投影</h2>
 <p>投影把三维坐标变为二维坐标；投影中心距离有限为透视、无限为平行；三视图靠三次正投影再展开，透视按主灭点数分类。</p>
-<article class="cg-entry" id="cg-p163-1">
+<article class="cg-entry cg-tone-core" id="cg-p163-1">
   <h3>P163-1　投影与投影分类</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 22:34</span><span><strong>教材位置</strong> P163 · 6.5 平行投影</span></p>
-  <ul class="cg-points">
-    <li>投影：从投影中心发出射线，经过三维物体上每一点后与投影面相交，所得交点集合；投影变换即把三维坐标变为二维坐标。</li>
-    <li>投影中心到投影面距离为有限值→透视投影；距离为无穷大→平行投影。</li>
-    <li>平行投影：投影方向垂直于投影面称正投影；不垂直称斜投影。正投影后物体尺寸不随距离改变。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心定义与分类</span><span><strong>录音时间</strong> 22:34</span><span><strong>教材位置</strong> P163 · 6.5 平行投影</span></p>
+<p class="cg-lead"><span class="hl-core">投影（Projection）</span>是从投影中心发出射线，经过三维物体上每一点后与投影面相交形成的<span class="hl-core">交点集合</span>；把三维坐标转变为二维坐标的过程称为投影变换。按投影中心到投影面的距离，分为<span class="hl-hot">平行投影</span>和<span class="hl-hot">透视投影</span>。</p>
+    <div class="cg-explain">
+      <p><strong>为什么要降维：</strong>真实物体是三维的，而显示器屏幕只有二维。投影就是用二维平面图形来表示三维物体的过程。根据<span class="hl-method">投影中心与投影面之间的距离是有限还是无穷大</span>来分类：</p>
+      <ul class="cg-sublist">
+        <li><span class="hl-hot">透视投影（距离有限）：</span>投影中心是一个具体的有限距离点（模拟人眼或相机），所有投影线汇聚于这一点，结果是近大远小。</li>
+        <li><span class="hl-hot">平行投影（距离无穷大）：</span>投影中心在无穷远处，所有投影线互相平行，物体大小不随远近缩小。</li>
+      </ul>
+      <p><strong>平行投影再分正投影与斜投影（必背）：</strong>看<strong>投影方向是否垂直于投影面</strong>——垂直于投影面叫<span class="hl-method">正投影（正交投影）</span>，不垂直（斜着投射）叫<span class="hl-method">斜投影</span>。正投影最大的特点是<span class="hl-hot">无论物体离视点有多远，投影后的物体尺寸保持不变</span>（平行且与投影面等长的线段投影长度不变；若表面平行于投影面，其前后表面投影完全重合），所以正投影最适合绘制精确的工程三视图。</p>
+      <p><strong>投影方式分类树补充：</strong>正投影往下还分正交三视图与正轴测投影（正等测、正二测、正三测）；斜投影分斜等测、斜二测（斜二测透视缩小系数为 1/2，比斜等测更符合视觉经验）；透视投影再分一点、二点、三点透视。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p164-1">
+<article class="cg-entry cg-tone-method" id="cg-p164-1">
   <h3>P164-1　三视图的定义与画法</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 22:45</span><span><strong>教材位置</strong> P164 · 6.5.2 三视图</span></p>
-  <ul class="cg-points">
-    <li>三视图 = 主视图（前→后，V面 yOz）＋俯视图（上→下，H面 xOz）＋侧视图（左→右，W面 xOy）。</li>
-    <li>画法：① 向V/H/W面分别投影（把垂直该投影面的坐标取0）；② H面、W面旋转90°展开到V面；③ 适当平移使三视图分开。</li>
-    <li>补充：正投影时前后表面可完全重合，这是正投影区别于透视投影的重要特征。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">定义与画法</span><span><strong>录音时间</strong> 22:45</span><span><strong>教材位置</strong> P164 · 6.5.2 三视图</span></p>
+<p class="cg-lead"><span class="hl-core">三视图</span>是<span class="hl-hot">主视图、俯视图、侧视图</span>三种视图的总称（填空题原题！）。它们分别把投影方向规定为平行视线，正对着物体观察得到的正投影。</p>
+    <div class="cg-explain">
+      <p><strong>三个视图与三个投影面的对应关系（注意坐标面字母，易混）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">主视图（前视图）</span>：从物体的<strong>前面向后面</strong>投射（前 $\to$ 后），投影在<strong>正立投影面 $V$ 面</strong>上（$yOz$ 平面，即把垂直于它的坐标取零——具体按教材 P164 记 $V(yOz)$）。</li>
+        <li><span class="hl-core">俯视图（下视图）</span>：从物体的<strong>上方向下方</strong>投射（上 $\to$ 下），投影在<strong>水平面 $H$ 面</strong>（$xOz$ 平面）上。</li>
+        <li><span class="hl-core">侧视图（左视图）</span>：从物体的<strong>左面向右面</strong>投射（左 $\to$ 右），投影在<strong>侧面 $W$ 面</strong>上。</li>
+      </ul>
+      <p>（补充：物体共有 6 个视图，还有不常用的后视图、仰视图/上视图和右视图。）</p>
+      <p><strong>三视图的 3 步画法（简答可考）：</strong></p>
+      <ol class="cg-sublist">
+        <li><strong>分别向三个面投影</strong>：把垂直于该投影面的那个坐标分量取为零（例如在 $xOy$ 面正投影就把 $z$ 分量置 0，只保留 $(x,y)$ 分量画图），得到主、俯、侧三视图。</li>
+        <li><strong>旋转 $90^\circ$ 展开到同一平面</strong>：因为 $V,H,W$ 三个投影面在空间上互相垂直，选主视图所在的 $V$ 面作为展示平面，把水平面 $H$ 和侧面 $W$ 分别<strong>旋转 $90^\circ$</strong> 摊平到 $V$ 面内。</li>
+        <li><strong>适当平移分开</strong>：展开后三个视图彼此相连甚至紧挨，为看图清晰可适当平移使它们之间留出间距。</li>
+      </ol>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-threeview-caption">
   <figcaption id="cg-threeview-caption">三视图的形成与“长对正、高平齐、宽相等”（据 p.164–167 图 6-8～6-11 与式 6-36～6-38）</figcaption>
@@ -1424,24 +1606,35 @@ P₃    P₂¹    P₁²    P₀³</pre>
     答题提醒：这是第 3 版的投影约定（主视图投到 \(yOz\)，俯视图投到 \(xOz\) 后绕 \(z\) 轴顺时针转 \(90^\circ\)，侧视图投到 \(xOy\) 后绕 \(y\) 轴逆时针转 \(90^\circ\)），不要与机械制图习惯混用。三个视图仍会彼此相连，若用单一视区绘制还要再加平移分离。
   </p>
 </figure>
-<article class="cg-entry" id="cg-p169-1">
+<article class="cg-entry cg-tone-core" id="cg-p169-1">
   <h3>P169-1　透视投影与基本术语</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 23:40</span><span><strong>教材位置</strong> P169 · 6.6 透视投影</span></p>
-  <ul class="cg-points">
-    <li>透视投影的特点：所有投影线都从空间一点（视点/投影中心）投射；近大远小，平行线汇聚于灭点。</li>
-    <li>视点=观察坐标系原点；视心=视线与屏幕交点（屏幕坐标系原点）；视距=视点到视心距离 d；视径=视点到物体距离 R。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">核心概念与术语</span><span><strong>录音时间</strong> 23:40</span><span><strong>教材位置</strong> P169 · 6.6 透视投影</span></p>
+<p class="cg-lead"><span class="hl-core">透视投影</span>的特点是所有投影线都从空间一点（<span class="hl-core">视点/投影中心</span>）发出，具有<span class="hl-hot">近大远小</span>的视觉特征，平行线向远处延伸会汇聚到一个点——<span class="hl-core">灭点（Vanishing Point，又称消失点）</span>。</p>
+    <div class="cg-explain">
+      <p><strong>为什么透视投影最真实：</strong>它完全模拟人眼和照相机的观察过程——离眼睛近的物体看起来大，离得越远越小，两根平行铁轨在远方地平线处看似相交。灭点的几何本质是“<strong>无穷远点在屏幕上的投影</strong>”；但注意<span class="hl-hot">平行于屏幕的平行线投影后仍然保持平行</span>，不会汇聚成灭点，只有不与屏幕平行的方向才产生灭点。</p>
+      <p><strong>五个基本术语务必分清（图 6-16）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">视点</span>：观察者的眼睛或照相机所在位置，是<strong>观察坐标系的原点</strong>。</li>
+        <li><span class="hl-method">视心</span>：垂直于屏幕的中心视线（视线法线）与屏幕的交点，是<strong>屏幕坐标系的原点</strong>。</li>
+        <li><span class="hl-method">视距 $d$</span>：<strong>视点到视心</strong>的距离（若视点看作照相机镜头，视距就相当于<strong>焦距</strong>）。</li>
+        <li><span class="hl-method">视径 $R$</span>：<strong>视点到被观察物体</strong>的距离（视线深度）。</li>
+      </ul>
+      <p><strong>屏幕位置为什么放在观察者与物体之间：</strong>一般把屏幕放在观察者与物体中间，投影线与屏幕的交点就是物体该点的透视投影。对于平行线组：三维物体中有多少组不平行的棱边方向，最多就对应多少个灭点，坐标轴方向平行线的灭点称为<span class="hl-hot">主灭点</span>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p177-1">
+<article class="cg-entry cg-tone-hot" id="cg-p177-1">
   <h3>P177-1　主灭点数与一点/二点/三点透视</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 24:34</span><span><strong>教材位置</strong> P177 · 6.6.4 透视投影分类</span></p>
-  <ul class="cg-points">
-    <li>主灭点数由“屏幕切割世界坐标系的坐标轴数量”决定（录音说“屏幕坐标轴数量”，按教材表述校正）：</li>
-    <li>① 一点透视：1个主灭点，屏幕仅与1个坐标轴相交，与另2轴平行；</li>
-    <li>② 二点透视：2个主灭点，屏幕仅与2个坐标轴相交，与另1轴平行；</li>
-    <li>③ 三点透视：3个主灭点，屏幕与3个坐标轴都相交。</li>
-    <li>图6-27 与三类透视一一对应。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">透视分类依据</span><span><strong>录音时间</strong> 24:34</span><span><strong>教材位置</strong> P177 · 6.6.4 透视投影分类</span></p>
+<p class="cg-lead">透视投影中<span class="hl-core">主灭点的数目</span>由<span class="hl-hot">屏幕切割世界坐标系的坐标轴数量</span>决定（不是由屏幕自身坐标轴数量决定），并据此分为<span class="hl-hot">一点透视、二点透视、三点透视</span>（对应课本图 6-27）。</p>
+    <div class="cg-explain">
+      <p><strong>判据原理：看屏幕与哪个坐标轴平行/相交</strong>——前面讲过，凡与屏幕平行的坐标轴，其方向上的平行线投影后依然平行、<strong>不产生灭点</strong>；凡与屏幕相交（不正交平行）的坐标轴，其方向的平行线会汇聚成一个主灭点：</p>
+      <ul class="cg-sublist">
+        <li><span class="hl-hot">一点透视（1 个主灭点）</span>：屏幕<strong>仅与 1 个坐标轴相交（正交垂直）</strong>，而与另外两个坐标轴平行。画面类似正对着一栋楼的一个面看过去，只有深度方向的线条向一个灭点汇聚（对应图 6-28 立方体正面全平行）。</li>
+        <li><span class="hl-hot">二点透视（2 个主灭点）</span>：屏幕<strong>仅与 2 个坐标轴相交</strong>，与剩下 1 个坐标轴平行。画面像站在街角看两面临街墙面，左右两组水平线分别向左右两个灭点消失，而竖直方向的棱线依然平行（楼顶是平的）。</li>
+        <li><span class="hl-hot">三点透视（3 个主灭点）</span>：屏幕<strong>与 3 个世界坐标轴都相交</strong>（屏幕倾斜了，不与任何坐标轴平行）。画面像在高楼底下仰头或飞机俯视看建筑，三组棱线全部汇聚，竖直方向也有第三个灭点（仰望时楼顶线条向内收拢）。</li>
+      </ul>
+      <p class="cg-exam"><strong>一句话速记：</strong>“<strong>屏幕与几个坐标轴相交就有几个主灭点</strong>”——相交 1 个为一点透视、相交 2 个为二点透视、相交 3 个为三点透视；主灭点最多 3 个（因为世界坐标系只有 $x,y,z$ 三根坐标轴）。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="屏幕与 1、2、3 个坐标轴相交，对应 1、2、3 个主灭点；图 6-27 与三类透视一一对应（P177）。">
   <p class="quiz-q">09 一点、二点、三点透视的分类依据是？</p>
@@ -1458,96 +1651,137 @@ P₃    P₂¹    P₁²    P₀³</pre>
 
 <h2 id="curves">第 7 章 自由曲线曲面</h2>
 <p>曲线曲面优先采用参数表示；连续性分参数连续 C 与几何连续 G；Bezier 的七条性质、de Casteljau 递推与拼接条件是简答计算核心，B 样条在局部性与次数控制上改进了 Bezier。</p>
-<article class="cg-entry" id="cg-p185-1">
+<article class="cg-entry cg-tone-core" id="cg-p185-1">
   <h3>P185-1　曲线曲面的三种表示</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 25:14</span><span><strong>教材位置</strong> P185 · 7.1 / 7.1.1 曲线曲面表示</span></p>
-  <ul class="cg-points">
-    <li>曲线与曲面可以采用：显式方程、隐式方程、参数方程。</li>
-    <li>参数表示具有几何不变性等优点，计算机图形学中常采用参数方程描述。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">表示方式</span><span><strong>录音时间</strong> 25:14</span><span><strong>教材位置</strong> P185 · 7.1 / 7.1.1 曲线曲面表示</span></p>
+<p class="cg-lead">曲线与曲面可以采用三种数学方程表示：<span class="hl-core">显式方程</span>、<span class="hl-core">隐式方程</span>和<span class="hl-core">参数方程</span>（前两者合称非参数表示）。由于参数表示具有<span class="hl-hot">几何不变性</span>等优点，计算机图形学中最常采用<span class="hl-hot">参数方程</span>描述曲线曲面。</p>
+    <div class="cg-explain">
+      <p><strong>为什么第 7 章专门研究“自由曲线曲面”：</strong>工业产品分两类——一类是由平面、圆柱、圆锥、球、圆环等初等解析曲面构成的规则形体，用简单函数就能精确表达；另一类是<strong>汽车车身、飞机机翼、轮船船体</strong>这类外形复杂光滑的自由曲面，必须用由控制点构造的参数多项式曲线/曲面来描述。研究这类形体的学科叫<span class="hl-extra">计算机辅助几何设计（CAGD）</span>。</p>
+      <p><strong>非参数表示与参数表示的区别概览：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">非参数表示（显式 $y=f(x)$ 或隐式 $f(x,y)=0$）</span>：直接把 $x$ 与 $y$ 绑在一个函数关系里，例如圆方程 $x^2+y^2-R^2=0$。</li>
+        <li><span class="hl-method">参数表示</span>：引入一个独立的辅助变量 $t$（参数），用 $x(t),y(t)$（空间曲线再加 $z(t)$）分别表示曲线点的各个坐标分量，让 $t$ 在一个区间（如 $[0,1]$）内连续取值扫出整条曲线。</li>
+      </ul>
+      <p class="cg-exam"><strong>填空速记：</strong>“曲线曲面三种表示 = 显式、隐式、参数；图形学常用参数表示的核心优点是____”→ 具有<strong>几何不变性</strong>（且易做几何变换与矩阵表示）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p186-1">
+<article class="cg-entry cg-tone-core" id="cg-p186-1">
   <h3>P186-1　显式表示与隐式表示</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P186 · 7.1.1 显式、隐式与参数表示</span></p>
-  <ul class="cg-points">
-    <li>以过 P0(x0,y0)、P1(x1,y1) 的直线段为例，三种表示：</li>
-    <li>① 显式表示（explicit form）：把因变量用自变量表示，\(y=y_0+k(x-x_0)\)，\(k=\frac{y_1-y_0}{x_1-x_0}\)；</li>
-    <li>② 隐式表示（implicit form）：给出曲线上 \(x\) 与 \(y\) 的函数关系 \(F(x,y)=y-y_0-k(x-x_0)=0\)；</li>
-    <li>③ 参数表示（parametric form）：以参数 \(t\) 分别表示各分量，\(x(t)=(1-t)x_0+tx_1\)，\(y(t)=(1-t)y_0+ty_1\)，\(t\in[0,1]\)。</li>
-    <li>理解要点：显式便于直接求 y，但斜率无穷大时失效；隐式便于用 F(x,y) 的符号判断点在曲线哪一侧（中点算法正用此性质）；参数表示对 x、y 一视同仁，便于推广到三维与矩阵运算，故图形学常用。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">三种表示对比</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P186 · 7.1.1 显式、隐式与参数表示</span></p>
+<p class="cg-lead">以连接起点 $P_0(x_0,y_0)$ 和终点 $P_1(x_1,y_1)$ 的直线段为例，对比它的显式、隐式与参数三种数学表达式。</p>
+    <div class="cg-explain">
+      <p><strong>① 显式表示（Explicit Form）：</strong>把因变量直接写成自变量的函数 $y=y_0+\frac{y_1-y_0}{x_1-x_0}(x-x_0)=y_0+k(x-x_0)$，其中斜率 $k=\frac{y_1-y_0}{x_1-x_0}$。优点是给定 $x$ 一步就能算出 $y$；<strong>致命缺点</strong>：当直线竖直（$x_1=x_0$）时斜率分母为 0、斜率无穷大，显式方程直接失效，而且无法表示闭合曲线（如一个圆必须拆成上下两个半圆函数）。</p>
+      <p><strong>② 隐式表示（Implicit Form）：</strong>给出曲线上点的坐标 $x$ 和 $y$ 之间的函数关系 $F(x,y)=y-y_0-k(x-x_0)=0$。它把平面划分为三部分：$F=0$ 在曲线上、$F&gt;0$ 在上方、$F&lt;0$ 在下方——所以特别适合做<span class="hl-hot">点的位置判断</span>（例如第 3 章的中点画线/画圆算法用中点代入 $F$ 的符号选像素）。</p>
+      <p><strong>③ 参数表示（Parametric Form）：</strong>用参数 $t$ 分别表示 $x,y$ 分量：</p>
+      <p class="cg-formula">$$\begin{cases}x(t)=(1-t)x_0+t\,x_1\\y(t)=(1-t)y_0+t\,y_1\end{cases},\qquad t\in[0,1]$$</p>
+      <p>参数 $t$ 可理解为线段上的位置比例：$t=0$ 时恰好是起点 $P_0$，$t=1$ 时是终点 $P_1$，$t=\frac{1}{2}$ 时是中点。空间三次曲线还能写成向量式 $\mathbf{p}(t)=\mathbf{a}t^3+\mathbf{b}t^2+\mathbf{c}t+\mathbf{d}$ 或矩阵形式 $[t^3\ \ t^2\ \ t\ \ 1]\cdot\mathbf{M}$。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p186-2">
+<article class="cg-entry cg-tone-method" id="cg-p186-2">
   <h3>P186-2　参数表示为何常用</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 25:34</span><span><strong>教材位置</strong> P186 · 7.1.1 曲线与曲面的表示形式</span></p>
-  <ul class="cg-points">
-    <li>参数方程表示的曲线曲面：可以直接进行几何变换，而且易于表示成向量和矩阵；同时具有几何不变性、便于控制形状。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">参数式优点</span><span><strong>录音时间</strong> 25:34</span><span><strong>教材位置</strong> P186 · 7.1.1 曲线与曲面的表示形式</span></p>
+<p class="cg-lead">课本 P186 原话指出：用参数方程表示的曲线曲面，<span class="hl-core">可以直接进行几何变换</span>，而且<span class="hl-core">易于表示成向量和矩阵</span>；同时具有<span class="hl-hot">几何不变性</span>，因此图形学中一般用参数方程描述曲线与曲面。</p>
+    <div class="cg-explain">
+      <p><strong>优点一：可以直接进行几何变换且对 $x,y,z$ 一视同仁</strong>——隐式方程 $x^2+y^2=R^2$ 如果图形平移 10 个单位，方程里的 $x$ 和 $y$ 要展开成 $(x-10)$ 并重新配方，非常麻烦；而参数方程只需对向量 $\mathbf{p}(t)=(x(t),y(t),z(t))$ 整体乘一个 $3\times3$ 或 $4\times4$ 变换矩阵即可（对向量线性组合满足分配律）。对 $x,y,z$ 对称处理，旋转后竖直方向也不会出现斜率无穷大的病态问题。</p>
+      <p><strong>优点二：易于表示成向量和矩阵形式</strong>——例如空间三次参数曲线 $\mathbf{p}(t)=\mathbf{a}t^3+\mathbf{b}t^2+\mathbf{c}t+\mathbf{d}$ 可以写成矩阵 $\mathbf{p}(t)=[t^3\ \ t^2\ \ t\ \ 1]\begin{bmatrix}\mathbf{a}\\\mathbf{b}\\\mathbf{c}\\\mathbf{d}\end{bmatrix}$，非常适合 GPU 矩阵运算和批量求值。</p>
+      <p><strong>优点三：几何不变性（易与“坐标系相关”考辨析）</strong>——曲线的形状和位置只由几何控制点决定，<strong>不依赖于坐标系的选择</strong>（把坐标轴平移旋转，只要控制点跟着做同样刚体变换，画出的相对曲线形状完全不变）。注意原卷单选第 10 题里“参数曲线具有与坐标系相关的优点”是<span class="hl-hot">错误选项</span>，正确性质恰恰是<span class="hl-hot">与坐标系无关（几何不变性）</span>！</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p186-3">
+<article class="cg-entry cg-tone-hot" id="cg-p186-3">
   <h3>P186-3　参数连续性 C 与几何连续性 G</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 26:10</span><span><strong>教材位置</strong> P186 · 7.1.2 连续性条件</span></p>
-  <ul class="cg-points">
-    <li>为保证拼接点处光滑过渡，需满足连续性条件；共两类：参数连续性（C）与几何连续性（G）。</li>
-    <li>\(C^0/G^0\)：位置相同；\(C^1\)：一阶导相等；\(C^2\)：二阶导也相等。</li>
-    <li>\(G^1\)：一阶导成比例（大小可不同）；\(G^2\)：一阶、二阶导成比例（曲率一致）。</li>
-    <li>补充：通常 C 连续能推出 G 连续，反之不成立；造型常用 C¹/C² 与 G¹/G²。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">连续性条件</span><span><strong>录音时间</strong> 26:10</span><span><strong>教材位置</strong> P186 · 7.1.2 连续性条件</span></p>
+<p class="cg-lead">单段曲线往往难以表达复杂轮廓，需要把多段曲线段拼接成组合曲线。为了保证在结合点（拼接点）处<span class="hl-core">光滑过渡</span>，必须满足两类连续性条件：<span class="hl-hot">参数连续性（$C$ 连续）</span>和<span class="hl-hot">几何连续性（$G$ 连续）</span>。</p>
+    <div class="cg-explain">
+      <p><strong>设拼接点处左右两段曲线的参数方程分别为 $\mathbf{p}_1(t)$（$t\in[0,1]$，末端为 $t=1$）和 $\mathbf{p}_2(t)$（起点为 $t=0$）：</strong></p>
+      <div class="review-table-scroll" role="region" aria-label="参数连续性与几何连续性对照表" tabindex="0">
+        <table class="review-figure-table">
+          <thead><tr><th>阶次</th><th>参数连续性 $C^k$（要求严格相等）</th><th>几何连续性 $G^k$（只要求成比例）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>$0$ 阶</strong></td><td><span class="hl-method">$C^0$</span>：位置相同，$\mathbf{p}_1(1)=\mathbf{p}_2(0)$（接缝不断开）</td><td><span class="hl-method">$G^0$</span>：与 $C^0$ 完全一样，坐标位置相同</td></tr>
+            <tr><td><strong>$1$ 阶</strong></td><td><span class="hl-method">$C^1$</span>：一阶导矢相等，$\mathbf{p}_1^{\prime}(1)=\mathbf{p}_2^{\prime}(0)$（切向方向和<span class="hl-hot">参数变化速度大小</span>都相同）</td><td><span class="hl-method">$G^1$</span>：一阶导矢<strong>成比例</strong>，$\mathbf{p}_1^{\prime}(1)=\lambda\,\mathbf{p}_2^{\prime}(0)$（$\lambda&gt;0$，切线方向相同但<span class="hl-hot">模长大小可不相等</span>）</td></tr>
+            <tr><td><strong>$2$ 阶</strong></td><td><span class="hl-method">$C^2$</span>：一阶、二阶导矢都相等（速度和加速度矢量均连续）</td><td><span class="hl-method">$G^2$</span>：一阶、二阶导矢成比例，即<span class="hl-hot">曲率一致</span>但大小/参数速度可不同</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>一阶导和二阶导的物理/几何意义（P187 补充）：</strong>一阶导数反映曲线对参数 $t$ 的<strong>变化速度</strong>（切向量）；二阶导数反映曲线对参数 $t$ 变化的<strong>加速度</strong>（弯曲程度）。</p>
+      <p class="cg-exam"><strong>推导关系（必考）：</strong><span class="hl-hot">$C$ 连续能保证 $G$ 连续（相等当然成比例，取 $\lambda=1$），但反过来不成立</span>（两切向量长度不同可以 $G^1$ 而不 $C^1$）。造型中一般常用 $C^1,C^2$ 和 $G^1,G^2$。期末简答真题考过 $C^1$ 与 $G^1$ 异同，按表格第 2 行写即可拿满分。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p187-1">
+<article class="cg-entry cg-tone-extra" id="cg-p187-1">
   <h3>P187-1　几何连续性续</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>录音时间</strong> 26:10</span><span><strong>教材位置</strong> P187 · 7.1.2 连续性条件</span></p>
-  <ul class="cg-points">
-    <li>几何连续性只要求参数导数成比例，不要求完全相等。</li>
-    <li>C 连续能保证 G 连续，但 G 连续不一定 C 连续。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">几何连续性续</span><span><strong>录音时间</strong> 26:10</span><span><strong>教材位置</strong> P187 · 7.1.2 连续性条件</span></p>
+<p class="cg-lead">与参数连续性不同，<span class="hl-core">几何连续性只要求拼接点处的导矢成比例，而不要求完全相等</span>；并且一阶导数与二阶导数有明确的“速度/加速度”物理含义。</p>
+    <div class="cg-explain">
+      <p><strong>为什么几何连续性更适合美术造型：</strong>参数连续 $C^1$ 把曲线绑死在特定参数化速度上——比如两段曲线在接口处切向已经对齐了，但一段走得快（切向量长度 10）、另一段走得慢（长度 2），按参数标准它们不光滑，可眼睛看上去曲线明明没有任何折角！几何连续 $G^1$ 只要求切线<strong>方向一致</strong>（$\mathbf{p}_1^{\prime}=\lambda\mathbf{p}_2^{\prime}$），允许速度不同，所以更符合人的几何直觉。</p>
+      <p><strong>用重参数化理解两者的桥梁：</strong>如果把曲线参数 $t$ 做一个缩放（例如用 $s=\lambda t$ 替换 $t$），根据链式法则，一阶导矢会变成原来的 $\frac{1}{\lambda}$ 倍——导矢<strong>方向不变、长度（模）改变</strong>。这正好解释了为什么 $G^1$ 只比 $C^1$ 放宽了导矢长度这一项约束。</p>
+      <p class="cg-exam"><strong>判断题速查：</strong>“$C^1$ 连续一定是 $G^1$ 连续”（<strong>对</strong>）；“$G^1$ 连续一定是 $C^1$ 连续”（<strong>错</strong>，反例：两段直线方向相同但切向量模长不等，如 $\mathbf{p}_1(t)=(t,0)$ 终点导 $(1,0)$ 接 $\mathbf{p}_2(t)=(2t,0)$ 起点导 $(2,0)$，比值 $\lambda=1/2\ne1$）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p187-2">
+<article class="cg-entry cg-tone-core" id="cg-p187-2">
   <h3>P187-2　Bezier 曲线的由来与思想</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 27:00</span><span><strong>教材位置</strong> P187 · 7.2 Bezier曲线</span></p>
-  <ul class="cg-points">
-    <li>Bezier 曲线最初由法国雪铁龙公司的 de Casteljau 于1959年发明，但作为技术机密至1975年后才受注意。</li>
-    <li>1962年，法国雷诺公司工程师 Bezier 给出详细计算公式并用于 UNISURF 系统，故以 Bezier 命名。</li>
-    <li>核心思想：从一开始面向几何而不是面向代数；直观交互性使逼近达到直接几何化。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">历史与思想</span><span><strong>录音时间</strong> 27:00</span><span><strong>教材位置</strong> P187 · 7.2 Bezier曲线</span></p>
+<p class="cg-lead">Bezier 曲线最初由法国<span class="hl-core">雪铁龙（Citroën）汽车公司</span>的 de Casteljau 于 <span class="hl-hot">1959 年</span>发明（作为公司技术机密到 1975 年后才广为人知）；<span class="hl-core">1962 年</span>法国<span class="hl-core">雷诺（Renault）汽车公司</span>工程师 <strong>Bezier</strong> 给出详细计算公式并用于 <strong>UNISURF 造型系统</strong>，故以 Bezier 命名。</p>
+    <div class="cg-explain">
+      <p><strong>历史年份澄清（录音把“1962”听成了“952”，按课本写！）：</strong>de Casteljau（雪铁龙）1959 年最早提出；Bezier（雷诺）1962 年公开发表并命名。这条历史线索考选择填空时认准：<strong>发明始于 1959 年雪铁龙 de Casteljau，命名源自 1962 年雷诺 Bezier</strong>。</p>
+      <p><strong>核心设计思想：“面向几何而不是面向代数”（老师重点划线句）：</strong>早期工程师用代数多项式 $y=ax^3+bx^2+cx+d$ 去拟合汽车外壳时，盯着 4 个系数 $a,b,c,d$ 根本想象不出曲线长什么样，调形状全靠盲目试数。Bezier 的革命性思路是<span class="hl-hot">面向几何</span>：给你 $n+1$ 个直观可见的控制点连成“控制多边形”，曲线的形状直接由这组控制点的位置控制——想改曲线哪里鼓一点，直接拖动对应的控制点就行。所以课本说它的直观交互性使对设计对象的逼近达到了<span class="hl-core">直接的几何化程度</span>，非常方便。</p>
+      <p><strong>数学定义（式 7-1）：</strong>给定 $n+1$ 个控制点 $P_i$，$n$ 次 Bezier 曲线定义为 $P(t)=\sum_{i=0}^{n}P_i\,B_{i,n}(t)$（$t\in[0,1]$），其中 $B_{i,n}(t)$ 是 Bernstein 基函数。控制点的位置和数量决定了曲线形状。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p190-1">
+<article class="cg-entry cg-tone-method" id="cg-p190-1">
   <h3>P190-1　de Casteljau 递推</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 27:45</span><span><strong>教材位置</strong> P190 · 7.2.2 de Casteljau递推算法</span></p>
-  <ul class="cg-points">
-    <li>de Casteljau 算法是一种绘制 Bezier 曲线的几何作图方法，本质是反复线性插值。</li>
-    <li>一次：\(P(t)=(1-t)P_0+tP_1\)。</li>
-    <li>二次：先求 \(P_0^1=(1-t)P_0+tP_1\)、\(P_1^1=(1-t)P_1+tP_2\)，再对两者插值得 \(P(t)=P_0^2=(1-t)P_0^1+tP_1^1\)。</li>
-    <li>三次、n次同理逐层递推；t∈[0,1]。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">几何作图算法</span><span><strong>录音时间</strong> 27:45</span><span><strong>教材位置</strong> P190 · 7.2.2 de Casteljau递推算法</span></p>
+<p class="cg-lead"><span class="hl-core">de Casteljau 递推算法</span>是一种绘制 Bezier 曲线的<span class="hl-core">几何作图方法</span>，本质是在控制多边形各边上做<span class="hl-hot">反复线性插值</span>。它的最大好处是不用计算复杂的 Bernstein 阶乘组合数，只靠线段插值就能算出曲线上任意一点并画出曲线。</p>
+    <div class="cg-explain">
+      <p><strong>一次 Bezier（线性插值）：</strong>给定两个控制点 $P_0,P_1$，直接连线插值：</p>
+      <p class="cg-formula">$$P(t)=(1-t)P_0+tP_1,\qquad t\in[0,1]$$</p>
+      <p>几何含义：点 $P(t)$ 把线段 $P_0P_1$ 分成两段，它到端点的权重与<strong>反向一侧</strong>的线段长度成正比（靠近 $P_1$ 时 $t\to1$，离 $P_0$ 远，$P_0$ 的权重 $1-t$ 变小）。</p>
+      <p><strong>二次与三次 Bezier 递推过程（上标 $r$ 表示第几次插值）：</strong></p>
+      <ul class="cg-sublist">
+        <li><strong>二次（3 个控制点）：</strong>先求两条边上的中间点 $P_0^1(t)=(1-t)P_0+tP_1$、$P_1^1(t)=(1-t)P_1+tP_2$，再把这两点连起来插值一次得 $P(t)=P_0^2(t)=(1-t)P_0^1+tP_1^1$。</li>
+        <li><strong>三次（4 个控制点，考试主力）：</strong>第 1 轮求 3 个中间点 $P_0^1,P_1^1,P_2^1$ → 第 2 轮对它们插值求 2 个点 $P_0^2,P_1^2$ → 第 3 轮求 1 个点 $P_0^3(t)$，它就是曲线上的值！</li>
+      </ul>
+      <p><strong>通用递推公式与三角形结构（式 7-8）：</strong></p>
+      <p class="cg-formula">$$P_i^r(t)=(1-t)P_i^{r-1}(t)+tP_{i+1}^{r-1}(t),\quad r=1,2,\dots,n;\quad i=0,1,\dots,n-r,\quad P_i^0=P_i$$</p>
+      <p>由 de Casteljau 已证明，当递推层数达到 $r=n$（只剩最后一个点）时，算出的 $P_0^n(t)$ 就是原 Bezier 曲线在参数 $t$ 处的精确点（数学上与伯恩斯坦加权展开完全等价）。在工程绘图中，让 $t$ 从 0 按步长 0.1 或 0.05 变化，算出几十个曲线点用折线连起来就能光滑画出曲线。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p192-1">
+<article class="cg-entry cg-tone-hot" id="cg-p192-1">
   <h3>P192-1　端点性质与端点切矢</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 28:02</span><span><strong>教材位置</strong> P192 · 7.2.3 Bezier曲线的性质</span></p>
-  <ul class="cg-points">
-    <li>① 端点性质：\(P(0)=P_0\)，\(P(1)=P_n\)，首末端点分别位于控制多边形的起点和终点。</li>
-    <li>② 端点切矢：$P^{\prime}(0)=n(P_1-P_0)$，$P^{\prime}(1)=n(P_n-P_{n-1})$；切线方向沿首末控制边，模长为 \(n\) 倍。</li>
-    <li>补充：r 阶导只与 r+1 个相邻控制点有关，与其余控制点无关。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">性质一、二</span><span><strong>录音时间</strong> 28:02</span><span><strong>教材位置</strong> P192 · 7.2.3 Bezier曲线的性质</span></p>
+<p class="cg-lead">Bezier 曲线是控制点的加权和，其权是 Bernstein 基函数，所以基函数的性质决定了 Bezier 曲线的性质（以下性质按课本 P192–194 列出的<span class="hl-hot">七条</span>作答，老师明确叮嘱不要参考别的教材的列表）。前两条为<span class="hl-core">端点性质</span>和<span class="hl-core">端点切矢</span>。</p>
+    <div class="cg-explain">
+      <p><strong>① 端点性质（Endpoint Property）：</strong></p>
+      <p class="cg-formula">$$P(0)=P_0,\qquad P(1)=P_n$$</p>
+      <p>当参数 $t=0$ 时只有第一项 Bernstein 基函数为 1 其余全为 0；$t=1$ 时只有最后一项为 1。结论：<strong>曲线必经过控制多边形的第一个顶点 $P_0$ 和最后一个顶点 $P_n$</strong>（但中间的 $P_1\dots P_{n-1}$ 一般不在曲线上！只是用来“拉”形状）。</p>
+      <p><strong>② 端点切矢（Endpoint Tangent）：</strong>对 $P(t)$ 关于 $t$ 求一阶导，代入 $t=0$ 和 $t=1$ 得（式 7-9）：</p>
+      <p class="cg-formula">$$P^{\prime}(0)=n(P_1-P_0),\qquad P^{\prime}(1)=n(P_n-P_{n-1})$$</p>
+      <p>几何意义：曲线在<span class="hl-hot">起点的切线方向与控制多边形的第一条边 $P_0P_1$ 方向一致</span>，在<span class="hl-hot">终点的切线方向与最后一条边 $P_{n-1}P_n$ 方向一致</span>；而且导矢的模长恰好是控制边向量长度的 <strong>$n$ 倍</strong>（$n$ 是曲线次数，例如三次曲线 $n=3$，切矢模长是首末边的 3 倍）。</p>
+      <p><strong>更一般的高阶导结论（课本 P192 底部延伸）：</strong>端点二阶导 $P^{\prime\prime}(0)=n(n-1)\bigl[(P_2-P_1)-(P_1-P_0)\bigr]$ 只与最开始的 3 个控制点有关。由此推广得到一般规律：<span class="hl-hot">$r$ 阶导矢只与 $(r+1)$ 个相邻控制点有关，与其余控制点无关</span>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p193-1">
+<article class="cg-entry cg-tone-core" id="cg-p193-1">
   <h3>P193-1　对称性、凸包性、几何/仿射不变性</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 28:02</span><span><strong>教材位置</strong> P193 · 7.2.3 Bezier曲线的性质</span></p>
-  <ul class="cg-points">
-    <li>③ 对称性：控制顶点次序反转，曲线形状不变、走向相反。</li>
-    <li>④ 凸包性：Bezier 曲线始终位于其控制点构成的凸包之内。</li>
-    <li>⑤ 几何不变性：曲线的位置和形状只取决于控制点，不依赖坐标系选择。</li>
-    <li>⑥ 仿射不变性：对曲线做任意仿射变换，等价于先变换控制点，再用新控制点生成曲线。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">性质三至六</span><span><strong>录音时间</strong> 28:02</span><span><strong>教材位置</strong> P193 · 7.2.3 Bezier曲线的性质</span></p>
+<p class="cg-lead">课本 P193 列出 Bezier 曲线的第 ③ 至 ⑥ 条性质：<span class="hl-core">对称性、凸包性、几何不变性、仿射不变性</span>。这四条直接决定曲线好不好编辑、好不好用矩阵做变换。</p>
+    <div class="cg-explain">
+      <ul class="cg-sublist">
+        <li><span class="hl-core">③ 对称性（Symmetry）</span>：保持 $n+1$ 个控制顶点在空间的位置完全不动，只把它们的<strong>编号顺序颠倒</strong>过来（第 $i$ 个点换成第 $n-i$ 个点，即 $P_0\leftrightarrow P_n$、$P_1\leftrightarrow P_{n-1}$），构造出的新 Bezier 曲线与原曲线<span class="hl-hot">形状完全相同，只是走向（参数化方向）相反</span>。由此推论：曲线起点的几何性质和终点的几何性质完全对称（起点有什么性质，终点也有）。</li>
+        <li><span class="hl-core">④ 凸包性（Convex Hull Property）</span>：因为 Bernstein 基函数满足非负性 $B_{i,n}(t)\ge0$（正性）和归一性 $\sum B_{i,n}(t)=1$（权性），曲线是控制点的<strong>凸线性组合</strong>。因此 <strong>Bezier 曲线必定落在其控制点构成的凸包（控制点最小外接凸多边形）之内，永远不会超出凸包范围</strong>（图 7-14）。应用：计算上常用包围盒做碰撞检测和裁剪剔除。</li>
+        <li><span class="hl-core">⑤ 几何不变性</span>：Bezier 曲线的位置和形状只与控制顶点的相对空间位置有关，<strong>不依赖于坐标系的选择</strong>——把坐标系平移、旋转，曲线相对控制点的形态不变。</li>
+        <li><span class="hl-core">⑥ 仿射不变性</span>：对 Bezier 曲线做任意仿射变换 $T$（平移、比例、旋转、反射、错切），<span class="hl-hot">等价于先对控制多边形顶点做同样的变换，再用变换后的新控制点生成 Bezier 曲线</span>（式 7-11：$T[P(t)]=\sum T[P_i]B_{i,n}(t)$）。</li>
+      </ul>
+      <p class="cg-exam"><strong>实用意义：</strong>仿射不变性让我们渲染三维曲线时不需要变换曲线上几千个采样点，<strong>只需变换 $4$ 个控制点然后重新算曲线</strong>，计算量大幅下降且不会走样。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p194-1">
+<article class="cg-entry cg-tone-hot" id="cg-p194-1">
   <h3>P194-1　变差缩减性与总结</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 28:31</span><span><strong>教材位置</strong> P194 · 7.2.3 / 7.2.4 Bezier性质与拼接</span></p>
-  <ul class="cg-points">
-    <li>⑦ 变差缩减性：平面内任意直线与 Bezier 曲线的交点数 ≤ 该直线与控制多边形的交点数；说明曲线比控制多边形更光滑。</li>
-    <li>总结：首末控制点在曲线上；首末边表示端点切向；其余控制点用于定义导数、阶次和形状。</li>
-    <li>补充：复杂曲线需把多段三次 Bezier 拼接（见P195）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">性质七与拼接引入</span><span><strong>录音时间</strong> 28:31</span><span><strong>教材位置</strong> P194 · 7.2.3 / 7.2.4 Bezier性质与拼接</span></p>
+<p class="cg-lead">第 ⑦ 条性质是<span class="hl-hot">变差缩减性</span>：如果控制多边形是一个平面图形，那么平面内任意一条直线与 Bezier 曲线的交点个数，<span class="hl-hot">不多于（$\le$）该直线与控制多边形的交点个数</span>。</p>
+    <div class="cg-explain">
+      <p><strong>变差缩减是什么意思（图 7-16）：</strong>拿一根直尺在控制多边形周围任意平放去切它——如果控制多边形本身就是来回摇摆折返的折线，直尺会和它相交好几次；而切出来的 Bezier 曲线会更“温顺”，曲线上的起伏振荡不会比控制多边形更剧烈，甚至可能更平滑。通俗一句话：<span class="hl-hot">如果控制多边形不来回摆动，曲线也不会摆动；Bezier 曲线比控制多边形的折线更加光滑</span>。</p>
+      <p><strong>七条性质之后的一段总结（课本原话）：</strong>Bezier 曲线由控制多边形<strong>唯一确定</strong>——控制多边形的第一个顶点和最后一个顶点位于曲线上；第一条边和最后一条边表示曲线在起点和终点的切向量方向；其他顶点则用于定义曲线的导数、阶次和形状。曲线形状趋近于控制多边形的形状，拖动控制点就会改变曲线形状。</p>
+      <p><strong>为什么复杂曲线要拼接（7.2.4 引入）：</strong>单条三次 Bezier 只有 4 个控制点，形状自由度有限，要拟合茶壶壶嘴、汽车轮廓或字体等复杂形状时，直接把单段次数加高会失去局部控制，工程上常把<span class="hl-method">多段三次 Bezier 曲线拼接</span>起来（称为组合 Bezier 曲线，composite Bezier curve），并通过调节控制手柄（如 <code>Beziergon</code> 多边形手柄）控制拼接处是光滑还是尖点。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="切线方向沿首末控制边，模长为 n 倍；两段三次 Bezier 光滑拼接需 P2、Q0、Q1 三点共线（P192、P195）。">
   <p class="quiz-q">10 Bezier 曲线的端点切矢是？</p>
@@ -1560,55 +1794,86 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p195-1">
+<article class="cg-entry cg-tone-extra" id="cg-p195-1">
   <h3>P195-1　两段三次 Bezier 的光滑拼接</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>录音时间</strong> 28:51</span><span><strong>教材位置</strong> P195 · 7.2.4 Bezier曲线的拼接</span></p>
-  <ul class="cg-points">
-    <li>设两段三次 Bezier 控制点为 P0,P1,P2,P3 与 Q0,Q1,Q2,Q3。</li>
-    <li>光滑拼接条件：P2、Q0(P3)、Q1 三点共线，且 P2 和 Q1 位于 Q0(P3) 的两侧。</li>
-    <li>闭合时也要求 P1、P0(Q3)、Q2 三点共线，且 P1 和 Q2 位于 P0(Q3) 的两侧。</li>
-    <li>补充：不同教材可能用 C¹/G¹ 表述，本教材以控制点几何条件为准。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">拼接几何条件</span><span><strong>录音时间</strong> 28:51</span><span><strong>教材位置</strong> P195 · 7.2.4 Bezier曲线的拼接</span></p>
+<p class="cg-lead">两段三次 Bezier 曲线若要实现<span class="hl-core">光滑拼接</span>（$G^1$ 几何光滑），必须满足课本给出的<span class="hl-hot">控制点几何条件</span>，而不是照搬其他书上的公式写法。</p>
+    <div class="cg-explain">
+      <p><strong>设第一段控制点为 $P_0,P_1,P_2,P_3$，第二段为 $Q_0,Q_1,Q_2,Q_3$：</strong>拼接点默认在两段公共端点处重合，即 $Q_0=P_3$。课本 P195 给出的光滑拼接条件有两条核心：</p>
+      <ol class="cg-sublist">
+        <li><span class="hl-hot">三点共线</span>：$P_2$、$Q_0$（即公共接点 $P_3$）、$Q_1$ 这三个相邻控制点必须<span class="hl-core">共线</span>（落在同一条直线上）。</li>
+        <li><span class="hl-hot">分居两侧</span>：$P_2$ 和 $Q_1$ 必须分别位于公共拼接点 $Q_0(P_3)$ 的<span class="hl-core">两侧</span>（不能歪到接点同一侧变成小折钩）。</li>
+      </ol>
+      <p><strong>几何原理：</strong>前面刚学过端点切矢性质——第一段在末端 $P_3$ 的切线方向沿 $P_2\to P_3$，第二段在起点 $Q_0$ 的切线方向沿 $Q_0\to Q_1$。若 $P_2,Q_0,Q_1$ 三点共线且分居接点两侧，两个切向量方向自然严格共线同向，曲线过接点绝不会出折角！若还要求 $C^1$（导矢严格相等），则只需额外要求距离成比例 $P_3-P_2=Q_1-Q_0$（两控制手柄等长）。</p>
+      <p><strong>闭合曲线的条件：</strong>若首段起点 $P_0$ 与末段终点 $Q_3$ 闭合在同一接点 $P_0(Q_3)$，同样要求 <strong>$P_1$、$P_0(Q_3)$、$Q_2$ 三点共线，且 $P_1$ 与 $Q_2$ 位于该接点两侧</strong>。</p>
+      <p><strong>延伸小知识（茶壶壶嘴）：</strong>课本 P195 用茶壶壶嘴轮廓举例；一段三次 Bezier 还能近似模拟 $1/4$ 单位圆弧，把四个控制点设在 $(0,1),(m,1),(1,m),(1,0)$ 时取 $m\approx0.5523$ 拟合精度最高（即设计软件画圆贝塞尔手柄的经典比例）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p204-1">
+<article class="cg-entry cg-tone-hot" id="cg-p204-1">
   <h3>P204-1　B 样条的提出与优点</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 29:53</span><span><strong>教材位置</strong> P204 · 7.4 B样条曲线</span></p>
-  <ul class="cg-points">
-    <li>1972年，Gordon 和 Riesenfeld 用 B 样条基函数取代 Bernstein 基函数，构造了 B 样条曲线。</li>
-    <li>相对 Bezier 的改进：曲线更贴近控制多边形、更光滑、多项式次数可按需指定；具有局部修改能力（改一个控制点只影响相邻曲线段）；拼接更灵活。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">B样条动机与优势</span><span><strong>录音时间</strong> 29:53</span><span><strong>教材位置</strong> P204 · 7.4 B样条曲线</span></p>
+<p class="cg-lead">1972 年，<span class="hl-hot">Gordon 和 Riesenfeld</span>（录音里的 “golden/recipes” 是误识）用 <span class="hl-hot">B 样条基函数取代 Bernstein 基函数</span>，构造了 <span class="hl-core">B 样条曲线（B-Spline Curve）</span>。字母 B 代表 Basis（基），对应原卷单选第 7 题。</p>
+    <div class="cg-explain">
+      <p><strong>为什么要改进 Bezier？课本列出 Bezier 的四个不足：</strong></p>
+      <ol class="cg-sublist">
+        <li><strong>次数被控制点数锁死</strong>：给定 $n+1$ 个控制点，曲线次数就固定为 $n$ 次（想加细节加控制点会导致次数飙升，难以控制）。</li>
+        <li><strong>高次时逼近程度反而变差</strong>：控制多边形和实际曲线的偏差较大，次数越高越“拉不住”多边形。</li>
+        <li><strong>不能局部修改</strong>：因为 Bernstein 基函数在整个参数区间 $[0,1]$ 上都有非零支撑（不为 0），曲线上任何一点的值都受到<strong>所有控制点</strong>影响——只要拖动一个控制点，<strong>整条曲线都会跟着变形</strong>，想微调局部极不方便。</li>
+        <li><strong>拼接比较复杂</strong>：光滑拼接对相邻控制手柄位置要求苛刻。</li>
+      </ol>
+      <p><strong>B 样条如何一一解决这些问题（四大优点）：</strong>① 曲线<span class="hl-method">更贴近控制多边形</span>，形状逼近性更好；② 曲线<span class="hl-method">更加光滑</span>，而且<span class="hl-method">多项式次数可按需要自由指定</span>（控制点数与曲线次数解耦）；③ 突出优点是增加了<span class="hl-hot">局部修改能力</span>——因为 B 样条是分段多项式构成的，其基函数只在局部一段参数区间非零（紧支撑性），<strong>修改某一个控制点只引起与它相邻的一小段曲线变化，远处的曲线形状不受影响</strong>；④ 拼接更灵活。因此 B 样条在交互式自由曲线曲面设计（汽车、角色建模如 Maya NURBS）中应用极广。</p>
+    </div>
 </article>
 <!-- REPLAY_TOPICS:curves -->
 
 <h2 id="modeling">第 8 章 建模与消隐</h2>
 <p>几何信息加拓扑信息才能唯一确定形体；三表结构与欧拉公式是基础题；实体模型用有向棱边与右手螺旋区分内外；Sutherland 把消隐算法按空间分三类。</p>
-<article class="cg-entry" id="cg-p225-1">
+<article class="cg-entry cg-tone-core" id="cg-p225-1">
   <h3>P225-1　几何信息与拓扑信息</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 31:05</span><span><strong>教材位置</strong> P225 · 8.1.1 几何信息与拓扑信息</span></p>
-  <ul class="cg-points">
-    <li>几何信息：描述几何元素空间位置的信息（如顶点坐标）。</li>
-    <li>拓扑信息：描述几何元素之间相互连接关系的信息（如哪些顶点连成边、哪些边围成面）。</li>
-    <li>为什么两者都要：只有几何信息时，物体描述不唯一；必须加拓扑信息才能唯一确定形体。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">基础概念辨析</span><span><strong>录音时间</strong> 31:05</span><span><strong>教材位置</strong> P225 · 8.1.1 几何信息与拓扑信息</span></p>
+<p class="cg-lead">边界表示法（Boundary Representation，BRep）按“体—面—边—点”层次记录三维物体数据。<span class="hl-core">几何信息</span>描述几何元素的空间位置，<span class="hl-core">拓扑信息</span>描述几何元素之间的相互连接关系。</p>
+    <div class="cg-explain">
+      <p><strong>两者的区别与通俗例子：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">几何信息（Geometry）</span>：回答“<strong>在哪里、多大</strong>”。具体指顶点坐标 $(x,y,z)$、曲面的参数方程系数、直线方向向量等数值量。几何信息会随<strong>平移、旋转、缩放</strong>等几何变换而改变数值（例如顶点 $x$ 坐标加 10）。</li>
+        <li><span class="hl-core">拓扑信息（Topology）</span>：回答“<strong>谁和谁相连、怎么围起来</strong>”。具体指哪两个顶点之间连有一条棱边、哪几条边围成一个面、哪些面相邻。拓扑信息是物体结构上的邻接关系，<span class="hl-hot">在物体做平移、旋转、缩放时保持不变</span>。</li>
+      </ul>
+      <p><strong>为什么只有几何信息不够（图 8-1～8-3 经典例子）：</strong>课本画了空间位置完全确定的 5 个顶点 $P_0\sim P_4$，几何信息（5 个点坐标）一模一样，但连接顶点的边不同（拓扑不同），就能连出<strong>两种形状完全不同的多面体线框</strong>！因此<strong>描述一个物体必须同时给出几何信息和拓扑信息</strong>，物体才能唯一确定。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p226-1">
+<article class="cg-entry cg-tone-hot" id="cg-p226-1">
   <h3>P226-1　三表结构与欧拉公式</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 31:24</span><span><strong>教材位置</strong> P226 · 8.1.2 三表结构</span></p>
-  <ul class="cg-points">
-    <li>三表结构：顶点表（几何信息）＋边表（边的拓扑）＋面表（面的拓扑）。</li>
-    <li>凸多面体欧拉公式：\(V+F-E=2\)（\(V\) 顶点数、\(F\) 面数、\(E\) 边数）；立方体 \(8+6-12=2\)。</li>
-    <li>表8-1 立方体顶点表：记录各顶点坐标；表8-2 立方体边表：记录每条边的起点/终点索引。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">数据结构与公式</span><span><strong>录音时间</strong> 31:24</span><span><strong>教材位置</strong> P226 · 8.1.2 三表结构</span></p>
+<p class="cg-lead">三维物体的标准数据结构称为<span class="hl-hot">三表结构</span>：由<span class="hl-core">顶点表</span>、<span class="hl-core">边表</span>和<span class="hl-core">面表</span>三张表组成。其中顶点表记录<span class="hl-method">几何信息</span>，边表和面表记录<span class="hl-method">拓扑信息</span>。</p>
+    <div class="cg-explain">
+      <p><strong>三张表各存什么（以中心在原点、棱长 $2a$ 的立方体为例，表 8-1～8-3）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">表 8-1 顶点表</span>：每一行给一个顶点编号（$V_0,V_1,\dots,V_7$），记录它的 $x,y,z$ 三维坐标（例如 $(\pm a,\pm a,\pm a)$，共 8 个顶点）。存的是<strong>几何信息</strong>。</li>
+        <li><span class="hl-core">表 8-2 边表</span>：每一行给一个棱边编号（$E_0,\dots,E_{11}$），不重复写坐标，而是记录这条边的<strong>起点顶点索引号和终点顶点索引号</strong>（如 $V_0$ 连 $V_1$）。存的是边的<strong>拓扑信息</strong>（共 12 条棱边）。</li>
+        <li><span class="hl-core">表 8-3 面表</span>：每一行给一个面编号（如“前面 $F_0$”“顶面 $F_4$”），记录构成这个面的<strong>边索引号</strong>（或由哪些边/顶点围成），存的是面的<strong>拓扑信息</strong>（立方体 6 个面）。</li>
+      </ul>
+      <p><strong>凸多面体欧拉公式（式 8-1，计算小题常考）：</strong></p>
+      <p class="cg-formula">$$V+F-E=2$$</p>
+      <p>其中 $V$（vertex）是顶点数、$F$（face）是面数、$E$（edge）是棱边数。用立方体验证：$V=8,\ F=6,\ E=12 \Rightarrow 8+6-12=2$ ✓。考题常给两个量求第三个，例如已知某凸多面体 $V=20,F=12$，则棱数 $E=V+F-2=30$。</p>
+      <p><strong>动画旋转小技巧：</strong>制作多面体旋转动画时，常把物体模型建在用户坐标系中并让<strong>物体中心位于原点</strong>，这样旋转中心就是坐标原点，只需直接乘旋转矩阵，不用每次先平移到原点再转回来。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p227-1">
+<article class="cg-entry cg-tone-method" id="cg-p227-1">
   <h3>P227-1　线框模型、表面模型、实体模型</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>录音时间</strong> 31:58</span><span><strong>教材位置</strong> P227 · 8.1.3 物体的表示方法</span></p>
-  <ul class="cg-points">
-    <li>表8-3 面表：记录每个面由哪些边组成（拓扑）。</li>
-    <li>① 线框模型：用顶点和棱边表示物体，主要用于勾勒轮廓；无表面、体积概念；只有顶点表和边表；可能有二义性。</li>
-    <li>② 表面模型：在线框基础上增加面表，像蒙了一层外皮；能着色/光照/纹理；仍无体积，是空壳。</li>
-    <li>补充：③ 实体模型定义封闭内部，信息最完整，是当前最常用模型。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">三种模型对比</span><span><strong>录音时间</strong> 31:58</span><span><strong>教材位置</strong> P227 · 8.1.3 物体的表示方法</span></p>
+<p class="cg-lead">计算机中三维物体的表示方法按几何体信息完整程度递增分为三种：<span class="hl-hot">线框模型、表面模型、实体模型</span>。前两者是早期表示方法，<span class="hl-hot">实体模型</span>是当今计算机中表示物体的最常用方法。</p>
+    <div class="cg-explain">
+      <div class="review-table-scroll" role="region" aria-label="线框表面实体模型对比表" tabindex="0">
+        <table class="review-figure-table">
+          <thead><tr><th>模型类型</th><th>数据结构</th><th>基本概念与外观</th><th>优点与缺点</th></tr></thead>
+          <tbody>
+            <tr><td><span class="hl-method">① 线框模型</span><br>Wireframe Model</td><td><strong>顶点表 + 边表</strong>（2 张表）</td><td>用<strong>顶点和棱边</strong>表示物体勾勒轮廓，<strong>没有表面和体积的概念</strong></td><td>优点：易生成任意方向视图（三视图、透视图）；缺点：<strong>不能绘制明暗着色效果图</strong>，所有棱边都画出会产生<span class="hl-hot">视觉二义性</span></td></tr>
+            <tr><td><span class="hl-method">② 表面模型</span><br>Surface Model</td><td><strong>顶点表 + 边表 + 面表</strong>（增加面表）</td><td>用外表面集合定义物体，如同在线框上<span class="hl-hot">蒙了一层外皮</span>，但仍是<span class="hl-hot">空壳、缺乏体积</span></td><td>优点：可平面/光滑着色、加光照或纹理；缺点：面片<span class="hl-hot">无明确内外之分</span>，不能进行<strong>并、交、差运算</strong></td></tr>
+            <tr><td><span class="hl-method">③ 实体模型</span><br>Solid Model</td><td>完整几何与线/面/体拓扑，明确定义外法向与内外</td><td>在封闭表面<span class="hl-hot">内部填充了物质</span>，具有<strong>体积、质量</strong>概念</td><td>信息最完整，支持布尔运算，是当今最常用模型</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-cull-caption">
   <figcaption id="cg-cull-caption">背面剔除：n·s &gt; 0 的表面可见（据 p.243–245 图 8-50～8-56）</figcaption>
@@ -1640,26 +1905,38 @@ P₃    P₂¹    P₁²    P₀³</pre>
     答题关键词：凸多面体表面“要么全可见、要么全不可见”；可见性判据 \(n\cdot s&gt;0\)；从任一方向只看到立方体 3 个面。
   </p>
 </figure>
-<article class="cg-entry" id="cg-p228-1">
+<article class="cg-entry cg-tone-hot" id="cg-p228-1">
   <h3>P228-1　实体模型的内部与外部</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P228 · 8.1.3 实体模型</span></p>
-  <ul class="cg-points">
-    <li>实体模型有内部和外部的概念，明确定义了在表面模型的哪一侧存在实体，因此表面有正面和反面之分（图8-9）。</li>
-    <li>确定内外部的方法：用有向棱边隐含表示表面外法向量方向，按右手螺旋法则——四指沿闭合棱边方向，大拇指指向表面外法向；拓扑合法的物体在相邻两表面的公共边界上，棱边方向正好相反（图8-10）。</li>
-    <li>数据结构差异：把面表的顶点索引号按“从物体外部观察的逆时针方向”排列，就可确切分清体内与体外。</li>
-    <li>根本区别：实体模型不仅记录顶点几何信息，还记录线、面、体的拓扑信息；常用集合论中的并、交、差运算构造复杂物体。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">内外定义与数据结构</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P228 · 8.1.3 实体模型</span></p>
+<p class="cg-lead">实体模型与表面模型的根本区别在于：实体模型<span class="hl-hot">有内部和外部的概念</span>，表面有明确的正面与反面之分，并且不仅记录顶点几何信息，还完整记录线、面、体的拓扑信息。</p>
+    <div class="cg-explain">
+      <p><strong>怎样让计算机知道“哪边是体外、哪边是体内”（右手螺旋法则）：</strong>用<strong>有向棱边</strong>（按特定方向依次连接的闭合边环）来隐含表示表面的<span class="hl-core">外法向量方向</span>：</p>
+      <ul class="cg-sublist">
+        <li>伸出右手，按右手螺旋法则——<strong>四个手指弯曲的方向沿着闭合棱边的绕行方向，大拇指伸直指向的方向就是表面的外法向量方向</strong>（指向物体外部）。</li>
+        <li><strong>数据结构落实在面表上</strong>：把面表中顶点的索引号按“<span class="hl-hot">从物体外部观察时的逆时针方向</span>”顺序排列，计算机用叉积一算就能确定外法向，从而确切分清体内与体外。</li>
+        <li><strong>相邻表面的公共棱边方向相反（拓扑合法条件）：</strong>因为相邻两个面都按各自外法向逆时针绕边，它们共享的同一条棱边在两个面中的行走方向恰好<span class="hl-hot">相反</span>。</li>
+      </ul>
+      <p><strong>建模中的布尔构造与“双表结构”（P228 延伸）：</strong>实体模型常用集合论中的<span class="hl-method">并、交、差</span>运算构造复杂物体。实际工程中由于相邻面绕棱边方向相反，常只使用<span class="hl-hot">顶点表 + 面表（双表结构）</span>（面表里直接存顶点索引，按外法向逆时针排列），缺点是每条棱边会被相邻两个面各引用一次（立方体 12 条棱从面表角度要算 24 条边记录，被重复绘制 2 次）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p243-1">
+<article class="cg-entry cg-tone-extra" id="cg-p243-1">
   <h3>P243-1　按消隐空间的三种算法</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P243 · 8.2 消隐算法分类</span></p>
-  <ul class="cg-points">
-    <li>先按消隐对象分两类：① 隐线算法——消除不可见边界线，针对线框模型，只画可见棱边（图8-48）；② 隐面算法——消除不可见表面，针对表面模型，只用指定颜色填充可见表面（图8-49）。</li>
-    <li>Sutherland 按消隐空间不同分为3类（必记）：</li>
-    <li>① 物体空间法：在三维观察空间中完成，依据模型的几何关系判断哪些表面可见；与显示器分辨率无关。</li>
-    <li>② 图像空间法：在物体投影后的二维图像空间中，利用帧缓冲信息确定哪些表面遮挡了其他表面；受显示器分辨率限制。</li>
-    <li>③ 物像空间法：在三维观察空间和二维图像空间中同时进行消隐。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">消隐算法分类</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P243 · 8.2 消隐算法分类</span></p>
+<p class="cg-lead">消隐（Hidden Line / Surface Removal）是指根据视点位置和视线方向，只绘制场景中可见的线段和表面。按消隐对象分<span class="hl-core">隐线算法与隐面算法</span>；按 Sutherland 按消隐空间划分则分<span class="hl-hot">物体空间法、图像空间法、物像空间法</span>三类。</p>
+    <div class="cg-explain">
+      <p><strong>按消隐对象分两类（图 8-48、8-49）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">隐线算法（消除隐藏线）</span>：主要用于<span class="hl-method">线框模型</span>，只要求画出物体的<strong>可见边界棱边</strong>。对应原卷单选第 6 题“已知线与面的位置关系 → 线消隐”。</li>
+        <li><span class="hl-core">隐面算法（消除隐藏面）</span>：主要用于<span class="hl-method">表面模型</span>，一般不画可见棱边线，而是<strong>直接用指定颜色填充各个可见表面</strong>，用于真实感绘制。</li>
+      </ul>
+      <p><strong>Sutherland 按“消隐空间”分的三类（必背区分依据）：</strong></p>
+      <ol class="cg-sublist">
+        <li><span class="hl-hot">物体空间法（Object Space）</span>：在三维观察空间中依据模型的<strong>几何关系</strong>（如外法向与视向量夹角）判断可见性。特点：<strong>与显示器分辨率无关</strong>。</li>
+        <li><span class="hl-hot">图像空间法（Image Space）</span>：在投影后的<strong>二维图像空间</strong>中利用<strong>帧缓冲 / 深度缓冲信息</strong>判断遮挡。特点：<strong>受显示器分辨率限制</strong>。典型代表是 Z-Buffer 算法。</li>
+        <li><span class="hl-hot">物像空间法</span>：在三维观察空间和二维图像空间<strong>同时进行消隐</strong>（例如先物体空间剔除背面，再图像空间深度缓冲），结合两者优点。</li>
+      </ol>
+      <p><strong>背面剔除补充（衔接原卷单选第 10 题）：</strong>对封闭物体，外法向量 $\mathbf{n}$ 与视向量夹角在 $90^\circ\sim180^\circ$（点积小于 0）时该面背向观察者（后向面），可在消隐前直接剔除，这就是课本 P245 的<span class="hl-method">背面剔除算法（Back-face Culling）</span>。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="物体空间法在三维观察空间中判断可见性，与分辨率无关；图像空间法利用帧缓冲，受分辨率限制（P243）。">
   <p class="quiz-q">11 Sutherland 按消隐空间把算法分为三类，其中与显示器分辨率无关的是？</p>
@@ -1676,63 +1953,89 @@ P₃    P₂¹    P₁²    P₀³</pre>
 
 <h2 id="rendering">第 9 章 光照模型</h2>
 <p>颜色感知在视网膜：视锥细胞辨色、视杆细胞不辨色；RGB 是显示器的物理模型；简单光照模型三项相加，漫反射与视点无关、镜面反射与视点有关。</p>
-<article class="cg-entry" id="cg-p257-1">
+<article class="cg-entry cg-tone-core" id="cg-p257-1">
   <h3>P257-1　视锥细胞与视杆细胞</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P257 · 9.1 颜色模型·基本概念</span></p>
-  <ul class="cg-points">
-    <li>人眼视网膜包含两种视觉感知细胞：</li>
-    <li>① 视锥细胞：大都集中在视网膜中央，每个视网膜约700万个；对明亮光线敏感，用来分辨物体的细节和颜色。</li>
-    <li>② 视杆细胞：分散分布在视网膜上，每个视网膜约1亿个以上；对微弱光线敏感，不能分辨颜色，但在较弱光线下提供对环境的辨别能力。</li>
-    <li>三刺激理论：视网膜中有三种视锥细胞，分别对红、绿、蓝最敏感；峰值波长约为红700nm、绿546nm、蓝436nm，即RGB三原色。</li>
-    <li>三原色两性质：适当比例混合可得白色；任意两种原色组合都得不到第三种原色；三原色组合可得到可见光谱中任何一种颜色。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">颜色视觉基础</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P257 · 9.1 颜色模型·基本概念</span></p>
+<p class="cg-lead">颜色本身并不是物体固有的物理颜色，而是<span class="hl-hot">外来光线刺激人的视觉器官产生的主观印象</span>（期末填空第 1 题：颜色是人眼对不同<strong>波长</strong>光的能量的感知）。人眼视网膜有两种视觉感知细胞：<span class="hl-core">视锥细胞</span>与<span class="hl-core">视杆细胞</span>。</p>
+    <div class="cg-explain">
+      <p><strong>两种感光细胞对比（选择/填空高频）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">视锥细胞（Cones）</span>：大多集中在视网膜<strong>中央</strong>，每个视网膜约 <strong>700 万个</strong>。对<strong>明亮光线</strong>敏感，负责分辨物体的<span class="hl-hot">细节和颜色</span>。</li>
+        <li><span class="hl-core">视杆细胞（Rods）</span>：<strong>分散分布</strong>在视网膜上，数量约 <strong>1 亿个以上</strong>。对<strong>微弱光线</strong>敏感，但<span class="hl-hot">不能分辨颜色</span>——夜晚暗光下万物只有黑白明暗深浅，就是主要靠视杆细胞工作。</li>
+      </ul>
+      <p><strong>三刺激理论与 RGB 三原色（波长数字记准）：</strong>人眼只能识别三种颜色刺激，决定了颜色的三维属性。三刺激理论认为视网膜有三种视锥细胞，分别对红、绿、蓝最敏感，峰值波长分别为<span class="hl-hot">红 $700\,\text{nm}$、绿 $546\,\text{nm}$、蓝 $436\,\text{nm}$</span>，称为 RGB 三原色。</p>
+      <p><strong>三原色两个性质：</strong>① 以适当比例混合可得到<strong>白色</strong>，且<strong>任意两种原色组合都得不到第三种原色</strong>；② 通过三原色组合可得到可见光谱中的<strong>任何一种颜色</strong>。另外分清加色与减色：显示器是 <span class="hl-method">RGB 加色系统</span>（光叠加越多越亮），印刷是 <span class="hl-method">CMY 减色系统</span>（油墨吸收色光越多越暗，青是红的补色）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p258-1">
+<article class="cg-entry cg-tone-method" id="cg-p258-1">
   <h3>P258-1　RGB 是显示器的物理模型</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P258 · 9.1.2 RGB颜色模型</span></p>
-  <ul class="cg-points">
-    <li>RGB 颜色模型是显示器使用的物理模型：无论软件开发中使用何种颜色模型，只要绘制到屏幕上，图像最终都用 RGB 表示。</li>
-    <li>RGB 立方体（图9-3）：原点(0,0,0)为黑，顶点(1,1,1)为白；三个坐标轴顶点(1,0,0)、(0,1,0)、(0,0,1)分别为红、绿、蓝；余下三顶点(1,0,1)、(1,1,0)、(0,1,1)为补色品红、黄、青；立方体对角线上的颜色互为补色。</li>
-    <li>主对角线从黑过渡到白，各原色变化率相等，形成灰度色（不含色调）；只有 R、G、B 变化率不同步时才出现彩色。</li>
-    <li>MFC 中用 RGB 宏表示颜色，每分量 1 字节、取值 \(0\sim255\)，共可组合 \(2^{24}=16\,777\,216\) 种颜色。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">物理颜色模型</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P258 · 9.1.2 RGB颜色模型</span></p>
+<p class="cg-lead"><span class="hl-core">RGB 颜色模型是显示器使用的物理模型</span>——无论软件内部用什么颜色模型（如 HSV），只要最终绘制到电脑屏幕上，都转化为 <span class="hl-hot">RGB 模型</span>表示。</p>
+    <div class="cg-explain">
+      <p><strong>RGB 单位立方体（图 9-3，必记顶点坐标）：</strong>把 R、G、B 分量规范化到 $[0,1]$：</p>
+      <ul class="cg-sublist">
+        <li><strong>两个对角点</strong>：原点 $(0,0,0)$ 代表<strong>黑色</strong>，对角顶点 $(1,1,1)$ 代表<strong>白色</strong>。</li>
+        <li><strong>三条坐标轴端点（三原色）</strong>：$(1,0,0)$ 红、$(0,1,0)$ 绿、$(0,0,1)$ 蓝。</li>
+        <li><strong>另外三个顶点（补色）</strong>：$(1,1,0)$ 黄色（红+绿）、$(1,0,1)$ 品红色（红+蓝）、$(0,1,1)$ 青色（绿+蓝）。</li>
+      </ul>
+      <p><strong>主对角线与灰度色：</strong>从黑到白的主对角线上 R、G、B 三分量变化率相等（如 $(0.5,0.5,0.5)$），形成不含色调的<strong>灰度色</strong>。只有三个分量变化<strong>不同步</strong>时才会出现彩色！</p>
+      <p><strong>MFC 的 RGB 宏与颜色总数：</strong>每分量 1 字节，取值 $0\sim255$。若范围为 $[0,255]$，白色向量就是原卷填空答案 <span class="hl-hot">$(255,255,255)$</span>。三色共可组合 $2^{24}=\mathbf{16\,777\,216}$ 种颜色（24 位真彩色）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p263-1">
+<article class="cg-entry cg-tone-hot" id="cg-p263-1">
   <h3>P263-1　简单光照模型的三个光强项</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 34:52</span><span><strong>教材位置</strong> P263 · 9.2.1 光照模型发展综述</span></p>
-  <ul class="cg-points">
-    <li>简单光照模型：\(I=I_a+I_d+I_s\)（环境光 + 漫反射光 + 镜面反射光），共 3 个光强项。</li>
-    <li>假定点光源、物体不透明、只考虑反射光；环境光与漫反射光同视点无关，镜面反射光与视点位置紧密相关。</li>
-    <li>补充：简单光照模型又称 Blinn-Phong 模型或 ADS 模型（A环境、D漫反射、S镜面）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">光照模型公式</span><span><strong>录音时间</strong> 34:52</span><span><strong>教材位置</strong> P263 · 9.2.1 光照模型发展综述</span></p>
+<p class="cg-lead">简单光照模型由<span class="hl-hot">三个光强项</span>组成（老师录音问“公式有几个光强项”答案就是 3 个）：<span class="hl-core">环境光 + 漫反射光 + 镜面反射光</span>，公式为 $I=I_a+I_d+I_s$（式 9-1）。</p>
+    <div class="cg-explain">
+      <p><strong>模型做出的简化假设（理解为什么叫经验模型）：</strong>① 光源假定为<strong>点光源</strong>（如灯泡）；② 物体为<strong>非透明（不透明）物体</strong>，表面颜色只由<strong>反射光</strong>决定，不考虑透射；③ 物体之间的间接多次反射不逐一追踪，统一用一个常数项——<strong>环境光</strong>来近似；④ 直接反射光细分为漫反射光与镜面反射光。</p>
+      <p><strong>三个分量的符号与物理含义：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-hot">$I_a$（环境光，Ambient）</span>：场景中各处多次漫反射形成的均匀背景亮度。</li>
+        <li><span class="hl-hot">$I_d$（漫反射光，Diffuse）</span>：表面粗糙部分向四面八方散射的光，使物体呈现固有色。</li>
+        <li><span class="hl-hot">$I_s$（镜面反射光，Specular）</span>：光滑表面朝特定方向反射形成的明亮高光点。</li>
+      </ul>
+      <p class="cg-exam"><strong>最重要的对比结论（原卷填空第 4 题直接考）：</strong><strong>环境光和漫反射光都与视点位置无关</strong>，<strong>只有镜面反射光与视点位置紧密相关</strong>。别名要记：<strong>Blinn–Phong 模型</strong>或 <strong>ADS 模型</strong>（A 环境光、D 漫反射、S 镜面反射三个首字母）。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p265-1">
+<article class="cg-entry cg-tone-core" id="cg-p265-1">
   <h3>P265-1　环境光的概念</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P265 · 9.2.3 环境光</span></p>
-  <ul class="cg-points">
-    <li>环境光：物体未受光源直射时表面仍有的亮度，来自环境中其他物体上的光经多次反射后出来的光；其光源和方向都无法确定，来自各个方向又均匀向各方向反射（图9-12）。</li>
-    <li>简单光照模型中把环境光视为间接光照，代表场景的全局光照水平，通常用一个常数项近似，也称泛光（floodlight）。</li>
-    <li>公式：\(I_e=k_a I_a\)，\(0\le k_a&lt;1\)（式 9-2）；\(I_a\) 为周围环境入射光强，\(k_a\) 为材质的环境反射率。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">环境光概念</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P265 · 9.2.3 环境光</span></p>
+<p class="cg-lead"><span class="hl-core">环境光（Ambient Light）</span>：物体即使没有受到光源直射，其表面仍有一定亮度的现象就是环境光在起作用。它是环境中其他物体上的光经过<span class="hl-core">多个物体表面多次反射</span>后出来的光。</p>
+    <div class="cg-explain">
+      <p><strong>为什么背对灯泡的墙面不会纯黑：</strong>灯泡的光先打到天花板、墙壁和桌面上，经过多次漫反射后会<strong>从各个方向均匀地照进阴影里</strong>，所以背光面依然有一层柔和亮度。简单光照模型不追踪每一次光线反弹，把环境光简化为一个<span class="hl-method">常数项</span>代表场景整体光照水平，因此环境光也称<span class="hl-method">泛光（Floodlight）</span>。</p>
+      <p><strong>定量公式（式 9-2）：</strong></p>
+      <p class="cg-formula">$$I_e=k_a\cdot I_a,\qquad 0\le k_a\le1$$</p>
+      <p>式中：$I_e$ 表示物体表面一点反射出的环境光光强；$I_a$ 代表来自周围环境的入射光强；<strong>$k_a$ 是材质的环境反射率</strong>（取值 $0\le k_a\le1$）——材质 $k_a$ 越大，背光面越亮。环境光来自各个方向，又均匀地向各个方向反射，因此<strong>与视点位置无关</strong>。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p265-2">
+<article class="cg-entry cg-tone-method" id="cg-p265-2">
   <h3>P265-2　漫反射光的概念</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P265 · 9.2.4 漫反射光</span></p>
-  <ul class="cg-points">
-    <li>漫反射光：点光源照射下，光被物体表面吸收后重新反射出来的光；理想漫反射体表面非常粗糙，漫反射光不会集中到某个角度附近，而是从一点照射、均匀地向各个方向散射（图9-13a）。</li>
-    <li>因此漫反射光只与光源位置有关，与视点位置无关；正是漫反射光使物体具有颜色。</li>
-    <li>定量规律见 P266 的 Lambert 余弦定律：\(I_d=k_d I_l\cos\theta\)，\(\theta\) 为入射光与表面法线的夹角。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">漫反射概念</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P265 · 9.2.4 漫反射光</span></p>
+<p class="cg-lead"><span class="hl-core">漫反射光（Diffuse Light）</span>可认为是在点光源照射下，光被物体表面吸收后<span class="hl-core">重新向各个方向均匀散射反射</span>出来的光。</p>
+    <div class="cg-explain">
+      <p><strong>物理成因与直观例子：</strong>理想漫反射体的表面在微观上<strong>非常粗糙不平</strong>（如粉笔面、白纸），每个微小面片朝向不同。一束光照射上去，在不同朝向的小面上分别反射，结果<span class="hl-hot">从一点照射、均匀地向各个方向散射</span>，不会集中到某一个角度。</p>
+      <p><strong>两个必考特性（课本原话）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-hot">只与光源的位置有关，与视点位置无关</span>：因为漫反射光均匀射向四面八方，无论站在哪个方向看，接收到的散射光强都一样。</li>
+        <li><span class="hl-hot">正是漫反射光使物体具有颜色</span>：不同材质有不同的漫反射率 $k_d$（RGB 分量），决定了反射出什么颜色的光（如金、银、红宝石、绿宝石球）。</li>
+      </ul>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p266-1">
+<article class="cg-entry cg-tone-method" id="cg-p266-1">
   <h3>P266-1　Lambert定律与镜面反射概念</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--method">绿色·方法/分类</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P266 · 9.2.4 / 9.2.5 漫反射与镜面反射</span></p>
-  <ul class="cg-points">
-    <li>Lambert 余弦定律：理想漫反射体表面反射出的漫反射光强，与入射光和表面法线夹角的余弦成正比（图9-13b）。</li>
-    <li>\(I_d=k_d I_l\cos\theta\)，\(0\le\theta\le\frac{\pi}{2}\) 且 \(0\le k_d\le1\)（式 9-3）；用向量写为 \(I_d=k_d I_l(\mathbf{N}\cdot\mathbf{L})\)（式 9-4），背面取零得 \(I_d=k_d I_l\max(\mathbf{N}\cdot\mathbf{L},0)\)（式 9-5）。</li>
-    <li>\(\theta=0\)（垂直照射）时漫反射最强；\(\theta&gt;90^\circ\) 时点光源在背面，贡献取 \(0\)；不同材质 \(k_d\) 不同，故同角度下颜色不同。</li>
-    <li>镜面反射光：漫反射体表面粗糙不平，镜面反射体表面则比较光滑，镜面反射光只朝一个方向反射，会形成高光；其强度与视点位置紧密相关（区别于环境光和漫反射光）。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">Lambert定律与镜面</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P266 · 9.2.4 / 9.2.5 漫反射与镜面反射</span></p>
+<p class="cg-lead"><span class="hl-core">Lambert 余弦定律</span>总结了点光源照射理想漫反射体的反射规律：<span class="hl-hot">漫反射光强与入射光方向同物体表面法线之间夹角 $\theta$ 的余弦成正比</span>。</p>
+    <div class="cg-explain">
+      <p><strong>公式三级递进写法（式 9-3 → 9-4 → 9-5）：</strong></p>
+      <ul class="cg-sublist">
+        <li><strong>余弦形式（式 9-3）：</strong>$I_d=k_d\cdot I_l\cdot\cos\theta$，$I_l$ 为入射光强，$k_d$ 为材质的<strong>漫反射率</strong>（$0\le k_d\le1$），$\theta$ 为入射光与表面法线夹角（$0\le\theta\le\frac{\pi}{2}$）。</li>
+        <li><strong>向量点积形式（式 9-4）：</strong>$\mathbf{N}$ 为单位法向量，$\mathbf{L}$ 为指向光源的单位向量，$\cos\theta=\mathbf{N}\cdot\mathbf{L}$，故 $I_d=k_d I_l(\mathbf{N}\cdot\mathbf{L})$。</li>
+        <li><strong>背面截零形式（式 9-5）：</strong>当点光源在背面（$\theta&gt;90^\circ$）时点积为负，光强贡献取 0，写为：</li>
+      </ul>
+      <p class="cg-formula">$$I_d=k_d I_l\cdot\max(\mathbf{N}\cdot\mathbf{L},\,0)$$</p>
+      <p>当 $\theta=0$（垂直照射）时漫反射<span class="hl-hot">最强</span>；同角度照不同材质颜色不同是因为 $k_d$ 不同。</p>
+      <p><strong>镜面反射光概念（9.2.5 衔接）：</strong>镜面反射体表面<span class="hl-method">光滑</span>（金属、镜子、釉面），镜面反射光只朝<strong>一个特定反射方向</strong>集中反射，形成明亮的<span class="hl-hot">高光点</span>；只有视点接近该反射方向才能看到，所以与视点位置紧密相关。原卷填空“呈现金属光泽高光点，增大____光反射系数”→ 填<span class="hl-hot">镜面（高光）反射光</span>。</p>
+    </div>
 </article>
 <figure class="review-figure" aria-labelledby="cg-phong-caption">
   <figcaption id="cg-phong-caption">Phong 与 Blinn-Phong 的五个向量：N、L、R、V 与中分向量 H（据 p.267–269 图 9-15～9-21）</figcaption>
@@ -1775,41 +2078,51 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p284-1">
+<article class="cg-entry cg-tone-hot" id="cg-p284-1">
   <h3>P284-1　自身阴影、投射阴影、本影、半影</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--hot">粉色·高频/易错</span><span><strong>录音时间</strong> 36:00</span><span><strong>教材位置</strong> P284 · 9.7.1 阴影的分类</span></p>
-  <ul class="cg-points">
-    <li>单点光源照射下，阴影分为：</li>
-    <li>① 自身阴影：物体自身遮挡，使其某些表面照不到光；</li>
-    <li>② 投射阴影：物体遮挡光线，使地面/另一物体上形成影子。</li>
-    <li>多点（分布）光源照射下：完全被遮挡的阴影是本影；部分被遮挡的阴影是半影（软阴影）。</li>
-    <li>补充：本影边界明确，称硬阴影；单点光源只能生成硬阴影。图9-45 与分类对应。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">阴影分类</span><span><strong>录音时间</strong> 36:00</span><span><strong>教材位置</strong> P284 · 9.7.1 阴影的分类</span></p>
+<p class="cg-lead">阴影是不透明物体<span class="hl-core">截断（遮挡）光线</span>而产生的。阴影分类要看<span class="hl-core">是单点光源还是多点（分布）光源</span>。</p>
+    <div class="cg-explain">
+      <p><strong>① 单点光源照射下（图 9-45a）——分两种：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-core">自身阴影</span>：由于<strong>物体自身表面遮挡</strong>，使物体本身的某些背光表面照不到光（如立方体背光的侧面）。</li>
+        <li><span class="hl-core">投射阴影</span>：物体挡住光线，使<strong>地面或另一物体表面</strong>上的某块区域得不到光照而投下的影子。</li>
+      </ul>
+      <p><strong>② 多点（分布）光源照射下（图 9-45b）——也分两种：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-hot">本影（Umbra）</span>：<strong>光线完全被遮挡</strong>的区域，颜色最深、边界明确，称为<span class="hl-hot">硬阴影</span>。</li>
+        <li><span class="hl-hot">半影（Penumbra）</span>：<strong>部分光线被遮挡</strong>的区域（一部分光源照得到、另一部分被挡），亮度渐变柔和，称为<span class="hl-hot">软阴影</span>。</li>
+      </ul>
+      <p class="cg-exam"><strong>判断题高频结论：</strong>“单点光源只能生成硬阴影”（<strong>对</strong>，点光源无面积，不存在只挡住一部分的中间区）。阴影还能帮助人判断物体是放在地面上还是悬空（图 9-44）。</p>
+    </div>
 </article>
 <!-- REPLAY_TOPICS:rendering -->
 
 <h2 id="texture">第 10 章 纹理映射</h2>
 <p>纹理是物体表面细节；纹理映射建立纹理空间 (u,v)、物体/参数空间与屏幕空间 (x,y) 的对应关系；环境映射用反射向量查环境贴图，纹理不随物体转动。</p>
-<article class="cg-entry" id="cg-p289-1">
+<article class="cg-entry cg-tone-core" id="cg-p289-1">
   <h3>P289-1　纹理与纹理映射的概念</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P289 · 第10章 10.0 / 10.1 纹理</span></p>
-  <ul class="cg-points">
-    <li>纹理（texture）：计算机图形学中通常指物体的表面细节，即物体表面上的花纹、线条、凹坑等。</li>
-    <li>纹理映射（texture mapping，也称纹理贴图）：使用图像、函数或其他数据源来改变物体表面外观的技术。</li>
-    <li>为什么要纹理：只用多边形建模，砖墙会被照成一个完全平坦的表面，没有裂痕、孔洞和砖缝；把拍摄的真实砖墙作为纹理贴上去，才能得到逼真的表面细节（图10-1）。</li>
-    <li>三个空间：纹理定义在纹理空间，用规范化的 (u,v) 坐标表示；物体定义在物体空间 (x,y,z)，曲面体常用参数 (u,v) 描述，故也称参数空间；输出到屏幕用二维 (x,y)，称屏幕空间。</li>
-    <li>纹理分类：一维（线）、二维（面）、三维（体）纹理，最常用的是二维纹理。</li>
-    <li>本质：纹理映射就是建立物体表面每一点与图像上各点的对应关系，再取图像上相应点的颜色。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">概念与空间</span><span><strong>来源</strong> 考纲补充</span><span><strong>教材位置</strong> P289 · 第10章 10.0 / 10.1 纹理</span></p>
+<p class="cg-lead"><span class="hl-core">纹理（Texture）</span>通常指物体的<span class="hl-core">表面细节</span>——花纹、线条、凹坑、接缝等。<span class="hl-core">纹理映射（Texture Mapping）</span>又称纹理贴图，是使用图像、函数或其他数据源来改变物体表面外观的技术。</p>
+    <div class="cg-explain">
+      <p><strong>为什么要用纹理（砖墙例子）：</strong>只用平面多边形建模一面砖墙，墙面会被渲染成一个完全平坦的表面，没有裂痕和砖缝。把一张拍好的<strong>真实砖墙图像作为纹理贴上去</strong>（配合法线贴图），就能用极少量多边形表现出逼真细节。</p>
+      <p><strong>纹理映射涉及的三个空间（高频考点）：</strong></p>
+      <ul class="cg-sublist">
+        <li><span class="hl-method">纹理空间（Texture Space）</span>：纹理图自身空间，二维纹理定义在单位正方形上，用规范化 <span class="hl-hot">$(u,v)$</span> 坐标表示。</li>
+        <li><span class="hl-method">物体空间 / 参数空间</span>：物体模型所在三维空间 $(x,y,z)$；曲面体常用参数 $(u,v)$ 描述，故物体空间也称参数空间。</li>
+        <li><span class="hl-method">屏幕空间（Screen Space）</span>：物体最终显示在屏幕上的二维像素坐标 $(x,y)$ 空间。</li>
+      </ul>
+      <p><strong>本质与分类：</strong>本质就是<span class="hl-hot">建立物体表面每一点与图像上各点的对应关系，取图像上相应点的颜色作为表面点颜色</span>（把二维纹理映射到三维物体至少涉及两次映射）。按维度分一维（线）、二维（面，最常用）、三维（体）纹理。</p>
+    </div>
 </article>
-<article class="cg-entry" id="cg-p315-1">
+<article class="cg-entry cg-tone-core" id="cg-p315-1">
   <h3>P315-1　环境映射 / 镀铬映射</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--core">黄色·核心定义/公式</span><span><strong>录音时间</strong> 37:39</span><span><strong>教材位置</strong> P315 · 10.5 环境映射</span></p>
-  <ul class="cg-points">
-    <li>环境映射：模拟凸镜面周围的反射情况，也称为镀铬映射（chrome mapping）。</li>
-    <li>做法：先求当前点的反射方向，再用反射向量查找环境贴图中的颜色；比逐条发射光线求交更高效。</li>
-    <li>方法：球映射方法、立方体映射方法；纹理未绑定到物体，故不随物体转动而转动。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">环境映射概念</span><span><strong>录音时间</strong> 37:39</span><span><strong>教材位置</strong> P315 · 10.5 环境映射</span></p>
+<p class="cg-lead"><span class="hl-core">环境映射（Environment Mapping）</span>是一种模拟物体周围反射的技术，也称<span class="hl-hot">镀铬映射（Chrome Mapping）</span>。它有<span class="hl-hot">球映射</span>和<span class="hl-core">立方体映射</span>两种方法。</p>
+    <div class="cg-explain">
+      <p><strong>名字由来与做法：</strong>非常光滑的镀铬板像镜子一样能记录周围物体的表面细节，并按自身曲率把倒影几何变形。高效做法是把环境预先保存成一张<span class="hl-method">环境贴图</span>：绘制时先求出当前表面点的<strong>反射方向（反射向量）</strong>，再用反射向量去贴图中查找对应纹理颜色，比沿反射方向发光线逐条与场景求交的光线跟踪快得多。</p>
+      <p><strong>易考判断点：</strong>无论球映射还是立方体映射，由于<span class="hl-hot">纹理图没有绑定到物体自己身上</span>，所以<span class="hl-hot">纹理不随物体的转动而转动</span>（转动不锈钢茶壶，壶上倒映的天空依然固定在原处，不跟着茶壶转）。</p>
+    </div>
 </article>
 <div class="quiz-container" data-correct="1" data-explain="球映射与立方体映射按法向量、视向量求反射向量 R，再用 R 索引环境图，纹理属于环境而非物体（P315–316）。">
   <p class="quiz-q">13 环境映射（镀铬映射）中纹理为什么不随物体转动？</p>
@@ -1822,14 +2135,17 @@ P₃    P₂¹    P₁²    P₀³</pre>
   <button class="quiz-btn" type="button">检查答案</button>
   <div class="quiz-result" role="status"></div>
 </div>
-<article class="cg-entry" id="cg-p316-1">
+<article class="cg-entry cg-tone-extra" id="cg-p316-1">
   <h3>P316-1　球映射要点</h3>
-  <p class="cg-meta"><span class="cg-tag cg-tag--extra">蓝色·补充/联系</span><span><strong>录音时间</strong> 37:39</span><span><strong>教材位置</strong> P316 · 10.5.1 球方法映射</span></p>
-  <ul class="cg-points">
-    <li>把全景环境图映射到无限大中介球面的内侧面，待绘制物体位于球心。</li>
-    <li>由单位法向量 \(\mathbf{N}\)、单位视向量 \(\mathbf{V}\) 求反射向量 \(\mathbf{R}=2(\mathbf{V}\cdot\mathbf{N})\mathbf{N}-\mathbf{V}\)，再用 \(\mathbf{R}\) 生成环境图索引。</li>
-    <li>补充：物体较小且靠近球心时较准确；物体较大或偏离球心时误差增大。</li>
-  </ul>
+  <p class="cg-meta"><span class="cg-src-kind">球映射原理</span><span><strong>录音时间</strong> 37:39</span><span><strong>教材位置</strong> P316 · 10.5.1 球方法映射</span></p>
+<p class="cg-lead">球映射（球方法映射）是把全景环境图映射到一个<span class="hl-core">无限大中介球面的内侧面</span>上，假设待绘制物体位于中介球面的<span class="hl-core">球心</span>。</p>
+    <div class="cg-explain">
+      <p><strong>几何假设与查表过程：</strong>假定环境由遥远物体和光源组成（全景图包在无穷大球内），物体位于球心。对多边形顶点，根据反射向量 $\mathbf{R}$ 在中介球面上定位，再去全景环境图里查出纹理颜色绘制到顶点。注意物体是全反射的球体理想假设，<strong>不能表示物体自身各部分之间的遮挡问题</strong>（壶把反射不到壶身）。</p>
+      <p><strong>反射向量公式（与 Phong 模型共用，必记）：</strong>由单位法向量 $\mathbf{N}$ 和单位视向量 $\mathbf{V}$ 求反射向量：</p>
+      <p class="cg-formula">$$\mathbf{R}=2(\mathbf{V}\cdot\mathbf{N})\,\mathbf{N}-\mathbf{V}$$</p>
+      <p>课本原文指出：因为 $\mathbf{V}$ 和 $\mathbf{N}$ 已规范化，计算出的 $\mathbf{R}$ 本身就是单位向量，不需要再规范化。随后把 $\mathbf{R}$ 与 $\mathbf{V}$ 求和得球面法向并归一化，再映射到 $[0,1]$ 纹理坐标范围即可检索环境图。</p>
+      <p><strong>局限与改进：</strong>球面方法会在中介球面的<strong>极点处产生严重纹理变形</strong>。1986 年 Greene 提出用 6 张环境图围成封闭立方体代替球面作为中介表面，即<span class="hl-method">立方体映射（Cube Mapping）</span>。</p>
+    </div>
 </article>
 
 <h2 id="calibration">录音转写校正与用词口径</h2>

@@ -105,6 +105,7 @@ export function applyDatabasePptFolding(root: HTMLElement): void {
   const wrapSection = (section: HTMLElement, expanded: boolean, note: string) => {
     if (section.dataset.foldReady === 'true') return
     section.dataset.foldReady = 'true'
+    section.dataset.recordingLinked = expanded ? 'true' : 'false'
     section.classList.add('ppt-collapsible')
     section.dataset.recordingLinked = expanded ? 'true' : 'false'
 

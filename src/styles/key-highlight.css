@@ -1,0 +1,186 @@
+/* Semantic keyword text colors — highlight is applied directly to the typeface,
+   never described via colored badges or fluorescent background fills. */
+:root {
+  --hl-core-ink: #b45309;
+  --hl-method-ink: #0f766e;
+  --hl-hot-ink: #c2185b;
+  --hl-extra-ink: #2563eb;
+  --hl-ppt-ink: #4f46e5;
+}
+
+:root[data-theme='dark'],
+html.dark {
+  --hl-core-ink: #fbbf24;
+  --hl-method-ink: #34d399;
+  --hl-hot-ink: #f472b6;
+  --hl-extra-ink: #7dd3fc;
+  --hl-ppt-ink: #a5b4fc;
+}
+
+html .course-main .course-content .hl-core,
+html .course-main .course-content strong.hl-core {
+  color: var(--hl-core-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: 700;
+}
+
+html .course-main .course-content .hl-method,
+html .course-main .course-content strong.hl-method {
+  color: var(--hl-method-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: 700;
+}
+
+html .course-main .course-content .hl-hot,
+html .course-main .course-content strong.hl-hot {
+  color: var(--hl-hot-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: 700;
+}
+
+html .course-main .course-content .hl-extra,
+html .course-main .course-content strong.hl-extra {
+  color: var(--hl-extra-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: 700;
+}
+
+html .course-main .course-content .hl-ppt,
+html .course-main .course-content strong.hl-ppt {
+  color: var(--hl-ppt-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: 700;
+}
+
+/* Remove tag pills in graphics & database meta lines: render them as plain colored text */
+html .course-main .course-content .cg-meta .cg-tag,
+html .course-main .course-content .db-meta .db-tag,
+html .course-main .course-content .db-tag.is-plain-tag,
+html .course-main .course-content .eds-k-inline-tag.cg-tag {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-size: 0.78rem !important;
+}
+
+html .course-main .course-content .db-tag--rec {
+  color: var(--hl-hot-ink) !important;
+  font-weight: 700;
+}
+html .course-main .course-content .db-tag--ppt {
+  color: var(--hl-ppt-ink) !important;
+  font-weight: 700;
+}
+html .course-main .course-content .db-tag--book {
+  color: var(--hl-core-ink) !important;
+  font-weight: 700;
+}
+html .course-main .course-content .db-tag--new {
+  color: var(--hl-extra-ink) !important;
+  font-weight: 700;
+}
+
+html .course-main .course-content .cg-src-kind {
+  font-weight: 700;
+  color: var(--text-soft);
+}
+html .course-main .course-content .cg-tone-core .cg-src-kind {
+  color: var(--hl-core-ink);
+}
+html .course-main .course-content .cg-tone-method .cg-src-kind {
+  color: var(--hl-method-ink);
+}
+html .course-main .course-content .cg-tone-hot .cg-src-kind {
+  color: var(--hl-hot-ink);
+}
+html .course-main .course-content .cg-tone-extra .cg-src-kind {
+  color: var(--hl-extra-ink);
+}
+
+/* Legend example phrases are themselves colored text */
+html .course-main .course-content .cg-legend,
+html .course-main .course-content .db-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0.8rem 0 1.1rem;
+  padding: 0.55rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* Classroom recording replay concepts: concept name is colored type, not a yellow bar */
+html .course-main .course-content details.course-replay-concept > summary mark.review-highlight,
+html .course-main .course-content .course-replay-topics mark.review-highlight.hl-hot {
+  background: transparent !important;
+  color: var(--hl-hot-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+}
+
+/* Inline <mark> in colored courses: colored text instead of background fill */
+html .course-main .course-content.key-colored-content p mark.review-highlight,
+html .course-main .course-content.key-colored-content li mark.review-highlight {
+  background: transparent !important;
+  color: var(--hl-hot-ink) !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+}
+
+html .course-main .course-content u.review-rule.hl-extra {
+  color: var(--hl-extra-ink) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+/* Graphics detailed explanation layout */
+html .course-main .course-content .cg-entry.cg-tone-core,
+html .course-main .course-content .cg-entry.cg-tone-method,
+html .course-main .course-content .cg-entry.cg-tone-hot,
+html .course-main .course-content .cg-entry.cg-tone-extra {
+  border-left: 0 !important;
+  background: transparent !important;
+  padding: 0.75rem 0 1rem !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--eds-sys-outline-subtle, rgba(0, 0, 0, 0.08));
+}
+
+html .course-main .course-content .cg-entry > .cg-lead {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0.35rem 0 0.55rem;
+  color: var(--eds-sys-on-surface);
+}
+
+html .course-main .course-content .cg-explain {
+  font-size: 0.95rem;
+  line-height: 1.82;
+}
+
+html .course-main .course-content .cg-explain p {
+  margin: 0.4rem 0;
+}
+
+html .course-main .course-content .cg-sublist {
+  margin: 0.35rem 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+html .course-main .course-content .cg-sublist > li {
+  margin: 0.25rem 0;
+}
+
+html .course-main .course-content .cg-explain .cg-exam {
+  margin-top: 0.55rem;
+}
+
+html .course-main .course-content .cg-formula {
+  margin: 0.5rem 0 !important;
+  overflow-x: auto;
+}
