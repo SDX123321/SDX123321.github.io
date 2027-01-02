@@ -18,6 +18,7 @@ import { observeReveals, unobserveReveals } from '../composables/useScrollReveal
 import { courses } from '../data/courses'
 import { getCoursePlan, subscribeCoursePlan, type ExamPlanItem } from '../features/exam/coursePlan'
 import '../styles/home.css'
+import '../styles/home-header-refine.css'
 
 const root = ref<HTMLElement | null>(null)
 const heroTitle = ref<HTMLElement | null>(null)
@@ -326,12 +327,24 @@ function selectHighSchool() {
             data-reveal-delay="190"
             :to="`/courses/${recentCourse.id}`"
           >
-            <Clock3 :size="17" aria-hidden="true" />
-            继续复习 {{ recentCourse.shortName }}
-            <ArrowRight :size="16" aria-hidden="true" />
+            <Clock3 class="home-continue-icon" :size="16" stroke-width="1.8" aria-hidden="true" />
+            <span class="home-continue-label">继续复习</span>
+            <span class="home-continue-course">{{ recentCourse.shortName }}</span>
+            <ArrowRight
+              class="home-continue-arrow"
+              :size="15"
+              stroke-width="1.8"
+              aria-hidden="true"
+            />
           </RouterLink>
           <a v-else class="home-continue" href="#courses" data-reveal data-reveal-delay="190">
-            浏览大学课程 <ArrowDown :size="16" aria-hidden="true" />
+            <span class="home-continue-course">浏览大学课程</span>
+            <ArrowDown
+              class="home-continue-arrow"
+              :size="15"
+              stroke-width="1.8"
+              aria-hidden="true"
+            />
           </a>
         </div>
 

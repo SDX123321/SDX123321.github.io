@@ -1,0 +1,251 @@
+/* Home header single-row alignment & refined continue-reading typography.
+   Imported after home.css so rules override legacy layout without touching ember.css. */
+
+html:has(.home-shell) {
+  scroll-padding-top: 80px;
+}
+
+html .ember-home .home-header {
+  position: sticky;
+  top: 0;
+  background: var(--color-paper, #f6f3ec);
+  backdrop-filter: none;
+}
+
+html .ember-home .home-header-inner {
+  min-height: 64px !important;
+  width: min(1200px, calc(100% - 48px));
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: 0;
+}
+
+html .ember-home .home-brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  min-height: 36px !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+html .ember-home .home-navigation {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto !important;
+  margin: 0 0 0 clamp(20px, 3vw, 44px) !important;
+  gap: clamp(10px, 1.7vw, 26px) !important;
+}
+
+html .ember-home .home-navigation a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  min-height: 36px !important;
+  font-family: var(--font-sans, 'PingFang SC', 'Microsoft YaHei', sans-serif) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  line-height: 1;
+  color: var(--color-ink-2, #3a3933) !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+html .ember-home .home-navigation a:hover {
+  color: var(--color-accent, #0e7490) !important;
+}
+
+/* Align floating login & theme controls to the exact same 64px bar and container right edge.
+   Container right edge = max(24px, (100vw - 1200px) / 2). */
+html body:has(.home-shell) .eds-account-entry {
+  position: fixed !important;
+  top: 14px !important;
+  right: calc(max(24px, (100vw - 1200px) / 2) + 46px) !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  max-width: 170px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  font-family: var(--font-sans, 'PingFang SC', 'Microsoft YaHei', sans-serif) !important;
+  font-size: 0.83rem !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  z-index: 310 !important;
+}
+
+html body:has(.home-shell) #app > .theme-switch,
+html body:has(.home-shell) .theme-switch {
+  position: fixed !important;
+  top: 14px !important;
+  bottom: auto !important;
+  right: max(24px, (100vw - 1200px) / 2) !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  z-index: 310 !important;
+}
+
+/* Reserve space on the right of the header container for the fixed account + theme controls */
+html .ember-home .home-navigation {
+  padding-right: 204px;
+}
+
+/* Refined typography for the “继续复习” link: clean CJK sans, clear hierarchy, balanced baseline */
+html .ember-home .home-continue,
+html .ember-home a.home-continue,
+html .ember-home .home-continue.reveal-target {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0;
+  min-height: 36px !important;
+  margin-top: 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-ink-2, #3a3933) !important;
+  font-family: var(--font-sans, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif) !important;
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.01em !important;
+  text-decoration: none !important;
+}
+
+html .ember-home .home-continue .home-continue-icon {
+  flex: none;
+  margin-right: 8px;
+  color: var(--color-accent-soft-ink, #0f766e);
+}
+
+html .ember-home .home-continue .home-continue-label {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-muted, #6c6960);
+  letter-spacing: 0.03em;
+}
+
+html .ember-home .home-continue .home-continue-course {
+  margin-left: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent-soft-ink, #0e7490);
+  letter-spacing: 0.01em;
+}
+
+html .ember-home .home-continue:not(:has(.home-continue-label)) .home-continue-course {
+  margin-left: 0;
+}
+
+html .ember-home .home-continue .home-continue-arrow {
+  flex: none;
+  margin-left: 6px;
+  color: var(--color-accent-soft-ink, #0f766e);
+  transition: transform 160ms ease;
+}
+
+html .ember-home .home-continue:hover .home-continue-course {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+html .ember-home .home-continue:hover .home-continue-arrow {
+  transform: translateX(2px);
+}
+
+@media (max-width: 900px) {
+  html .ember-home .home-header-inner {
+    min-height: 0 !important;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-block: 10px 6px !important;
+  }
+
+  html .ember-home .home-brand {
+    height: 34px;
+    min-height: 34px !important;
+  }
+
+  html .ember-home .home-navigation {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0 !important;
+    padding-right: 0;
+    gap: 22px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html .ember-home .home-navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  html body:has(.home-shell) .eds-account-entry {
+    top: 12px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+  }
+
+  html body:has(.home-shell) .theme-switch {
+    top: 12px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  html .ember-home .home-header-inner {
+    width: calc(100% - 32px);
+  }
+
+  html body:has(.home-shell) #app > .eds-account-entry,
+  html body:has(.home-shell) .eds-account-entry {
+    right: calc(max(16px, (100vw - 1200px) / 2) + 42px) !important;
+    max-width: 118px !important;
+    padding-inline: 8px !important;
+    font-size: 0.78rem !important;
+    top: 12px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+  }
+
+  html body:has(.home-shell) #app > .theme-switch,
+  html body:has(.home-shell) .theme-switch {
+    right: max(16px, (100vw - 1200px) / 2) !important;
+    top: 12px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+
+  html .ember-home .home-navigation {
+    justify-content: space-between;
+    gap: 12px !important;
+  }
+
+  html .ember-home .home-navigation a,
+  html .ember-home .home-navigation a:nth-child(1) {
+    display: inline-flex !important;
+    font-size: 0.8125rem !important;
+  }
+}
